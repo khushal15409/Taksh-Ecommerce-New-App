@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, stage]
   workflow_dispatch:
 
 permissions:
@@ -69,7 +69,18 @@ jobs:
           TAKSH_ALLOW_DEBUG_SIGNED_APK: "true"
           # Android Maps SDK key (optional for this test APK; without it the map is blank).
           MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_ANDROID_API_KEY }}
-        run: flutter build apk --release -t lib/main.dart
+          STAGING_API_BASE_URL: ${{ vars.STAGING_API_BASE_URL }}
+        run: |
+          # main -> production (lib/main.dart). stage -> staging API (lib/main_staging.dart).
+          # Any other branch (manual run) builds production, same as before.
+          TARGET=lib/main.dart
+          DEFINES=""
+          if [ "${GITHUB_REF_NAME}" = "stage" ]; then
+            TARGET=lib/main_staging.dart
+            if [ -n "${STAGING_API_BASE_URL:-}" ]; then DEFINES="--dart-define=STAGING_API_BASE_URL=${STAGING_API_BASE_URL}"; fi
+          fi
+          echo "Branch: ${GITHUB_REF_NAME} -> entry point: $TARGET"
+          flutter build apk --release -t "$TARGET" $DEFINES
 
       # A blank Maps key builds fine but every map in the app then draws grey with only the Google logo.
       # Looks inside the finished APK (key value is never printed) and warns when it is empty.

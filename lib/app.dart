@@ -220,6 +220,7 @@ class TakshECommerceApp extends material.StatelessWidget {
 /// Initialize and run the app
 Future<void> runApp(AppConfig config) async {
   final appStartTime = DateTime.now();
+  ApiConstants.activeBaseUrl = config.baseUrl;
 
   // Ensure Flutter bindings are initialized
   material.WidgetsFlutterBinding.ensureInitialized();

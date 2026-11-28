@@ -1739,7 +1739,7 @@ class _OrderItemThumbnailState extends State<_OrderItemThumbnail> {
       return normalized;
     }
 
-    final apiBaseUri = Uri.parse(ApiConstants.prodBaseUrl);
+    final apiBaseUri = Uri.parse(ApiConstants.activeBaseUrl);
     final originUri = apiBaseUri.replace(path: '', query: '', fragment: '');
     final origin = originUri.toString().replaceAll(RegExp(r'/$'), '');
 
