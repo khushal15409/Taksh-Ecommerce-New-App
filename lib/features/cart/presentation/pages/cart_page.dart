@@ -890,12 +890,20 @@ class _CartPageState extends State<CartPage>
             '${AppLocalizations.of(context)!.subtotal} ($itemsText)',
             '₹${formatRupees(cart.total)}',
           ),
-          _buildSummaryRow(
-            context,
-            AppLocalizations.of(context)!.deliveryCharges,
-            AppLocalizations.of(context)!.free,
-            valueColor: AppColors.secondaryGreen,
-          ),
+          // "FREE" is shown only when the admin has not added a delivery charge
+          // of their own (a charge whose label mentions "delivery").
+          if (!cart.extraCharges.any(
+            (c) =>
+                !c.isDiscount &&
+                c.amount > 0 &&
+                c.label.toLowerCase().contains('delivery'),
+          ))
+            _buildSummaryRow(
+              context,
+              AppLocalizations.of(context)!.deliveryCharges,
+              AppLocalizations.of(context)!.free,
+              valueColor: AppColors.secondaryGreen,
+            ),
           for (final charge in cart.extraCharges)
             _buildSummaryRow(
               context,
