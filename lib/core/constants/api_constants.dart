@@ -177,6 +177,8 @@ class ApiConstants {
   static String quickProductAvailability(int productId) =>
       '/express-30/products/$productId/availability';
   static const String ecommerceProducts = '/ecommerce/products';
+  static const String ecommerceShops = '/ecommerce/shops';
+  static String ecommerceShop(int shopId) => '/ecommerce/shops/$shopId';
 
   static String ecommerceProductDetails(int productId) =>
       '/ecommerce/products/$productId';

@@ -161,6 +161,13 @@ class AppRoutes {
   static String productDetails(int id) => '/product/$id';
   static const String productDetailsPath = '/product/:id';
   static const String viewAllProducts = '/products/view-all';
+
+  // Shops
+  static const String shops = '/shops';
+  static const String shopDetailsPath = '/shops/:id';
+  static String shopDetails(int id) => '/shops/$id';
+  static const String shopProductsPath = '/shops/:id/products';
+  static String shopProducts(int id) => '/shops/$id/products';
   static const String expressProducts = '/express-products';
 
   // Address routes

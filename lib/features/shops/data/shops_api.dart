@@ -1,0 +1,180 @@
+import 'package:taksh_e_commerce/core/constants/api_constants.dart';
+import 'package:taksh_e_commerce/core/di/injector.dart';
+import 'package:taksh_e_commerce/core/network/api_client.dart';
+import 'package:taksh_e_commerce/features/product/data/models/paginated_products_model.dart';
+import 'package:taksh_e_commerce/features/product/domain/entities/paginated_products.dart';
+
+/// A shop (approved vendor) as the Shops screens show it.
+class Shop {
+  final int id;
+  final String name;
+  final String? logoUrl;
+  final String? coverUrl;
+  final String? phone;
+  final int productsCount;
+  final double rating;
+  final int reviewsCount;
+  final List<String> categories;
+  final String? location;
+  final List<ShopCategory> categoryList;
+
+  const Shop({
+    required this.id,
+    required this.name,
+    this.logoUrl,
+    this.coverUrl,
+    this.phone,
+    this.productsCount = 0,
+    this.rating = 0,
+    this.reviewsCount = 0,
+    this.categories = const [],
+    this.location,
+    this.categoryList = const [],
+  });
+
+  String get initial => name.trim().isEmpty ? 'S' : name.trim()[0].toUpperCase();
+
+  /// "Grocery • Daily Needs"
+  String get tagline => categories.take(2).join(' • ');
+
+  factory Shop.fromJson(Map<String, dynamic> json) {
+    String? str(dynamic v) {
+      final s = v?.toString().trim();
+      return (s == null || s.isEmpty) ? null : s;
+    }
+
+    return Shop(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      name: str(json['name']) ?? 'Shop',
+      logoUrl: str(json['logo_url']),
+      coverUrl: str(json['cover_url']),
+      phone: str(json['phone']),
+      productsCount: (json['products_count'] as num?)?.toInt() ?? 0,
+      rating: double.tryParse('${json['rating'] ?? 0}') ?? 0,
+      reviewsCount: (json['reviews_count'] as num?)?.toInt() ?? 0,
+      categories: ((json['categories'] as List?) ?? const [])
+          .map((e) => e.toString())
+          .toList(growable: false),
+      location: str(json['location']),
+      categoryList: ((json['categories_list'] as List?) ?? const [])
+          .whereType<Map>()
+          .map((e) => ShopCategory.fromJson(Map<String, dynamic>.from(e)))
+          .toList(growable: false),
+    );
+  }
+}
+
+/// A category chip / tile (name, how many shops or products).
+class ShopCategory {
+  final int id;
+  final String name;
+  final int count;
+  final String? imageUrl;
+
+  const ShopCategory({
+    required this.id,
+    required this.name,
+    this.count = 0,
+    this.imageUrl,
+  });
+
+  factory ShopCategory.fromJson(Map<String, dynamic> json) => ShopCategory(
+        id: (json['id'] as num?)?.toInt() ?? 0,
+        name: json['name']?.toString() ?? '',
+        count: (json['count'] as num?)?.toInt() ?? 0,
+        imageUrl: json['image_url']?.toString(),
+      );
+}
+
+class ShopsPage {
+  final List<Shop> shops;
+  final List<ShopCategory> categories; // only sent with page 1
+  final int currentPage;
+  final int lastPage;
+  final int total;
+
+  const ShopsPage({
+    required this.shops,
+    required this.categories,
+    required this.currentPage,
+    required this.lastPage,
+    required this.total,
+  });
+
+  bool get hasMore => currentPage < lastPage;
+}
+
+/// Talks to GET /ecommerce/shops, /ecommerce/shops/{id} and
+/// /ecommerce/products?vendor_id={id}.
+class ShopsApi {
+  final ApiClient _client;
+
+  ShopsApi([ApiClient? client]) : _client = client ?? getIt<ApiClient>();
+
+  Map<String, dynamic> _data(dynamic body) {
+    final map = body as Map;
+    if (map['success'] != true) {
+      throw Exception(map['message']?.toString() ?? 'Something went wrong');
+    }
+    return Map<String, dynamic>.from(map['data'] as Map);
+  }
+
+  Future<ShopsPage> getShops({
+    String? search,
+    int? categoryId,
+    String sort = 'popular',
+    int page = 1,
+    int limit = 12,
+  }) async {
+    final response = await _client.get(
+      ApiConstants.ecommerceShops,
+      queryParameters: {
+        'page': page,
+        'limit': limit,
+        'sort': sort,
+        if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
+        if (categoryId != null) 'category_id': categoryId,
+      },
+    );
+    final data = _data(response.data);
+    final pg = Map<String, dynamic>.from((data['pagination'] as Map?) ?? {});
+    return ShopsPage(
+      shops: ((data['shops'] as List?) ?? const [])
+          .whereType<Map>()
+          .map((e) => Shop.fromJson(Map<String, dynamic>.from(e)))
+          .toList(growable: false),
+      categories: ((data['categories'] as List?) ?? const [])
+          .whereType<Map>()
+          .map((e) => ShopCategory.fromJson(Map<String, dynamic>.from(e)))
+          .toList(growable: false),
+      currentPage: (pg['current_page'] as num?)?.toInt() ?? page,
+      lastPage: (pg['last_page'] as num?)?.toInt() ?? 1,
+      total: (pg['total'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  Future<Shop> getShop(int id) async {
+    final response = await _client.get(ApiConstants.ecommerceShop(id));
+    return Shop.fromJson(_data(response.data));
+  }
+
+  Future<PaginatedProducts> getShopProducts(
+    int shopId, {
+    int? categoryId,
+    String? search,
+    int page = 1,
+    int limit = 12,
+  }) async {
+    final response = await _client.get(
+      ApiConstants.ecommerceProducts,
+      queryParameters: {
+        'vendor_id': shopId,
+        'page': page,
+        'limit': limit,
+        if (categoryId != null) 'category_id': categoryId,
+        if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
+      },
+    );
+    return PaginatedProductsModel.fromJson(_data(response.data));
+  }
+}

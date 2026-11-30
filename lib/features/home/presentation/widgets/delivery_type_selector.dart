@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/home_mode_theme.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
@@ -55,8 +57,7 @@ class DeliveryTypeSelector extends StatelessWidget {
             children: [
               _buildDeliveryTab(DeliveryType.services, l10n.services),
               const SizedBox(width: gap),
-              // Display only: a menu tile that is not tappable (yet).
-              _buildShopsTile(),
+              _buildShopsTile(context),
             ],
           ),
         ),
@@ -88,15 +89,19 @@ class DeliveryTypeSelector extends StatelessWidget {
     );
   }
 
-  Widget _buildShopsTile() {
-    return const Expanded(
-      child: _MenuTile(
-        label: 'Shops',
-        icon: Icons.storefront_rounded,
-        accent: Color(0xFFE8730C),
-        accentDark: Color(0xFFC25A00),
-        accentSoft: Color(0xFFFFEBD6),
-        isSelected: false,
+  /// Shops is not a home mode: it opens its own Shops screen.
+  Widget _buildShopsTile(BuildContext context) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => context.push(AppRoutes.shops),
+        child: const _MenuTile(
+          label: 'Shops',
+          icon: Icons.storefront_rounded,
+          accent: Color(0xFFE8730C),
+          accentDark: Color(0xFFC25A00),
+          accentSoft: Color(0xFFFFEBD6),
+          isSelected: false,
+        ),
       ),
     );
   }

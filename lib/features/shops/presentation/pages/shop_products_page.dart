@@ -1,0 +1,282 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/features/categories/presentation/widgets/category_product_card.dart';
+import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
+import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
+import 'package:taksh_e_commerce/features/shops/presentation/widgets/shop_widgets.dart';
+
+/// What the details page hands to the products route (all optional).
+class ShopProductsArgs {
+  final String? shopName;
+  final List<ShopCategory> categories;
+  final int? categoryId;
+
+  const ShopProductsArgs({
+    this.shopName,
+    this.categories = const [],
+    this.categoryId,
+  });
+}
+
+/// "<Shop> Products": category chips, search and the shop's product grid.
+class ShopProductsPage extends StatefulWidget {
+  final int shopId;
+  final String? shopName;
+  final List<ShopCategory> categories;
+  final int? initialCategoryId;
+
+  const ShopProductsPage({
+    super.key,
+    required this.shopId,
+    this.shopName,
+    this.categories = const [],
+    this.initialCategoryId,
+  });
+
+  @override
+  State<ShopProductsPage> createState() => _ShopProductsPageState();
+}
+
+class _ShopProductsPageState extends State<ShopProductsPage> {
+  final _api = ShopsApi();
+  final _scroll = ScrollController();
+  final _searchCtrl = TextEditingController();
+  Timer? _debounce;
+
+  final List<Product> _products = [];
+  List<ShopCategory> _categories = const [];
+  String? _name;
+  int? _categoryId;
+  String _search = '';
+  bool _searching = false;
+  int _page = 1;
+  bool _hasMore = false;
+  bool _loading = true;
+  bool _loadingMore = false;
+  String? _error;
+  int _requestId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _name = widget.shopName;
+    _categories = widget.categories;
+    _categoryId = widget.initialCategoryId;
+    _scroll.addListener(() {
+      if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 300) {
+        _load();
+      }
+    });
+    if (_name == null || _categories.isEmpty) _loadShop();
+    _load(reset: true);
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _scroll.dispose();
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  // Opened from a link with only the id: fetch the name and categories.
+  Future<void> _loadShop() async {
+    try {
+      final shop = await _api.getShop(widget.shopId);
+      if (!mounted) return;
+      setState(() {
+        _name = shop.name;
+        _categories = shop.categoryList;
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _load({bool reset = false}) async {
+    if (!reset && (_loading || _loadingMore || !_hasMore)) return;
+    final id = ++_requestId;
+    setState(() {
+      if (reset) {
+        _loading = true;
+        _error = null;
+      } else {
+        _loadingMore = true;
+      }
+    });
+    try {
+      final next = reset ? 1 : _page + 1;
+      final res = await _api.getShopProducts(
+        widget.shopId,
+        categoryId: _categoryId,
+        search: _search,
+        page: next,
+      );
+      if (!mounted || id != _requestId) return;
+      setState(() {
+        if (reset) _products.clear();
+        _products.addAll(res.products);
+        _page = res.currentPage;
+        _hasMore = res.hasNextPage;
+        _loading = false;
+        _loadingMore = false;
+      });
+    } catch (_) {
+      if (!mounted || id != _requestId) return;
+      setState(() {
+        _error = 'Could not load products. Please try again.';
+        _loading = false;
+        _loadingMore = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF8F1),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _header(),
+            if (_categories.isNotEmpty) _chips(),
+            Expanded(child: _content()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _header() => Padding(
+        padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+        child: Row(
+          children: [
+            const ShopBackButton(),
+            Expanded(
+              child: _searching
+                  ? TextField(
+                      controller: _searchCtrl,
+                      autofocus: true,
+                      textInputAction: TextInputAction.search,
+                      decoration: const InputDecoration(
+                        hintText: 'Search in this shop',
+                        border: InputBorder.none,
+                      ),
+                      onChanged: (v) {
+                        _debounce?.cancel();
+                        _debounce = Timer(const Duration(milliseconds: 450), () {
+                          _search = v.trim();
+                          _load(reset: true);
+                        });
+                      },
+                    )
+                  : Text(
+                      '${_name ?? 'Shop'} Products',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          fontSize: 19, fontWeight: FontWeight.w900),
+                    ),
+            ),
+            IconButton(
+              onPressed: () {
+                setState(() => _searching = !_searching);
+                if (!_searching && _search.isNotEmpty) {
+                  _searchCtrl.clear();
+                  _search = '';
+                  _load(reset: true);
+                }
+              },
+              icon: Icon(
+                  _searching ? Icons.close_rounded : Icons.search_rounded,
+                  size: 25),
+            ),
+          ],
+        ),
+      );
+
+  Widget _chips() => SizedBox(
+        height: 52,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          children: [
+            ShopChip(
+              label: 'All',
+              selected: _categoryId == null,
+              onTap: () {
+                if (_categoryId == null) return;
+                _categoryId = null;
+                _load(reset: true);
+              },
+            ),
+            for (final c in _categories) ...[
+              const SizedBox(width: 8),
+              ShopChip(
+                label: c.name,
+                selected: _categoryId == c.id,
+                onTap: () {
+                  if (_categoryId == c.id) return;
+                  _categoryId = c.id;
+                  _load(reset: true);
+                },
+              ),
+            ],
+          ],
+        ),
+      );
+
+  Widget _content() {
+    if (_loading) {
+      return const Center(child: CircularProgressIndicator(color: kShopAccent));
+    }
+    if (_error != null) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(_error!),
+            const SizedBox(height: 12),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: kShopAccent),
+              onPressed: () => _load(reset: true),
+              child: const Text('Retry'),
+            ),
+          ],
+        ),
+      );
+    }
+    if (_products.isEmpty) {
+      return const Center(child: Text('No products found'));
+    }
+    return LayoutBuilder(builder: (context, c) {
+      final cols = c.maxWidth >= 760 ? 3 : 2;
+      return GridView.builder(
+        controller: _scroll,
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 20),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: cols,
+          mainAxisExtent: 214,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+        ),
+        itemCount: _products.length + (_loadingMore ? 1 : 0),
+        itemBuilder: (_, i) {
+          if (i >= _products.length) {
+            return const Center(
+              child: SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 2.5),
+              ),
+            );
+          }
+          return CategoryProductCard(
+            product: _products[i],
+            showDeliveryTime: false,
+          );
+        },
+      );
+    });
+  }
+}
