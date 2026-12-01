@@ -3,6 +3,17 @@ allprojects {
         google()
         mavenCentral()
     }
+
+    // razorpay_flutter asks for 'com.razorpay:checkout:1.6.+'. A '+' version makes Gradle
+    // download maven-metadata.xml on every build, and Maven Central answers 429 (Too Many
+    // Requests) to busy CI runners. Pinning the version skips that lookup.
+    configurations.all {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "com.razorpay" && requested.name == "checkout") {
+                useVersion("1.6.41")
+            }
+        }
+    }
 }
 
 val newBuildDir: Directory =
