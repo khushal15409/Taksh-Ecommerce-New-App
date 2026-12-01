@@ -69,7 +69,7 @@ class ApiCodeFailure extends Failure {
 class TotalChangedFailure extends ApiCodeFailure {
   final double? newTotal;
 
-  const TotalChangedFailure(super.message, this.newTotal) : super('total_changed');
+  const TotalChangedFailure(String message, this.newTotal) : super(message, 'total_changed');
 
   @override
   List<Object?> get props => [message, code, newTotal];

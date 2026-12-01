@@ -1,6 +1,6 @@
-/// Answers of the Go Live API (`/api/go-live/...`). They only REPORT availability: the app
-/// enforces them on Add to cart, Buy now and Checkout. Everything is read defensively: a field
-/// that is missing never throws, and an unreadable `available` counts as NOT available.
+// Answers of the Go Live API (`/api/go-live/...`). They only REPORT availability: the app
+// enforces them on Add to cart, Buy now and Checkout. Everything is read defensively: a field
+// that is missing never throws, and an unreadable `available` counts as NOT available.
 
 bool _bool(dynamic v) {
   if (v is bool) return v;
