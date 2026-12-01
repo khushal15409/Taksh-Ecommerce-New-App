@@ -139,7 +139,7 @@ class RatingChip extends StatelessWidget {
 }
 
 /// A shop in the "Shops" list: cover photo with the logo on it, name, tagline,
-/// rating / place and the product-count box.
+/// rating / place, and a strip of product pictures with the product count.
 class ShopListCard extends StatelessWidget {
   final Shop shop;
 
@@ -147,134 +147,162 @@ class ShopListCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final previews = shop.previewImages.take(3).toList();
     return GestureDetector(
       onTap: () => context.push(AppRoutes.shopDetails(shop.id)),
       child: Container(
-        height: 132,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(22),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.08),
-              blurRadius: 14,
-              offset: const Offset(0, 5),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
         clipBehavior: Clip.antiAlias,
-        child: Row(
-          children: [
-            SizedBox(
-              width: 118,
-              height: double.infinity,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  ShopImage(url: shop.coverUrl ?? shop.logoUrl),
-                  Positioned(
-                    left: 10,
-                    bottom: 10,
-                    child: ShopLogo(shop: shop, size: 52),
-                  ),
-                ],
+        child: SizedBox(
+          height: 148,
+          child: Row(
+            children: [
+              SizedBox(
+                width: 112,
+                height: double.infinity,
+                child: ShopImage(url: shop.coverUrl ?? shop.logoUrl),
               ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            shop.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.w900),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.verified_rounded,
-                            size: 17, color: Color(0xFF1E88E5)),
-                      ],
-                    ),
-                    if (shop.tagline.isNotEmpty) ...[
-                      const SizedBox(height: 3),
-                      Text(
-                        shop.tagline,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            fontSize: 12.5, color: Colors.black54),
-                      ),
-                    ],
-                    const SizedBox(height: 6),
-                    RatingChip(rating: shop.rating, reviews: shop.reviewsCount),
-                    if (shop.location != null) ...[
-                      const SizedBox(height: 4),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Row(
                         children: [
-                          const Icon(Icons.location_on_outlined,
-                              size: 14, color: Colors.black45),
-                          const SizedBox(width: 2),
+                          ShopLogo(shop: shop, size: 40),
+                          const SizedBox(width: 8),
                           Expanded(
-                            child: Text(
-                              shop.location!,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  fontSize: 12, color: Colors.black54),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        shop.name,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                            fontSize: 15.5,
+                                            fontWeight: FontWeight.w900),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 3),
+                                    const Icon(Icons.verified_rounded,
+                                        size: 16, color: Color(0xFF1E88E5)),
+                                  ],
+                                ),
+                                if (shop.tagline.isNotEmpty)
+                                  Text(
+                                    shop.tagline,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                        fontSize: 11.5, color: Colors.black54),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.chevron_right_rounded,
+                              color: kShopAccent),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          RatingChip(
+                              rating: shop.rating,
+                              reviews: shop.reviewsCount,
+                              size: 12),
+                          if (shop.location != null) ...[
+                            const SizedBox(width: 8),
+                            const Icon(Icons.location_on_outlined,
+                                size: 13, color: Colors.black45),
+                            Expanded(
+                              child: Text(
+                                shop.location!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    fontSize: 11.5, color: Colors.black54),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const Spacer(),
+                      Row(
+                        children: [
+                          for (final url in previews) ...[
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFAF6F1),
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                    color: Colors.black.withOpacity(0.05)),
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              padding: const EdgeInsets.all(3),
+                              child: ShopImage(
+                                  url: url,
+                                  fit: BoxFit.contain,
+                                  fallback: const SizedBox.shrink()),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Expanded(
+                            child: Container(
+                              height: 40,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: kShopAccentSoft,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                '${shop.productsCount} Products',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w800,
+                                    color: kShopAccentDark),
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ],
-                  ],
+                  ),
                 ),
               ),
-            ),
-            Container(
-              width: 62,
-              margin: const EdgeInsets.only(right: 10),
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              decoration: BoxDecoration(
-                color: kShopAccentSoft,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('${shop.productsCount}',
-                      style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w900,
-                          color: kShopAccentDark)),
-                  const Text('Products',
-                      style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black54)),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// Orange "Discover Top Shops on Taksh" banner (drawn, no image file needed).
+/// Orange "Discover Top Shops on Taksh" banner (background art is an asset).
 class ShopsBanner extends StatelessWidget {
   final VoidCallback? onTap;
   final String title;
   final String subtitle;
   final String? buttonLabel;
+  final double height;
 
   const ShopsBanner({
     super.key,
@@ -282,6 +310,7 @@ class ShopsBanner extends StatelessWidget {
     this.title = 'Top Shops\non Taksh',
     this.subtitle = 'Shop from leading brands,\nlocal stores & trusted sellers',
     this.buttonLabel,
+    this.height = 150,
   });
 
   @override
@@ -289,13 +318,8 @@ class ShopsBanner extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 150,
+        height: height,
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFFF9A3D), Color(0xFFF26A0E), Color(0xFFE8590C)],
-          ),
           borderRadius: BorderRadius.circular(22),
           boxShadow: [
             BoxShadow(
@@ -307,48 +331,13 @@ class ShopsBanner extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(
+          fit: StackFit.expand,
           children: [
-            Positioned(
-              right: -24,
-              top: -30,
-              child: Container(
-                width: 150,
-                height: 150,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.10),
-                ),
-              ),
-            ),
-            Positioned(
-              right: 62,
-              bottom: -34,
-              child: Container(
-                width: 100,
-                height: 100,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.08),
-                ),
-              ),
-            ),
-            Positioned(
-              right: 18,
-              bottom: 14,
-              child: Transform.rotate(
-                angle: -0.12,
-                child: const Icon(Icons.shopping_bag_rounded,
-                    size: 84, color: Color(0xFF2F9E5B)),
-              ),
-            ),
-            Positioned(
-              right: 62,
-              bottom: 6,
-              child: Transform.rotate(
-                angle: 0.12,
-                child: Icon(Icons.shopping_bag_rounded,
-                    size: 64, color: Colors.white.withOpacity(0.92)),
-              ),
+            Image.asset(
+              'assets/images/shops/shops_banner.png',
+              fit: BoxFit.cover,
+              alignment: Alignment.centerRight,
+              errorBuilder: (_, __, ___) => Container(color: kShopAccent),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 14, 150, 14),
@@ -364,7 +353,7 @@ class ShopsBanner extends StatelessWidget {
                   Text(title,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 23,
+                          fontSize: 24,
                           height: 1.05,
                           fontWeight: FontWeight.w900)),
                   const SizedBox(height: 6),
@@ -455,6 +444,96 @@ class ShopChip extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 13,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                color: selected ? kShopAccentDark : Colors.black87,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Square-ish category tile (icon above the label) for the Shops chip row.
+class ShopCategoryTile extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const ShopCategoryTile({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  /// A fitting icon from the category name.
+  static IconData iconFor(String name) {
+    final n = name.toLowerCase();
+    if (n.contains('grocer') || n.contains('kirana') || n.contains('food')) {
+      return Icons.shopping_basket_outlined;
+    }
+    if (n.contains('fashion') || n.contains('cloth') || n.contains('wear') && !n.contains('foot')) {
+      return Icons.checkroom_rounded;
+    }
+    if (n.contains('foot') || n.contains('shoe')) return Icons.hiking_rounded;
+    if (n.contains('electr') || n.contains('mobile') || n.contains('appliance')) {
+      return Icons.devices_rounded;
+    }
+    if (n.contains('home') || n.contains('kitchen') || n.contains('furnit')) {
+      return Icons.kitchen_rounded;
+    }
+    if (n.contains('beauty') || n.contains('cosmetic') || n.contains('personal')) {
+      return Icons.face_retouching_natural_rounded;
+    }
+    if (n.contains('jewel')) return Icons.diamond_outlined;
+    if (n.contains('toy') || n.contains('baby') || n.contains('kid')) {
+      return Icons.toys_outlined;
+    }
+    if (n.contains('book') || n.contains('station')) return Icons.menu_book_rounded;
+    if (n.contains('sport') || n.contains('fitness')) return Icons.sports_basketball_rounded;
+    return Icons.category_outlined;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        width: 78,
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? kShopAccentSoft : Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: selected ? kShopAccent : Colors.black.withOpacity(0.06),
+            width: selected ? 1.6 : 1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 26, color: kShopAccent),
+            const SizedBox(height: 5),
+            Text(
+              label,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.15,
                 fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                 color: selected ? kShopAccentDark : Colors.black87,
               ),

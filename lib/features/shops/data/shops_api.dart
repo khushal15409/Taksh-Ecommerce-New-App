@@ -17,6 +17,7 @@ class Shop {
   final List<String> categories;
   final String? location;
   final List<ShopCategory> categoryList;
+  final List<String> previewImages;
 
   const Shop({
     required this.id,
@@ -30,6 +31,7 @@ class Shop {
     this.categories = const [],
     this.location,
     this.categoryList = const [],
+    this.previewImages = const [],
   });
 
   String get initial => name.trim().isEmpty ? 'S' : name.trim()[0].toUpperCase();
@@ -56,6 +58,10 @@ class Shop {
           .map((e) => e.toString())
           .toList(growable: false),
       location: str(json['location']),
+      previewImages: ((json['preview_images'] as List?) ?? const [])
+          .map((e) => e.toString())
+          .where((e) => e.isNotEmpty)
+          .toList(growable: false),
       categoryList: ((json['categories_list'] as List?) ?? const [])
           .whereType<Map>()
           .map((e) => ShopCategory.fromJson(Map<String, dynamic>.from(e)))

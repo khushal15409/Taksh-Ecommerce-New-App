@@ -152,8 +152,22 @@ class _ShopsPageState extends State<ShopsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8F1),
-      body: SafeArea(
-        child: RefreshIndicator(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(
+            'assets/images/shops/shops_page_bg.jpg',
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+          ),
+          SafeArea(child: _scrollView()),
+        ],
+      ),
+    );
+  }
+
+  Widget _scrollView() {
+    return RefreshIndicator(
           color: kShopAccent,
           onRefresh: () => _load(reset: true),
           child: CustomScrollView(
@@ -174,8 +188,6 @@ class _ShopsPageState extends State<ShopsPage> {
               const SliverToBoxAdapter(child: SizedBox(height: 24)),
             ],
           ),
-        ),
-      ),
     );
   }
 
@@ -251,12 +263,12 @@ class _ShopsPageState extends State<ShopsPage> {
       );
 
   Widget _chipRow() => SizedBox(
-        height: 58,
+        height: 88,
         child: ListView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
           children: [
-            ShopChip(
+            ShopCategoryTile(
               label: 'All Shops',
               icon: Icons.storefront_rounded,
               selected: _categoryId == null,
@@ -264,8 +276,9 @@ class _ShopsPageState extends State<ShopsPage> {
             ),
             for (final c in _categories) ...[
               const SizedBox(width: 8),
-              ShopChip(
+              ShopCategoryTile(
                 label: c.name,
+                icon: ShopCategoryTile.iconFor(c.name),
                 selected: _categoryId == c.id,
                 onTap: () => _pickCategory(c.id),
               ),
@@ -308,7 +321,7 @@ class _ShopsPageState extends State<ShopsPage> {
             (_, __) => Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
               child: Container(
-                height: 132,
+                height: 148,
                 decoration: BoxDecoration(
                   color: Colors.black.withOpacity(0.05),
                   borderRadius: BorderRadius.circular(20),

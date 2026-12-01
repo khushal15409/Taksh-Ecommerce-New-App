@@ -11,6 +11,12 @@ enum DeliveryType {
   services,
 }
 
+const _tileImages = <DeliveryType, String>{
+  DeliveryType.standard: 'assets/images/shops/menu_standard.png',
+  DeliveryType.quick: 'assets/images/shops/menu_quick.png',
+  DeliveryType.services: 'assets/images/shops/menu_services.png',
+};
+
 /// Delivery type selector with tabs for quick, standard, and services
 /// Uses Indian flag tricolor theme
 class DeliveryTypeSelector extends StatelessWidget {
@@ -80,6 +86,7 @@ class DeliveryTypeSelector extends StatelessWidget {
         child: _MenuTile(
           label: label,
           icon: theme.tabIcon,
+          image: _tileImages[type],
           accent: theme.accent,
           accentDark: theme.accentDark,
           accentSoft: theme.accentSoft,
@@ -97,6 +104,7 @@ class DeliveryTypeSelector extends StatelessWidget {
         child: const _MenuTile(
           label: 'Shops',
           icon: Icons.storefront_rounded,
+          image: 'assets/images/shops/menu_shops.png',
           accent: Color(0xFFE8730C),
           accentDark: Color(0xFFC25A00),
           accentSoft: Color(0xFFFFEBD6),
@@ -115,6 +123,7 @@ class _MenuTile extends StatelessWidget {
   final Color accentDark;
   final Color accentSoft;
   final bool isSelected;
+  final String? image;
 
   const _MenuTile({
     required this.label,
@@ -123,10 +132,19 @@ class _MenuTile extends StatelessWidget {
     required this.accentDark,
     required this.accentSoft,
     required this.isSelected,
+    this.image,
   });
 
   @override
   Widget build(BuildContext context) {
+    final parts = label.split('\n');
+    final title = parts.first;
+    final sub = parts.length > 1 ? parts.sublist(1).join(' ') : null;
+    final titleColor = isSelected ? Colors.white : const Color(0xFF1F1F1F);
+    final subColor = isSelected
+        ? Colors.white.withOpacity(0.85)
+        : accentDark.withOpacity(0.85);
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
@@ -158,11 +176,14 @@ class _MenuTile extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 36,
-            height: 36,
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              color: isSelected ? Colors.white.withOpacity(0.22) : Colors.white,
+              color: (isSelected && image == null)
+                  ? Colors.white.withOpacity(0.22)
+                  : Colors.white,
               boxShadow: isSelected
                   ? null
                   : [
@@ -173,24 +194,49 @@ class _MenuTile extends StatelessWidget {
                       ),
                     ],
             ),
-            child: Icon(
-              icon,
-              size: 21,
-              color: isSelected ? Colors.white : accent,
-            ),
+            child: image == null
+                ? Icon(icon, size: 20, color: isSelected ? Colors.white : accent)
+                : Padding(
+                    padding: const EdgeInsets.all(3),
+                    child: Image.asset(
+                      image!,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => Icon(icon,
+                          size: 20,
+                          color: isSelected ? Colors.white : accent),
+                    ),
+                  ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 9),
           Expanded(
-            child: Text(
-              label,
-              style: TextStyle(
-                color: isSelected ? Colors.white : const Color(0xFF1F1F1F),
-                fontWeight: FontWeight.w800,
-                fontSize: 13,
-                height: 1.1,
-              ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: titleColor,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    height: 1.15,
+                  ),
+                ),
+                if (sub != null)
+                  Text(
+                    sub,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: subColor,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 11,
+                      height: 1.15,
+                    ),
+                  ),
+              ],
             ),
           ),
         ],

@@ -114,6 +114,7 @@ flutter:
     - assets/images/splash/
     - assets/images/backgrounds/
     - assets/images/illustrations/
+    - assets/images/shops/
     # - assets/icons/
 
   # fonts:

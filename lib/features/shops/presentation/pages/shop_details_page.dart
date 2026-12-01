@@ -24,6 +24,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
   List<Product> _products = const [];
   bool _loading = true;
   String? _error;
+  int _tab = 0; // 0 products, 1 categories, 2 about
 
   @override
   void initState() {
@@ -125,12 +126,14 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
         children: [
           _hero(shop),
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 38, 18, 0),
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
             child: _info(shop),
           ),
+          _tabs(),
+          if (_tab == 0) _topProducts(shop),
+          if (_tab == 1) _categories(shop),
+          if (_tab == 2) _about(shop),
           _trustRow(),
-          if (shop.categoryList.isNotEmpty) _categories(shop),
-          _topProducts(shop),
           const SizedBox(height: 28),
         ],
       ),
@@ -139,7 +142,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
 
   Widget _hero(Shop shop) {
     return SizedBox(
-      height: 235,
+      height: 250,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -176,7 +179,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
           Positioned(
             left: 18,
             bottom: 0,
-            child: ShopLogo(shop: shop, size: 72),
+            child: ShopLogo(shop: shop, size: 78),
           ),
         ],
       ),
@@ -276,6 +279,100 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
     );
   }
 
+  Widget _tabs() {
+    const labels = ['Products', 'Categories', 'About'];
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: Colors.black.withOpacity(0.08)),
+          ),
+        ),
+        child: Row(
+          children: [
+            for (var i = 0; i < labels.length; i++)
+              Expanded(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => _tab = i),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 11),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _tab == i ? kShopAccent : Colors.transparent,
+                          width: 2.5,
+                        ),
+                      ),
+                    ),
+                    child: Text(
+                      labels[i],
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: _tab == i ? FontWeight.w800 : FontWeight.w600,
+                        color: _tab == i ? kShopAccentDark : Colors.black87,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _about(Shop shop) {
+    Widget row(IconData icon, String label, String value) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 20, color: kShopAccent),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label,
+                        style: const TextStyle(
+                            fontSize: 11.5, color: Colors.black54)),
+                    Text(value,
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w700)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: Colors.black.withOpacity(0.05)),
+        ),
+        child: Column(
+          children: [
+            row(Icons.storefront_rounded, 'Shop', shop.name),
+            if (shop.location != null)
+              row(Icons.location_on_outlined, 'Location', shop.location!),
+            if (shop.categories.isNotEmpty)
+              row(Icons.category_outlined, 'Sells', shop.categories.join(', ')),
+            row(Icons.inventory_2_outlined, 'Products', '${shop.productsCount}'),
+            if (shop.phone != null)
+              row(Icons.call_outlined, 'Phone', shop.phone!),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _trustRow() {
     const items = [
       (Icons.verified_user_outlined, 'Genuine\nProducts'),
@@ -316,33 +413,47 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
   }
 
   Widget _categories(Shop shop) {
+    if (shop.categoryList.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.all(32),
+        child: Center(child: Text('No categories yet')),
+      );
+    }
     return Padding(
-      padding: const EdgeInsets.only(top: 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Wrap(
+        spacing: 10,
+        runSpacing: 10,
         children: [
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 18),
-            child: Text('Categories',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
-          ),
-          SizedBox(
-            height: 58,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-              children: [
-                for (final c in shop.categoryList) ...[
-                  ShopChip(
-                    label: '${c.name} (${c.count})',
-                    selected: false,
-                    onTap: () => _openProducts(categoryId: c.id),
-                  ),
-                  const SizedBox(width: 8),
-                ],
-              ],
+          for (final c in shop.categoryList)
+            GestureDetector(
+              onTap: () => _openProducts(categoryId: c.id),
+              child: Container(
+                width: (MediaQuery.of(context).size.width - 32 - 20) / 3,
+                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: Colors.black.withOpacity(0.05)),
+                ),
+                child: Column(
+                  children: [
+                    Icon(ShopCategoryTile.iconFor(c.name),
+                        size: 28, color: kShopAccent),
+                    const SizedBox(height: 6),
+                    Text(c.name,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w700)),
+                    Text('${c.count} items',
+                        style: const TextStyle(
+                            fontSize: 10.5, color: Colors.black54)),
+                  ],
+                ),
+              ),
             ),
-          ),
         ],
       ),
     );
