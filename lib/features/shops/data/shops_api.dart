@@ -1,6 +1,7 @@
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/network/api_client.dart';
+import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
 import 'package:taksh_e_commerce/features/product/data/models/paginated_products_model.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/paginated_products.dart';
 
@@ -157,6 +158,27 @@ class ShopsApi {
       lastPage: (pg['last_page'] as num?)?.toInt() ?? 1,
       total: (pg['total'] as num?)?.toInt() ?? 0,
     );
+  }
+
+  /// Banners the admin set up for the Shops screens (Banners > Shops tab).
+  /// Never throws: an empty list makes the screen show its built-in banner.
+  Future<List<BannerModel>> getBanners() async {
+    try {
+      final response = await _client.get(
+        ApiConstants.ecommerceBanners,
+        queryParameters: {'type': 'shop', 'device_type': 'mobile'},
+      );
+      final body = response.data;
+      final raw = body is Map ? body['data'] : null;
+      if (raw is! List) return const [];
+      return raw
+          .whereType<Map>()
+          .map((e) => BannerModel.fromJson(Map<String, dynamic>.from(e)))
+          .where((b) => b.imageUrl.isNotEmpty)
+          .toList(growable: false);
+    } catch (_) {
+      return const [];
+    }
   }
 
   Future<Shop> getShop(int id) async {

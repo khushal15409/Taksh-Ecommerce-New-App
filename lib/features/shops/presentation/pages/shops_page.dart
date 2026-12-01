@@ -178,7 +178,7 @@ class _ShopsPageState extends State<ShopsPage> {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                  child: const ShopsBanner(),
+                  child: const ShopBanners(),
                 ),
               ),
               SliverToBoxAdapter(child: _searchRow()),
@@ -263,7 +263,7 @@ class _ShopsPageState extends State<ShopsPage> {
       );
 
   Widget _chipRow() => SizedBox(
-        height: 88,
+        height: 94,
         child: ListView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
@@ -279,6 +279,7 @@ class _ShopsPageState extends State<ShopsPage> {
               ShopCategoryTile(
                 label: c.name,
                 icon: ShopCategoryTile.iconFor(c.name),
+                imageUrl: c.imageUrl,
                 selected: _categoryId == c.id,
                 onTap: () => _pickCategory(c.id),
               ),

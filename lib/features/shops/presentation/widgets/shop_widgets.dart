@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
+import 'package:taksh_e_commerce/features/home/presentation/widgets/banner_carousel.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
 
 const Color kShopAccent = Color(0xFFF26A0E);
@@ -386,6 +388,37 @@ class ShopsBanner extends StatelessWidget {
   }
 }
 
+/// The banner block of the Shops screen. Shows the banners the admin added
+/// (Banners > Shops tab) as a slider; until they load, or when there are none,
+/// the built-in "Discover Top Shops" banner is shown so the screen never has a gap.
+class ShopBanners extends StatefulWidget {
+  const ShopBanners({super.key});
+
+  @override
+  State<ShopBanners> createState() => _ShopBannersState();
+}
+
+class _ShopBannersState extends State<ShopBanners> {
+  List<BannerModel> _banners = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    ShopsApi().getBanners().then((list) {
+      if (mounted && list.isNotEmpty) setState(() => _banners = list);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_banners.isEmpty) return const ShopsBanner();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(22),
+      child: BannerCarousel(banners: _banners, horizontalPadding: 0),
+    );
+  }
+}
+
 /// Little round back button used by the Shops screens.
 class ShopBackButton extends StatelessWidget {
   const ShopBackButton({super.key});
@@ -459,6 +492,7 @@ class ShopChip extends StatelessWidget {
 class ShopCategoryTile extends StatelessWidget {
   final String label;
   final IconData icon;
+  final String? imageUrl;
   final bool selected;
   final VoidCallback onTap;
 
@@ -468,6 +502,7 @@ class ShopCategoryTile extends StatelessWidget {
     required this.icon,
     required this.selected,
     required this.onTap,
+    this.imageUrl,
   });
 
   /// A fitting icon from the category name.
@@ -524,7 +559,18 @@ class ShopCategoryTile extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 26, color: kShopAccent),
+            if (imageUrl != null && imageUrl!.isNotEmpty)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: ShopImage(
+                  url: imageUrl,
+                  width: 34,
+                  height: 34,
+                  fallback: Icon(icon, size: 26, color: kShopAccent),
+                ),
+              )
+            else
+              Icon(icon, size: 26, color: kShopAccent),
             const SizedBox(height: 5),
             Text(
               label,

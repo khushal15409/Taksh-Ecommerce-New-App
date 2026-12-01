@@ -6,9 +6,8 @@ import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
 import 'package:taksh_e_commerce/features/shops/presentation/pages/shop_products_page.dart';
 import 'package:taksh_e_commerce/features/shops/presentation/widgets/shop_widgets.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-/// One shop: cover, logo, rating, Contact, its categories and a few products.
+/// One shop: cover, logo, rating, its categories and a few products.
 class ShopDetailsPage extends StatefulWidget {
   final int shopId;
 
@@ -69,15 +68,6 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
         categoryId: categoryId,
       ),
     );
-  }
-
-  Future<void> _call() async {
-    final phone = _shop?.phone;
-    if (phone == null) return;
-    final uri = Uri(scheme: 'tel', path: phone);
-    try {
-      await launchUrl(uri);
-    } catch (_) {}
   }
 
   @override
@@ -256,23 +246,6 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                 label: Text('View ${shop.productsCount} Products'),
               ),
             ),
-            if (shop.phone != null) ...[
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: kShopAccentDark,
-                    side: const BorderSide(color: kShopAccent),
-                    minimumSize: const Size.fromHeight(46),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14)),
-                  ),
-                  onPressed: _call,
-                  icon: const Icon(Icons.call_rounded, size: 19),
-                  label: const Text('Contact'),
-                ),
-              ),
-            ],
           ],
         ),
       ],
@@ -365,8 +338,6 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
             if (shop.categories.isNotEmpty)
               row(Icons.category_outlined, 'Sells', shop.categories.join(', ')),
             row(Icons.inventory_2_outlined, 'Products', '${shop.productsCount}'),
-            if (shop.phone != null)
-              row(Icons.call_outlined, 'Phone', shop.phone!),
           ],
         ),
       ),
@@ -438,9 +409,22 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                 ),
                 child: Column(
                   children: [
-                    Icon(ShopCategoryTile.iconFor(c.name),
-                        size: 28, color: kShopAccent),
-                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: ShopImage(
+                        url: c.imageUrl,
+                        width: 64,
+                        height: 64,
+                        fallback: Container(
+                          width: 64,
+                          height: 64,
+                          color: kShopAccentSoft,
+                          child: Icon(ShopCategoryTile.iconFor(c.name),
+                              size: 30, color: kShopAccent),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     Text(c.name,
                         maxLines: 2,
                         textAlign: TextAlign.center,
