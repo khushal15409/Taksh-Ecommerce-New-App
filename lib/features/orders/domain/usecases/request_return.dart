@@ -9,12 +9,14 @@ class RequestReturnParams {
   final int orderItemId;
   final String reason;
   final String? resolution;
+  final int? quantity;
 
   const RequestReturnParams({
     required this.orderId,
     required this.orderItemId,
     required this.reason,
     this.resolution,
+    this.quantity,
   });
 }
 
@@ -36,6 +38,7 @@ class RequestReturn {
       orderItemId: params.orderItemId,
       reason: params.reason,
       resolution: params.resolution,
+      quantity: params.quantity,
     );
   }
 }

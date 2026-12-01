@@ -71,6 +71,17 @@ class _ReturnRequestBottomSheetState extends State<ReturnRequestBottomSheet> {
   ];
   String? _selectedReason;
 
+  // What the customer wants back: refund | replacement | wallet (sent as `resolution`).
+  static const _resolutions = {
+    'refund': 'Refund',
+    'replacement': 'Replacement',
+    'wallet': 'Wallet credit',
+  };
+  String _resolution = 'refund';
+
+  // How many pieces of this item are returned (sent as `quantity`).
+  late int _quantity = widget.orderItem.qty < 1 ? 1 : widget.orderItem.qty;
+
   @override
   void dispose() {
     _reasonController.dispose();
@@ -97,7 +108,12 @@ class _ReturnRequestBottomSheetState extends State<ReturnRequestBottomSheet> {
           widget.onSuccess?.call();
         } else if (state is OrdersError) {
           setState(() => _isSubmitting = false);
-          AppErrorToast.show(context);
+          // The server's own message (return period over, no returns for this product,
+          // more than the remaining quantity...) instead of a generic error.
+          AppErrorToast.show(
+            context,
+            message: state.message.isNotEmpty ? state.message : null,
+          );
         } else if (state is RequestingReturn || state is UploadingReturnMedia) {
           setState(() => _isSubmitting = true);
         }
@@ -124,6 +140,8 @@ class _ReturnRequestBottomSheetState extends State<ReturnRequestBottomSheet> {
                   _buildItemInfo(),
                   const SizedBox(height: 20),
                   _buildReasonSelector(),
+                  const SizedBox(height: 16),
+                  _buildQuantityAndResolution(),
                   const SizedBox(height: 16),
                   _buildReasonTextField(),
                   const SizedBox(height: 20),
@@ -240,6 +258,60 @@ class _ReturnRequestBottomSheetState extends State<ReturnRequestBottomSheet> {
     );
   }
 
+  Widget _buildQuantityAndResolution() {
+    final maxQty = widget.orderItem.qty < 1 ? 1 : widget.orderItem.qty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (maxQty > 1) ...[
+          const Text(
+            'Quantity to return',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              IconButton(
+                onPressed: _quantity > 1 ? () => setState(() => _quantity--) : null,
+                icon: const Icon(Icons.remove_circle_outline_rounded),
+              ),
+              Text('$_quantity', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              IconButton(
+                onPressed: _quantity < maxQty ? () => setState(() => _quantity++) : null,
+                icon: const Icon(Icons.add_circle_outline_rounded),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+        ],
+        const Text(
+          'What would you like?',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: _resolutions.entries.map((e) {
+            final selected = _resolution == e.key;
+            return ChoiceChip(
+              label: Text(e.value),
+              selected: selected,
+              onSelected: (_) => setState(() => _resolution = e.key),
+              selectedColor: AppColors.primaryOrange.withOpacity(0.2),
+              labelStyle: TextStyle(
+                color: selected ? AppColors.primaryOrange : AppColors.grey700,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+              ),
+              side: BorderSide(
+                color: selected ? AppColors.primaryOrange : AppColors.grey300,
+              ),
+            );
+          }).toList(),
+        ),
+      ],
+    );
+  }
+
   Widget _buildReasonTextField() {
     return TextFormField(
       controller: _reasonController,
@@ -250,12 +322,16 @@ class _ReturnRequestBottomSheetState extends State<ReturnRequestBottomSheet> {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
       maxLines: 3,
+      maxLength: 1000,
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
           return 'Please provide a reason for return';
         }
         if (value.trim().length < 10) {
           return 'Please provide more details (at least 10 characters)';
+        }
+        if (value.trim().length > 1000) {
+          return 'Please keep the reason within 1000 characters';
         }
         return null;
       },
@@ -476,6 +552,8 @@ class _ReturnRequestBottomSheetState extends State<ReturnRequestBottomSheet> {
       orderItemId: widget.orderItem.id,
       reason: reason,
       imagePaths: imagePaths,
+      resolution: _resolution,
+      quantity: _quantity,
     );
   }
 }

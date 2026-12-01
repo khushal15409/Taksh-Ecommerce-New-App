@@ -1,3 +1,5 @@
+import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
+import 'package:taksh_e_commerce/core/utils/delivery_estimate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -29,6 +31,9 @@ class OrderReviewData {
   final PaymentMethodSelection paymentMethod;
   final List<ExtraCharge> extraCharges;
 
+  /// The delivery charge is only an estimate (no chosen address yet).
+  final bool deliveryEstimated;
+
   const OrderReviewData({
     required this.items,
     required this.address,
@@ -36,6 +41,7 @@ class OrderReviewData {
     required this.priceBreakdown,
     required this.paymentMethod,
     required this.extraCharges,
+    this.deliveryEstimated = false,
   });
 }
 
@@ -122,7 +128,7 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
                     _SectionCard(
                       title: AppLocalizations.of(context)!.deliveryType,
                       icon: Icons.local_shipping_rounded,
-                      child: _buildDelivery(context, data.deliveryOption),
+                      child: _buildDelivery(context, data.deliveryOption, data.extraCharges),
                     ),
                     const SizedBox(height: 16),
                     _SectionCard(
@@ -147,6 +153,7 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
                       child: _PriceBreakdownView(
                         priceBreakdown: data.priceBreakdown,
                         extraCharges: data.extraCharges,
+                        deliveryEstimated: data.deliveryEstimated,
                       ),
                     ),
                   ],
@@ -233,8 +240,12 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
     );
   }
 
-  Widget _buildDelivery(BuildContext context, DeliveryOption option) {
-    return Row(
+  Widget _buildDelivery(
+    BuildContext context,
+    DeliveryOption option,
+    List<ExtraCharge> extraCharges,
+  ) {
+    final row = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
@@ -243,7 +254,10 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
                 fontWeight: FontWeight.w500,
               ),
         ),
-        if (option.chargesInRupees > 0)
+        if (hasDeliveryChargeLine(extraCharges))
+          // the delivery charge is its own line in the bill below; never "FREE" next to it
+          const SizedBox.shrink()
+        else if (option.chargesInRupees > 0)
           Text(
             '₹${option.chargesInRupees.toStringAsFixed(2)}',
             style: Theme.of(context).textTheme.bodyMedium,
@@ -265,6 +279,12 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
             ),
           ),
       ],
+    );
+    // Standard delivery arrives in days: say which. Quick shows no date.
+    if (option.isExpress) return row;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [row, const DeliveryEstimateBanner(compact: true)],
     );
   }
 
@@ -478,10 +498,12 @@ class _SectionCard extends StatelessWidget {
 class _PriceBreakdownView extends StatelessWidget {
   final PriceBreakdown priceBreakdown;
   final List<ExtraCharge> extraCharges;
+  final bool deliveryEstimated;
 
   const _PriceBreakdownView({
     required this.priceBreakdown,
     this.extraCharges = const [],
+    this.deliveryEstimated = false,
   });
 
   @override
@@ -492,12 +514,13 @@ class _PriceBreakdownView extends StatelessWidget {
       children: [
         _row(context, l10n.itemTotal, priceBreakdown.itemTotalInRupees),
         const SizedBox(height: 8),
-        _row(
-          context,
-          l10n.deliveryCharges,
-          priceBreakdown.deliveryChargesInRupees,
-          isFree: priceBreakdown.deliveryCharges == 0,
-        ),
+        if (!hasDeliveryChargeLine(extraCharges))
+          _row(
+            context,
+            l10n.deliveryCharges,
+            priceBreakdown.deliveryChargesInRupees,
+            isFree: priceBreakdown.deliveryCharges == 0,
+          ),
         if (priceBreakdown.totalTax > 0) ...[
           const SizedBox(height: 8),
           _row(
@@ -528,6 +551,7 @@ class _PriceBreakdownView extends StatelessWidget {
             isDiscount: charge.isDiscount,
           ),
         ],
+        if (deliveryEstimated) const EstimatedDeliveryNote(),
         const Divider(height: 24),
         _row(
           context,

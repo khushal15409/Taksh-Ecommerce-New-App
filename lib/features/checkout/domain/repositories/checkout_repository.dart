@@ -43,5 +43,6 @@ abstract class CheckoutRepository {
     required String paymentMethod,
     required String vendorId,
     required List<ExtraCharge> extraCharges,
+    double? expectedTotal,
   });
 }

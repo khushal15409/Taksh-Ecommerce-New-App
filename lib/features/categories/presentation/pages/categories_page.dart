@@ -480,6 +480,44 @@ class _CategoriesPageState extends State<CategoriesPage> {
             ),
           ),
         ],
+        // Shops opens its own screen (it is not a home mode).
+        const SizedBox(width: 8),
+        Expanded(
+          child: GestureDetector(
+            onTap: () => context.push(AppRoutes.shops),
+            child: Container(
+              height: 36,
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.94),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.08),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              alignment: Alignment.center,
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.storefront_rounded,
+                      size: 16, color: Color(0xFFE8730C)),
+                  SizedBox(width: 4),
+                  Text(
+                    'Shops',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black87,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }

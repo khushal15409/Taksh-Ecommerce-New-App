@@ -762,7 +762,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     // saw in the cart), so it is shown as it is.
     final unitPrice = double.tryParse(item.price) ?? 0;
     final totalPrice = unitPrice * qty;
-    final canReturn = order.orderStatus.toLowerCase() == 'delivered';
+    final canReturn = item.canReturnAt(order.deliveredAt) &&
+        order.orderStatus.toLowerCase() == 'delivered';
 
     return Container(
       margin: const EdgeInsets.only(bottom: 0),
@@ -955,6 +956,20 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             '₹${itemsTotal.toStringAsFixed(2)}',
           ),
           const SizedBox(height: 6),
+          if (order.extraCharges.isNotEmpty) ...[
+            // The server's bill: every charge with its own label and amount (delivery charge,
+            // platform fee, coupon, anything added later). The total below is the order's
+            // own total; nothing is added up again here.
+            for (final charge in order.extraCharges) ...[
+              const SizedBox(height: 6),
+              _buildSummaryRow(
+                charge.label,
+                '${charge.isDiscount ? '- ' : ''}₹${(_parseAmount(charge.amount) ?? 0).abs().toStringAsFixed(2)}',
+                valueColor: charge.isDiscount ? AppColors.secondaryGreen : null,
+              ),
+            ],
+          ] else ...[
+            // Older orders / older backend: no `charges`, the fixed fields as before.
           _buildSummaryRow(
             l10n.deliveryCharges,
             deliveryCharges != null && deliveryCharges != 0
@@ -985,6 +1000,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               '- ₹${discount.abs().toStringAsFixed(2)}',
               valueColor: AppColors.secondaryGreen,
             ),
+          ],
           ],
           const SizedBox(height: 8),
           Divider(height: 1, color: Colors.black.withOpacity(0.1)),
@@ -1077,7 +1093,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   /// Build action buttons
   Widget _buildActionButtons(Order order) {
-    final canReturn = order.orderStatus.toLowerCase() == 'delivered';
+    final canReturn = order.canReturn;
 
     return Column(
       children: [
@@ -1397,7 +1413,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       MaterialPageRoute(
         builder: (_) => BlocProvider.value(
           value: context.read<OrdersCubit>(),
-          child: ReturnRequestPage(orderId: order.id, items: order.items),
+          child: ReturnRequestPage(orderId: order.id, items: order.returnableItems),
         ),
       ),
     );
@@ -1739,7 +1755,7 @@ class _OrderItemThumbnailState extends State<_OrderItemThumbnail> {
       return normalized;
     }
 
-    final apiBaseUri = Uri.parse(ApiConstants.prodBaseUrl);
+    final apiBaseUri = Uri.parse(ApiConstants.activeBaseUrl);
     final originUri = apiBaseUri.replace(path: '', query: '', fragment: '');
     final origin = originUri.toString().replaceAll(RegExp(r'/$'), '');
 

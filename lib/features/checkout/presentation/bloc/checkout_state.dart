@@ -101,13 +101,22 @@ class CheckoutCalculated extends CheckoutState {
   final CheckoutSummary summary;
   final String? appliedCoupon;
 
+  /// The delivery charge is only an estimate (no chosen address to measure to yet).
+  final bool deliveryEstimated;
+
+  /// Set when the server refused to place the order because the total had changed (409
+  /// `total_changed`). The bill above is the reloaded one; the customer must confirm again.
+  final String? totalChangedMessage;
+
   const CheckoutCalculated({
     required this.summary,
     this.appliedCoupon,
+    this.deliveryEstimated = false,
+    this.totalChangedMessage,
   });
 
   @override
-  List<Object?> get props => [summary, appliedCoupon];
+  List<Object?> get props => [summary, appliedCoupon, deliveryEstimated, totalChangedMessage];
 }
 
 /// Checkout validating state

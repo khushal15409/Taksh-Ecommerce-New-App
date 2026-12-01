@@ -121,7 +121,18 @@ jobs:
       - name: Build release AAB
         env:
           MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_ANDROID_API_KEY }}
-        run: flutter build appbundle --release -t lib/main.dart
+          STAGING_API_BASE_URL: ${{ vars.STAGING_API_BASE_URL }}
+        run: |
+          # main -> production (lib/main.dart). stage -> staging API (lib/main_staging.dart).
+          # Any other branch (manual run) builds production, same as before.
+          TARGET=lib/main.dart
+          DEFINES=""
+          if [ "${GITHUB_REF_NAME}" = "stage" ]; then
+            TARGET=lib/main_staging.dart
+            if [ -n "${STAGING_API_BASE_URL:-}" ]; then DEFINES="--dart-define=STAGING_API_BASE_URL=${STAGING_API_BASE_URL}"; fi
+          fi
+          echo "Branch: ${GITHUB_REF_NAME} -> entry point: $TARGET"
+          flutter build appbundle --release -t "$TARGET" $DEFINES
 
       - name: Verify AAB
         run: |

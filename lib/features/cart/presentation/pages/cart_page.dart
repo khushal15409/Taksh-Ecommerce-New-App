@@ -1,3 +1,9 @@
+import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
+import 'package:taksh_e_commerce/core/utils/delivery_estimate.dart';
+import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
+import 'package:taksh_e_commerce/features/go_live/domain/go_live_models.dart';
+import 'package:taksh_e_commerce/features/go_live/presentation/try_another_pincode_sheet.dart';
+import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
 import 'package:taksh_e_commerce/core/utils/money_format.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/widgets/coupon_section.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
@@ -33,6 +39,119 @@ class _CartPageState extends State<CartPage>
 
   static const Color _accent = Color(0xFFF97316);
 
+  // ---- Go Live: does every item of this cart deliver to the chosen address? -------------
+  GoLiveLines? _availability;
+  String? _availabilityKey;
+  int _availabilityRequest = 0;
+  bool _checkoutBusy = false;
+
+  /// What the last check was for: delivery type + address / pincode + the cart lines.
+  String _keyFor(Cart cart) {
+    final ctx = DeliveryContext.instance;
+    final lines = cart.items.map((i) => '${i.id}x${i.qty}').join(',');
+    return '$_selectedDeliveryType|${ctx.addressId}|${ctx.pincode}|$lines';
+  }
+
+  /// G5 for [cart]. Null when there is no address / pincode to check against yet (checkout asks
+  /// for the address and checks again). Throws [GoLiveException] when the check could not be made.
+  Future<GoLiveLines?> _fetchAvailability(Cart cart) async {
+    final ctx = DeliveryContext.instance;
+    final addressId = ctx.serverAddressId;
+    final pincode = ctx.pincode;
+    if (addressId == null && pincode == null) return null;
+    return GoLiveApi.shared.checkCart(
+      addressId: addressId,
+      pincode: addressId == null ? pincode : null,
+      deliveryType: _selectedDeliveryType,
+    );
+  }
+
+  /// Re-checks when the address, the delivery type or the cart lines changed.
+  void _scheduleAvailability(Cart cart) {
+    if (cart.items.isEmpty) {
+      if (_availability != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _availability = null);
+        });
+      }
+      return;
+    }
+    final key = _keyFor(cart);
+    if (key == _availabilityKey) return;
+    _availabilityKey = key;
+    final request = ++_availabilityRequest;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        final lines = await _fetchAvailability(cart);
+        // An older answer (the address changed meanwhile) is dropped.
+        if (!mounted || request != _availabilityRequest) return;
+        setState(() => _availability = lines);
+      } on GoLiveException {
+        if (!mounted || request != _availabilityRequest) return;
+        // Could not check now: no message on the items; checkout checks again and stops if it cannot.
+        setState(() => _availability = null);
+      }
+    });
+  }
+
+  void _onDeliveryContextChanged() {
+    if (!mounted) return;
+    setState(() => _availabilityKey = null); // forces a new check on the next build
+  }
+
+  Future<void> _onCheckoutTap(Cart cart) async {
+    if (cart.items.isEmpty || _checkoutBusy) return;
+    setState(() => _checkoutBusy = true);
+    try {
+      // Fresh check right before checkout (never the cached verdict).
+      final lines = await _fetchAvailability(cart);
+      if (!mounted) return;
+      if (lines != null && !lines.notDeployed) {
+        setState(() => _availability = lines);
+        // An empty `lines` for a cart with items is "not verified", never "available".
+        if (lines.isEmpty || lines.blocksCheckout) {
+          final first = lines.unavailable.isNotEmpty ? lines.unavailable.first.message : '';
+          AppToast.error(
+            context,
+            'Some items are not available',
+            message: first.isNotEmpty
+                ? first
+                : 'We could not confirm delivery for your cart. Please try again.',
+          );
+          return;
+        }
+      }
+    } on GoLiveException catch (e) {
+      if (mounted) {
+        AppToast.error(context, 'Could not check availability', message: e.message);
+      }
+      return;
+    } finally {
+      if (mounted) setState(() => _checkoutBusy = false);
+    }
+    if (!mounted) return;
+    context.push(
+      AppRoutes.checkout,
+      extra: SelectedCheckoutItems(
+        items: cart.items,
+        itemIds: cart.items.map((item) => item.id).toList(),
+        subtotal: cart.total,
+        totalQuantity: cart.totalItems,
+        extraCharges: cart.extraCharges,
+        deliveryType: _selectedDeliveryType,
+      ),
+    );
+  }
+
+  /// "Try another pincode" for the unavailable items of the cart.
+  Future<void> _tryAnotherPincode(GoLiveAnswer answer) async {
+    final productId = answer.productId;
+    if (productId == null) return;
+    final pincode = await TryAnotherPincodeSheet.show(context, productId: productId);
+    if (pincode == null || !mounted) return;
+    DeliveryContext.instance.overridePincode(pincode);
+  }
+
   String get _selectedDeliveryType => _tabController.index == 0
       ? CartCubit.deliveryTypeExpress
       : CartCubit.deliveryTypeStandard;
@@ -42,6 +161,7 @@ class _CartPageState extends State<CartPage>
     super.initState();
     _tabController = TabController(length: 2, vsync: this)
       ..addListener(_handleTabChanged);
+    DeliveryContext.instance.addListener(_onDeliveryContextChanged);
 
     final authState = context.read<AuthBloc>().state;
     if (authState is Authenticated) {
@@ -54,6 +174,7 @@ class _CartPageState extends State<CartPage>
 
   @override
   void dispose() {
+    DeliveryContext.instance.removeListener(_onDeliveryContextChanged);
     _tabController
       ..removeListener(_handleTabChanged)
       ..dispose();
@@ -362,13 +483,17 @@ class _CartPageState extends State<CartPage>
   }
 
   Widget _buildCartBody(BuildContext context, Cart cart) {
+    _scheduleAvailability(cart);
     return Column(
       children: [
         Expanded(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(11, 0, 11, 6),
             children: [
-              for (final item in cart.items) _buildCartItem(context, item),
+              for (final item in cart.items) ...[
+                _buildCartItem(context, item),
+                _buildUnavailableNote(item),
+              ],
               _buildTrustStrip(),
               _buildBillDetails(context, cart),
             ],
@@ -376,6 +501,37 @@ class _CartPageState extends State<CartPage>
         ),
         _buildCheckoutBar(context, cart),
       ],
+    );
+  }
+
+  /// The server's message under an item that does not deliver to the chosen address.
+  Widget _buildUnavailableNote(CartItem item) {
+    final answer = _availability?.forCartItem(item.id);
+    if (answer == null || answer.available) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.error_outline_rounded, size: 16, color: AppColors.error),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              answer.message.isNotEmpty ? answer.message : 'Not available for your address.',
+              style: const TextStyle(fontSize: 12, color: AppColors.error, height: 1.25),
+            ),
+          ),
+          if (answer.isLocationProblem && answer.productId != null)
+            TextButton(
+              onPressed: () => _tryAnotherPincode(answer),
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                minimumSize: const Size(0, 28),
+              ),
+              child: const Text('Try another pincode', style: TextStyle(fontSize: 12)),
+            ),
+        ],
+      ),
     );
   }
 
@@ -892,12 +1048,7 @@ class _CartPageState extends State<CartPage>
           ),
           // "FREE" is shown only when the admin has not added a delivery charge
           // of their own (a charge whose label mentions "delivery").
-          if (!cart.extraCharges.any(
-            (c) =>
-                !c.isDiscount &&
-                c.amount > 0 &&
-                c.label.toLowerCase().contains('delivery'),
-          ))
+          if (!hasDeliveryChargeLine(cart.extraCharges))
             _buildSummaryRow(
               context,
               AppLocalizations.of(context)!.deliveryCharges,
@@ -912,6 +1063,10 @@ class _CartPageState extends State<CartPage>
               '${charge.isDiscount ? '- ' : ''}₹${formatRupees(charge.amount.abs())}',
               valueColor: charge.isDiscount ? AppColors.secondaryGreen : null,
             ),
+          if (cart.delivery?.enabled == true && cart.delivery?.estimated == true)
+            const EstimatedDeliveryNote(),
+          if (_selectedDeliveryType != CartCubit.deliveryTypeExpress)
+            const DeliveryEstimateBanner(compact: true),
           const SizedBox(height: 0),
           Divider(height: 1, color: Colors.black.withOpacity(0.08)),
           const SizedBox(height: 10),
@@ -949,7 +1104,9 @@ class _CartPageState extends State<CartPage>
         child: Container(
           height: 43,
           decoration: BoxDecoration(
-            gradient: festiveOrangeGradient,
+            // Greyed out while the server says something in this cart cannot be delivered.
+            gradient: (_availability?.blocksCheckout ?? false) ? null : festiveOrangeGradient,
+            color: (_availability?.blocksCheckout ?? false) ? Colors.grey.shade400 : null,
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
@@ -963,23 +1120,7 @@ class _CartPageState extends State<CartPage>
             color: Colors.transparent,
             child: InkWell(
               borderRadius: BorderRadius.circular(12),
-              onTap: () {
-                if (cart.items.isEmpty) {
-                  return;
-                }
-
-                context.push(
-                  AppRoutes.checkout,
-                  extra: SelectedCheckoutItems(
-                    items: cart.items,
-                    itemIds: cart.items.map((item) => item.id).toList(),
-                    subtotal: cart.total,
-                    totalQuantity: cart.totalItems,
-                    extraCharges: cart.extraCharges,
-                    deliveryType: _selectedDeliveryType,
-                  ),
-                );
-              },
+              onTap: () => _onCheckoutTap(cart),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

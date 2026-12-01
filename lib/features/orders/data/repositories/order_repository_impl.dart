@@ -204,6 +204,7 @@ class OrderRepositoryImpl implements OrderRepository {
     required int orderItemId,
     required String reason,
     String? resolution,
+    int? quantity,
   }) async {
     final log = loggerWithContext({
       'feature': 'orders',
@@ -222,6 +223,7 @@ class OrderRepositoryImpl implements OrderRepository {
         orderItemId: orderItemId,
         reason: reason,
         resolution: resolution,
+        quantity: quantity,
       );
 
       if (response.success) {

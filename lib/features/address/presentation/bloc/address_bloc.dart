@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/features/address/domain/usecases/add_address.dart';
 import 'package:taksh_e_commerce/features/address/domain/usecases/delete_address.dart';
@@ -37,6 +38,21 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
     on<DeleteAddressEvent>(_onDeleteAddress);
     on<SetDefaultAddressEvent>(_onSetDefaultAddress);
     on<SelectAddressForDeliveryEvent>(_onSelectAddressForDelivery);
+  }
+
+  /// Keeps [DeliveryContext] (what the cart, delivery charge and Go Live calls read) equal to the
+  /// address the customer has selected.
+  @override
+  void onChange(Change<AddressState> change) {
+    super.onChange(change);
+    final next = change.nextState;
+    if (next is AddressesLoaded) {
+      DeliveryContext.instance.selectAddress(next.selectedAddress);
+    } else if (next is AddressOperationSuccess) {
+      DeliveryContext.instance.selectAddress(next.selectedAddress);
+    } else if (next is AddressInitial) {
+      DeliveryContext.instance.clear();
+    }
   }
 
   final _log = loggerWithContext({

@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/features/shops/presentation/widgets/popular_shops_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -180,6 +181,7 @@ class _DashboardContentState extends State<DashboardContent> {
             return const SizedBox.shrink();
           },
         ),
+        const PopularShopsSection(),
         ...orderedProducts,
         // Parent categories are no longer shown as a dashboard section: only the
         // sections created in the admin panel appear here.

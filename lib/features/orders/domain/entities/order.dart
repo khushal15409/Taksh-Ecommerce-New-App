@@ -77,6 +77,16 @@ class Order extends Equatable {
     this.warehouse,
   });
 
+  /// Delivered, and at least one line is still inside its return window.
+  bool get canReturn =>
+      orderStatus.toLowerCase() == 'delivered' && returnableItems.isNotEmpty;
+
+  /// Lines that can still be returned (window set by the product's return days).
+  List<OrderItem> get returnableItems =>
+      orderStatus.toLowerCase() == 'delivered'
+          ? items.where((i) => i.canReturnAt(deliveredAt)).toList()
+          : const <OrderItem>[];
+
   @override
   List<Object?> get props => [
     id,

@@ -1,4 +1,5 @@
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
+import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/core/network/api_client.dart';
 import 'package:taksh_e_commerce/core/utils/typedef.dart';
 import 'package:taksh_e_commerce/features/cart/data/models/cart_model.dart';
@@ -58,6 +59,18 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
   CartRemoteDataSourceImpl({required this.apiClient});
 
+  /// `address_id` of the address the customer selected, sent on every cart call so the server
+  /// prices the delivery for THAT address (without it, it uses the default address and the
+  /// order, which uses the chosen one, can cost more). Only a signed-in customer has saved
+  /// server addresses, so a guest sends none. Added fields are ignored by an older backend.
+  Future<Map<String, dynamic>> _addressParam() async {
+    final id = DeliveryContext.instance.serverAddressId;
+    if (id == null) return const {};
+    final token = await apiClient.authToken;
+    if (token == null || token.isEmpty) return const {};
+    return {'address_id': id.toString()};
+  }
+
   @override
   Future<CartResponseModel> getCart({
     String? guestToken,
@@ -68,6 +81,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     if (guestToken != null) {
       queryParams['guest_token'] = guestToken;
     }
+    queryParams.addAll(await _addressParam());
 
     final response = await apiClient.get(
       '/cart/cart',
@@ -100,6 +114,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     if (guestToken != null) {
       formData['guest_token'] = guestToken;
     }
+    formData.addAll(await _addressParam());
 
     final response = await apiClient.post('/cart/add', data: formData);
 
@@ -123,6 +138,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     if (guestToken != null) {
       formData['guest_token'] = guestToken;
     }
+    formData.addAll(await _addressParam());
 
     final response = await apiClient.post('/cart/update', data: formData);
 
@@ -144,6 +160,8 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
       formData['guest_token'] = guestToken;
     }
 
+    formData.addAll(await _addressParam());
+
     final response = await apiClient.post(ApiConstants.applyCoupon, data: formData);
 
     final data = response.data['data'] as DataMap;
@@ -159,6 +177,8 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     if (guestToken != null) {
       formData['guest_token'] = guestToken;
     }
+
+    formData.addAll(await _addressParam());
 
     final response = await apiClient.post(ApiConstants.removeCoupon, data: formData);
 
@@ -176,6 +196,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     if (guestToken != null) {
       queryParams['guest_token'] = guestToken;
     }
+    queryParams.addAll(await _addressParam());
 
     final response = await apiClient.post(
       '/cart/item/$itemId',

@@ -2,6 +2,23 @@ import 'package:equatable/equatable.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/cart_item.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/extra_charge.dart';
 
+/// The server's `cart.delivery` block: whether a distance based delivery charge is on, and
+/// whether it is only an ESTIMATE (the server had no chosen address to measure to).
+class CartDelivery extends Equatable {
+  final bool enabled;
+  final bool estimated;
+  final int? addressId;
+
+  const CartDelivery({
+    this.enabled = false,
+    this.estimated = false,
+    this.addressId,
+  });
+
+  @override
+  List<Object?> get props => [enabled, estimated, addressId];
+}
+
 /// Cart entity representing a shopping cart
 class Cart extends Equatable {
   final List<CartItem> items;
@@ -13,6 +30,9 @@ class Cart extends Equatable {
   final double? deliveryChargePrice;
   final double? totalWithDelivery;
 
+  /// `cart.delivery` (null from an older backend: behave exactly as before).
+  final CartDelivery? delivery;
+
   const Cart({
     required this.items,
     required this.total,
@@ -22,6 +42,7 @@ class Cart extends Equatable {
     this.deliveryEstimatedMinutes,
     this.deliveryChargePrice,
     this.totalWithDelivery,
+    this.delivery,
   });
 
   /// Create an empty cart
@@ -48,6 +69,7 @@ class Cart extends Equatable {
     deliveryEstimatedMinutes,
     deliveryChargePrice,
     totalWithDelivery,
+    delivery,
   ];
 
   @override

@@ -751,7 +751,7 @@ class _OrdersPageState extends State<OrdersPage> {
       return normalized;
     }
 
-    final apiBaseUri = Uri.parse(ApiConstants.prodBaseUrl);
+    final apiBaseUri = Uri.parse(ApiConstants.activeBaseUrl);
     final originUri = apiBaseUri.replace(path: '', query: '', fragment: '');
     final origin = originUri.toString().replaceAll(RegExp(r'/$'), '');
 

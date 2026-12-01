@@ -64,3 +64,13 @@ class ApiCodeFailure extends Failure {
   @override
   List<Object?> get props => [message, code];
 }
+
+/// The order was NOT placed: the real total is [newTotal], not the one the customer saw.
+class TotalChangedFailure extends ApiCodeFailure {
+  final double? newTotal;
+
+  const TotalChangedFailure(String message, this.newTotal) : super(message, 'total_changed');
+
+  @override
+  List<Object?> get props => [message, code, newTotal];
+}

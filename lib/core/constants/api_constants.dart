@@ -6,9 +6,18 @@ class ApiConstants {
   static const String apiVersion = 'v1';
 
   /// Base URLs for different environments
-  static const String devBaseUrl = 'https://taksh-admin.takshallinone.in/api';
-  static const String stagingBaseUrl =
-      'https://taksh-admin.takshallinone.in/api';
+  static const String devBaseUrl = 'https://dev-admin.takshallinone.in/api';
+  // Staging API. Set the real stage URL at build time with
+  // --dart-define=STAGING_API_BASE_URL=https://...  (optional). Defaults to the
+  // dev/stage server, so the stage branch needs no extra CI setup.
+  static const String stagingBaseUrl = String.fromEnvironment(
+    'STAGING_API_BASE_URL',
+    defaultValue: 'https://dev-admin.takshallinone.in/api',
+  );
+
+  /// Base URL of the running build (set once at startup from AppConfig).
+  /// Defaults to production so nothing changes if it is never set.
+  static String activeBaseUrl = prodBaseUrl;
   static const String prodBaseUrl = 'https://taksh-admin.takshallinone.in/api';
 
   /// Timeout configurations
@@ -168,6 +177,8 @@ class ApiConstants {
   static String quickProductAvailability(int productId) =>
       '/express-30/products/$productId/availability';
   static const String ecommerceProducts = '/ecommerce/products';
+  static const String ecommerceShops = '/ecommerce/shops';
+  static String ecommerceShop(int shopId) => '/ecommerce/shops/$shopId';
 
   static String ecommerceProductDetails(int productId) =>
       '/ecommerce/products/$productId';

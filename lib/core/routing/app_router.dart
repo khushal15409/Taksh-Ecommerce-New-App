@@ -27,6 +27,9 @@ import 'package:taksh_e_commerce/features/orders/presentation/pages/orders_page.
 import 'package:taksh_e_commerce/features/profile/presentation/pages/profile_page.dart';
 import 'package:taksh_e_commerce/features/product/presentation/pages/product_details_page.dart';
 import 'package:taksh_e_commerce/features/home/presentation/pages/view_all_products_page.dart';
+import 'package:taksh_e_commerce/features/shops/presentation/pages/shop_details_page.dart';
+import 'package:taksh_e_commerce/features/shops/presentation/pages/shop_products_page.dart';
+import 'package:taksh_e_commerce/features/shops/presentation/pages/shops_page.dart';
 import 'package:taksh_e_commerce/features/search/presentation/cubit/search_cubit.dart';
 import 'package:taksh_e_commerce/features/search/presentation/pages/search_page.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/pages/login_page.dart';
@@ -409,6 +412,48 @@ class AppRouter {
              ],
              child: const ProductDetailsPage(),
            ),
+          transitionsBuilder: _slideTransition,
+        );
+      },
+    ),
+
+    GoRoute(
+      path: AppRoutes.shops,
+      name: 'shops',
+      pageBuilder: (context, state) => CustomTransitionPage(
+        key: state.pageKey,
+        child: const ShopsPage(),
+        transitionsBuilder: _slideTransition,
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.shopDetailsPath,
+      name: 'shop-details',
+      pageBuilder: (context, state) {
+        final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+        return CustomTransitionPage(
+          key: state.pageKey,
+          child: ShopDetailsPage(shopId: id),
+          transitionsBuilder: _slideTransition,
+        );
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.shopProductsPath,
+      name: 'shop-products',
+      pageBuilder: (context, state) {
+        final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+        final args = state.extra is ShopProductsArgs
+            ? state.extra as ShopProductsArgs
+            : const ShopProductsArgs();
+        return CustomTransitionPage(
+          key: state.pageKey,
+          child: ShopProductsPage(
+            shopId: id,
+            shopName: args.shopName,
+            categories: args.categories,
+            initialCategoryId: args.categoryId,
+          ),
           transitionsBuilder: _slideTransition,
         );
       },

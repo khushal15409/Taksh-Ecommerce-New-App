@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -984,6 +985,10 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
   /// Add item to cart - fetches variant ID if not available
   Future<void> _addToCart() async {
     if (!ensureLoggedInForCart(context)) return;
+
+    // Go Live: the shop must deliver to the customer's pincode / address.
+    if (!await GoLiveGuard.ensureCanBuy(context, productId: widget.productId)) return;
+    if (!mounted) return;
 
     if (_needsVariantEnrichment && _discoveredVariants == null) {
       final resolved = await _fetchVariantsFromDetails(showErrors: true);

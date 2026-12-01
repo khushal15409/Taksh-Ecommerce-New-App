@@ -147,7 +147,7 @@ class _HomeHeaderState extends State<HomeHeader>
     // --- Widget sizes (what you see) ---
     const double logoRowHeight = 48.0;
     const double searchBarHeight = 44.0;
-    const double deliverySelectorHeight = 60.0;
+    const double deliverySelectorHeight = DeliveryTypeSelector.totalHeight;
     final double categoriesStripHeight = showCategoriesStrip ? 74.0 : 0.0;
 
     // --- Spacing / padding (gaps around widgets) ---

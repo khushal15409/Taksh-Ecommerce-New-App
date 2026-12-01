@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/widgets/dashed_divider.dart';
@@ -11,10 +12,14 @@ class PriceBreakdownWidget extends StatelessWidget {
   final PriceBreakdown priceBreakdown;
   final List<ExtraCharge> extraCharges;
 
+  /// The delivery charge is only an estimate (no chosen address yet).
+  final bool deliveryEstimated;
+
   const PriceBreakdownWidget({
     super.key,
     required this.priceBreakdown,
     this.extraCharges = const [],
+    this.deliveryEstimated = false,
   });
 
   @override
@@ -38,13 +43,16 @@ class PriceBreakdownWidget extends StatelessWidget {
                 priceBreakdown.itemTotalInRupees,
                 isRegular: true,
               ),
-              _buildPriceRow(
-                context,
-                'Delivery Charges',
-                priceBreakdown.deliveryChargesInRupees,
-                isRegular: true,
-                isFree: priceBreakdown.deliveryCharges == 0,
-              ),
+              // When the server's lines carry a delivery charge, that line is the charge: no
+              // generic "FREE" row next to it.
+              if (!hasDeliveryChargeLine(extraCharges))
+                _buildPriceRow(
+                  context,
+                  'Delivery Charges',
+                  priceBreakdown.deliveryChargesInRupees,
+                  isRegular: true,
+                  isFree: priceBreakdown.deliveryCharges == 0,
+                ),
               for (final charge in extraCharges)
                 _buildPriceRow(
                   context,
@@ -63,6 +71,7 @@ class PriceBreakdownWidget extends StatelessWidget {
                   isRegular: true,
                   isDiscount: true,
                 ),
+              if (deliveryEstimated) const EstimatedDeliveryNote(),
               const SizedBox(height: 2),
               const DashedDivider(),
               const SizedBox(height: 10),

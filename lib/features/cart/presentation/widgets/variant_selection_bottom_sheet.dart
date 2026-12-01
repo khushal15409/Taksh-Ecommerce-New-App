@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
@@ -471,8 +472,12 @@ class _VariantTile extends StatelessWidget {
     return false;
   }
 
-  void _addToCart(BuildContext context) {
+  Future<void> _addToCart(BuildContext context) async {
     if (!ensureLoggedInForCart(context)) return;
+
+    // Go Live: the shop must deliver to the customer's pincode / address.
+    if (!await GoLiveGuard.ensureCanBuy(context, variantId: variant.id)) return;
+    if (!context.mounted) return;
 
     final cartCubit = context.read<CartCubit>();
     final cart = _getCartFromState(cartCubit.state);

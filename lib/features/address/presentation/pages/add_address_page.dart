@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/features/go_live/presentation/pincode_availability_hint.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -393,6 +394,8 @@ class _AddAddressPageState extends State<AddAddressPage> {
                       return null;
                     },
                   ),
+                  // Standard / Quick availability, asked once all six digits are in.
+                  PincodeAvailabilityHint(controller: _pincodeController),
                   const SizedBox(height: 16),
 
                   // Set as default checkbox
