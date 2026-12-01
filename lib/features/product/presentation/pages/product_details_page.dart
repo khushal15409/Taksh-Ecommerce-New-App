@@ -1,4 +1,5 @@
 import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
+import 'package:taksh_e_commerce/core/utils/delivery_estimate.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -595,6 +596,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 const SizedBox(height: 10),
                 _buildPriceRow(context, product),
                 _buildReturnWindow(product),
+                if (!product.isExpress30) ...[
+                  const SizedBox(height: 10),
+                  const DeliveryEstimateBanner(),
+                ],
                 const SizedBox(height: 14),
                 if (product.isExpress30) ...[
                   _buildQuickAvailabilityPanel(product),

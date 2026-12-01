@@ -1,4 +1,5 @@
 import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
+import 'package:taksh_e_commerce/core/utils/delivery_estimate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -244,7 +245,7 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
     DeliveryOption option,
     List<ExtraCharge> extraCharges,
   ) {
-    return Row(
+    final row = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
@@ -278,6 +279,12 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
             ),
           ),
       ],
+    );
+    // Standard delivery arrives in days: say which. Quick shows no date.
+    if (option.isExpress) return row;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [row, const DeliveryEstimateBanner(compact: true)],
     );
   }
 

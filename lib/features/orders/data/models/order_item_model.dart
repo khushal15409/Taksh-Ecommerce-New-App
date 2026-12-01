@@ -26,6 +26,7 @@ class OrderItemModel extends OrderItem {
     required super.qty,
     required super.price,
     super.takshCharge,
+    super.returnDays,
     this.productNameModel,
     this.brandNameModel,
     this.imageModel,
@@ -158,6 +159,9 @@ class OrderItemModel extends OrderItem {
       qty: parseRequiredInt(json['qty']),
       price: parseString(json['price'], fallback: '0'),
       takshCharge: parseOptionalString(json['taksh_charge']),
+      returnDays: json['return_days'] == null
+          ? null
+          : parseRequiredInt(json['return_days']),
       productNameModel: firstNonEmptyString([
         json['product_name'],
         json['name'],

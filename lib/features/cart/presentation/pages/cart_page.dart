@@ -1,4 +1,5 @@
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
+import 'package:taksh_e_commerce/core/utils/delivery_estimate.dart';
 import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
 import 'package:taksh_e_commerce/features/go_live/domain/go_live_models.dart';
 import 'package:taksh_e_commerce/features/go_live/presentation/try_another_pincode_sheet.dart';
@@ -1064,6 +1065,8 @@ class _CartPageState extends State<CartPage>
             ),
           if (cart.delivery?.enabled == true && cart.delivery?.estimated == true)
             const EstimatedDeliveryNote(),
+          if (_selectedDeliveryType != CartCubit.deliveryTypeExpress)
+            const DeliveryEstimateBanner(compact: true),
           const SizedBox(height: 0),
           Divider(height: 1, color: Colors.black.withOpacity(0.08)),
           const SizedBox(height: 10),

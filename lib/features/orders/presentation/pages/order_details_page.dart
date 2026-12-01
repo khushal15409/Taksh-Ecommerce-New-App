@@ -762,7 +762,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     // saw in the cart), so it is shown as it is.
     final unitPrice = double.tryParse(item.price) ?? 0;
     final totalPrice = unitPrice * qty;
-    final canReturn = order.orderStatus.toLowerCase() == 'delivered';
+    final canReturn = item.canReturnAt(order.deliveredAt) &&
+        order.orderStatus.toLowerCase() == 'delivered';
 
     return Container(
       margin: const EdgeInsets.only(bottom: 0),
@@ -1092,7 +1093,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   /// Build action buttons
   Widget _buildActionButtons(Order order) {
-    final canReturn = order.orderStatus.toLowerCase() == 'delivered';
+    final canReturn = order.canReturn;
 
     return Column(
       children: [
@@ -1412,7 +1413,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       MaterialPageRoute(
         builder: (_) => BlocProvider.value(
           value: context.read<OrdersCubit>(),
-          child: ReturnRequestPage(orderId: order.id, items: order.items),
+          child: ReturnRequestPage(orderId: order.id, items: order.returnableItems),
         ),
       ),
     );
