@@ -955,6 +955,20 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             '₹${itemsTotal.toStringAsFixed(2)}',
           ),
           const SizedBox(height: 6),
+          if (order.extraCharges.isNotEmpty) ...[
+            // The server's bill: every charge with its own label and amount (delivery charge,
+            // platform fee, coupon, anything added later). The total below is the order's
+            // own total; nothing is added up again here.
+            for (final charge in order.extraCharges) ...[
+              const SizedBox(height: 6),
+              _buildSummaryRow(
+                charge.label,
+                '${charge.isDiscount ? '- ' : ''}₹${(_parseAmount(charge.amount) ?? 0).abs().toStringAsFixed(2)}',
+                valueColor: charge.isDiscount ? AppColors.secondaryGreen : null,
+              ),
+            ],
+          ] else ...[
+            // Older orders / older backend: no `charges`, the fixed fields as before.
           _buildSummaryRow(
             l10n.deliveryCharges,
             deliveryCharges != null && deliveryCharges != 0
@@ -985,6 +999,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               '- ₹${discount.abs().toStringAsFixed(2)}',
               valueColor: AppColors.secondaryGreen,
             ),
+          ],
           ],
           const SizedBox(height: 8),
           Divider(height: 1, color: Colors.black.withOpacity(0.1)),

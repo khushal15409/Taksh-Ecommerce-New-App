@@ -30,6 +30,7 @@ abstract class OrderRepository {
     required int orderItemId,
     required String reason,
     String? resolution,
+    int? quantity,
   });
 
   /// Upload images for a return request

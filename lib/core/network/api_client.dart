@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/error/exceptions.dart';
+import 'package:taksh_e_commerce/core/network/api_language.dart';
 import 'package:taksh_e_commerce/core/utils/api_error_code.dart';
 import 'package:taksh_e_commerce/core/utils/logger/log_redaction.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
@@ -61,6 +62,9 @@ class ApiClient {
           final requestId = DateTime.now().millisecondsSinceEpoch.toString();
           options.extra['request_id'] = requestId;
           options.extra['start_time'] = DateTime.now();
+
+          // Server messages come back in the customer's language.
+          options.headers.putIfAbsent('Accept-Language', () => ApiLanguage.code);
 
           // Inject authentication token
           final token = await _secureStore.getToken();
@@ -304,6 +308,15 @@ class ApiClient {
         }
 
         final apiCode = extractApiErrorCode(error.response?.data);
+
+        // 409 total_changed: the total the customer saw is not the real one; nothing was placed.
+        if (statusCode == 409 && apiCode == 'total_changed') {
+          final body = error.response?.data;
+          final data = body is Map ? body['data'] : null;
+          final raw = data is Map ? data['total'] : null;
+          final newTotal = raw is num ? raw.toDouble() : double.tryParse('${raw ?? ''}');
+          return TotalChangedException(message, statusCode, newTotal);
+        }
         if (apiCode != null &&
             (statusCode == 400 || statusCode == 404 || statusCode == 422)) {
           final body = error.response?.data;

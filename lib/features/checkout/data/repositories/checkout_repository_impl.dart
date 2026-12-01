@@ -178,6 +178,7 @@ class CheckoutRepositoryImpl implements CheckoutRepository {
     required String paymentMethod,
     required String vendorId,
     required List<ExtraCharge> extraCharges,
+    double? expectedTotal,
   }) async {
     try {
       _log.infoWithContext('Placing order', {
@@ -196,9 +197,14 @@ class CheckoutRepositoryImpl implements CheckoutRepository {
         paymentMethod: paymentMethod,
         vendorId: vendorId,
         extraCharges: extraCharges,
+        expectedTotal: expectedTotal,
       );
 
       return Right(result.toEntity());
+    } on TotalChangedException catch (e) {
+      // Nothing was placed: the caller reloads the bill and asks the customer again.
+      _log.errorWithContext('Order not placed: total changed', {'newTotal': e.newTotal});
+      return Left(TotalChangedFailure(e.message, e.newTotal));
     } on CodedApiException catch (e) {
       _log.errorWithContext('Order rejected', {'code': e.code});
       return Left(ApiCodeFailure(e.message, e.code));

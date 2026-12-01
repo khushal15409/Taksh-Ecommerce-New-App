@@ -63,6 +63,15 @@ class CodedApiException extends BadRequestException {
       : super(message, statusCode);
 }
 
+/// `409` + `data.code = total_changed`: the total the customer saw is not the real one, so
+/// NOTHING was placed (no order, no stock held, no coupon used). [newTotal] is the real total.
+class TotalChangedException extends CodedApiException {
+  final double? newTotal;
+
+  const TotalChangedException(String message, int? statusCode, this.newTotal)
+      : super(message, statusCode, 'total_changed');
+}
+
 /// General/unknown exceptions
 class GeneralException extends AppException {
   const GeneralException(

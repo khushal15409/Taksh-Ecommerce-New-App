@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -1022,6 +1023,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
     final variantId = _selectedOrPreferredVariant(product)?.id;
     if (variantId == null) return;
+
+    // Go Live: the shop must deliver to the customer's pincode / address. Buy Now never
+    // goes on without an `available` answer (by PRODUCT id).
+    if (!await GoLiveGuard.ensureCanBuy(context, productId: product.id)) return;
+    if (!mounted) return;
 
     final cartCubit = context.read<CartCubit>();
     final cart = _getCartFromState(cartCubit.state);

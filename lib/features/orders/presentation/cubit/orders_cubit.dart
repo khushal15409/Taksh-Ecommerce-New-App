@@ -300,6 +300,7 @@ class OrdersCubit extends Cubit<OrdersState> {
     required int orderItemId,
     required String reason,
     String? resolution,
+    int? quantity,
   }) async {
     emit(const RequestingReturn());
 
@@ -309,6 +310,7 @@ class OrdersCubit extends Cubit<OrdersState> {
         orderItemId: orderItemId,
         reason: reason,
         resolution: resolution,
+        quantity: quantity,
       ),
     );
 
@@ -345,6 +347,7 @@ class OrdersCubit extends Cubit<OrdersState> {
     required String reason,
     required List<String> imagePaths,
     String? resolution,
+    int? quantity,
   }) async {
     // First, request the return
     emit(const RequestingReturn());
@@ -355,6 +358,7 @@ class OrdersCubit extends Cubit<OrdersState> {
         orderItemId: orderItemId,
         reason: reason,
         resolution: resolution,
+        quantity: quantity,
       ),
     );
 

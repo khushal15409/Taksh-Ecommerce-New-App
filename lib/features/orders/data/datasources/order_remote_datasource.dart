@@ -32,6 +32,7 @@ abstract class OrderRemoteDatasource {
     required int orderItemId,
     required String reason,
     String? resolution,
+    int? quantity,
   });
 
   /// Upload images for a return request
@@ -265,6 +266,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
     required int orderItemId,
     required String reason,
     String? resolution,
+    int? quantity,
   }) async {
     final log = loggerWithContext({
       'feature': 'orders',
@@ -284,7 +286,9 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
         'order_id': orderId.toString(),
         'order_item_id': orderItemId.toString(),
         'reason': reason,
+        // refund | replacement | wallet
         'resolution': resolution ?? '',
+        if (quantity != null) 'quantity': quantity.toString(),
       });
 
       final response = await _apiClient.post(

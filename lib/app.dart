@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' as material;
+import 'package:taksh_e_commerce/core/network/api_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -187,6 +188,9 @@ class TakshECommerceApp extends material.StatelessWidget {
               locale = state.locale;
               themeMode = state.themeMode;
             }
+
+            // Server messages follow the language the customer picked.
+            ApiLanguage.code = locale.languageCode;
 
             return material.MaterialApp.router(
               title: 'TakshAllInOne',

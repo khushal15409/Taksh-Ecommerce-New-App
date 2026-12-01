@@ -16,6 +16,7 @@ class CartModel extends Cart {
     super.deliveryEstimatedMinutes,
     super.deliveryChargePrice,
     super.totalWithDelivery,
+    super.delivery,
   }) : super(items: itemModels);
 
   factory CartModel.fromJson(DataMap json) {
@@ -45,6 +46,19 @@ class CartModel extends Cart {
         ? deliveryChargePriceRaw.toDouble()
         : double.tryParse(deliveryChargePriceRaw?.toString() ?? '');
 
+    // `delivery` is new: missing (older backend) stays null, never "enabled" or "free".
+    final deliveryRaw = json['delivery'];
+    CartDelivery? delivery;
+    if (deliveryRaw is Map) {
+      bool b(dynamic v) => v is bool ? v : (v is num ? v != 0 : '$v' == 'true' || '$v' == '1');
+      final rawAddress = deliveryRaw['address_id'];
+      delivery = CartDelivery(
+        enabled: b(deliveryRaw['enabled']),
+        estimated: b(deliveryRaw['estimated']),
+        addressId: rawAddress is num ? rawAddress.toInt() : int.tryParse('${rawAddress ?? ''}'),
+      );
+    }
+
     final chargesRaw = (json['charges'] as List<dynamic>?) ?? const [];
     final extraCharges = chargesRaw
         .whereType<Map>()
@@ -60,12 +74,19 @@ class CartModel extends Cart {
       deliveryEstimatedMinutes: deliveryEstimatedMinutes,
       deliveryChargePrice: deliveryChargePrice,
       totalWithDelivery: totalWithDelivery,
+      delivery: delivery,
     );
   }
 
   DataMap toJson() => {
     'total': total,
     'total_with_delivery': totalWithDelivery,
+    if (delivery != null)
+      'delivery': {
+        'enabled': delivery!.enabled,
+        'estimated': delivery!.estimated,
+        'address_id': delivery!.addressId,
+      },
     'guest_token': guestToken,
     'items': itemModels.map((e) => e.toJson()).toList(),
     'delivery_charge': {

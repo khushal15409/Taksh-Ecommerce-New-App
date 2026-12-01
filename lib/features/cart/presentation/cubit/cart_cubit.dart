@@ -1,4 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
+
+import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,6 +68,43 @@ class CartCubit extends Cubit<CartState> {
        _removeCoupon = removeCoupon,
        super(const CartInitial()) {
     _loadCachedCart();
+    _seenAddressId = DeliveryContext.instance.addressId;
+    DeliveryContext.instance.addListener(_onDeliveryContextChanged);
+  }
+
+  // ---- the selected address changed: the delivery charge belongs to it ------------------
+
+  String? _seenAddressId;
+  Timer? _addressRefreshTimer;
+
+  void _onDeliveryContextChanged() {
+    final id = DeliveryContext.instance.addressId;
+    if (id == _seenAddressId) return;
+    _seenAddressId = id;
+    // Wait a moment: the address screens can emit several states for one choice.
+    _addressRefreshTimer?.cancel();
+    _addressRefreshTimer = Timer(const Duration(milliseconds: 400), _refreshForAddress);
+  }
+
+  /// Fetches both carts again with the new address (the server prices the delivery for it).
+  /// Silent: no loading state, the carts just update. Guests have no saved addresses.
+  Future<void> _refreshForAddress() async {
+    if (isClosed || _lastKnownCart == null || _lastKnownCart!.isEmpty) return;
+    final token = await secureStore.getToken();
+    if (token == null || token.isEmpty || isClosed) return;
+
+    await _fetchAndStoreDeliveryBucket(deliveryTypeStandard);
+    if (isClosed) return;
+    await _fetchAndStoreDeliveryBucket(deliveryTypeExpress);
+    if (isClosed) return;
+    emit(CartLoaded(_lastKnownCart ?? Cart.empty()));
+  }
+
+  @override
+  Future<void> close() {
+    _addressRefreshTimer?.cancel();
+    DeliveryContext.instance.removeListener(_onDeliveryContextChanged);
+    return super.close();
   }
 
   String? get guestToken => _guestToken;
@@ -166,6 +206,7 @@ class CartCubit extends Cubit<CartState> {
               deliveryEstimatedMinutes: cart.deliveryEstimatedMinutes,
               deliveryChargePrice: cart.deliveryChargePrice,
               totalWithDelivery: cart.totalWithDelivery,
+              delivery: cart.delivery,
             );
 
       sharedPreferences.remove(_legacyCartCacheKey);
@@ -266,6 +307,18 @@ class CartCubit extends Cubit<CartState> {
       deliveryEstimatedMinutes: cart.deliveryEstimatedMinutes,
       deliveryChargePrice: cart.deliveryChargePrice,
       totalWithDelivery: cart.totalWithDelivery,
+      delivery: cart.delivery,
+    );
+  }
+
+  /// Estimated when any bucket's delivery charge is only an estimate; enabled when any is on.
+  CartDelivery? _mergedDelivery() {
+    final parts = [quickCart.delivery, standardCart.delivery].whereType<CartDelivery>().toList();
+    if (parts.isEmpty) return null;
+    return CartDelivery(
+      enabled: parts.any((d) => d.enabled),
+      estimated: parts.any((d) => d.enabled && d.estimated),
+      addressId: parts.first.addressId,
     );
   }
 
@@ -309,6 +362,7 @@ class CartCubit extends Cubit<CartState> {
       deliveryEstimatedMinutes: detailCart.deliveryEstimatedMinutes,
       deliveryChargePrice: detailCart.deliveryChargePrice,
       totalWithDelivery: mergedItems.isNotEmpty ? totalWithDelivery : null,
+      delivery: _mergedDelivery(),
     );
   }
 

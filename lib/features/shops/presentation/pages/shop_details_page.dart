@@ -1,3 +1,7 @@
+import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
+import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
+import 'package:taksh_e_commerce/features/go_live/domain/go_live_models.dart';
+import 'package:taksh_e_commerce/features/go_live/presentation/try_another_pincode_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
@@ -25,6 +29,82 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
   String? _error;
   int _tab = 0; // 0 products, 1 categories, 2 about
 
+  // Go Live: does this shop deliver to the customer's pincode / address?
+  GoLiveAnswer? _availability;
+  int _availabilityRequest = 0;
+
+  Future<void> _checkAvailability() async {
+    final ctx = DeliveryContext.instance;
+    final pincode = ctx.pincode;
+    final addressId = pincode == null ? ctx.serverAddressId : null;
+    if (pincode == null && addressId == null) {
+      if (mounted) setState(() => _availability = null);
+      return;
+    }
+    final request = ++_availabilityRequest;
+    try {
+      final answer = await GoLiveApi.shared.checkVendor(
+        widget.shopId,
+        pincode: pincode,
+        addressId: addressId,
+      );
+      if (!mounted || request != _availabilityRequest) return;
+      setState(() => _availability = answer);
+    } on GoLiveException {
+      // Informational on this page: adding to the cart checks again and stops if it cannot.
+      if (!mounted || request != _availabilityRequest) return;
+      setState(() => _availability = null);
+    }
+  }
+
+  Future<void> _tryAnotherPincode() async {
+    final pincode = await TryAnotherPincodeSheet.show(context, vendorId: widget.shopId);
+    if (pincode == null || !mounted) return;
+    DeliveryContext.instance.overridePincode(pincode);
+    _checkAvailability();
+  }
+
+  Widget _availabilityBanner() {
+    final a = _availability;
+    if (a == null || a.available || a.notDeployed) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFEBEE),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.info_outline_rounded, size: 18, color: Color(0xFFC62828)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    a.message.isNotEmpty ? a.message : 'This shop does not deliver to your location.',
+                    style: const TextStyle(fontSize: 12.5, color: Color(0xFFC62828), height: 1.3),
+                  ),
+                ),
+              ],
+            ),
+            if (a.isLocationProblem)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: _tryAnotherPincode,
+                  child: const Text('Try another pincode'),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -48,6 +128,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
         _products = products;
         _loading = false;
       });
+      _checkAvailability();
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -119,6 +200,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
             padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
             child: _info(shop),
           ),
+          _availabilityBanner(),
           _tabs(),
           if (_tab == 0) _topProducts(shop),
           if (_tab == 1) _categories(shop),

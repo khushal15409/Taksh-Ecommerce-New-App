@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/core/error/failures.dart';
 import 'package:taksh_e_commerce/core/utils/quick_serviceability.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
@@ -51,6 +52,17 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
   DeliveryOption? _selectedDeliveryOption;
   PaymentMethodSelection _selectedPaymentMethod = PaymentMethodSelection.cod;
   String? _appliedCoupon;
+
+  /// The total the customer is looking at: the server's `total_with_delivery` from the latest
+  /// calculation. It is sent as `expected_total` when the order is placed; it is never computed
+  /// here.
+  double? _lastCalculatedTotal;
+
+  /// Message of a refused `total_changed` order, shown with the reloaded bill.
+  String? _pendingTotalChangedMessage;
+
+  /// One place-order request at a time (no double order from repeated taps).
+  bool _placeOrderInFlight = false;
   int? _lastPlacedOrderId;
   String? _lastPlacedOrderNumber;
   List<PlacedOrderSummary> _lastPlacedOrders = const [];
@@ -259,6 +271,8 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
     }
     _standardQuote = null;
     _selectedAddress = event.address;
+    // The cart, delivery charge and Go Live calls elsewhere use this same address.
+    DeliveryContext.instance.selectAddress(event.address);
     emit(AddressSelected(event.address));
 
     // Load delivery options for the selected address
@@ -410,10 +424,26 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
           deliveryOption: summary.deliveryOption,
           selectedAddress: _selectedAddress ?? summary.selectedAddress,
         );
+
+        // The server's bill lines for the chosen address (delivery charge, fees, coupon).
+        var deliveryEstimated = false;
+        if (CheckoutRemoteDataSourceImpl.hasLastBill) {
+          _extraCharges = List<ExtraCharge>.from(CheckoutRemoteDataSourceImpl.lastCharges);
+          deliveryEstimated = CheckoutRemoteDataSourceImpl.lastDeliveryEstimated;
+          CheckoutRemoteDataSourceImpl.hasLastBill = false;
+        }
+
+        // This is the amount the customer sees; it is what the order is checked against.
+        _lastCalculatedTotal = resolvedSummary.priceBreakdown.grandTotal;
+
+        final changedMessage = _pendingTotalChangedMessage;
+        _pendingTotalChangedMessage = null;
         emit(
           CheckoutCalculated(
             summary: resolvedSummary,
             appliedCoupon: event.couponCode ?? _appliedCoupon,
+            deliveryEstimated: deliveryEstimated,
+            totalChangedMessage: changedMessage,
           ),
         );
       },
@@ -612,6 +642,17 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
       return;
     }
 
+    // The total the customer saw must be known: the server compares the real one with it.
+    final expectedTotal = _lastCalculatedTotal;
+    if (expectedTotal == null) {
+      add(CalculateCheckoutEvent(couponCode: _appliedCoupon));
+      emit(const CheckoutError('Please review the updated total and try again.'));
+      return;
+    }
+
+    if (_placeOrderInFlight) return;
+    _placeOrderInFlight = true;
+
     emit(const OrderCreating());
 
     final params = PlaceOrderParams(
@@ -621,15 +662,26 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
       paymentMethod: _selectedPaymentMethod.type.value,
       vendorId: '8', // Default vendor
       extraCharges: _extraCharges,
+      expectedTotal: expectedTotal,
     );
 
     final result = await _placeOrder(params);
+    _placeOrderInFlight = false;
 
     result.fold(
       (failure) {
         _log.errorWithContext('Failed to place order', {
           'error': failure.message,
         });
+
+        // 409 total_changed: nothing was placed. Reload the bill for the same address and
+        // delivery type, show the server's message and wait for the customer to confirm.
+        // The order is NOT retried automatically.
+        if (failure is TotalChangedFailure) {
+          _pendingTotalChangedMessage = failure.message;
+          add(CalculateCheckoutEvent(couponCode: _appliedCoupon));
+          return;
+        }
         if (failure is ApiCodeFailure &&
             isQuickServiceabilityCode(failure.code)) {
           // The server refused Quick for this address: keep the user on

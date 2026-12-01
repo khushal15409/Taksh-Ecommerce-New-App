@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/cart.dart';
@@ -411,8 +412,12 @@ class AddToCartButton extends StatelessWidget {
 
   /// Add item to cart
   /// Checks if item already exists in cart and updates quantity instead of adding duplicate
-  void _addToCart(BuildContext context) {
+  Future<void> _addToCart(BuildContext context) async {
     if (!ensureLoggedInForCart(context)) return;
+
+    // Go Live: the shop must deliver to the customer's pincode / address.
+    if (!await GoLiveGuard.ensureCanBuy(context, productId: productId)) return;
+    if (!context.mounted) return;
 
     final cartCubit = context.read<CartCubit>();
     final cart = _getCartFromState(cartCubit.state);

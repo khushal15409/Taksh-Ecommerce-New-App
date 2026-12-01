@@ -25,6 +25,10 @@ class PlaceOrderRequestModel {
   @JsonKey(includeToJson: false)
   final List<ExtraCharge> extraCharges;
 
+  /// The total the customer saw; the server refuses (409 total_changed) when it differs.
+  @JsonKey(name: 'expected_total')
+  final double? expectedTotal;
+
   const PlaceOrderRequestModel({
     required this.addressId,
     required this.warehouseId,
@@ -32,6 +36,7 @@ class PlaceOrderRequestModel {
     required this.paymentMethod,
     required this.vendorId,
     this.extraCharges = const [],
+    this.expectedTotal,
   });
 
   Map<String, dynamic> toJson() => _$PlaceOrderRequestModelToJson(this);
@@ -45,6 +50,8 @@ class PlaceOrderRequestModel {
       'address_id': addressId,
       'delivery_type': deliveryType,
       'payment_method': paymentMethod,
+      // The total the customer saw. Fixed to two decimals: the server compares to the paisa.
+      if (expectedTotal != null) 'expected_total': expectedTotal!.toStringAsFixed(2),
     };
   }
 }

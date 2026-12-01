@@ -5,6 +5,7 @@ import 'package:taksh_e_commerce/core/network/api_client.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/core/utils/typedef.dart';
 import 'package:taksh_e_commerce/features/cart/data/models/cart_item_model.dart';
+import 'package:taksh_e_commerce/features/cart/data/models/extra_charge_model.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/extra_charge.dart';
 import 'package:taksh_e_commerce/features/checkout/data/datasources/checkout_remote_datasource.dart';
 import 'package:taksh_e_commerce/features/checkout/data/models/checkout_summary_model.dart';
@@ -30,6 +31,16 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
   // Store cart items - will be populated from bloc
   static final List<CartItemModel> _cartItems = [];
 
+  /// The bill lines (`cart.charges`) and `cart.delivery.estimated` of the latest
+  /// [calculateCheckout] answer. The bloc reads them right after the calculation, so the
+  /// review page shows the server's lines for the CHOSEN address (a delivery charge, a coupon)
+  /// and not the ones captured when the items were selected.
+  static List<ExtraCharge> lastCharges = const [];
+  static bool lastDeliveryEstimated = false;
+
+  /// True once a real calculation stored its lines; the bloc clears it after reading them.
+  static bool hasLastBill = false;
+
   // Method to set cart items (called by bloc)
   static void setCartItems(List<CartItemModel> items) {
     _cartItems.clear();
@@ -48,9 +59,14 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
       'deliveryType': deliveryType,
     });
 
+    // The same address the order will be placed with: the server prices the delivery for it.
+    final serverAddressId = int.tryParse(addressId ?? '');
     final response = await apiClient.get(
       ApiConstants.cart,
-      queryParameters: {'delivery_type': deliveryType},
+      queryParameters: {
+        'delivery_type': deliveryType,
+        if (serverAddressId != null) 'address_id': serverAddressId.toString(),
+      },
     );
 
     final root = (response.data as Map).cast<String, dynamic>();
@@ -78,6 +94,17 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
     final deliveryChargeRupees = _toDouble(deliveryCharge?['price']) ?? 0.0;
 
     final chargesRaw = (cart['charges'] as List?)?.whereType<Map>() ?? const [];
+
+    // Keep the server's bill lines (delivery charge, platform fee, coupon...) for the review.
+    lastCharges = [
+      for (final raw in chargesRaw)
+        ExtraChargeModel.fromJson(raw.cast<String, dynamic>()),
+    ];
+    final deliveryBlock = cart['delivery'];
+    hasLastBill = true;
+    lastDeliveryEstimated = deliveryBlock is Map &&
+        (_toBool(deliveryBlock['enabled']) ?? false) &&
+        (_toBool(deliveryBlock['estimated']) ?? false);
     // Amounts stay exact (paise are not rounded away).
     var cgstRupees = 0.0;
     var sgstRupees = 0.0;
@@ -315,6 +342,7 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
     required String paymentMethod,
     required String vendorId,
     required List<ExtraCharge> extraCharges,
+    double? expectedTotal,
   }) async {
     try {
       _log.infoWithContext('Placing order via API', {
@@ -333,6 +361,7 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
         paymentMethod: paymentMethod,
         vendorId: vendorId,
         extraCharges: extraCharges,
+        expectedTotal: expectedTotal,
       );
 
       final formData = FormData.fromMap(requestModel.toFormData());
@@ -376,7 +405,7 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
       });
       throw ServerException(e.message);
     } on CodedApiException {
-      // quick_location_required / quick_not_serviceable keep their code.
+      // quick_location_required / quick_not_serviceable / total_changed keep their code.
       rethrow;
     } on BadRequestException catch (e) {
       _log.errorWithContext('Bad request error placing order', {

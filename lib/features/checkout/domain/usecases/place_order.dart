@@ -13,6 +13,10 @@ class PlaceOrderParams {
   final String vendorId;
   final List<ExtraCharge> extraCharges;
 
+  /// The total the customer saw (the server's `total_with_delivery`). The server refuses to
+  /// place the order when the real total differs.
+  final double? expectedTotal;
+
   const PlaceOrderParams({
     required this.addressId,
     required this.warehouseId,
@@ -20,6 +24,7 @@ class PlaceOrderParams {
     required this.paymentMethod,
     required this.vendorId,
     this.extraCharges = const [],
+    this.expectedTotal,
   });
 }
 
@@ -39,6 +44,7 @@ class PlaceOrder implements UseCase<PlaceOrderResponse, PlaceOrderParams> {
       paymentMethod: params.paymentMethod,
       vendorId: params.vendorId,
       extraCharges: params.extraCharges,
+      expectedTotal: params.expectedTotal,
     );
   }
 }

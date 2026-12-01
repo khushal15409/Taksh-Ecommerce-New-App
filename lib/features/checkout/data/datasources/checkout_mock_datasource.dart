@@ -308,6 +308,7 @@ class CheckoutMockDataSource implements CheckoutRemoteDataSource {
     required String paymentMethod,
     required String vendorId,
     required List<ExtraCharge> extraCharges,
+    double? expectedTotal,
   }) async {
     _log.infoWithContext('Placing order', {
       'addressId': addressId,

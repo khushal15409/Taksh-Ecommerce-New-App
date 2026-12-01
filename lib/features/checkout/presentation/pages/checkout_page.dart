@@ -1,3 +1,7 @@
+import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
+import 'package:taksh_e_commerce/features/checkout/presentation/widgets/delivery_charge_by_shop.dart';
+import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
+import 'package:taksh_e_commerce/features/go_live/domain/go_live_models.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -179,6 +183,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
       return;
     }
 
+    // Go Live: re-check the cart for THIS address right before the order. A failed check stops
+    // here too (it is never read as "available").
+    if (!await _cartDeliverable(checkoutBloc)) return;
+    if (!mounted) return;
+
     final calculatedState = state;
     final reviewData = OrderReviewData(
       items: calculatedState.summary.items,
@@ -187,6 +196,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       priceBreakdown: calculatedState.summary.priceBreakdown,
       paymentMethod: checkoutBloc.selectedPaymentMethod,
       extraCharges: checkoutBloc.extraChargesForReview,
+      deliveryEstimated: calculatedState.deliveryEstimated,
     );
 
     setState(() {
@@ -199,6 +209,55 @@ class _CheckoutPageState extends State<CheckoutPage> {
           value: checkoutBloc,
           child: OrderReviewPage(data: reviewData),
         ),
+      ),
+    );
+  }
+
+  /// G5 for the chosen address and delivery type. False (with a message) when something in the
+  /// cart cannot be delivered or the check could not be made.
+  Future<bool> _cartDeliverable(CheckoutBloc checkoutBloc) async {
+    final addressId = int.tryParse(checkoutBloc.selectedAddress?.id ?? '');
+    final pincode = checkoutBloc.selectedAddress?.location.postalCode?.trim();
+    if (addressId == null && (pincode == null || pincode.isEmpty)) return true;
+    try {
+      final lines = await GoLiveApi.shared.checkCart(
+        addressId: addressId,
+        pincode: addressId == null ? pincode : null,
+        deliveryType: checkoutBloc.selectedDeliveryOption?.type == '30_min' ? '30_min' : 'normal',
+      );
+      if (!mounted) return false;
+      if (lines.notDeployed) return true;
+      if (lines.isEmpty || lines.blocksCheckout) {
+        final first = lines.unavailable.isNotEmpty ? lines.unavailable.first.message : '';
+        AppErrorToast.show(
+          context,
+          message: first.isNotEmpty
+              ? first
+              : 'We could not confirm delivery for your cart. Please try again.',
+        );
+        return false;
+      }
+      return true;
+    } on GoLiveException catch (e) {
+      if (mounted) AppErrorToast.show(context, message: e.message);
+      return false;
+    }
+  }
+
+  /// The server refused the order because the total changed: nothing was placed. The bill on
+  /// this page is already the reloaded one.
+  Future<void> _showTotalChangedDialog(String message) {
+    return showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Total changed'),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('OK'),
+          ),
+        ],
       ),
     );
   }
@@ -272,6 +331,17 @@ class _CheckoutPageState extends State<CheckoutPage> {
               // and the order itself (and its payment status) is in My Orders.
               if (state is OrderPlaced || state is PaymentVerifying) {
                 _orderAlreadyPlaced = true;
+              }
+
+              // 409 total_changed: the order was NOT placed. Show the reloaded bill and the
+              // server's message; the customer confirms again with the Place order button.
+              if (state is CheckoutCalculated && state.totalChangedMessage != null) {
+                setState(() {
+                  _isProcessingPayment = false;
+                });
+                _popOrderReviewIfPresent();
+                _showTotalChangedDialog(state.totalChangedMessage!);
+                return;
               }
 
               if (state is CheckoutError) {
@@ -413,7 +483,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
           // CheckoutError is included so the spinner is replaced by the page again when
           // an order is refused and the user stays here (e.g. Quick not serviceable).
           buildWhen: (previous, current) =>
-              current is OrderCreating || current is CheckoutError,
+              current is OrderCreating ||
+              current is CheckoutError ||
+              (current is CheckoutCalculated && current.totalChangedMessage != null),
           builder: (context, state) {
             final header = _CheckoutHeader(
               title: AppLocalizations.of(context)!.checkout,
@@ -711,9 +783,22 @@ class _PriceBreakdownSection extends StatelessWidget {
           current is CheckoutInitial || current is CheckoutCalculated,
       builder: (context, state) {
         if (state is CheckoutCalculated) {
-          return PriceBreakdownWidget(
-            priceBreakdown: state.summary.priceBreakdown,
-            extraCharges: context.read<CheckoutBloc>().extraChargesForReview,
+          final bloc = context.read<CheckoutBloc>();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PriceBreakdownWidget(
+                priceBreakdown: state.summary.priceBreakdown,
+                extraCharges: bloc.extraChargesForReview,
+                deliveryEstimated: state.deliveryEstimated,
+              ),
+              // The server's per-shop delivery charge for the chosen address (display only).
+              if (hasDeliveryChargeLine(bloc.extraChargesForReview))
+                DeliveryChargeByShop(
+                  deliveryType: bloc.selectedDeliveryOption?.type == '30_min' ? '30_min' : 'normal',
+                  addressId: bloc.selectedAddress?.id,
+                ),
+            ],
           );
         }
         return const SizedBox.shrink();
