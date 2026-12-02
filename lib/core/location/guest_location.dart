@@ -80,3 +80,26 @@ class GuestLocation extends ChangeNotifier {
     }
   }
 }
+
+/// Remembers that the "Set your location" welcome popup was shown, so it comes
+/// only the first time the app is opened.
+class LocationWelcomePrompt {
+  static const _key = 'location_welcome_prompt_shown';
+
+  static Future<bool> wasShown() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getBool(_key) ?? false;
+    } catch (_) {
+      // No storage: do not nag on every start.
+      return true;
+    }
+  }
+
+  static Future<void> markShown() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_key, true);
+    } catch (_) {}
+  }
+}

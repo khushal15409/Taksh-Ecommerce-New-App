@@ -124,7 +124,89 @@ class _HomePageState extends State<_HomePageContent> {
       );
     }
     if (!mounted || _selectedDeliveryType == DeliveryType.quick) return;
-    await _onDeliveryTypeChanged(DeliveryType.quick);
+
+    // A location is already known (selected / saved address, or one picked
+    // earlier): open Quick straight away.
+    if (_resolveQuickLocation() != null) {
+      await _onDeliveryTypeChanged(DeliveryType.quick);
+      return;
+    }
+
+    // No location yet: show Quick (with its "set location" button) and, on the
+    // very first launch only, a welcome popup with a Set Location button.
+    setState(() => _selectedDeliveryType = DeliveryType.quick);
+    if (await LocationWelcomePrompt.wasShown() || !mounted) return;
+    await LocationWelcomePrompt.markShown();
+    if (!mounted) return;
+    final setNow = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        contentPadding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: const BoxDecoration(
+                color: Color(0xFFFFEBD6),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.location_on_rounded,
+                size: 36,
+                color: Color(0xFFE8730C),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Set your delivery location',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'We show you the products that can be delivered to your location.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13, color: Colors.black54),
+            ),
+          ],
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actionsPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+        actionsOverflowDirection: VerticalDirection.down,
+        actions: [
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFE8730C),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: const Text(
+                'Set Location',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Not now'),
+          ),
+        ],
+      ),
+    );
+    if (setNow == true && mounted) {
+      // Guests pick on the map; signed-in customers choose / add an address.
+      // The location listeners then load Quick for the chosen place.
+      _showAddressSelectionBottomSheet();
+    }
   }
 
   /// Asks to rate a product that was delivered and is not rated yet (signed-in

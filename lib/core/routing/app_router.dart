@@ -212,7 +212,12 @@ class AppRouter {
             final initialDeliveryType = switch (delivery) {
               'quick' => DeliveryType.quick,
               'services' => DeliveryType.services,
-              _ => DeliveryType.standard,
+              'standard' => DeliveryType.standard,
+              // The Categories tab opens on Quick. A link to one category that names
+              // no mode (e.g. "view all" of similar products) keeps Standard.
+              _ => categoryId == null && subcategoryId == null
+                  ? DeliveryType.quick
+                  : DeliveryType.standard,
             };
             return CustomTransitionPage(
               key: state.pageKey,
