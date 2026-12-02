@@ -1,4 +1,7 @@
 import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/utils/guest_cart_guard.dart';
+import 'package:taksh_e_commerce/core/location/guest_location.dart';
+import 'package:taksh_e_commerce/features/address/presentation/utils/guest_location_picker.dart';
 import 'package:taksh_e_commerce/core/utils/delivery_estimate.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
@@ -83,10 +86,22 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     _similarProductsCubit = getIt<SimilarProductsCubit>();
     _deliveryCheckCubit = getIt<DeliveryCheckCubit>();
     _availabilityCubit = getIt<QuickProductAvailabilityCubit>();
+    GuestLocation.instance.addListener(_onGuestLocationChanged);
+    GuestLocation.instance.ensureLoaded();
+  }
+
+  /// A visitor who is not signed in picked another place: ask the server again.
+  void _onGuestLocationChanged() {
+    if (!mounted) return;
+    final productState = context.read<ProductCubit>().state;
+    if (productState is ProductDetailsLoaded) {
+      _syncAvailability(productState.product);
+    }
   }
 
   @override
   void dispose() {
+    GuestLocation.instance.removeListener(_onGuestLocationChanged);
     _pincodeController.dispose();
     _imagePageController.dispose();
     _similarProductsCubit.close();
@@ -301,6 +316,20 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   /// dashboard uses (selected address, saved address, device). Null while the
   /// addresses are still loading.
   ({QuickLocation? location, bool ready}) _quickLocation() {
+    // No saved addresses to wait for when not signed in: the place the visitor
+    // picked (or the device location) is used.
+    if (context.read<AuthBloc>().state is! Authenticated) {
+      final splash = context.read<SplashCubit>();
+      final device = splash.currentLocation;
+      return (
+        location: resolveQuickLocation(
+          deviceLatitude: device?.latitude,
+          deviceLongitude: device?.longitude,
+          deviceAllowed: splash.hasLocationPermission,
+        ),
+        ready: true,
+      );
+    }
     final state = context.read<AddressBloc>().state;
     List<Address>? saved;
     Address? selected;
@@ -369,9 +398,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   Future<void> _changeAddress(Product product) async {
     final authState = context.read<AuthBloc>().state;
     if (authState is! Authenticated) {
-      context.push(
-        '${AppRoutes.login}?redirectAfter=${Uri.encodeComponent(AppRoutes.productDetails(product.id))}',
-      );
+      // Not signed in: choose the delivery place on the map (login comes at add to cart / buy).
+      await pickGuestLocation(context);
       return;
     }
     final addressBloc = context.read<AddressBloc>();
@@ -1028,6 +1056,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
     final variantId = _selectedOrPreferredVariant(product)?.id;
     if (variantId == null) return;
+
+    // Browsing is open to everyone; buying needs a login.
+    if (!ensureLoggedInForCart(context)) return;
 
     // Go Live: the shop must deliver to the customer's pincode / address. Buy Now never
     // goes on without an `available` answer (by PRODUCT id).

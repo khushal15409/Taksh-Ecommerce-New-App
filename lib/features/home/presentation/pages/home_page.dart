@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/location/guest_location.dart';
+import 'package:taksh_e_commerce/features/address/presentation/utils/guest_location_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
@@ -84,6 +86,8 @@ class _HomePageState extends State<_HomePageContent> {
         widget.initialDeliveryType == DeliveryType.quick && !isAuthenticated
         ? DeliveryType.standard
         : widget.initialDeliveryType;
+    GuestLocation.instance.addListener(_onGuestLocationChanged);
+    GuestLocation.instance.ensureLoaded();
     _loadDashboard();
     // The Quick dashboard is requested lazily, when the Quick tab is used.
     _loadQuickIfNeeded();
@@ -101,6 +105,10 @@ class _HomePageState extends State<_HomePageContent> {
   /// Addresses currently known to the AddressBloc, or null while they are
   /// still loading (no Quick request must be made with a partial picture).
   ({Address? selected, List<Address> saved})? _addressSnapshot() {
+    // A visitor who is not signed in has no addresses to wait for.
+    if (context.read<AuthBloc>().state is! Authenticated) {
+      return (selected: null, saved: const <Address>[]);
+    }
     final state = context.read<AddressBloc>().state;
     if (state is AddressesLoaded) {
       return (selected: state.selectedAddress, saved: state.addresses);
@@ -139,7 +147,6 @@ class _HomePageState extends State<_HomePageContent> {
   /// location is compared first.
   void _loadQuickIfNeeded({bool force = false, Address? selectedOverride}) {
     if (!mounted || _selectedDeliveryType != DeliveryType.quick) return;
-    if (context.read<AuthBloc>().state is! Authenticated) return;
 
     // Addresses still loading: wait, a partial picture must not trigger a
     // request (nor reset the last requested location).
@@ -178,17 +185,25 @@ class _HomePageState extends State<_HomePageContent> {
     }
   }
 
+  /// The place a signed-out visitor picked changed: reload Quick for it.
+  void _onGuestLocationChanged() {
+    if (!mounted) return;
+    _loadQuickIfNeeded();
+  }
+
   @override
   void dispose() {
+    GuestLocation.instance.removeListener(_onGuestLocationChanged);
     _scrollController.dispose();
     super.dispose();
   }
 
   void _showAddressSelectionBottomSheet() async {
-    // Guest users must log in before selecting an address.
+    // A visitor who is not signed in picks a delivery location on the map;
+    // saved addresses are for signed-in customers.
     final authState = context.read<AuthBloc>().state;
     if (authState is! Authenticated) {
-      context.push('${AppRoutes.login}?redirectAfter=${Uri.encodeComponent(AppRoutes.home)}');
+      await pickGuestLocation(context);
       return;
     }
 
@@ -266,10 +281,18 @@ class _HomePageState extends State<_HomePageContent> {
   Future<void> _onDeliveryTypeChanged(DeliveryType type) async {
     Address? pickedAddress;
     if (type == DeliveryType.quick) {
-      // Guest users must log in before using quick delivery.
+      // Visitors who are not signed in only choose a delivery location (kept on
+      // the phone); logging in is asked for when they add to the cart or buy.
       final authState = context.read<AuthBloc>().state;
       if (authState is! Authenticated) {
-        context.push('${AppRoutes.login}?redirectAfter=${Uri.encodeComponent(AppRoutes.home)}');
+        await GuestLocation.instance.ensureLoaded();
+        if (!mounted) return;
+        if (!GuestLocation.instance.hasLocation) {
+          final picked = await pickGuestLocation(context);
+          if (!picked || !mounted) return;
+        }
+        setState(() => _selectedDeliveryType = type);
+        _loadQuickIfNeeded(force: true);
         return;
       }
 
@@ -370,8 +393,9 @@ class _HomePageState extends State<_HomePageContent> {
               current is Authenticated || current is Unauthenticated,
           listener: (context, state) {
             if (state is Unauthenticated) {
-              // Quick is for signed-in users only.
-              if (_selectedDeliveryType == DeliveryType.quick) {
+              // After logging out, Quick stays only for a place picked without signing in.
+              if (_selectedDeliveryType == DeliveryType.quick &&
+                  !GuestLocation.instance.hasLocation) {
                 setState(() => _selectedDeliveryType = DeliveryType.standard);
               }
               _lastQuickRequest = null;

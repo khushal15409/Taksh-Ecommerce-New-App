@@ -1,4 +1,6 @@
 import 'package:taksh_e_commerce/core/widgets/animated_backdrop.dart';
+import 'package:taksh_e_commerce/core/location/guest_location.dart';
+import 'package:taksh_e_commerce/features/address/presentation/utils/guest_location_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
@@ -71,9 +73,21 @@ class _CategoriesPageState extends State<CategoriesPage> {
   /// Quick location of the effective address; null when it has no valid
   /// coordinates (the Quick API is then never called).
   QuickLocation? get _quickLocation =>
-      quickLocationFromAddress(_effectiveAddress);
+      context.read<AuthBloc>().state is! Authenticated
+          ? GuestLocation.instance.asQuickLocation
+          : quickLocationFromAddress(_effectiveAddress);
 
   Future<void> _pickQuickAddress() async {
+    // Not signed in: choose the place on the map (kept on the phone).
+    if (context.read<AuthBloc>().state is! Authenticated) {
+      final picked = await pickGuestLocation(context);
+      if (!picked || !mounted) return;
+      setState(() {});
+      if (_categories.isNotEmpty && _selectedIndex < _categories.length) {
+        _fetchProductsForCategory(_categories[_selectedIndex].id);
+      }
+      return;
+    }
     final selected = await AddressSelectionBottomSheet.show(
       context,
       currentAddress: _effectiveAddress,
@@ -264,19 +278,20 @@ class _CategoriesPageState extends State<CategoriesPage> {
     }
 
     if (type == DeliveryType.quick) {
-      // Guest users must log in before using quick delivery.
+      // Visitors who are not signed in choose a delivery place first; login is
+      // only asked for when they add to the cart or buy.
       final authState = context.read<AuthBloc>().state;
       if (authState is! Authenticated) {
-        context.push(
-          '${AppRoutes.login}?redirectAfter=${Uri.encodeComponent(AppRoutes.categories)}',
-        );
-        return;
-      }
-
-      // An already selected (default) address with usable coordinates is used
-      // as is; the address popup is only shown when there is none. The user
-      // can change the address from the address bar above the products.
-      if (quickLocationFromAddress(_effectiveAddress) == null) {
+        await GuestLocation.instance.ensureLoaded();
+        if (!mounted) return;
+        if (!GuestLocation.instance.hasLocation) {
+          final picked = await pickGuestLocation(context);
+          if (!picked || !mounted) return;
+        }
+      } else if (quickLocationFromAddress(_effectiveAddress) == null) {
+        // An already selected (default) address with usable coordinates is used
+        // as is; the address popup is only shown when there is none. The user
+        // can change the address from the address bar above the products.
         final selectedAddress = await AddressSelectionBottomSheet.show(
           context,
           currentAddress: _effectiveAddress,
@@ -382,6 +397,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                       child: AddressHeaderWidget(
                         expand: true,
                         selectedAddress: _effectiveAddress,
+                        fallbackText: GuestLocation.instance.label,
                         onTap: _pickQuickAddress,
                       ),
                     ),
