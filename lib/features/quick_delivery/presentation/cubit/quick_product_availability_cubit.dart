@@ -93,6 +93,9 @@ class QuickProductAvailabilityCubit
         addressId: location.addressId,
         latitude: location.addressId == null ? location.latitude : null,
         longitude: location.addressId == null ? location.longitude : null,
+        pincode: location.addressId == null && location.pincode.isNotEmpty
+            ? location.pincode
+            : null,
       ),
     );
     if (isClosed || !_guard.isCurrent(token)) return;

@@ -11,5 +11,6 @@ abstract class QuickDeliveryRepository {
     String? addressId,
     double? latitude,
     double? longitude,
+    String? pincode,
   });
 }
