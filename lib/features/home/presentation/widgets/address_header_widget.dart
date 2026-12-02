@@ -6,6 +6,10 @@ class AddressHeaderWidget extends StatelessWidget {
   final Address? selectedAddress;
   final VoidCallback onTap;
 
+  /// Shown instead of "Tap to choose" when there is no saved address, e.g. the
+  /// place a visitor picked without signing in.
+  final String? fallbackText;
+
   /// Stretch to the full available width (otherwise hugs its content).
   final bool expand;
 
@@ -14,6 +18,7 @@ class AddressHeaderWidget extends StatelessWidget {
     this.expand = false,
     this.selectedAddress,
     required this.onTap,
+    this.fallbackText,
   });
 
   @override
@@ -47,7 +52,7 @@ class AddressHeaderWidget extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          selectedAddress != null
+                          selectedAddress != null || (fallbackText?.isNotEmpty ?? false)
                               ? 'Deliver to'
                               : 'Select Address',
                           style: TextStyle(
@@ -80,9 +85,9 @@ class AddressHeaderWidget extends StatelessWidget {
                     ),
                   ] else ...[
                     const SizedBox(height: 1),
-                    const Text(
-                      'Tap to choose',
-                      style: TextStyle(
+                    Text(
+                      (fallbackText?.isNotEmpty ?? false) ? fallbackText! : 'Tap to choose',
+                      style: const TextStyle(
                         color: Colors.black,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,

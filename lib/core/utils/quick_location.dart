@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:taksh_e_commerce/core/location/guest_location.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/address.dart';
 
 /// A coordinate pair is usable only when it is finite, in range and not the
@@ -53,7 +54,7 @@ QuickLocation? quickLocationFromAddress(Address? address) {
 }
 
 /// Precedence: selected address > saved address with valid coordinates >
-/// device location (only when allowed and valid) > none.
+/// location picked while signed out > device location (only when allowed and valid) > none.
 ///
 /// A selected address always wins: when it has no valid coordinates the result
 /// is null (the user must fix/choose an address), the device fix never
@@ -70,6 +71,9 @@ QuickLocation? resolveQuickLocation({
     final loc = quickLocationFromAddress(address);
     if (loc != null) return loc;
   }
+  // A place a visitor picked without signing in comes before the GPS fix.
+  final guest = GuestLocation.instance.asQuickLocation;
+  if (guest != null) return guest;
   if (deviceAllowed && isValidCoordinatePair(deviceLatitude, deviceLongitude)) {
     return QuickLocation(
       latitude: deviceLatitude!,

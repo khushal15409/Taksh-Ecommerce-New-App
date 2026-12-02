@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:taksh_e_commerce/core/location/guest_location.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -185,9 +186,13 @@ class _HomeHeaderState extends State<HomeHeader>
                               height: 44,
                               child: _buildSearchBar(context, compact: true),
                             )
-                          : AddressHeaderWidget(
-                              selectedAddress: widget.selectedAddress,
-                              onTap: widget.onAddressTap,
+                          : ListenableBuilder(
+                              listenable: GuestLocation.instance,
+                              builder: (context, _) => AddressHeaderWidget(
+                                selectedAddress: widget.selectedAddress,
+                                fallbackText: GuestLocation.instance.label,
+                                onTap: widget.onAddressTap,
+                              ),
                             ),
                     ),
                     const SizedBox(width: 8),
