@@ -17,6 +17,7 @@ abstract class QuickDeliveryRemoteDatasource {
     String? addressId,
     double? latitude,
     double? longitude,
+    String? pincode,
   });
 }
 
@@ -33,6 +34,7 @@ class QuickDeliveryRemoteDatasourceImpl
     String? addressId,
     double? latitude,
     double? longitude,
+    String? pincode,
   }) async {
     final response = await _apiClient.get(
       ApiConstants.quickProductAvailability(productId),
@@ -43,6 +45,7 @@ class QuickDeliveryRemoteDatasourceImpl
         else if (latitude != null && longitude != null) ...{
           'latitude': latitude.toString(),
           'longitude': longitude.toString(),
+          if (pincode != null && pincode.trim().isNotEmpty) 'pincode': pincode.trim(),
         },
       },
     );

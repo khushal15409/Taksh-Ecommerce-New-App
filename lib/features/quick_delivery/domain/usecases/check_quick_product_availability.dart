@@ -21,6 +21,7 @@ class CheckQuickProductAvailability
       addressId: params.addressId,
       latitude: params.latitude,
       longitude: params.longitude,
+      pincode: params.pincode,
     );
   }
 }
@@ -32,15 +33,20 @@ class CheckQuickProductAvailabilityParams extends Equatable {
   final double? latitude;
   final double? longitude;
 
+  /// With coordinates only (no saved address): lets the server also match a
+  /// shop in the same pincode, like the Quick dashboard does.
+  final String? pincode;
+
   const CheckQuickProductAvailabilityParams({
     required this.productId,
     this.variantId,
     this.addressId,
     this.latitude,
     this.longitude,
+    this.pincode,
   });
 
   @override
   List<Object?> get props =>
-      [productId, variantId, addressId, latitude, longitude];
+      [productId, variantId, addressId, latitude, longitude, pincode];
 }

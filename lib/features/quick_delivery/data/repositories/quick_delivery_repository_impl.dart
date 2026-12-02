@@ -18,6 +18,7 @@ class QuickDeliveryRepositoryImpl implements QuickDeliveryRepository {
     String? addressId,
     double? latitude,
     double? longitude,
+    String? pincode,
   }) async {
     try {
       final data = await _remoteDatasource.getProductAvailability(
@@ -26,6 +27,7 @@ class QuickDeliveryRepositoryImpl implements QuickDeliveryRepository {
         addressId: addressId,
         latitude: latitude,
         longitude: longitude,
+        pincode: pincode,
       );
       return Right(data);
     } on NetworkException catch (e) {

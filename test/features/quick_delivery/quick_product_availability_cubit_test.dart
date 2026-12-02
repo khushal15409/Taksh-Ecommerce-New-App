@@ -23,6 +23,7 @@ class _Repo implements QuickDeliveryRepository {
     String? addressId,
     double? latitude,
     double? longitude,
+    String? pincode,
   }) {
     askedAddressIds.add(addressId);
     final c = Completer<Either<Failure, QuickProductAvailability>>();
