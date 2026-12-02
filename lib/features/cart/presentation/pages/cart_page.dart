@@ -152,10 +152,9 @@ class _CartPageState extends State<CartPage>
     DeliveryContext.instance.overridePincode(pincode);
   }
 
-  // Tab 0 is Standard (the default), tab 1 is Quick.
   String get _selectedDeliveryType => _tabController.index == 0
-      ? CartCubit.deliveryTypeStandard
-      : CartCubit.deliveryTypeExpress;
+      ? CartCubit.deliveryTypeExpress
+      : CartCubit.deliveryTypeStandard;
 
   @override
   void initState() {
@@ -195,8 +194,8 @@ class _CartPageState extends State<CartPage>
     }
 
     if (_tabController.index == 0 &&
-        standardCart.isEmpty &&
-        quickCart.isNotEmpty) {
+        quickCart.isEmpty &&
+        standardCart.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _tabController.index == 0) {
           _tabController.animateTo(1);
@@ -206,8 +205,8 @@ class _CartPageState extends State<CartPage>
     }
 
     if (_tabController.index == 1 &&
-        quickCart.isEmpty &&
-        standardCart.isNotEmpty) {
+        standardCart.isEmpty &&
+        quickCart.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _tabController.index == 1) {
           _tabController.animateTo(0);
@@ -332,7 +331,7 @@ class _CartPageState extends State<CartPage>
                             index: 0,
                             icon: Icons.local_shipping_rounded,
                             label:
-                                '${AppLocalizations.of(context)!.standardDelivery} (${standardCart.totalItems})',
+                                '${AppLocalizations.of(context)!.quickDelivery} (${quickCart.totalItems})',
                           ),
                         ),
                         const SizedBox(width: 10.5),
@@ -341,7 +340,7 @@ class _CartPageState extends State<CartPage>
                             index: 1,
                             icon: Icons.local_shipping_rounded,
                             label:
-                                '${AppLocalizations.of(context)!.quickDelivery} (${quickCart.totalItems})',
+                                '${AppLocalizations.of(context)!.standardDelivery} (${standardCart.totalItems})',
                           ),
                         ),
                       ],

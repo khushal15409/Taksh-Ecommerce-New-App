@@ -80,10 +80,9 @@ class _HomePageState extends State<_HomePageContent> {
     super.initState();
     _log.infoWithContext('Home page displayed', {'action': 'init'});
     _ensureAddressesLoaded();
-    // Quick delivery needs a signed-in user (the API rejects guests).
-    final isAuthenticated = context.read<AuthBloc>().state is Authenticated;
-    _selectedDeliveryType =
-        widget.initialDeliveryType == DeliveryType.quick && !isAuthenticated
+    // Starts on Standard when asked for Quick: _openOnQuick then moves to Quick
+    // once the location is known (or asked for), through the same steps as a tap.
+    _selectedDeliveryType = widget.initialDeliveryType == DeliveryType.quick
         ? DeliveryType.standard
         : widget.initialDeliveryType;
     GuestLocation.instance.addListener(_onGuestLocationChanged);
@@ -92,6 +91,40 @@ class _HomePageState extends State<_HomePageContent> {
     // The Quick dashboard is requested lazily, when the Quick tab is used.
     _loadQuickIfNeeded();
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybePromptReview());
+    if (widget.initialDeliveryType == DeliveryType.quick) {
+      // Opened on Quick: use the saved / selected location, or ask for one.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openOnQuick());
+    }
+  }
+
+  /// First open on Quick. Waits for the saved addresses of a signed-in customer
+  /// (so a default address is used without asking), then goes through the same
+  /// steps as tapping Quick: a location popup appears only when there is none.
+  /// Dismissing it leaves the Standard dashboard.
+  Future<void> _openOnQuick() async {
+    if (!mounted) return;
+    // Wait until it is known whether somebody is signed in.
+    if (context.read<AuthBloc>().state is AuthInitial ||
+        context.read<AuthBloc>().state is AuthLoading) {
+      await _waitFor(
+        context.read<AuthBloc>().stream,
+        (s) => s is! AuthInitial && s is! AuthLoading,
+      );
+      if (!mounted) return;
+    }
+    if (context.read<AuthBloc>().state is Authenticated &&
+        _addressSnapshot() == null) {
+      await _waitFor(
+        context.read<AddressBloc>().stream,
+        (s) =>
+            s is AddressesLoaded ||
+            s is AddressOperationSuccess ||
+            s is AddressOperationError ||
+            s is AddressError,
+      );
+    }
+    if (!mounted || _selectedDeliveryType == DeliveryType.quick) return;
+    await _onDeliveryTypeChanged(DeliveryType.quick);
   }
 
   /// Asks to rate a product that was delivered and is not rated yet (signed-in

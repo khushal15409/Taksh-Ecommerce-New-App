@@ -434,8 +434,8 @@ class _CategoriesPageState extends State<CategoriesPage> {
   Widget _buildModeTabs(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final tabs = [
-      (DeliveryType.standard, l10n.standard),
       (DeliveryType.quick, l10n.quick),
+      (DeliveryType.standard, l10n.standard),
       (DeliveryType.services, l10n.services),
     ];
     return Row(

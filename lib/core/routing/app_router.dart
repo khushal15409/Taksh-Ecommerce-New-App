@@ -95,6 +95,15 @@ class AppRouter {
     AppRoutes.profile,
   };
 
+  static bool _launchDefaultUsed = false;
+
+  /// Quick on the very first Home of a session, Standard after that.
+  static DeliveryType _consumeLaunchDefault() {
+    if (_launchDefaultUsed) return DeliveryType.standard;
+    _launchDefaultUsed = true;
+    return DeliveryType.quick;
+  }
+
   /// Navigate after a successful login.
   ///
   /// A plain [GoRouter.go] to a top-level route (e.g. product details) replaces
@@ -179,7 +188,10 @@ class AppRouter {
             final initialDeliveryType = switch (delivery) {
               'quick' => DeliveryType.quick,
               'services' => DeliveryType.services,
-              _ => DeliveryType.standard,
+              'standard' => DeliveryType.standard,
+              // No mode asked for: the app opens on Quick the first time Home is
+              // shown in a session; later plain visits to Home keep Standard.
+              _ => _consumeLaunchDefault(),
             };
 
             return CustomTransitionPage(

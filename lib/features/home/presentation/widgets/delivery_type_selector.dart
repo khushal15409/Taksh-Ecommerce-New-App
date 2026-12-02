@@ -46,13 +46,13 @@ class DeliveryTypeSelector extends StatelessWidget {
           child: Row(
             children: [
               _buildDeliveryTab(
-                DeliveryType.standard,
-                l10n.standardDelivery.replaceAll(' ', '\n'),
+                DeliveryType.quick,
+                l10n.quickDelivery.replaceAll(' ', '\n'),
               ),
               const SizedBox(width: gap),
               _buildDeliveryTab(
-                DeliveryType.quick,
-                l10n.quickDelivery.replaceAll(' ', '\n'),
+                DeliveryType.standard,
+                l10n.standardDelivery.replaceAll(' ', '\n'),
               ),
             ],
           ),
