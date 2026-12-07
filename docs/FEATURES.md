@@ -19,6 +19,7 @@ Legend:
 | [splash](#splash) | P | `SplashCubit` ★ | SplashPage | Locale + theme + location |
 | [onboarding](#onboarding) | P | — | OnboardingPage | First-launch carousel |
 | [home](#home) | D A P | `DashboardBloc`, `ExpressDashboardBloc`, `RecentViewsCubit` | HomePage, MainShell, ViewAll | Delivery tabs |
+| [common_home](features/COMMON_HOME.md) | D A P DI | `HomeBloc`, `HomeModeCubit` ★, `CommonListingCubit`, `CommonSearchCubit` | CommonHomePage, CommonCategoriesPage, CommonSearchPage, ServicesPage | One home for Quick + Standard behind `home_mode` |
 | [categories](#categories) | P | uses `ProductCubit` | CategoriesPage | No own domain |
 | [product](#product) | D A P | `ProductCubit`, `DeliveryCheckCubit`, `SimilarProductsCubit` | ProductDetailsPage | Express products API |
 | [search](#search) | P | `SearchCubit` | SearchPage | Uses product use cases |

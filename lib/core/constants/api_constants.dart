@@ -40,6 +40,14 @@ class ApiConstants {
   static const String ecommerceBanners = '/ecommerce/banners';
   static const String expressDashboard = '/express-30/dashboard';
 
+  /// Common Quick + Standard screens (home_mode = common)
+  static const String homeConfig = '/app/home-config';
+  static const String commonDashboard = '/common/dashboard';
+  static const String commonCategories = '/common/categories';
+  static const String commonProducts = '/common/products';
+  static const String commonSearch = '/common/search';
+  static String commonResolveProduct(int id) => '/common/products/$id/resolve';
+
   /// User endpoints
   static const String currentUser = '/user/me';
   static const String profile = '/auth/profile';

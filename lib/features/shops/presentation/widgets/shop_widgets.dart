@@ -227,13 +227,23 @@ class ShopListCard extends StatelessWidget {
                               rating: shop.rating,
                               reviews: shop.reviewsCount,
                               size: 12),
-                          if (shop.location != null) ...[
+                          if (shop.distanceKm != null || shop.location != null) ...[
                             const SizedBox(width: 8),
-                            const Icon(Icons.location_on_outlined,
-                                size: 13, color: Colors.black45),
+                            Icon(
+                                shop.quickAvailable
+                                    ? Icons.bolt_rounded
+                                    : Icons.location_on_outlined,
+                                size: 13,
+                                color: shop.quickAvailable
+                                    ? const Color(0xFF0E7A32)
+                                    : Colors.black45),
                             Expanded(
                               child: Text(
-                                shop.location!,
+                                [
+                                  if (shop.distanceKm != null)
+                                    '${shop.distanceKm!.toStringAsFixed(shop.distanceKm! < 10 ? 1 : 0)} km',
+                                  if (shop.location != null) shop.location!,
+                                ].join(' · '),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(

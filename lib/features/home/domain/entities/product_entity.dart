@@ -28,6 +28,20 @@ class ProductEntity extends Equatable {
   /// Used to show "X options" on the ADD button and the variant selection popup.
   final List<ProductVariantInfo>? variants;
 
+  /// Which version of the product this card is, as the server sent it
+  /// (`is_express_30`). Null when the API did not say (older dashboards): the
+  /// screen then decides, as before. The cart bucket follows this flag.
+  final bool? isExpress30;
+
+  /// Cart / order delivery type of this card (`30_min` or `normal`), when sent.
+  final String? deliveryType;
+
+  /// Delivery tag text from the server ("Quick delivery", "Delivery in 2-4 days").
+  final String? deliveryLabel;
+
+  /// Quick and Standard versions of one product share this id (common screens).
+  final int? productGroupId;
+
   const ProductEntity({
     required this.id,
     this.productVariantId,
@@ -46,7 +60,14 @@ class ProductEntity extends Equatable {
     this.inStock = true,
     this.outOfStockMessage,
     this.variants,
+    this.isExpress30,
+    this.deliveryType,
+    this.deliveryLabel,
+    this.productGroupId,
   });
+
+  /// True when the server marked this card as the Quick version.
+  bool get isQuick => isExpress30 ?? deliveryType == '30_min';
 
   /// Whether this product has multiple variants to choose from
   bool get hasMultipleVariants =>
@@ -84,5 +105,9 @@ class ProductEntity extends Equatable {
         inStock,
         outOfStockMessage,
         variants,
+        isExpress30,
+        deliveryType,
+        deliveryLabel,
+        productGroupId,
       ];
 }

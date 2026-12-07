@@ -15,6 +15,11 @@ class DashboardSectionEntity extends Equatable {
   final int? rows;
   final int? itemsPerRow;
 
+  /// What [data] holds, when the server says so (common dashboard):
+  /// `products`, `categories` or `banners`. Null on older dashboards, where the
+  /// section key decides.
+  final String? contentType;
+
   const DashboardSectionEntity({
     required this.key,
     required this.data,
@@ -23,6 +28,7 @@ class DashboardSectionEntity extends Equatable {
     this.design,
     this.rows,
     this.itemsPerRow,
+    this.contentType,
   });
 
   /// Check if section has data
@@ -32,5 +38,6 @@ class DashboardSectionEntity extends Equatable {
   bool get isEmpty => data.isEmpty && message != null;
 
   @override
-  List<Object?> get props => [key, data, message, id, design, rows, itemsPerRow];
+  List<Object?> get props =>
+      [key, data, message, id, design, rows, itemsPerRow, contentType];
 }

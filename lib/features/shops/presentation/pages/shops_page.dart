@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
 import 'package:taksh_e_commerce/features/shops/presentation/widgets/shop_widgets.dart';
 
@@ -16,6 +18,7 @@ class ShopsPage extends StatefulWidget {
 
 class _ShopsPageState extends State<ShopsPage> {
   static const _sorts = {
+    'nearest': 'Nearest',
     'popular': 'Popular',
     'name': 'Name (A-Z)',
     'newest': 'Newest',
@@ -39,11 +42,24 @@ class _ShopsPageState extends State<ShopsPage> {
   String? _error;
   int _requestId = 0;
 
+  /// The customer's location: shops get their distance, and "Nearest" (the
+  /// default when it is known) orders by it. Never invented.
+  CatalogLocation _location = CatalogLocation.none;
+
   @override
   void initState() {
     super.initState();
     _scroll.addListener(_onScroll);
-    _load(reset: true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      try {
+        _location = readCatalogLocation(context).location;
+      } catch (_) {
+        _location = CatalogLocation.none; // location blocs not reachable here
+      }
+      if (_location.hasCoordinates) _sort = 'nearest';
+      _load(reset: true);
+    });
   }
 
   @override
@@ -79,6 +95,9 @@ class _ShopsPageState extends State<ShopsPage> {
         categoryId: _categoryId,
         sort: _sort,
         page: next,
+        latitude: _location.latitude,
+        longitude: _location.longitude,
+        pincode: _location.pincode,
       );
       if (!mounted || id != _requestId) return;
       setState(() {
@@ -129,7 +148,7 @@ class _ShopsPageState extends State<ShopsPage> {
             const SizedBox(height: 12),
             const Text('Sort by',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-            for (final e in _sorts.entries)
+            for (final e in _sorts.entries.where((e) => e.key != 'nearest' || _location.hasCoordinates))
               ListTile(
                 title: Text(e.value),
                 trailing: _sort == e.key

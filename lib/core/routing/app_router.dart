@@ -4,6 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/home_mode_gate.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_home_page.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_categories_page.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_search_page.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/features/notifications/domain/entities/app_notification.dart';
 import 'package:taksh_e_commerce/features/notifications/presentation/pages/notification_detail_page.dart';
@@ -187,7 +192,14 @@ class AppRouter {
 
             return CustomTransitionPage(
               key: state.pageKey,
-              child: HomePage(initialDeliveryType: initialDeliveryType),
+              // Remote switch: the common home, or the old Quick / Standard homes.
+              child: HomeModeGate(
+                common: (_) => delivery == 'services'
+                    ? const ServicesPage()
+                    : const CommonHomePage(),
+                legacy: (_) =>
+                    HomePage(initialDeliveryType: initialDeliveryType),
+              ),
               transitionsBuilder: _fadeTransition,
             );
           },
@@ -212,14 +224,20 @@ class AppRouter {
             };
             return CustomTransitionPage(
               key: state.pageKey,
-              child: CategoriesPage(
-                initialCategoryId: categoryId != null
-                    ? int.tryParse(categoryId)
-                    : null,
-                initialSubcategoryId: subcategoryId != null
-                    ? int.tryParse(subcategoryId)
-                    : null,
-                initialDeliveryType: initialDeliveryType,
+              child: HomeModeGate(
+                common: (_) => CommonCategoriesPage(
+                  initialCategoryId: int.tryParse(categoryId ?? ''),
+                  initialSubcategoryId: int.tryParse(subcategoryId ?? ''),
+                ),
+                legacy: (_) => CategoriesPage(
+                  initialCategoryId: categoryId != null
+                      ? int.tryParse(categoryId)
+                      : null,
+                  initialSubcategoryId: subcategoryId != null
+                      ? int.tryParse(subcategoryId)
+                      : null,
+                  initialDeliveryType: initialDeliveryType,
+                ),
               ),
               transitionsBuilder: _fadeTransition,
             );
@@ -265,10 +283,14 @@ class AppRouter {
       name: 'search',
       pageBuilder: (context, state) => CustomTransitionPage(
         key: state.pageKey,
-        child: BlocProvider<SearchCubit>(
-          create: (context) => getIt<SearchCubit>()
-            ..deliveryType = state.uri.queryParameters['delivery_type'],
-          child: const SearchPage(),
+        child: HomeModeGate(
+          common: (_) =>
+              CommonSearchPage(initialQuery: state.uri.queryParameters['q']),
+          legacy: (_) => BlocProvider<SearchCubit>(
+            create: (context) => getIt<SearchCubit>()
+              ..deliveryType = state.uri.queryParameters['delivery_type'],
+            child: const SearchPage(),
+          ),
         ),
         transitionsBuilder: _slideTransition,
       ),
@@ -425,6 +447,15 @@ class AppRouter {
       },
     ),
 
+    GoRoute(
+      path: ServicesPage.route,
+      name: 'services',
+      pageBuilder: (context, state) => CustomTransitionPage(
+        key: state.pageKey,
+        child: const ServicesPage(),
+        transitionsBuilder: _slideTransition,
+      ),
+    ),
     GoRoute(
       path: AppRoutes.shops,
       name: 'shops',

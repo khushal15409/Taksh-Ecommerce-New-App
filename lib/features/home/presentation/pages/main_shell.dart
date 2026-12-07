@@ -5,6 +5,7 @@ import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/utils/cart_item_count.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
 import 'package:taksh_e_commerce/core/widgets/festive_confirm_dialog.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/cubit/wishlist_cubit.dart';
@@ -119,22 +120,8 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     }
   }
 
-  /// Extracts the total item count from the current [CartState].
-  ///
-  /// Multiple states carry a [Cart] object (loaded, adding, updating, etc.).
-  /// This helper centralises the extraction so the badge stays accurate
-  /// across all transient operation states.
-  int _extractCartItemCount(CartState state) {
-    return switch (state) {
-      CartLoaded(:final cart) => cart.totalItems,
-      CartOperationSuccess(:final cart) => cart.totalItems,
-      AddingToCart(:final currentCart) => currentCart?.totalItems ?? 0,
-      UpdatingCartItem(:final currentCart) => currentCart?.totalItems ?? 0,
-      RemovingFromCart(:final currentCart) => currentCart?.totalItems ?? 0,
-      CartLoading(:final previousCart) => previousCart?.totalItems ?? 0,
-      _ => 0,
-    };
-  }
+  /// Total items in the cart for the badge (shared with the home header).
+  int _extractCartItemCount(CartState state) => cartItemCountOf(state);
 
   /// Handle navigation item tap
   void _onItemTapped(int index) {

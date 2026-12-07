@@ -11,9 +11,14 @@ class ViewAllProductsArgs {
   final String title;
   final List<ProductModel> products;
 
+  /// The dashboard these products came from is the Quick one. Used only for
+  /// products whose own payload does not say (each product's flag wins).
+  final bool isQuickDelivery;
+
   const ViewAllProductsArgs({
     required this.title,
     required this.products,
+    this.isQuickDelivery = false,
   });
 }
 
@@ -221,6 +226,9 @@ class _ViewAllProductsPageState extends State<ViewAllProductsPage> {
             return ProductCard(
               product: product,
               variant: ProductCardVariant.standard,
+              // Was left at its default (Quick), so Standard products opened
+              // from "View all" went into the Quick cart.
+              showDeliveryTime: widget.args.isQuickDelivery,
               onTap: () => context.push(
                 AppRoutes.productDetails(product.id),
                 extra: {

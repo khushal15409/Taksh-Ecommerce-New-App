@@ -1,5 +1,9 @@
 # Feature: Home & Main Shell
 
+> **Current state (2026-12):** the Quick / Standard homes below are the **legacy** home.
+> When the remote switch `home_mode` is `common`, `/home` shows the common home instead.
+> See [COMMON_HOME.md](COMMON_HOME.md).
+
 **Path:** `lib/features/home/`  
 **Related:** product, categories, quick_delivery, home_service
 

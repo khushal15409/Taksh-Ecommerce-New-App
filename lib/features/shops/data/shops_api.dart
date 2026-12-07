@@ -20,6 +20,12 @@ class Shop {
   final List<ShopCategory> categoryList;
   final List<String> previewImages;
 
+  /// Straight-line km from the customer, when the list was asked with a location.
+  final double? distanceKm;
+
+  /// The shop is inside the Quick delivery radius of the customer.
+  final bool quickAvailable;
+
   const Shop({
     required this.id,
     required this.name,
@@ -33,6 +39,8 @@ class Shop {
     this.location,
     this.categoryList = const [],
     this.previewImages = const [],
+    this.distanceKm,
+    this.quickAvailable = false,
   });
 
   String get initial => name.trim().isEmpty ? 'S' : name.trim()[0].toUpperCase();
@@ -63,6 +71,8 @@ class Shop {
           .map((e) => e.toString())
           .where((e) => e.isNotEmpty)
           .toList(growable: false),
+      distanceKm: (json['distance_km'] as num?)?.toDouble(),
+      quickAvailable: json['quick_available'] == true,
       categoryList: ((json['categories_list'] as List?) ?? const [])
           .whereType<Map>()
           .map((e) => ShopCategory.fromJson(Map<String, dynamic>.from(e)))
@@ -132,6 +142,9 @@ class ShopsApi {
     String sort = 'popular',
     int page = 1,
     int limit = 12,
+    double? latitude,
+    double? longitude,
+    String? pincode,
   }) async {
     final response = await _client.get(
       ApiConstants.ecommerceShops,
@@ -139,6 +152,9 @@ class ShopsApi {
         'page': page,
         'limit': limit,
         'sort': sort,
+        // With a location every shop gets its distance; sort=nearest orders by it.
+        if (latitude != null && longitude != null) ...{'latitude': latitude, 'longitude': longitude},
+        if (pincode != null && RegExp(r'^\d{6}$').hasMatch(pincode) && pincode != '000000') 'pincode': pincode,
         if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
         if (categoryId != null) 'category_id': categoryId,
       },

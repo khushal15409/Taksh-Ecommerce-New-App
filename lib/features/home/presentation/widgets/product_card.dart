@@ -140,6 +140,10 @@ class _ProductCardState extends State<ProductCard>
     });
   }
 
+  /// Quick or Standard: the product's own flag when the server sent one; the
+  /// screen's flag only for older payloads that do not say.
+  bool get _isQuick => widget.product.isExpress30 ?? widget.showDeliveryTime;
+
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
@@ -174,7 +178,7 @@ class _ProductCardState extends State<ProductCard>
             children: [
               _buildVisualCard(product, isCompact, discount),
               SizedBox(height: isCompact ? 6 : 7),
-              if (widget.showDeliveryTime) ...[
+              if (_isQuick) ...[
                 _buildDeliveryChip(isCompact),
                 const SizedBox(height: 4),
               ],
@@ -294,7 +298,7 @@ class _ProductCardState extends State<ProductCard>
               productVariantId: product.productVariantId,
               style: ProductAddToCartButtonStyle.outlinedGreen,
               inStock: product.canOrder,
-              isQuickDelivery: widget.showDeliveryTime,
+              isQuickDelivery: _isQuick,
               variants: product.variants,
               productName: product.name,
               productImageUrl: imageUrl,

@@ -1,0 +1,272 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:taksh_e_commerce/core/di/injector.dart';
+import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/utils/cart_item_count.dart';
+import 'package:taksh_e_commerce/features/notifications/presentation/cubit/notifications_cubit.dart';
+import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+
+/// Logo | "Deliver to <place>" | bell | cart, then the search bar.
+class CommonHomeHeader extends StatelessWidget {
+  /// "Ahmedabad - 380015"; null when no location is chosen yet.
+  final String? locationLabel;
+  final VoidCallback onLocationTap;
+  final VoidCallback onSearchTap;
+
+  const CommonHomeHeader({
+    super.key,
+    required this.locationLabel,
+    required this.onLocationTap,
+    required this.onSearchTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Container(
+      color: HomeDesign.page,
+      padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, 8, HomeDesign.pagePadding, 10),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Image.asset(
+                HomeDesign.logoAsset,
+                height: 34,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => Text('taksh', style: HomeDesign.heroTitle),
+              ),
+              Container(
+                width: 1,
+                height: 30,
+                margin: const EdgeInsets.symmetric(horizontal: 10),
+                color: HomeDesign.line,
+              ),
+              Expanded(
+                child: InkWell(
+                  onTap: onLocationTap,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 24),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(l10n.homeDeliverTo, style: HomeDesign.headerSmall),
+                              Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      locationLabel ?? l10n.homeSelectLocation,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: HomeDesign.headerStrong.copyWith(fontSize: 14.5),
+                                    ),
+                                  ),
+                                  const Icon(Icons.keyboard_arrow_down_rounded, size: 20, color: HomeDesign.ink),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              const NotificationBellButton(),
+              const SizedBox(width: 8),
+              const _CartButton(),
+            ],
+          ),
+          const SizedBox(height: 10),
+          HomeSearchBar(onTap: onSearchTap),
+        ],
+      ),
+    );
+  }
+}
+
+/// Rounded square icon button of the header.
+class _HeaderIconBox extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+  final Widget? badge;
+  final String semanticLabel;
+
+  const _HeaderIconBox({required this.icon, required this.onTap, required this.semanticLabel, this.badge});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: HomeDesign.line),
+            boxShadow: HomeDesign.softShadow,
+          ),
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: [
+              Icon(icon, color: HomeDesign.ink, size: 23),
+              if (badge != null) Positioned(top: -6, right: -6, child: badge!),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CountBadge extends StatelessWidget {
+  final int count;
+  final Color color;
+
+  const _CountBadge({required this.count, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minWidth: 19),
+      height: 19,
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Colors.white, width: 1.5),
+      ),
+      child: Text(count > 99 ? '99+' : '$count', style: HomeDesign.badge),
+    );
+  }
+}
+
+/// Bell with the unread count; loads the count on sign in, clears it on sign out.
+class NotificationBellButton extends StatefulWidget {
+  const NotificationBellButton({super.key});
+
+  @override
+  State<NotificationBellButton> createState() => _NotificationBellButtonState();
+}
+
+class _NotificationBellButtonState extends State<NotificationBellButton> {
+  final NotificationsCubit _notifications = getIt<NotificationsCubit>();
+
+  @override
+  void initState() {
+    super.initState();
+    if (context.read<AuthBloc>().state is Authenticated) _notifications.refreshBadge();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<AuthBloc, AuthState>(
+      listenWhen: (_, current) => current is Authenticated || current is Unauthenticated,
+      listener: (context, state) =>
+          state is Authenticated ? _notifications.refreshBadge() : _notifications.clear(),
+      child: BlocBuilder<NotificationsCubit, NotificationsState>(
+        bloc: _notifications,
+        buildWhen: (a, b) => a.unreadCount != b.unreadCount,
+        builder: (context, state) => _HeaderIconBox(
+          icon: Icons.notifications_none_rounded,
+          semanticLabel: 'Notifications',
+          onTap: () => context.push(AppRoutes.notifications),
+          badge: state.unreadCount > 0
+              ? Container(
+                  width: 11,
+                  height: 11,
+                  decoration: BoxDecoration(
+                    color: HomeDesign.discountRed,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 1.5),
+                  ),
+                )
+              : null,
+        ),
+      ),
+    );
+  }
+}
+
+class _CartButton extends StatelessWidget {
+  const _CartButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<CartCubit, CartState>(
+      buildWhen: (a, b) => cartItemCountOf(a) != cartItemCountOf(b),
+      builder: (context, state) {
+        final count = cartItemCountOf(state);
+        return _HeaderIconBox(
+          icon: Icons.shopping_cart_outlined,
+          semanticLabel: 'Cart',
+          onTap: () => context.go(AppRoutes.cart),
+          badge: count > 0 ? _CountBadge(count: count, color: HomeDesign.orange) : null,
+        );
+      },
+    );
+  }
+}
+
+/// White pill with a green border, search icon, hint and mic. Opens search.
+class HomeSearchBar extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const HomeSearchBar({super.key, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: AppLocalizations.of(context)!.homeSearchHintCommon,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          height: 50,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+            border: Border.all(color: HomeDesign.searchBorder, width: 1.4),
+            boxShadow: HomeDesign.softShadow,
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark, size: 26),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.homeSearchHintCommon,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: HomeDesign.searchHint,
+                ),
+              ),
+              const Icon(Icons.mic_none_rounded, color: HomeDesign.brandGreen, size: 24),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

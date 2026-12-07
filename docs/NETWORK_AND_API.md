@@ -96,6 +96,22 @@ Paths are relative to the API base unless noted. Prefer constants from `ApiConst
 | GET | `/express-30/dashboard` |
 | POST | `/express-30/products` | Form: category_id, lat, lng |
 
+### Common home (Quick + Standard in one)
+
+All take optional `latitude`, `longitude`, `pincode`. The server picks the Quick or the Standard version of each product.
+
+| Method | Path | Notes |
+|--------|------|-------|
+| GET | `/app/home-config` | `home_mode` (legacy/common), `quick_radius_km`, `delivery_labels` |
+| GET | `/common/dashboard` | + `device_type=mobile`; sections in admin order, each with `content_type` |
+| GET | `/common/categories` | categories with products here |
+| GET | `/common/products` | `category_id`, `vendor_id`, `page`, `limit` |
+| GET | `/common/search` | `keyword`, `limit` |
+| GET | `/common/products/{id}/resolve` | id of the version to open here |
+| GET | `/ecommerce/shops` | now also `latitude`, `longitude`, `pincode`, `sort=nearest` → `distance_km`, `quick_available` |
+
+Product cards there carry `is_express_30`, `delivery_type` (`30_min`/`normal`), `delivery_label`, and `product_group_id`.
+
 ### Catalog / product
 
 | Method | Path |

@@ -101,13 +101,13 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Taksh E-Commerce'**
+  /// **'Taksh All In One'**
   String get appTitle;
 
   /// No description provided for @madeInIndia.
   ///
   /// In en, this message translates to:
-  /// **'Made in India'**
+  /// **'Support local stores'**
   String get madeInIndia;
 
   /// No description provided for @initializing.
@@ -497,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @exitAppTitle.
   ///
   /// In en, this message translates to:
-  /// **'Exit app?'**
+  /// **'Exit App?'**
   String get exitAppTitle;
 
   /// No description provided for @exitAppContent.
@@ -887,7 +887,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsIntroContent.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Taksh, operated by TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED ("Taksh", "we", "us"). These Terms & Conditions govern your use of our mobile application and related services (the "Platform"). By downloading, registering or using the Platform, you agree to these Terms. If you do not agree, please do not use the Platform.\n\nYou must be at least 18 years old and legally able to enter into a contract under the Indian Contract Act, 1872. Minors may use the Platform only under the supervision of a parent or guardian.'**
+  /// **'Welcome to Taksh, operated by TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED (\"Taksh\", \"we\", \"us\"). These Terms & Conditions govern your use of our mobile application and related services (the \"Platform\"). By downloading, registering or using the Platform, you agree to these Terms. If you do not agree, please do not use the Platform.\n\nYou must be at least 18 years old and legally able to enter into a contract under the Indian Contract Act, 1872. Minors may use the Platform only under the supervision of a parent or guardian.'**
   String get termsIntroContent;
 
   /// No description provided for @termsAccountTitle.
@@ -1031,7 +1031,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsLiabilityContent.
   ///
   /// In en, this message translates to:
-  /// **'To the extent permitted by law:\n\n• The Platform is provided "as is" and "as available". We do not promise that it will always be uninterrupted or error-free\n• We are not liable for indirect or consequential losses\n• Our total liability for any claim about an order is limited to the amount you paid for that order\n• Manufacturer warranties, if any, are given by the manufacturer\n\nNothing in these Terms limits your rights under the Consumer Protection Act, 2019.'**
+  /// **'To the extent permitted by law:\n\n• The Platform is provided \"as is\" and \"as available\". We do not promise that it will always be uninterrupted or error-free\n• We are not liable for indirect or consequential losses\n• Our total liability for any claim about an order is limited to the amount you paid for that order\n• Manufacturer warranties, if any, are given by the manufacturer\n\nNothing in these Terms limits your rights under the Consumer Protection Act, 2019.'**
   String get termsLiabilityContent;
 
   /// No description provided for @termsIndemnifyTitle.
@@ -1055,7 +1055,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsModContent.
   ///
   /// In en, this message translates to:
-  /// **'We may update these Terms from time to time. The updated Terms will be shown in the app with a new "Last Updated" date. If you continue to use the Platform after the change, you accept the updated Terms.'**
+  /// **'We may update these Terms from time to time. The updated Terms will be shown in the app with a new \"Last Updated\" date. If you continue to use the Platform after the change, you accept the updated Terms.'**
   String get termsModContent;
 
   /// No description provided for @termsTerminationTitle.
@@ -1121,7 +1121,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundCommitmentContent.
   ///
   /// In en, this message translates to:
-  /// **'At Taksh E-Commerce we want you to be happy with every order. If something is wrong with your order, this policy explains how returns, replacements, cancellations and refunds work.'**
+  /// **'If something is wrong with your order, this policy explains how returns, replacements, cancellations and refunds work.'**
   String get refundCommitmentContent;
 
   /// No description provided for @refundReadPolicy.
@@ -1211,7 +1211,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundNonReturnableItem5.
   ///
   /// In en, this message translates to:
-  /// **'Products marked "non-returnable" on the product page'**
+  /// **'Products marked \"non-returnable\" on the product page'**
   String get refundNonReturnableItem5;
 
   /// No description provided for @refundNonReturnableItem6.
@@ -1241,7 +1241,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundStep1Desc.
   ///
   /// In en, this message translates to:
-  /// **'Go to "Your Orders", select the item and tap Return. Choose a reason, add up to 5 photos and submit.'**
+  /// **'Go to \"Your Orders\", select the item and tap Return. Choose a reason, add up to 5 photos and submit.'**
   String get refundStep1Desc;
 
   /// No description provided for @refundStep2Title.
@@ -1517,7 +1517,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIntroContent.
   ///
   /// In en, this message translates to:
-  /// **'TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED ("Taksh", "we", "us") respects your privacy. This policy explains what personal data we collect through our mobile app, why we collect it, how we use, share and protect it, and the choices you have. It follows the Information Technology Act, 2000, the IT (Reasonable Security Practices and Procedures) Rules, 2011 and the Digital Personal Data Protection Act, 2023.'**
+  /// **'TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED (\"Taksh\", \"we\", \"us\") respects your privacy. This policy explains what personal data we collect through our mobile app, why we collect it, how we use, share and protect it, and the choices you have. It follows the Information Technology Act, 2000, the IT (Reasonable Security Practices and Procedures) Rules, 2011 and the Digital Personal Data Protection Act, 2023.'**
   String get privacyIntroContent;
 
   /// No description provided for @privacyAgreeContent.
@@ -1559,7 +1559,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyUsageContent.
   ///
   /// In en, this message translates to:
-  /// **'• Device information (model, operating system, app version)\n• Location, only with your permission, to show what can be delivered to you\n• App activity and crash reports, to fix problems\n• A notification token, to send you order updates'**
+  /// **'• Device information (model, operating system, app version)\n• Location, only with your permission, to show what can be delivered to you\n• Technical logs (for example errors when the app talks to our servers), to fix problems\n• A notification token, to send you order updates'**
   String get privacyUsageContent;
 
   /// No description provided for @privacyTransactionTitle.
@@ -1661,7 +1661,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyProvidersContent.
   ///
   /// In en, this message translates to:
-  /// **'Payment gateways, SMS and notification providers, cloud hosting and analytics providers who process data for us under confidentiality obligations.'**
+  /// **'Payment gateways, SMS and notification providers, cloud hosting providers who process data for us under confidentiality obligations.'**
   String get privacyProvidersContent;
 
   /// No description provided for @privacyPartnersTitle.
@@ -1817,7 +1817,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyRetentionContent.
   ///
   /// In en, this message translates to:
-  /// **'We keep your data while your account is active and as long as needed to provide our services. After that we keep only what the law requires, such as invoices and transaction records, or what is needed to resolve disputes. We then delete or anonymise it.'**
+  /// **'We keep your data while your account is active and as long as needed to provide our services. After that we keep only what the law requires, such as invoices and transaction records, or what is needed to resolve disputes. We then delete or anonymise it. If you delete your account in the app (Profile > Delete account), we remove your profile, saved addresses and bank details and anonymise your name and mobile number; order and invoice records are kept as the law requires, without your name.'**
   String get privacyRetentionContent;
 
   /// No description provided for @privacyInternationalTitle.
@@ -1841,7 +1841,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyChangesContent.
   ///
   /// In en, this message translates to:
-  /// **'We may update this policy from time to time. The new version will be shown in the app with a new "Last Updated" date.'**
+  /// **'We may update this policy from time to time. The new version will be shown in the app with a new \"Last Updated\" date.'**
   String get privacyChangesContent;
 
   /// No description provided for @privacyContactTitle.
@@ -1919,7 +1919,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatWeOfferContent.
   ///
   /// In en, this message translates to:
-  /// **'• Wide Range of Products: A growing selection across many categories from trusted sellers\n\n• Flexible Delivery: Express 30-minute (select areas), Next-Day and Standard delivery\n\n• Secure Payments: Pay online through a secure payment gateway, or choose Cash on Delivery where available\n\n• Easy Returns: Raise a return in the app for eligible items within the return window\n\n• Support: Write to us anytime and we will get back to you'**
+  /// **'• Wide Range of Products: A growing selection across many categories from approved sellers\n\n• Flexible Delivery: Quick delivery in select areas (times are estimates), Next-Day and Standard delivery\n\n• Secure Payments: Pay online through a secure payment gateway, or choose Cash on Delivery where available\n\n• Easy Returns: Raise a return in the app for eligible items within the return window\n\n• Support: Write to us anytime and we will get back to you'**
   String get whatWeOfferContent;
 
   /// No description provided for @emailLabel.
@@ -2693,7 +2693,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutHighlightExpress.
   ///
   /// In en, this message translates to:
-  /// **'30-Min Express'**
+  /// **'Quick delivery in select areas'**
   String get aboutHighlightExpress;
 
   /// No description provided for @happyCustomers.
@@ -3071,7 +3071,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataAlreadyLoaded.
   ///
   /// In en, this message translates to:
-  /// **'Data already loaded - instant display!'**
+  /// **'Up to date'**
   String get dataAlreadyLoaded;
 
   /// No description provided for @searchSavedAddresses.
@@ -3089,7 +3089,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchRestaurantsDishes.
   ///
   /// In en, this message translates to:
-  /// **'Search for restaurants, dishes...'**
+  /// **'Search for products, brands and services...'**
   String get searchRestaurantsDishes;
 
   /// No description provided for @searchAreaStreetName.
@@ -4331,37 +4331,37 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle1.
   ///
   /// In en, this message translates to:
-  /// **'Shop everything you need'**
+  /// **'Get it in 30 Minutes'**
   String get onboardingTitle1;
 
   /// No description provided for @onboardingSubtitle1.
   ///
   /// In en, this message translates to:
-  /// **'Discover thousands of products from local stores, delivered straight to your door.'**
+  /// **'Daily essentials, groceries and more delivered super fast to your door.'**
   String get onboardingSubtitle1;
 
   /// No description provided for @onboardingTitle2.
   ///
   /// In en, this message translates to:
-  /// **'Fast & reliable delivery'**
+  /// **'Shop Everything You Love'**
   String get onboardingTitle2;
 
   /// No description provided for @onboardingSubtitle2.
   ///
   /// In en, this message translates to:
-  /// **'Track your orders in real-time and get them delivered in minutes, not days.'**
+  /// **'Ecommerce, groceries, electronics and more, all in one app.'**
   String get onboardingSubtitle2;
 
   /// No description provided for @onboardingTitle3.
   ///
   /// In en, this message translates to:
-  /// **'Safe & secure payments'**
+  /// **'Trusted Home Services'**
   String get onboardingTitle3;
 
   /// No description provided for @onboardingSubtitle3.
   ///
   /// In en, this message translates to:
-  /// **'Pay with confidence using trusted payment methods, every single time.'**
+  /// **'Electrician, Plumber, Salon, Cleaning and more at your doorstep.'**
   String get onboardingSubtitle3;
 
   /// No description provided for @exitAppSavedNote.
@@ -4379,7 +4379,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashPreparing.
   ///
   /// In en, this message translates to:
-  /// **'Preparing the best shopping experience for you'**
+  /// **'Getting things ready...'**
   String get splashPreparing;
 
   /// No description provided for @trustFastDelivery.
@@ -4403,7 +4403,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustByIndia.
   ///
   /// In en, this message translates to:
-  /// **'Trusted by India'**
+  /// **'Shopping made simple'**
   String get trustByIndia;
 
   /// No description provided for @trustWideSelection.
@@ -4415,7 +4415,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustBestPrices.
   ///
   /// In en, this message translates to:
-  /// **'Best Prices'**
+  /// **'Fair prices'**
   String get trustBestPrices;
 
   /// No description provided for @trustSecurePayment.
@@ -4483,40 +4483,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please login to add items to your cart.'**
   String get loginToAddToCart;
-}
-
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
-  const _AppLocalizationsDelegate();
-
-  @override
-  Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
-  }
-
-  @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hi'].contains(locale.languageCode);
-
-  @override
-  bool shouldReload(_AppLocalizationsDelegate old) => false;
-}
-
-AppLocalizations lookupAppLocalizations(Locale locale) {
-  // Lookup logic when only language code is specified.
-  switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hi':
-      return AppLocalizationsHi();
-  }
-
-  throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
 
   /// No description provided for @quickAvailabilityTitle.
   ///
@@ -4613,4 +4579,194 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In en, this message translates to:
   /// **'Allow notifications to get order updates, payment confirmations and offers from Taksh. You can turn them on in your device settings.'**
   String get notificationPermissionMessage;
+
+  /// No description provided for @homeDeliverTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to'**
+  String get homeDeliverTo;
+
+  /// No description provided for @homeSelectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select location'**
+  String get homeSelectLocation;
+
+  /// No description provided for @homeSearchHintCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for products, services and more...'**
+  String get homeSearchHintCommon;
+
+  /// No description provided for @homeServicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get homeServicesTitle;
+
+  /// No description provided for @homeServicesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Book trusted professionals at your home'**
+  String get homeServicesBody;
+
+  /// No description provided for @homeShopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get homeShopTitle;
+
+  /// No description provided for @homeShopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries, daily essentials & more at great prices'**
+  String get homeShopBody;
+
+  /// No description provided for @homeViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get homeViewAll;
+
+  /// No description provided for @homeShopByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop by Category'**
+  String get homeShopByCategory;
+
+  /// No description provided for @homePopularServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular Services'**
+  String get homePopularServices;
+
+  /// No description provided for @homeRecommendedShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended Shops'**
+  String get homeRecommendedShops;
+
+  /// No description provided for @homeShopDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String homeShopDistance(String km);
+
+  /// No description provided for @homeQuickAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick delivery available at your location'**
+  String get homeQuickAvailable;
+
+  /// No description provided for @homeQuickUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick delivery isn\'t available here yet. Showing standard delivery products.'**
+  String get homeQuickUnavailable;
+
+  /// No description provided for @homeSetLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your delivery location'**
+  String get homeSetLocationTitle;
+
+  /// No description provided for @homeSetLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an address to see quick delivery products near you.'**
+  String get homeSetLocationBody;
+
+  /// No description provided for @homeSetLocationAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set location'**
+  String get homeSetLocationAction;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show here yet'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Products for your location will appear here soon. Try another address.'**
+  String get homeEmptyBody;
+
+  /// No description provided for @homeErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the home'**
+  String get homeErrorTitle;
+
+  /// No description provided for @homeOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get homeOfflineBody;
+
+  /// No description provided for @homeDiscountOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% OFF'**
+  String homeDiscountOff(int percent);
+
+  /// No description provided for @homeSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for products and brands'**
+  String get homeSearchPrompt;
+
+  /// No description provided for @homeAllInCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get homeAllInCategory;
+
+  /// No description provided for @homeProductNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'This product isn\'t available at your location.'**
+  String get homeProductNotHere;
+
+  /// No description provided for @homeServicesPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get homeServicesPageTitle;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hi':
+      return AppLocalizationsHi();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }
