@@ -127,11 +127,26 @@ jobs:
           # Any other branch (manual run) builds production, same as before.
           TARGET=lib/main.dart
           DEFINES=""
+          API_URL="https://taksh-admin.takshallinone.in/api"
           if [ "${GITHUB_REF_NAME}" = "stage" ]; then
             TARGET=lib/main_staging.dart
-            if [ -n "${STAGING_API_BASE_URL:-}" ]; then DEFINES="--dart-define=STAGING_API_BASE_URL=${STAGING_API_BASE_URL}"; fi
+            # stage always talks to the dev admin. The STAGING_API_BASE_URL repository
+            # variable may point elsewhere, but never at the production admin.
+            API_URL="${STAGING_API_BASE_URL:-https://dev-admin.takshallinone.in/api}"
+            case "$API_URL" in
+              *taksh-admin.takshallinone.in*)
+                echo "::error::STAGING_API_BASE_URL points at the production admin ($API_URL). A stage build must use the dev admin."
+                exit 1 ;;
+            esac
+            DEFINES="--dart-define=STAGING_API_BASE_URL=${API_URL}"
           fi
-          echo "Branch: ${GITHUB_REF_NAME} -> entry point: $TARGET"
+          echo "Branch: ${GITHUB_REF_NAME} -> entry point: $TARGET -> API: $API_URL"
+          {
+            echo "### Build target"
+            echo "- Branch: \`${GITHUB_REF_NAME}\`"
+            echo "- Entry point: \`$TARGET\`"
+            echo "- API: \`$API_URL\`"
+          } >> "$GITHUB_STEP_SUMMARY"
           flutter build appbundle --release -t "$TARGET" $DEFINES
 
       - name: Verify AAB
