@@ -999,5 +999,10 @@
   "homeSearchPrompt": "Search for products and brands",
   "homeAllInCategory": "All",
   "homeProductNotHere": "This product isn't available at your location.",
-  "homeServicesPageTitle": "Services"
+  "homeServicesPageTitle": "Services",
+  "homePromoTitleLine1": "Daily Essentials",
+  "homePromoTitleLine2": "at Best Prices!",
+  "homePromoOffers": "Great Offers",
+  "homePromoDelivery": "Reliable Delivery",
+  "homePromoQuality": "Quality Products"
 }

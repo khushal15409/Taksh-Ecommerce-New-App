@@ -4735,6 +4735,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services'**
   String get homeServicesPageTitle;
+
+  /// No description provided for @homePromoTitleLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Essentials'**
+  String get homePromoTitleLine1;
+
+  /// No description provided for @homePromoTitleLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'at Best Prices!'**
+  String get homePromoTitleLine2;
+
+  /// No description provided for @homePromoOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Great Offers'**
+  String get homePromoOffers;
+
+  /// No description provided for @homePromoDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable Delivery'**
+  String get homePromoDelivery;
+
+  /// No description provided for @homePromoQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality Products'**
+  String get homePromoQuality;
 }
 
 class _AppLocalizationsDelegate

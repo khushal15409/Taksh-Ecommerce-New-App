@@ -38,13 +38,13 @@ class CommonHomeHeader extends StatelessWidget {
             children: [
               Image.asset(
                 HomeDesign.logoAsset,
-                height: 34,
+                height: 38,
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => Text('taksh', style: HomeDesign.heroTitle),
               ),
               Container(
-                width: 1,
-                height: 30,
+                width: 1.2,
+                height: 34,
                 margin: const EdgeInsets.symmetric(horizontal: 10),
                 color: HomeDesign.line,
               ),
@@ -56,7 +56,7 @@ class CommonHomeHeader extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Row(
                       children: [
-                        const Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 24),
+                        const Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 28),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Column(
@@ -116,20 +116,20 @@ class _HeaderIconBox extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          width: 42,
-          height: 42,
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: HomeDesign.line),
-            boxShadow: HomeDesign.softShadow,
+            boxShadow: HomeDesign.cardShadow,
           ),
           child: Stack(
             clipBehavior: Clip.none,
             alignment: Alignment.center,
             children: [
-              Icon(icon, color: HomeDesign.ink, size: 23),
-              if (badge != null) Positioned(top: -6, right: -6, child: badge!),
+              Icon(icon, color: HomeDesign.ink, size: 26),
+              if (badge != null) Positioned(top: -5, right: -5, child: badge!),
             ],
           ),
         ),
@@ -147,8 +147,8 @@ class _CountBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minWidth: 19),
-      height: 19,
+      constraints: const BoxConstraints(minWidth: 21),
+      height: 21,
       padding: const EdgeInsets.symmetric(horizontal: 4),
       alignment: Alignment.center,
       decoration: BoxDecoration(
@@ -188,13 +188,13 @@ class _NotificationBellButtonState extends State<NotificationBellButton> {
         bloc: _notifications,
         buildWhen: (a, b) => a.unreadCount != b.unreadCount,
         builder: (context, state) => _HeaderIconBox(
-          icon: Icons.notifications_none_rounded,
+          icon: Icons.notifications_none_outlined,
           semanticLabel: 'Notifications',
           onTap: () => context.push(AppRoutes.notifications),
           badge: state.unreadCount > 0
               ? Container(
-                  width: 11,
-                  height: 11,
+                  width: 12,
+                  height: 12,
                   decoration: BoxDecoration(
                     color: HomeDesign.discountRed,
                     shape: BoxShape.circle,
@@ -242,12 +242,12 @@ class HomeSearchBar extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 50,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          height: 52,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-            border: Border.all(color: HomeDesign.searchBorder, width: 1.4),
+            border: Border.all(color: HomeDesign.searchBorder, width: 1.6),
             boxShadow: HomeDesign.softShadow,
           ),
           child: Row(

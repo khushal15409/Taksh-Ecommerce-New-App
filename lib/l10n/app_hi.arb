@@ -822,5 +822,10 @@
   "homeSearchPrompt": "प्रोडक्ट और ब्रांड खोजें",
   "homeAllInCategory": "सभी",
   "homeProductNotHere": "यह प्रोडक्ट आपकी लोकेशन पर उपलब्ध नहीं है।",
-  "homeServicesPageTitle": "सर्विसेज़"
+  "homeServicesPageTitle": "सर्विसेज़",
+  "homePromoTitleLine1": "रोज़ की ज़रूरतें",
+  "homePromoTitleLine2": "सबसे अच्छे दाम पर!",
+  "homePromoOffers": "शानदार ऑफ़र",
+  "homePromoDelivery": "भरोसेमंद डिलीवरी",
+  "homePromoQuality": "क्वालिटी प्रोडक्ट"
 }

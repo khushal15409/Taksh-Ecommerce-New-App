@@ -62,7 +62,7 @@ class PopularServicesSection extends StatelessWidget {
                   onViewAll: () => context.push(ServicesPage.route),
                 ),
                 SizedBox(
-                  height: 104,
+                  height: 100,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.symmetric(horizontal: HomeDesign.pagePadding),
@@ -95,37 +95,40 @@ class _ServiceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final image = service.primaryImageUrl;
     final icon = Icon(serviceIconFor(service.slug), size: 36, color: HomeDesign.brandGreenDark);
-    return Material(
-      color: tint,
-      borderRadius: HomeDesign.tileRadius,
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: const BoxDecoration(borderRadius: HomeDesign.tileRadius, boxShadow: HomeDesign.softShadow),
+      child: Material(
+        color: tint,
         borderRadius: HomeDesign.tileRadius,
-        child: SizedBox(
-          width: 104,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
-            child: Column(
-              children: [
-                SizedBox(
-                  height: 44,
-                  child: image != null
-                      ? CachedNetworkImage(
-                          imageUrl: image,
-                          fit: BoxFit.contain,
-                          errorWidget: (_, __, ___) => icon,
-                        )
-                      : icon,
-                ),
-                const Spacer(),
-                Text(
-                  service.name,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: HomeDesign.tileLabel,
-                ),
-              ],
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: HomeDesign.tileRadius,
+          child: SizedBox(
+            width: 96,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 44,
+                    child: image != null
+                        ? CachedNetworkImage(
+                            imageUrl: image,
+                            fit: BoxFit.contain,
+                            errorWidget: (_, __, ___) => icon,
+                          )
+                        : icon,
+                  ),
+                  const Spacer(),
+                  Text(
+                    service.name,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    style: HomeDesign.tileLabel,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

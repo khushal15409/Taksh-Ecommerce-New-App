@@ -19,8 +19,8 @@ class ProductRail extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Two and a bit cards on a phone, more on wide screens.
-        final width = math.min(176.0, math.max(150.0, (constraints.maxWidth - HomeDesign.pagePadding) / 2.35));
+        // Close to three cards on a phone (as in the home design), more on wide screens.
+        final width = math.min(172.0, math.max(136.0, (constraints.maxWidth - HomeDesign.pagePadding) / 2.7));
         return SizedBox(
           height: commonCardHeight(width),
           child: ListView.separated(

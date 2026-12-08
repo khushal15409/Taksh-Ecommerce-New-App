@@ -2553,4 +2553,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeServicesPageTitle => 'सर्विसेज़';
+
+  @override
+  String get homePromoTitleLine1 => 'रोज़ की ज़रूरतें';
+
+  @override
+  String get homePromoTitleLine2 => 'सबसे अच्छे दाम पर!';
+
+  @override
+  String get homePromoOffers => 'शानदार ऑफ़र';
+
+  @override
+  String get homePromoDelivery => 'भरोसेमंद डिलीवरी';
+
+  @override
+  String get homePromoQuality => 'क्वालिटी प्रोडक्ट';
 }

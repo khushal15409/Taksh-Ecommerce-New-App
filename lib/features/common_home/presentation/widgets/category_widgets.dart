@@ -45,8 +45,8 @@ class CategoryStrip extends StatefulWidget {
 }
 
 class _CategoryStripState extends State<CategoryStrip> {
-  static const double _tileWidth = 80;
-  static const double _gap = 8;
+  static const double _tileWidth = 76;
+  static const double _gap = 6;
   final _controller = ScrollController();
   double _progress = 0;
   double _visibleShare = 1;
@@ -101,9 +101,9 @@ class _CategoryStripState extends State<CategoryStrip> {
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: HomeDesign.tileRadius,
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: HomeDesign.line),
-                          boxShadow: HomeDesign.softShadow,
+                          boxShadow: HomeDesign.cardShadow,
                         ),
                         child: _CategoryPicture(category: c, size: 48),
                       ),
@@ -140,18 +140,18 @@ class _ScrollDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const track = 46.0;
-    final thumb = (track * share).clamp(18.0, track);
+    const track = 48.0;
+    final thumb = (track * share).clamp(22.0, track);
     return Container(
       width: track,
-      height: 5,
+      height: 6,
       decoration: BoxDecoration(color: HomeDesign.line, borderRadius: BorderRadius.circular(4)),
       alignment: Alignment.centerLeft,
       child: Padding(
         padding: EdgeInsets.only(left: (track - thumb) * progress),
         child: Container(
           width: thumb,
-          height: 5,
+          height: 6,
           decoration: BoxDecoration(color: HomeDesign.brandGreen, borderRadius: BorderRadius.circular(4)),
         ),
       ),
@@ -169,7 +169,7 @@ class CategoryCardsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 122,
+      height: 116,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: HomeDesign.pagePadding),
@@ -177,28 +177,31 @@ class CategoryCardsRow extends StatelessWidget {
         separatorBuilder: (_, __) => const SizedBox(width: HomeDesign.itemGap),
         itemBuilder: (context, i) {
           final c = categories[i];
-          return Material(
-            color: HomeDesign.tint(i),
-            borderRadius: HomeDesign.tileRadius,
-            child: InkWell(
-              onTap: () => onTap(c),
+          return Container(
+            decoration: const BoxDecoration(borderRadius: HomeDesign.tileRadius, boxShadow: HomeDesign.softShadow),
+            child: Material(
+              color: HomeDesign.tint(i),
               borderRadius: HomeDesign.tileRadius,
-              child: SizedBox(
-                width: 108,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
-                  child: Column(
-                    children: [
-                      Expanded(child: _CategoryPicture(category: c, size: 64)),
-                      const SizedBox(height: 6),
-                      Text(
-                        c.name,
-                        maxLines: 2,
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.tileLabel,
-                      ),
-                    ],
+              child: InkWell(
+                onTap: () => onTap(c),
+                borderRadius: HomeDesign.tileRadius,
+                child: SizedBox(
+                  width: 98,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
+                    child: Column(
+                      children: [
+                        Expanded(child: _CategoryPicture(category: c, size: 64)),
+                        const SizedBox(height: 6),
+                        Text(
+                          c.name,
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          style: HomeDesign.tileLabel,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

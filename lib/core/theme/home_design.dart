@@ -24,6 +24,9 @@ class HomeDesign {
   static const Color inkSoft = Color(0xFF4A4F55);
   static const Color inkMuted = Color(0xFF8A9096);
   static const Color line = Color(0xFFE8EDE9);
+
+  /// Title ink of the Services tile and the promo banner's first line.
+  static const Color heroInk = Color(0xFF0F2A17);
   static const Color searchBorder = Color(0xFFCDE8D3);
 
   /// Quick delivery tag.
@@ -37,6 +40,9 @@ class HomeDesign {
   /// Hero tiles (Services green, Shop orange).
   static const List<Color> servicesTile = [Color(0xFFEAF9E5), Color(0xFFD9F2CF)];
   static const List<Color> shopTile = [Color(0xFFFEF2E1), Color(0xFFFFE0B5)];
+
+  /// "Daily Essentials at Best Prices!" promo banner (light green wash).
+  static const List<Color> promoBanner = [Color(0xFFF3FBEA), Color(0xFFDDF2C9)];
 
   /// Pale backgrounds that rotate over category and service tiles.
   static const List<Color> tileTints = [
@@ -74,13 +80,13 @@ class HomeDesign {
   static TextStyle _base(double size, FontWeight weight, Color color, {double? height}) =>
       GoogleFonts.nunito(fontSize: size, fontWeight: weight, color: color, height: height);
 
-  static TextStyle get sectionTitle => _base(19, FontWeight.w800, ink);
+  static TextStyle get sectionTitle => _base(20, FontWeight.w900, ink);
   static TextStyle get viewAll => _base(14, FontWeight.w700, brandGreen);
-  static TextStyle get heroTitle => _base(26, FontWeight.w900, const Color(0xFF0B3D1C), height: 1.05);
+  static TextStyle get heroTitle => _base(26, FontWeight.w900, heroInk, height: 1.05);
   static TextStyle get heroBody => _base(13, FontWeight.w600, inkSoft, height: 1.25);
   static TextStyle get tileLabel => _base(12, FontWeight.w700, ink, height: 1.15);
   static TextStyle get productName => _base(13, FontWeight.w700, ink, height: 1.2);
-  static TextStyle get price => _base(16, FontWeight.w900, ink);
+  static TextStyle get price => _base(17, FontWeight.w900, ink);
   static TextStyle get mrp => _base(11.5, FontWeight.w600, inkMuted).copyWith(
         decoration: TextDecoration.lineThrough,
         decorationColor: inkMuted,
@@ -92,6 +98,9 @@ class HomeDesign {
   static TextStyle get headerStrong => _base(16, FontWeight.w900, ink);
   static TextStyle get searchHint => _base(14, FontWeight.w600, inkMuted);
   static TextStyle get body => _base(13.5, FontWeight.w600, inkSoft, height: 1.35);
+  static TextStyle get promoTitle =>
+      _base(24, FontWeight.w900, heroInk, height: 1.05).copyWith(fontStyle: FontStyle.italic);
+  static TextStyle get navLabel => _base(12, FontWeight.w600, ink, height: 1.1);
 
   // ---------------------------------------------------------------- assets
   static const String logoAsset = 'assets/images/logo/taksh_logo_tight.png';

@@ -17,11 +17,15 @@ class BannerCarousel extends StatefulWidget {
   final Function(BannerModel)? onBannerTap;
   final double horizontalPadding;
 
+  /// Colour of the current page's dot; the theme's primary colour when null.
+  final Color? activeDotColor;
+
   const BannerCarousel({
     super.key,
     required this.banners,
     this.onBannerTap,
     this.horizontalPadding = 16,
+    this.activeDotColor,
   });
 
   @override
@@ -196,7 +200,11 @@ class _BannerCarouselState extends State<BannerCarousel> {
               ),
             ),
             const SizedBox(height: 12),
-            _PageIndicator(itemCount: _count, currentIndex: _currentIndex),
+            _PageIndicator(
+              itemCount: _count,
+              currentIndex: _currentIndex,
+              activeColor: widget.activeDotColor,
+            ),
           ],
         );
       },
@@ -262,10 +270,12 @@ class _BannerItem extends StatelessWidget {
 class _PageIndicator extends StatelessWidget {
   final int itemCount;
   final int currentIndex;
+  final Color? activeColor;
 
   const _PageIndicator({
     required this.itemCount,
     required this.currentIndex,
+    this.activeColor,
   });
 
   @override
@@ -274,14 +284,16 @@ class _PageIndicator extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(
         itemCount,
-        (index) => Container(
-          width: 8,
+        // The current page is a short pill, the others round dots.
+        (index) => AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          width: index == currentIndex ? 20 : 8,
           height: 8,
-          margin: const EdgeInsets.symmetric(horizontal: 4),
+          margin: const EdgeInsets.symmetric(horizontal: 3),
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
+            borderRadius: BorderRadius.circular(4),
             color: index == currentIndex
-                ? Theme.of(context).primaryColor
+                ? (activeColor ?? Theme.of(context).primaryColor)
                 : Colors.grey[300],
           ),
         ),

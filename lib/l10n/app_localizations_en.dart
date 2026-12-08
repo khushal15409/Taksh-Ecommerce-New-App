@@ -2556,4 +2556,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeServicesPageTitle => 'Services';
+
+  @override
+  String get homePromoTitleLine1 => 'Daily Essentials';
+
+  @override
+  String get homePromoTitleLine2 => 'at Best Prices!';
+
+  @override
+  String get homePromoOffers => 'Great Offers';
+
+  @override
+  String get homePromoDelivery => 'Reliable Delivery';
+
+  @override
+  String get homePromoQuality => 'Quality Products';
 }

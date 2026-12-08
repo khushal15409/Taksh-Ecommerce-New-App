@@ -20,7 +20,7 @@ class HeroTiles extends StatelessWidget {
             child: _HeroTile(
               title: l10n.homeServicesTitle,
               body: l10n.homeServicesBody,
-              titleColor: const Color(0xFF0B3D1C),
+              titleColor: HomeDesign.heroInk,
               buttonColor: HomeDesign.brandGreenDark,
               gradient: HomeDesign.servicesTile,
               art: HomeDesign.servicesHeroAsset,
@@ -72,7 +72,7 @@ class _HeroTile extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 124,
+          height: 150,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             borderRadius: HomeDesign.cardRadius,
@@ -86,13 +86,13 @@ class _HeroTile extends StatelessWidget {
           child: Stack(
             children: [
               // Picture on the right, faded into the card on its left edge. The
-              // assets are cut to this slot's shape (104x124, 312x372 px at 3x),
+              // assets are 312x372 px, the same shape as this slot (126x150),
               // so nothing of the subject is cropped.
               Positioned(
                 right: 0,
                 top: 0,
                 bottom: 0,
-                width: 104,
+                width: 126,
                 child: ShaderMask(
                   shaderCallback: (rect) => const LinearGradient(
                     colors: [Colors.transparent, Colors.black],
@@ -109,34 +109,41 @@ class _HeroTile extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 0, 10),
+                padding: const EdgeInsets.fromLTRB(14, 14, 0, 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
-                      child: Text(title, style: HomeDesign.heroTitle.copyWith(color: titleColor, fontSize: 22)),
+                      child: Text(title, style: HomeDesign.heroTitle.copyWith(color: titleColor, fontSize: 27)),
                     ),
                     const SizedBox(height: 4),
                     SizedBox(
-                      width: 92,
+                      width: 100,
                       child: Text(
                         body,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.heroBody.copyWith(fontSize: 11),
+                        style: HomeDesign.heroBody.copyWith(fontSize: 12, color: HomeDesign.ink),
                       ),
                     ),
                     const Spacer(),
                     Container(
-                      width: 34,
-                      height: 22,
+                      width: 42,
+                      height: 28,
                       decoration: BoxDecoration(
                         color: buttonColor,
                         borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                        boxShadow: [
+                          BoxShadow(
+                            color: buttonColor.withValues(alpha: 0.35),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
-                      child: const Icon(Icons.arrow_forward_rounded, size: 16, color: Colors.white),
+                      child: const Icon(Icons.arrow_forward_rounded, size: 18, color: Colors.white),
                     ),
                   ],
                 ),
