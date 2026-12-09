@@ -6,6 +6,7 @@ import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
 import 'package:taksh_e_commerce/features/go_live/domain/go_live_models.dart';
 import 'package:taksh_e_commerce/features/go_live/presentation/try_another_pincode_sheet.dart';
 import 'package:go_router/go_router.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Enforces the Go Live answer on the actions that matter (Add to cart, Buy now, Checkout).
 /// The Go Live API only REPORTS availability; nothing stops an action unless the app does.
@@ -97,7 +98,9 @@ class GoLiveGuard {
     final canChangePincode = answer.isLocationProblem && productId != null;
     final action = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => AppAlertDialog(
+        tone: AppDialogTone.warning,
+        iconData: Icons.location_off_rounded,
         title: const Text('Not available here'),
         content: Text(answer.message.isNotEmpty
             ? answer.message
@@ -150,7 +153,9 @@ class GoLiveGuard {
     return showDialog<String>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setState) => AlertDialog(
+        builder: (ctx, setState) => AppAlertDialog(
+          iconData: Icons.pin_drop_rounded,
+          centerContent: false,
           title: Text(title),
           content: Column(
             mainAxisSize: MainAxisSize.min,

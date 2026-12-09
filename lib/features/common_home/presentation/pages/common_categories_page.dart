@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +6,7 @@ import 'package:taksh_e_commerce/core/error/failures.dart';
 import 'package:taksh_e_commerce/core/location/guest_location.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/widgets/category_tile_card.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_bloc.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_state.dart';
@@ -254,7 +254,7 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: _perRow,
                 crossAxisSpacing: _gap,
-                mainAxisSpacing: _gap + 2,
+                mainAxisSpacing: _gap + 4,
                 mainAxisExtent: CategoryCard.heightFor(width),
               ),
               delegate: SliverChildBuilderDelegate(
@@ -279,8 +279,8 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
   }
 }
 
-/// A category in the product-card style: white card, tinted picture box,
-/// name and how many products it has here.
+/// A category of the Categories tab grid, drawn as the shared
+/// [CategoryTileCard] with its item count.
 class CategoryCard extends StatelessWidget {
   final CommonCategory category;
   final int index;
@@ -288,108 +288,18 @@ class CategoryCard extends StatelessWidget {
 
   const CategoryCard({super.key, required this.category, required this.index, required this.onTap});
 
-  /// Height of a card [width] wide: picture (padding 6 + box) + name + count.
-  static double heightFor(double width) => (width - 12) * 0.86 + 74;
+  /// Height of a card [width] wide.
+  static double heightFor(double width) => CategoryTileCard.heightFor(width);
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    const radius = HomeDesign.cardRadius;
-    final picture = category.picture;
     final count = category.productsCount;
-    Widget fallback() => const Center(child: Icon(Icons.category_outlined, size: 30, color: HomeDesign.brandGreen));
-
-    return Semantics(
-      button: true,
-      label: category.name,
-      excludeSemantics: true,
-      child: Material(
-        color: Colors.white,
-        borderRadius: radius,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radius,
-          child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              border: Border.all(color: HomeDesign.line),
-              boxShadow: const [BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 5))],
-            ),
-            padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AspectRatio(
-                  aspectRatio: 1 / 0.86,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: HomeDesign.tint(index),
-                      borderRadius: const BorderRadius.all(Radius.circular(12)),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        // Soft round backdrop behind the picture.
-                        Center(
-                          child: FractionallySizedBox(
-                            heightFactor: 0.86,
-                            child: AspectRatio(
-                              aspectRatio: 1,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.7),
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: picture == null
-                              ? fallback()
-                              : CachedNetworkImage(
-                                  imageUrl: picture,
-                                  fit: BoxFit.contain,
-                                  placeholder: (_, __) => const SizedBox.shrink(),
-                                  errorWidget: (_, __, ___) => fallback(),
-                                ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        category.name,
-                        maxLines: 2,
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.tileLabel.copyWith(fontSize: 12, fontWeight: FontWeight.w800, color: HomeDesign.ink),
-                      ),
-                      if (count > 0)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Text(
-                            l10n.itemsCount(count),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: HomeDesign.caption.copyWith(fontSize: 10.5, color: HomeDesign.brandGreen),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    return CategoryTileCard(
+      name: category.name,
+      pictureUrl: category.picture,
+      index: index,
+      onTap: onTap,
+      countLabel: count > 0 ? AppLocalizations.of(context)!.itemsCount(count) : null,
     );
   }
 }

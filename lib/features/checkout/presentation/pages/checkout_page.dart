@@ -30,6 +30,7 @@ import 'package:taksh_e_commerce/features/checkout/presentation/widgets/multi_or
 import 'package:taksh_e_commerce/features/checkout/presentation/widgets/checkout_section_card.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/widgets/payment_method_selector_widget.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/widgets/price_breakdown_widget.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Main checkout page for completing order
 class CheckoutPage extends StatefulWidget {
@@ -248,11 +249,13 @@ class _CheckoutPageState extends State<CheckoutPage> {
   Future<void> _showTotalChangedDialog(String message) {
     return showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => AppAlertDialog(
+        tone: AppDialogTone.info,
+        iconData: Icons.receipt_long_rounded,
         title: const Text('Total changed'),
         content: Text(message),
         actions: [
-          TextButton(
+          ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(),
             child: const Text('OK'),
           ),

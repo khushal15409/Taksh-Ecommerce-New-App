@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/widgets/category_tile_card.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/category.dart';
 
 String? _pictureOf(Category c) {
@@ -96,18 +97,31 @@ class _CategoryStripState extends State<CategoryStrip> {
                   child: Column(
                     children: [
                       const SizedBox(height: 3),
-                      Container(
-                        width: 56,
-                        height: 56,
-                        padding: const EdgeInsets.all(9),
-                        decoration: BoxDecoration(
-                          color: HomeDesign.tint(i),
-                          shape: BoxShape.circle,
-                          border: Border.all(color: HomeDesign.line),
-                          boxShadow: HomeDesign.softShadow,
-                        ),
-                        child: _CategoryPicture(category: c, size: 36),
-                      ),
+                      Builder(builder: (context) {
+                        final p = CategoryPalette.of(i);
+                        return Container(
+                          width: 56,
+                          height: 56,
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [p.top, p.bottom],
+                            ),
+                            shape: BoxShape.circle,
+                            border: Border.all(color: p.accent.withOpacity(0.22)),
+                            boxShadow: [
+                              BoxShadow(color: p.accent.withOpacity(0.14), blurRadius: 8, offset: const Offset(0, 3)),
+                            ],
+                          ),
+                          child: Container(
+                            padding: const EdgeInsets.all(7),
+                            decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                            child: _CategoryPicture(category: c, size: 34),
+                          ),
+                        );
+                      }),
                       const SizedBox(height: 6),
                       Text(
                         c.name,
@@ -160,68 +174,37 @@ class _ScrollDots extends StatelessWidget {
   }
 }
 
-/// "Shop by Category": pale cards with the picture above the name.
+/// "Shop by Category": the shared [CategoryTileCard] in a sideways row.
 class CategoryCardsRow extends StatelessWidget {
   final List<Category> categories;
   final ValueChanged<Category> onTap;
 
   const CategoryCardsRow({super.key, required this.categories, required this.onTap});
 
+  static const double _cardWidth = 100;
+
   @override
   Widget build(BuildContext context) {
+    // Top/bottom room so the press animation and coloured shadow are not clipped.
+    const padTop = 4.0;
+    const padBottom = 14.0;
     return SizedBox(
-      height: 128,
+      height: CategoryTileCard.heightFor(_cardWidth, withCount: false) + padTop + padBottom,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        // Bottom room so the card shadow is not clipped by the list.
-        padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, 2, HomeDesign.pagePadding, 12),
+        clipBehavior: Clip.none,
+        padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, padTop, HomeDesign.pagePadding, padBottom),
         itemCount: categories.length,
         separatorBuilder: (_, __) => const SizedBox(width: HomeDesign.itemGap),
         itemBuilder: (context, i) {
           final c = categories[i];
-          return Container(
-            decoration: const BoxDecoration(
-              borderRadius: HomeDesign.cardRadius,
-              boxShadow: [BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 5))],
-            ),
-            child: Material(
-              color: Colors.white,
-              borderRadius: HomeDesign.cardRadius,
-              child: InkWell(
-                onTap: () => onTap(c),
-                borderRadius: HomeDesign.cardRadius,
-                child: Ink(
-                  width: 98,
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    borderRadius: HomeDesign.cardRadius,
-                    border: Border.all(color: HomeDesign.line),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: HomeDesign.tint(i),
-                            borderRadius: const BorderRadius.all(Radius.circular(12)),
-                          ),
-                          child: Center(child: _CategoryPicture(category: c, size: 52)),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        c.name,
-                        maxLines: 2,
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.tileLabel.copyWith(fontWeight: FontWeight.w800),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+          return SizedBox(
+            width: _cardWidth,
+            child: CategoryTileCard(
+              name: c.name,
+              pictureUrl: _pictureOf(c),
+              index: i,
+              onTap: () => onTap(c),
             ),
           );
         },

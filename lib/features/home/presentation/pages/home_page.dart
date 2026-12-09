@@ -34,6 +34,7 @@ import 'package:taksh_e_commerce/features/home/presentation/widgets/home_header.
 import 'package:taksh_e_commerce/features/home/presentation/widgets/home_mode_theme.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/delivery_type_selector.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/widgets/home_service_content.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 class HomePage extends StatelessWidget {
   final DeliveryType? initialDeliveryType;
@@ -141,63 +142,21 @@ class _HomePageState extends State<_HomePageContent> {
     final setNow = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        contentPadding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: const BoxDecoration(
-                color: Color(0xFFFFEBD6),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.location_on_rounded,
-                size: 36,
-                color: Color(0xFFE8730C),
-              ),
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Set your delivery location',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'We show you the products that can be delivered to your location.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Colors.black54),
-            ),
-          ],
+      builder: (ctx) => AppAlertDialog(
+        tone: AppDialogTone.warning,
+        iconData: Icons.location_on_rounded,
+        title: const Text('Set your delivery location'),
+        content: const Text(
+          'We show you the products that can be delivered to your location.',
         ),
-        actionsAlignment: MainAxisAlignment.center,
-        actionsPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-        actionsOverflowDirection: VerticalDirection.down,
         actions: [
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFE8730C),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              child: const Text(
-                'Set Location',
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-            ),
-          ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
             child: const Text('Not now'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Set Location'),
           ),
         ],
       ),

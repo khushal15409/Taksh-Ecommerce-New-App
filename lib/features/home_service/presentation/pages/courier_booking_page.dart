@@ -20,6 +20,7 @@ import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_s
 import 'package:taksh_e_commerce/features/home_service/presentation/pages/courier_history_page.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/utils/service_form_validators.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 // Dashboard theme surfaces used across this page.
 const _pageBg = Color(0xFFF4F7F4);
@@ -1468,36 +1469,17 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
       builder: (ctx) => Dialog(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppAlertDialog.radius)),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               // ── Success icon ──
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: HomeDesign.brandGreenSoft,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: HomeDesign.brandGreen.withValues(alpha: 0.2),
-                    width: 1.5,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: HomeDesign.brandGreen.withValues(alpha: 0.12),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.check_rounded,
-                  color: HomeDesign.brandGreen,
-                  size: 36,
-                ),
+              const AppDialogIconBadge(
+                icon: Icons.check_rounded,
+                tone: AppDialogTone.success,
+                size: 80,
               ),
               const SizedBox(height: AppSpacing.md),
               Text(

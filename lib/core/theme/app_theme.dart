@@ -260,6 +260,7 @@ class AppTheme {
       // Dialog Theme
       dialogTheme: DialogThemeData(
         backgroundColor: LightColors.surface,
+        surfaceTintColor: Colors.transparent,
         elevation: 24,
         shape: const RoundedRectangleBorder(
           borderRadius: AppTokens.dialogRadius,
@@ -269,6 +270,16 @@ class AppTheme {
         ),
         contentTextStyle: AppTypography.bodyMedium.copyWith(
           color: LightColors.onSurface,
+        ),
+      ),
+
+      // Bottom sheet theme: same rounded, untinted surface as the popups.
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: LightColors.surface,
+        modalBackgroundColor: LightColors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
         ),
       ),
 
@@ -530,6 +541,7 @@ class AppTheme {
       // Dialog Theme
       dialogTheme: DialogThemeData(
         backgroundColor: DarkColors.surface,
+        surfaceTintColor: Colors.transparent,
         elevation: 24,
         shape: const RoundedRectangleBorder(
           borderRadius: AppTokens.dialogRadius,
@@ -539,6 +551,16 @@ class AppTheme {
         ),
         contentTextStyle: AppTypography.bodyMedium.copyWith(
           color: DarkColors.onSurface,
+        ),
+      ),
+
+      // Bottom sheet theme: same rounded, untinted surface as the popups.
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: DarkColors.surface,
+        modalBackgroundColor: DarkColors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
         ),
       ),
 

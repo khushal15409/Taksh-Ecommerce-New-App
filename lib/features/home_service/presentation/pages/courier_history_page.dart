@@ -13,6 +13,7 @@ import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_s
 import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_service_state.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/utils/service_invoice_downloader.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Courier booking history (same look as the service booking history).
 ///
@@ -116,27 +117,23 @@ Future<void> _confirmCancel(
 
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      title: Text(
-        'Cancel Booking?',
-        style: HomeDesign.headerStrong.copyWith(fontSize: 18),
-      ),
+    builder: (ctx) => AppAlertDialog(
+      tone: AppDialogTone.danger,
+      iconData: Icons.event_busy_rounded,
+      title: const Text('Cancel Booking?'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
+          const Text(
             'This will cancel your courier booking. Paid bookings are refunded '
             'as per the cancellation policy.',
-            style: HomeDesign.body,
           ),
           const SizedBox(height: AppSpacing.md),
           TextField(
             controller: reasonController,
             maxLines: 2,
+            textAlign: TextAlign.start,
             decoration: InputDecoration(
               labelText: 'Reason (optional)',
               hintText: 'Tell us why you are cancelling',
@@ -165,23 +162,10 @@ Future<void> _confirmCancel(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          style: TextButton.styleFrom(
-            foregroundColor: HomeDesign.inkSoft,
-            textStyle: const TextStyle(fontWeight: FontWeight.w700),
-          ),
           child: const Text('Keep Booking'),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(ctx, true),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: HomeDesign.discountRed,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            textStyle: const TextStyle(fontWeight: FontWeight.w800),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
           child: const Text('Cancel Booking'),
         ),
       ],

@@ -9,6 +9,7 @@ import 'package:taksh_e_commerce/features/address/presentation/cubit/map_cubit.d
 import 'package:taksh_e_commerce/features/address/presentation/cubit/map_state.dart';
 import 'package:taksh_e_commerce/features/address/presentation/widgets/location_search_bar.dart';
 import 'package:taksh_e_commerce/features/address/presentation/widgets/map_widget.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Page for picking location on map
 class MapPickerPage extends StatelessWidget {
@@ -313,16 +314,8 @@ class _MapPickerViewState extends State<_MapPickerView> {
   void _showPermissionDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        icon: Container(
-          width: 56,
-          height: 56,
-          decoration: const BoxDecoration(color: HomeDesign.brandGreenSoft, shape: BoxShape.circle),
-          child: const Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 28),
-        ),
+      builder: (context) => AppAlertDialog(
+        iconData: Icons.location_on_rounded,
         title: const Text('Location Permission Required'),
         content: const Text(
           'This app needs location permission to show your current location on the map. Please enable location permission in your device settings.',
@@ -330,11 +323,9 @@ class _MapPickerViewState extends State<_MapPickerView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            style: TextButton.styleFrom(foregroundColor: HomeDesign.inkSoft),
             child: const Text('Cancel'),
           ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: HomeDesign.brandGreen),
+          ElevatedButton(
             onPressed: () {
               Navigator.of(context).pop();
               Geolocator.openAppSettings();

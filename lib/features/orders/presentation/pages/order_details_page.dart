@@ -20,6 +20,7 @@ import 'package:taksh_e_commerce/features/orders/presentation/pages/return_reque
 import 'package:taksh_e_commerce/features/product/domain/usecases/get_ecommerce_product_details.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:taksh_e_commerce/core/constants/support_contacts.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Order details page - displays detailed information about a specific order
 class OrderDetailsPage extends StatefulWidget {
@@ -1672,38 +1673,34 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                   : 0.0;
               return PopScope(
                 canPop: false,
-                child: AlertDialog(
+                child: AppAlertDialog(
+                  iconData: Icons.receipt_long_rounded,
                   title: const Text('Downloading invoice'),
                   content: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
-                        Icons.receipt_long_rounded,
-                        size: 48,
-                        color: AppColors.primaryOrange,
-                      ),
-                      const SizedBox(height: 16),
                       Text(
                         'Order #$orderNumber',
-                        style: const TextStyle(fontWeight: FontWeight.w600),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 16),
-                      LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 6,
-                        backgroundColor: Colors.grey.shade300,
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                          AppColors.primaryOrange,
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: LinearProgressIndicator(
+                          value: progress,
+                          minHeight: 8,
+                          backgroundColor: HomeDesign.brandGreenSoft,
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                            HomeDesign.brandGreen,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         '${(progress * 100).toStringAsFixed(0)}%',
-                        style: TextStyle(
-                          color: Theme.of(dialogContext)
-                              .textTheme
-                              .bodySmall
-                              ?.color,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: HomeDesign.brandGreen,
                         ),
                       ),
                     ],
@@ -1770,7 +1767,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     // Show confirmation dialog
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => AppAlertDialog(
+        tone: AppDialogTone.danger,
+        iconData: Icons.cancel_outlined,
         title: Text(AppLocalizations.of(context)!.cancelOrder),
         content: Text(
           'Are you sure you want to cancel order #${order.orderNumber}?', // Keep number formatted
@@ -1780,11 +1779,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             onPressed: () => Navigator.pop(context, false),
             child: Text(AppLocalizations.of(context)!.cancel),
           ),
-          TextButton(
+          ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
             child: Text(
               AppLocalizations.of(context)!.exit, // Or 'Yes, Cancel'
-              style: const TextStyle(color: Colors.red),
             ),
           ),
         ],

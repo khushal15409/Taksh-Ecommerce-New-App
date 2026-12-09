@@ -10,6 +10,7 @@ import 'package:taksh_e_commerce/features/wallet/domain/entities/wallet_summary.
 import 'package:taksh_e_commerce/features/wallet/domain/entities/withdrawal_response.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/cubit/wallet_state.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Light page background behind the wallet's shadow cards.
 const Color _kWalletPageBg = Color(0xFFF4F7F4);
@@ -104,25 +105,17 @@ class WalletPage extends StatelessWidget {
       builder: (dialogContext) => Dialog(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppAlertDialog.radius)),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               // Success icon with animated gradient
-              Container(
-                width: 80,
-                height: 80,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: HomeDesign.brandGreenSoft,
-                ),
-                child: const Icon(
-                  Icons.check_circle_rounded,
-                  color: HomeDesign.brandGreen,
-                  size: 48,
-                ),
+              const AppDialogIconBadge(
+                icon: Icons.check_rounded,
+                tone: AppDialogTone.success,
+                size: 80,
               ),
               const SizedBox(height: 20),
               Text(

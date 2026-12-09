@@ -5,6 +5,7 @@ import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_event.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Profile section - user profile and settings
 class ProfileSection extends StatelessWidget {
@@ -316,7 +317,9 @@ class ProfileSection extends StatelessWidget {
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => AppAlertDialog(
+        tone: AppDialogTone.danger,
+        iconData: Icons.logout_rounded,
         title: const Text('Logout'),
         content: const Text('Are you sure you want to logout?'),
         actions: [

@@ -17,6 +17,7 @@ import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_s
 import 'package:taksh_e_commerce/features/home_service/presentation/pages/service_history_page.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/utils/service_form_validators.dart';
 import 'package:uuid/uuid.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Booking form for general home services (Electrician, Plumber, Salon)
 /// with vibrant, wallet-inspired UI.
@@ -622,35 +623,17 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
       builder: (ctx) => Dialog(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppAlertDialog.radius)),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               // ── Success icon ──
-              Container(
-                width: 72,
-                height: 72,
-                decoration: const BoxDecoration(
-                  color: HomeDesign.brandGreenSoft,
-                  shape: BoxShape.circle,
-                  border: Border.fromBorderSide(
-                    BorderSide(color: Color(0x330E7A32), width: 1.5),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x1F0E7A32),
-                      blurRadius: 16,
-                      offset: Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.check_rounded,
-                  color: HomeDesign.brandGreen,
-                  size: 36,
-                ),
+              const AppDialogIconBadge(
+                icon: Icons.check_rounded,
+                tone: AppDialogTone.success,
+                size: 80,
               ),
               const SizedBox(height: AppSpacing.md),
               Text(

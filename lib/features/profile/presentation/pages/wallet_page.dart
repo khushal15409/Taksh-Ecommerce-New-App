@@ -2,6 +2,7 @@ import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 class WalletPage extends StatelessWidget {
   const WalletPage({super.key});
@@ -190,7 +191,9 @@ class WalletPage extends StatelessWidget {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
+        return AppAlertDialog(
+          iconData: Icons.account_balance_wallet_rounded,
+          centerContent: false,
           title: const Text('Withdraw Points'),
           content: Column(
             mainAxisSize: MainAxisSize.min,

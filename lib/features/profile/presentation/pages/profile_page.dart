@@ -37,6 +37,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_state.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Profile page - displays user profile and settings
 class ProfilePage extends StatefulWidget {
@@ -926,13 +927,10 @@ class _ProfilePageState extends State<ProfilePage> {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext dialogContext) => StatefulBuilder(
-        builder: (BuildContext ctx, StateSetter setDialogState) => AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: const Text(
-            'Delete account?',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
+        builder: (BuildContext ctx, StateSetter setDialogState) => AppAlertDialog(
+          tone: AppDialogTone.danger,
+          iconData: Icons.person_remove_rounded,
+          title: const Text('Delete account?'),
           content: const Text(
             'This permanently deletes your Taksh account: your profile, saved '
             'addresses and sign-ins are removed and you will be logged out. '
@@ -971,13 +969,6 @@ class _ProfilePageState extends State<ProfilePage> {
                         }
                       }
                     },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
               child: busy
                   ? const SizedBox(
                       width: 18,
@@ -998,43 +989,21 @@ class _ProfilePageState extends State<ProfilePage> {
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          'Logout',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).textTheme.bodyLarge?.color,
-          ),
-        ),
-        content: Text(
-          'Are you sure you want to logout?',
-          style: TextStyle(
-            color: Theme.of(context).textTheme.bodyMedium?.color,
-          ),
-        ),
+      builder: (BuildContext dialogContext) => AppAlertDialog(
+        tone: AppDialogTone.danger,
+        iconData: Icons.logout_rounded,
+        title: const Text('Logout'),
+        content: const Text('Are you sure you want to logout?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(
-              'Cancel',
-              style: TextStyle(
-                color: Theme.of(context).textTheme.bodyMedium?.color,
-              ),
-            ),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.of(dialogContext).pop();
               context.read<AuthBloc>().add(const AuthLogoutRequested());
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
             child: const Text('Logout'),
           ),
         ],
@@ -1195,43 +1164,18 @@ class _ProfilePageState extends State<ProfilePage> {
           builder: (context, state) {
             final isLoading = state is CallbackLoading;
 
-            return AlertDialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              title: Row(
-                children: [
-                  const Icon(
-                    Icons.phone_callback_rounded,
-                    color: AppColors.secondaryGreen,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Request Callback',
-                    style: TextStyle(
-                      color: Theme.of(context).textTheme.bodyLarge?.color,
-                    ),
-                  ),
-                ],
-              ),
-              content: Text(
+            return AppAlertDialog(
+              iconData: Icons.phone_callback_rounded,
+              title: const Text('Request Callback'),
+              content: const Text(
                 'Do you need a callback from our support team? We will get in touch with you shortly.',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).textTheme.bodyMedium?.color,
-                ),
               ),
               actions: [
                 TextButton(
                   onPressed: isLoading
                       ? null
                       : () => Navigator.of(dialogContext).pop(),
-                  child: Text(
-                    'Cancel',
-                    style: TextStyle(
-                      color: Theme.of(context).textTheme.bodyMedium?.color,
-                    ),
-                  ),
+                  child: const Text('Cancel'),
                 ),
                 ElevatedButton(
                   onPressed: isLoading
@@ -1241,13 +1185,6 @@ class _ProfilePageState extends State<ProfilePage> {
                             const CallbackRequested(),
                           );
                         },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.secondaryGreen,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
                   child: isLoading
                       ? const SizedBox(
                           height: 20,

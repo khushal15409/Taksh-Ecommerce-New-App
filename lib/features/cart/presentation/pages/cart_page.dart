@@ -23,6 +23,7 @@ import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dar
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
 import 'package:taksh_e_commerce/features/checkout/domain/entities/selected_checkout_items.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Cart page - displays quick and standard delivery carts in separate tabs.
 class CartPage extends StatefulWidget {
@@ -946,27 +947,19 @@ class _CartPageState extends State<CartPage>
   void _showRemoveItemDialog(BuildContext context, CartItem item) {
     showDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        shape: const RoundedRectangleBorder(borderRadius: HomeDesign.cardRadius),
-        title: Text(
-          AppLocalizations.of(context)!.removeItemTitle,
-          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
-        ),
+      builder: (dialogContext) => AppAlertDialog(
+        tone: AppDialogTone.danger,
+        iconData: Icons.delete_outline_rounded,
+        title: Text(AppLocalizations.of(context)!.removeItemTitle),
         content: Text(
           AppLocalizations.of(context)!.removeItemConfirm(item.productName),
-          style: HomeDesign.body,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(
-              AppLocalizations.of(context)!.cancel,
-              style: HomeDesign.viewAll.copyWith(color: HomeDesign.inkSoft),
-            ),
+            child: Text(AppLocalizations.of(context)!.cancel),
           ),
-          TextButton(
+          ElevatedButton(
             onPressed: () {
               Navigator.of(dialogContext).pop();
               context.read<CartCubit>().removeItem(
@@ -974,10 +967,7 @@ class _CartPageState extends State<CartPage>
                 deliveryType: CartCubit.deliveryTypeForItem(item),
               );
             },
-            child: Text(
-              AppLocalizations.of(context)!.remove,
-              style: HomeDesign.viewAll.copyWith(color: HomeDesign.discountRed),
-            ),
+            child: Text(AppLocalizations.of(context)!.remove),
           ),
         ],
       ),
@@ -987,37 +977,24 @@ class _CartPageState extends State<CartPage>
   void _showClearCartDialog(BuildContext context, String deliveryType) {
     showDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        shape: const RoundedRectangleBorder(borderRadius: HomeDesign.cardRadius),
-        title: Text(
-          AppLocalizations.of(context)!.clearCart,
-          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
-        ),
-        content: Text(
-          AppLocalizations.of(context)!.clearCartConfirm,
-          style: HomeDesign.body,
-        ),
+      builder: (dialogContext) => AppAlertDialog(
+        tone: AppDialogTone.danger,
+        iconData: Icons.remove_shopping_cart_rounded,
+        title: Text(AppLocalizations.of(context)!.clearCart),
+        content: Text(AppLocalizations.of(context)!.clearCartConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(
-              AppLocalizations.of(context)!.cancel,
-              style: HomeDesign.viewAll.copyWith(color: HomeDesign.inkSoft),
-            ),
+            child: Text(AppLocalizations.of(context)!.cancel),
           ),
-          TextButton(
+          ElevatedButton(
             onPressed: () {
               Navigator.of(dialogContext).pop();
               context.read<CartCubit>().clearAllItems(
                 deliveryType: deliveryType,
               );
             },
-            child: Text(
-              AppLocalizations.of(context)!.clear,
-              style: HomeDesign.viewAll.copyWith(color: HomeDesign.discountRed),
-            ),
+            child: Text(AppLocalizations.of(context)!.clear),
           ),
         ],
       ),

@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/category.dart';
 
 /// A single item in the categories sidebar
@@ -18,7 +18,6 @@ class CategorySidebarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = _accentColorForCategory(category.name);
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -30,13 +29,20 @@ class CategorySidebarItem extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 4),
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
           decoration: BoxDecoration(
-            color: isSelected
-                ? AppColors.primaryOrange.withOpacity(0.14)
-                : accent.withOpacity(0.07),
+            color: isSelected ? Colors.white : Colors.transparent,
+            boxShadow: isSelected
+                ? [
+                    BoxShadow(
+                      color: HomeDesign.brandGreen.withOpacity(0.16),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isSelected
-                  ? AppColors.primaryOrange.withOpacity(0.5)
+                  ? HomeDesign.brandGreen.withOpacity(0.45)
                   : Colors.transparent,
               width: 1.2,
             ),
@@ -54,7 +60,7 @@ class CategorySidebarItem extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected ? AppColors.primaryOrange : Colors.black87,
+                  color: isSelected ? HomeDesign.brandGreen : HomeDesign.inkSoft,
                   height: 1.2,
                 ),
               ),
@@ -72,44 +78,35 @@ class CategorySidebarItem extends StatelessWidget {
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      width: 44,
-      height: 44,
+      width: 50,
+      height: 50,
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
+        shape: BoxShape.circle,
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            accent.withOpacity(isSelected ? 0.20 : 0.16),
-            accent.withOpacity(isSelected ? 0.08 : 0.06),
-          ],
+          colors: isSelected
+              ? [HomeDesign.brandGreen, const Color(0xFF3FB86A)]
+              : [accent.withOpacity(0.20), accent.withOpacity(0.06)],
         ),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isSelected
-              ? accent.withOpacity(0.45)
-              : accent.withOpacity(0.2),
-          width: 2,
-        ),
-        boxShadow: null,
       ),
-      child: Padding(
+      child: Container(
         padding: const EdgeInsets.all(7),
+        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
         child: iconUrl == null || iconUrl.isEmpty
             ? Icon(
                 _iconForCategoryName(category.name),
                 size: 18,
                 color: iconColor,
               )
-            : ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: CachedNetworkImage(
-                  imageUrl: iconUrl,
-                  fit: BoxFit.contain,
-                  errorWidget: (context, url, error) => Icon(
-                    _iconForCategoryName(category.name),
-                    size: 18,
-                    color: iconColor,
-                  ),
+            : CachedNetworkImage(
+                imageUrl: iconUrl,
+                fit: BoxFit.contain,
+                errorWidget: (context, url, error) => Icon(
+                  _iconForCategoryName(category.name),
+                  size: 18,
+                  color: iconColor,
                 ),
               ),
       ),

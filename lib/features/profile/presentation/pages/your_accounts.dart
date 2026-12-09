@@ -9,6 +9,7 @@ import 'package:taksh_e_commerce/features/profile/domain/entities/bank_detail.da
 import 'package:taksh_e_commerce/features/profile/presentation/bloc/bank_detail_bloc.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/bloc/bank_detail_event.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/bloc/bank_detail_state.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 class YourAccountsPage extends StatefulWidget {
   const YourAccountsPage({super.key});
@@ -177,66 +178,22 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (BuildContext dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.secondaryGreen.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.check_circle_rounded,
-                color: AppColors.secondaryGreen,
-                size: 64,
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              'Successfully Added!',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).textTheme.bodyLarge?.color,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Your account details have been successfully saved.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Theme.of(context).textTheme.bodyMedium?.color,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.of(dialogContext).pop();
-                  Navigator.of(context).pop(bankDetail);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.secondaryGreen,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                child: const Text(
-                  'OK',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                ),
-              ),
-            ),
-          ],
+      builder: (BuildContext dialogContext) => AppAlertDialog(
+        tone: AppDialogTone.success,
+        iconData: Icons.check_rounded,
+        title: const Text('Successfully Added!'),
+        content: const Text(
+          'Your account details have been successfully saved.',
         ),
+        actions: [
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              Navigator.of(context).pop(bankDetail);
+            },
+            child: const Text('OK'),
+          ),
+        ],
       ),
     );
   }

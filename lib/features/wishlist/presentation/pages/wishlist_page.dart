@@ -11,6 +11,7 @@ import 'package:taksh_e_commerce/features/wishlist/domain/entities/wishlist_item
 import 'package:taksh_e_commerce/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/cubit/wishlist_state.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Wishlist page – displays all products the user has added to their wishlist.
 /// Supports pull-to-refresh and item removal via swipe or icon button.
@@ -186,32 +187,19 @@ class _WishlistPageState extends State<WishlistPage> {
 
     showDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          l10n.removeFromWishlistConfirm,
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).textTheme.bodyLarge?.color,
-          ),
-        ),
+      builder: (dialogContext) => AppAlertDialog(
+        tone: AppDialogTone.danger,
+        iconData: Icons.heart_broken_rounded,
+        title: Text(l10n.removeFromWishlistConfirm),
         content: Text(
           item.productName.isNotEmpty
               ? '${l10n.remove} "${item.productName}"?'
               : l10n.removeFromWishlistConfirm,
-          style: TextStyle(
-            color: Theme.of(context).textTheme.bodyMedium?.color,
-          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(
-              l10n.cancel,
-              style: TextStyle(
-                color: Theme.of(context).textTheme.bodyMedium?.color,
-              ),
-            ),
+            child: Text(l10n.cancel),
           ),
           ElevatedButton(
             onPressed: () {
@@ -220,13 +208,6 @@ class _WishlistPageState extends State<WishlistPage> {
                 productId: item.productId,
               );
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.error,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
             child: Text(l10n.remove),
           ),
         ],

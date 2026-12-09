@@ -164,8 +164,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
     return Scaffold(
       body: Container(
+        // Fill the whole body: Scaffold hands its body loose constraints, and a
+        // Stack without `expand` shrinks to its only non-positioned child (the
+        // top bar), which squeezed the page and pushed "Next" to the top.
+        width: double.infinity,
+        height: double.infinity,
         color: backgroundColor,
         child: Stack(
+          fit: StackFit.expand,
           children: [
             // Swipeable content — full-bleed festive artwork fading into the
             // page tint, with the title/subtitle as real widgets below it.
@@ -236,54 +242,59 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
             // Top bar: logo on the left, Skip on the right (never overlapping).
             // Skip fades out on the last page, where "Get Started" finishes.
-            SafeArea(
-              bottom: false,
-              child: SizedBox(
-                height: _topBarHeight,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
-                  child: Row(
-                    children: [
-                      Flexible(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.06),
-                                blurRadius: 12,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: Image.asset(
-                            'assets/images/logo/taksh_logo_tight.png',
-                            height: 44,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) =>
-                                const SizedBox(height: 44),
-                          ),
-                        ),
-                      ),
-                      const Spacer(),
-                      AnimatedOpacity(
-                        duration: const Duration(milliseconds: 200),
-                        opacity: isLastPage ? 0 : 1,
-                        child: IgnorePointer(
-                          ignoring: isLastPage,
-                          child: _SkipButton(
-                            label: l10n.skip,
-                            color: _steps[_currentPage].accent,
-                            onPressed: _completeOnboarding,
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: SafeArea(
+                bottom: false,
+                child: SizedBox(
+                  height: _topBarHeight,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.06),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Image.asset(
+                              'assets/images/logo/taksh_logo_tight.png',
+                              height: 44,
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, __, ___) =>
+                                  const SizedBox(height: 44),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                        const Spacer(),
+                        AnimatedOpacity(
+                          duration: const Duration(milliseconds: 200),
+                          opacity: isLastPage ? 0 : 1,
+                          child: IgnorePointer(
+                            ignoring: isLastPage,
+                            child: _SkipButton(
+                              label: l10n.skip,
+                              color: _steps[_currentPage].accent,
+                              onPressed: _completeOnboarding,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
