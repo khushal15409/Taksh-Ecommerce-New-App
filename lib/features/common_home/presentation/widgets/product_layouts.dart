@@ -19,18 +19,19 @@ class ProductRail extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Close to three cards on a phone (as in the home design), more on wide screens.
-        final width = math.min(172.0, math.max(136.0, (constraints.maxWidth - HomeDesign.pagePadding) / 2.7));
+        // Four whole cards on the screen, as in the home design (the rest scroll in).
+        const gap = 8.0;
+        final width = ((constraints.maxWidth - HomeDesign.pagePadding * 2 - gap * 3) / 4).clamp(72.0, 170.0);
         return SizedBox(
-          height: commonCardHeight(width),
+          height: CompactProductCard.heightFor(width),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: HomeDesign.pagePadding),
             itemCount: products.length,
-            separatorBuilder: (_, __) => const SizedBox(width: HomeDesign.itemGap),
+            separatorBuilder: (_, __) => const SizedBox(width: gap),
             itemBuilder: (context, i) => SizedBox(
               width: width,
-              child: CommonProductCard(product: products[i], onTap: () => onProductTap(products[i])),
+              child: CompactProductCard(product: products[i], onTap: () => onProductTap(products[i])),
             ),
           ),
         );

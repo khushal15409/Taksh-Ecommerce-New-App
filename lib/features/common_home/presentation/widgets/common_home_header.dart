@@ -29,6 +29,11 @@ class CommonHomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // Sizes follow the screen width, in the design's proportions: the logo is
+    // about a fifth of the width, each icon button about a twelfth.
+    final width = MediaQuery.sizeOf(context).width;
+    final logoWidth = (width * 0.22).clamp(72.0, 120.0);
+    final iconBox = (width * 0.105).clamp(36.0, 46.0);
     return Container(
       color: HomeDesign.page,
       padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, 8, HomeDesign.pagePadding, 10),
@@ -38,14 +43,14 @@ class CommonHomeHeader extends StatelessWidget {
             children: [
               Image.asset(
                 HomeDesign.logoAsset,
-                height: 38,
+                width: logoWidth,
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => Text('taksh', style: HomeDesign.heroTitle),
               ),
               Container(
                 width: 1.2,
-                height: 34,
-                margin: const EdgeInsets.symmetric(horizontal: 10),
+                height: iconBox * 0.7,
+                margin: const EdgeInsets.symmetric(horizontal: 8),
                 color: HomeDesign.line,
               ),
               Expanded(
@@ -56,14 +61,14 @@ class CommonHomeHeader extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Row(
                       children: [
-                        const Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 28),
-                        const SizedBox(width: 4),
+                        const Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 24),
+                        const SizedBox(width: 2),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(l10n.homeDeliverTo, style: HomeDesign.headerSmall),
+                              Text(l10n.homeDeliverTo, style: HomeDesign.headerSmall.copyWith(fontSize: 11)),
                               Row(
                                 children: [
                                   Flexible(
@@ -71,10 +76,10 @@ class CommonHomeHeader extends StatelessWidget {
                                       locationLabel ?? l10n.homeSelectLocation,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: HomeDesign.headerStrong.copyWith(fontSize: 14.5),
+                                      style: HomeDesign.headerStrong.copyWith(fontSize: 14),
                                     ),
                                   ),
-                                  const Icon(Icons.keyboard_arrow_down_rounded, size: 20, color: HomeDesign.ink),
+                                  const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: HomeDesign.ink),
                                 ],
                               ),
                             ],
@@ -85,10 +90,10 @@ class CommonHomeHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
-              const NotificationBellButton(),
+              const SizedBox(width: 4),
+              NotificationBellButton(size: iconBox),
               const SizedBox(width: 8),
-              const _CartButton(),
+              _CartButton(size: iconBox),
             ],
           ),
           const SizedBox(height: 10),
@@ -105,8 +110,15 @@ class _HeaderIconBox extends StatelessWidget {
   final VoidCallback onTap;
   final Widget? badge;
   final String semanticLabel;
+  final double size;
 
-  const _HeaderIconBox({required this.icon, required this.onTap, required this.semanticLabel, this.badge});
+  const _HeaderIconBox({
+    required this.icon,
+    required this.onTap,
+    required this.semanticLabel,
+    this.badge,
+    this.size = 44,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -116,11 +128,11 @@ class _HeaderIconBox extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          width: 48,
-          height: 48,
+          width: size,
+          height: size,
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(size * 0.33),
             border: Border.all(color: HomeDesign.line),
             boxShadow: HomeDesign.cardShadow,
           ),
@@ -128,7 +140,7 @@ class _HeaderIconBox extends StatelessWidget {
             clipBehavior: Clip.none,
             alignment: Alignment.center,
             children: [
-              Icon(icon, color: HomeDesign.ink, size: 26),
+              Icon(icon, color: HomeDesign.ink, size: size * 0.54),
               if (badge != null) Positioned(top: -5, right: -5, child: badge!),
             ],
           ),
@@ -163,7 +175,9 @@ class _CountBadge extends StatelessWidget {
 
 /// Bell with the unread count; loads the count on sign in, clears it on sign out.
 class NotificationBellButton extends StatefulWidget {
-  const NotificationBellButton({super.key});
+  final double size;
+
+  const NotificationBellButton({super.key, this.size = 44});
 
   @override
   State<NotificationBellButton> createState() => _NotificationBellButtonState();
@@ -190,6 +204,7 @@ class _NotificationBellButtonState extends State<NotificationBellButton> {
         builder: (context, state) => _HeaderIconBox(
           icon: Icons.notifications_none_outlined,
           semanticLabel: 'Notifications',
+          size: widget.size,
           onTap: () => context.push(AppRoutes.notifications),
           badge: state.unreadCount > 0
               ? Container(
@@ -209,7 +224,9 @@ class _NotificationBellButtonState extends State<NotificationBellButton> {
 }
 
 class _CartButton extends StatelessWidget {
-  const _CartButton();
+  final double size;
+
+  const _CartButton({required this.size});
 
   @override
   Widget build(BuildContext context) {
@@ -220,6 +237,7 @@ class _CartButton extends StatelessWidget {
         return _HeaderIconBox(
           icon: Icons.shopping_cart_outlined,
           semanticLabel: 'Cart',
+          size: size,
           onTap: () => context.go(AppRoutes.cart),
           badge: count > 0 ? _CountBadge(count: count, color: HomeDesign.orange) : null,
         );
@@ -242,8 +260,8 @@ class HomeSearchBar extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 52,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
@@ -252,7 +270,7 @@ class HomeSearchBar extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark, size: 26),
+              const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark, size: 24),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

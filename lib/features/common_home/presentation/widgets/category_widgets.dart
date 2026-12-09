@@ -45,7 +45,7 @@ class CategoryStrip extends StatefulWidget {
 }
 
 class _CategoryStripState extends State<CategoryStrip> {
-  static const double _tileWidth = 76;
+  static const double _tileWidth = 66;
   static const double _gap = 6;
   final _controller = ScrollController();
   double _progress = 0;
@@ -79,7 +79,7 @@ class _CategoryStripState extends State<CategoryStrip> {
     return Column(
       children: [
         SizedBox(
-          height: 112,
+          height: 96,
           child: ListView.separated(
             controller: _controller,
             scrollDirection: Axis.horizontal,
@@ -96,24 +96,24 @@ class _CategoryStripState extends State<CategoryStrip> {
                   child: Column(
                     children: [
                       Container(
-                        width: 68,
-                        height: 64,
-                        padding: const EdgeInsets.all(8),
+                        width: 60,
+                        height: 56,
+                        padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: HomeDesign.line),
                           boxShadow: HomeDesign.cardShadow,
                         ),
-                        child: _CategoryPicture(category: c, size: 48),
+                        child: _CategoryPicture(category: c, size: 44),
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 4),
                       Text(
                         c.name,
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.tileLabel,
+                        style: HomeDesign.tileLabel.copyWith(fontSize: 10.5),
                       ),
                     ],
                   ),
@@ -123,7 +123,7 @@ class _CategoryStripState extends State<CategoryStrip> {
           ),
         ),
         if (_visibleShare < 0.98) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: 2),
           _ScrollDots(progress: _progress, share: _visibleShare),
         ],
       ],

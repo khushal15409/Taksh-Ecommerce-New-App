@@ -71,85 +71,92 @@ class _HeroTile extends StatelessWidget {
       label: title,
       child: GestureDetector(
         onTap: onTap,
-        child: Container(
-          height: 150,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            borderRadius: HomeDesign.cardRadius,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: gradient,
-            ),
-            boxShadow: HomeDesign.softShadow,
-          ),
-          child: Stack(
-            children: [
-              // Picture on the right, faded into the card on its left edge. The
-              // assets are 312x372 px, the same shape as this slot (126x150),
-              // so nothing of the subject is cropped.
-              Positioned(
-                right: 0,
-                top: 0,
-                bottom: 0,
-                width: 126,
-                child: ShaderMask(
-                  shaderCallback: (rect) => const LinearGradient(
-                    colors: [Colors.transparent, Colors.black],
-                    stops: [0, 0.16],
-                  ).createShader(rect),
-                  blendMode: BlendMode.dstIn,
-                  child: Image.asset(
-                    art,
-                    fit: BoxFit.cover,
-                    filterQuality: FilterQuality.medium,
-                    excludeFromSemantics: true,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                  ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // Text on the left ~60%, picture on the right ~48% (the overlap is
+            // faded out), so the words never sit on the picture's subject.
+            final w = constraints.maxWidth;
+            final textWidth = w * 0.6;
+            final artWidth = w * 0.48;
+            return Container(
+              height: 118,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                borderRadius: HomeDesign.cardRadius,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: gradient,
                 ),
+                boxShadow: HomeDesign.softShadow,
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 14, 0, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(title, style: HomeDesign.heroTitle.copyWith(color: titleColor, fontSize: 27)),
-                    ),
-                    const SizedBox(height: 4),
-                    SizedBox(
-                      width: 100,
-                      child: Text(
-                        body,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.heroBody.copyWith(fontSize: 12, color: HomeDesign.ink),
+              child: Stack(
+                children: [
+                  Positioned(
+                    right: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: artWidth,
+                    child: ShaderMask(
+                      shaderCallback: (rect) => const LinearGradient(
+                        colors: [Colors.transparent, Colors.black],
+                        stops: [0, 0.3],
+                      ).createShader(rect),
+                      blendMode: BlendMode.dstIn,
+                      child: Image.asset(
+                        art,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.center,
+                        filterQuality: FilterQuality.medium,
+                        excludeFromSemantics: true,
+                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                       ),
                     ),
-                    const Spacer(),
-                    Container(
-                      width: 42,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: buttonColor,
-                        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-                        boxShadow: [
-                          BoxShadow(
-                            color: buttonColor.withValues(alpha: 0.35),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 11, 0, 11),
+                    child: SizedBox(
+                      width: textWidth - 12,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(title, style: HomeDesign.heroTitle.copyWith(color: titleColor, fontSize: 21)),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            body,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: HomeDesign.heroBody.copyWith(fontSize: 10.5, height: 1.2, color: HomeDesign.ink),
+                          ),
+                          const Spacer(),
+                          Container(
+                            width: 34,
+                            height: 22,
+                            decoration: BoxDecoration(
+                              color: buttonColor,
+                              borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: buttonColor.withValues(alpha: 0.35),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: const Icon(Icons.arrow_forward_rounded, size: 16, color: Colors.white),
                           ),
                         ],
                       ),
-                      child: const Icon(Icons.arrow_forward_rounded, size: 18, color: Colors.white),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
