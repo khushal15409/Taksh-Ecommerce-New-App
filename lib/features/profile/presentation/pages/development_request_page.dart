@@ -143,7 +143,7 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           gradient: isLight
-                              ? const LinearGradient(
+                              ? LinearGradient(
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                   colors: [
@@ -415,7 +415,7 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+          borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

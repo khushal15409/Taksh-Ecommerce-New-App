@@ -140,7 +140,7 @@ class _ViewAllProductsPageState extends State<ViewAllProductsPage> {
           isDense: true,
           filled: true,
           fillColor: Colors.white,
-          prefixIcon: const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
+          prefixIcon: Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
           suffixIcon: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -162,15 +162,15 @@ class _ViewAllProductsPageState extends State<ViewAllProductsPage> {
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-            borderSide: const BorderSide(color: HomeDesign.searchBorder),
+            borderSide: BorderSide(color: HomeDesign.searchBorder),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-            borderSide: const BorderSide(color: HomeDesign.searchBorder, width: 1.3),
+            borderSide: BorderSide(color: HomeDesign.searchBorder, width: 1.3),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-            borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+            borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
           ),
         ),
       ),
@@ -188,8 +188,8 @@ class _ViewAllProductsPageState extends State<ViewAllProductsPage> {
               Container(
                 width: 72,
                 height: 72,
-                decoration: const BoxDecoration(color: HomeDesign.brandGreenSoft, shape: BoxShape.circle),
-                child: const Icon(Icons.search_off_rounded, size: 34, color: HomeDesign.brandGreen),
+                decoration: BoxDecoration(color: HomeDesign.brandGreenSoft, shape: BoxShape.circle),
+                child: Icon(Icons.search_off_rounded, size: 34, color: HomeDesign.brandGreen),
               ),
               const SizedBox(height: 12),
               Text(l10n.noProductsFound, textAlign: TextAlign.center, style: HomeDesign.headerStrong),

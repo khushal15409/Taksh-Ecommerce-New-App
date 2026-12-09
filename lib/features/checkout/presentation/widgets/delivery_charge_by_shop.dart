@@ -76,11 +76,11 @@ class _DeliveryChargeByShopState extends State<DeliveryChargeByShop> {
               Container(
                 width: 28,
                 height: 28,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.local_shipping_rounded,
                   size: 15,
                   color: HomeDesign.brandGreen,

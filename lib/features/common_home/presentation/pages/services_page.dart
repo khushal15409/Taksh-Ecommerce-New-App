@@ -77,7 +77,7 @@ class _ServicesHero extends StatelessWidget {
       child: Container(
         height: 124,
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: HomeDesign.servicesTile,
@@ -117,7 +117,7 @@ class _ServicesHero extends StatelessWidget {
                         color: Colors.white,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.home_repair_service_rounded,
                         size: 18,
                         color: HomeDesign.brandGreen,

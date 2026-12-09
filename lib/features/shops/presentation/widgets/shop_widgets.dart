@@ -38,14 +38,14 @@ class ShopImage extends StatelessWidget {
         Container(
           width: width,
           height: height,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [HomeDesign.brandGreenSoft, Color(0xFFF4FAEE)],
             ),
           ),
-          child: const Icon(Icons.storefront_rounded,
+          child: Icon(Icons.storefront_rounded,
               color: HomeDesign.brandGreen, size: 34),
         );
     if (url == null || url!.isEmpty) return fb;
@@ -243,7 +243,7 @@ class ShopListCard extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 3),
                           child: Row(
                             children: [
-                              const Icon(Icons.sell_outlined,
+                              Icon(Icons.sell_outlined,
                                   size: 13, color: HomeDesign.brandGreen),
                               const SizedBox(width: 4),
                               Expanded(
@@ -321,11 +321,11 @@ class ShopListCard extends StatelessWidget {
                 Container(
                   width: 28,
                   height: 28,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreenSoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.chevron_right_rounded,
+                  child: Icon(Icons.chevron_right_rounded,
                       size: 20, color: HomeDesign.brandGreen),
                 ),
               ],
@@ -366,7 +366,7 @@ class ShopListCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.shopping_bag_outlined,
+                        Icon(Icons.shopping_bag_outlined,
                             size: 15, color: HomeDesign.brandGreen),
                         const SizedBox(width: 5),
                         Flexible(
@@ -431,7 +431,7 @@ class ShopsBanner extends StatelessWidget {
               fit: BoxFit.cover,
               alignment: Alignment.centerRight,
               errorBuilder: (_, __, ___) => Container(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -458,7 +458,7 @@ class ShopsBanner extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Discover',
+                  Text('Discover',
                       style: TextStyle(
                           color: HomeDesign.orangeDark,
                           fontSize: 15,
@@ -486,7 +486,7 @@ class ShopsBanner extends StatelessWidget {
                             color: HomeDesign.brandGreen.withOpacity(0.25)),
                       ),
                       child: Text('$buttonLabel  →',
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: HomeDesign.brandGreenDark,
                               fontSize: 12,
                               fontWeight: FontWeight.w800)),

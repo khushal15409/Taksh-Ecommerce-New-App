@@ -306,7 +306,7 @@ class _SubcategoryTile extends StatelessWidget {
                         ? CachedNetworkImage(
                             imageUrl: imageUrl,
                             fit: BoxFit.cover,
-                            placeholder: (context, url) => const Center(
+                            placeholder: (context, url) => Center(
                               child: SizedBox(
                                 width: 18,
                                 height: 18,

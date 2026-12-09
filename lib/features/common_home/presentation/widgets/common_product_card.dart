@@ -68,7 +68,7 @@ class _DiscountRibbon extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [HomeDesign.orange, HomeDesign.orangeDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,

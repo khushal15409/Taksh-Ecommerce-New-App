@@ -308,11 +308,11 @@ class _WalletErrorView extends StatelessWidget {
               Container(
                 width: 80,
                 height: 80,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: HomeDesign.brandGreenSoft,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.error_outline_rounded,
                   color: HomeDesign.brandGreen,
                   size: 40,
@@ -452,7 +452,7 @@ class _BalanceCard extends StatelessWidget {
                   color: HomeDesign.brandGreen.withOpacity(0.12),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.account_balance_wallet_rounded,
                   color: HomeDesign.brandGreen,
                   size: 22,
@@ -679,11 +679,11 @@ class _RewardInfoCard extends StatelessWidget {
               Container(
                 width: 32,
                 height: 32,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.emoji_events_rounded,
                   color: HomeDesign.brandGreen,
                   size: 18,
@@ -712,7 +712,7 @@ class _RewardInfoCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
+                Icon(
                   Icons.card_giftcard_rounded,
                   size: 18,
                   color: HomeDesign.orange,
@@ -744,7 +744,7 @@ class _RewardInfoCard extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.lightbulb_outline_rounded,
                     size: 18,
                     color: HomeDesign.brandGreen,
@@ -876,11 +876,11 @@ class _InfoNote extends StatelessWidget {
           Container(
             width: 30,
             height: 30,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.info_outline_rounded,
               color: HomeDesign.brandGreen,
               size: 17,
@@ -1030,11 +1030,11 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                       Container(
                         width: 34,
                         height: 34,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: HomeDesign.brandGreenSoft,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.account_balance_rounded,
                           color: HomeDesign.brandGreen,
                           size: 18,
@@ -1070,7 +1070,7 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.check_circle_outline_rounded,
                           size: 18,
                           color: HomeDesign.brandGreen,
@@ -1107,7 +1107,7 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                     decoration: InputDecoration(
                       hintText: 'Enter points',
                       hintStyle: HomeDesign.searchHint,
-                      prefixIcon: const Padding(
+                      prefixIcon: Padding(
                         padding: EdgeInsets.only(left: 14, right: 8),
                         child: Icon(
                           Icons.stars_rounded,
@@ -1125,16 +1125,16 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide:
-                            const BorderSide(color: HomeDesign.searchBorder),
+                            BorderSide(color: HomeDesign.searchBorder),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide:
-                            const BorderSide(color: HomeDesign.searchBorder),
+                            BorderSide(color: HomeDesign.searchBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: const BorderSide(
+                        borderSide: BorderSide(
                           color: HomeDesign.brandGreen,
                           width: 1.6,
                         ),
@@ -1321,7 +1321,7 @@ class _BankAccountDropdown extends StatelessWidget {
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide:
-                const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+                BorderSide(color: HomeDesign.brandGreen, width: 1.6),
           ),
         ),
         icon: const Icon(
@@ -1339,11 +1339,11 @@ class _BankAccountDropdown extends StatelessWidget {
                 Container(
                   width: 30,
                   height: 30,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreenSoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.account_balance_rounded,
                     size: 16,
                     color: HomeDesign.brandGreen,

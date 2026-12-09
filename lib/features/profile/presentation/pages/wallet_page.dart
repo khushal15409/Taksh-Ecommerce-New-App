@@ -64,7 +64,7 @@ class WalletPage extends StatelessWidget {
                           color: HomeDesign.brandGreen.withOpacity(0.12),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.account_balance_wallet_rounded,
                           color: HomeDesign.brandGreen,
                           size: 22,
@@ -130,11 +130,11 @@ class WalletPage extends StatelessWidget {
                       Container(
                         width: 34,
                         height: 34,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: HomeDesign.brandGreenSoft,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.info_outline_rounded,
                           color: HomeDesign.brandGreen,
                           size: 18,
@@ -210,21 +210,21 @@ class WalletPage extends StatelessWidget {
                 decoration: InputDecoration(
                   labelText: 'Points to withdraw',
                   hintText: 'Enter amount',
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.currency_rupee_rounded,
                     color: HomeDesign.brandGreen,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                    borderSide: BorderSide(color: HomeDesign.searchBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                    borderSide: BorderSide(color: HomeDesign.searchBorder),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
+                    borderSide: BorderSide(
                       color: HomeDesign.brandGreen,
                       width: 1.6,
                     ),

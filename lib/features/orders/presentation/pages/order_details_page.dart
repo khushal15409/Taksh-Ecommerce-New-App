@@ -138,7 +138,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           },
           builder: (context, state) {
             if (state is OrderDetailsLoading) {
-              return const Center(
+              return Center(
                 child: CircularProgressIndicator(color: HomeDesign.brandGreen),
               );
             }
@@ -148,7 +148,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             }
 
             if (state is OrderStatusUpdating) {
-              return const Center(
+              return Center(
                 child: CircularProgressIndicator(color: HomeDesign.brandGreen),
               );
             }
@@ -239,7 +239,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               Container(
                 width: 34,
                 height: 34,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
@@ -315,7 +315,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                           color: HomeDesign.brandGreen.withOpacity(0.18),
                         ),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.receipt_long_rounded,
                         color: HomeDesign.brandGreen,
                         size: 22,
@@ -433,7 +433,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                         label: const Text('Download Invoice'),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
-                          side: const BorderSide(
+                          side: BorderSide(
                             color: HomeDesign.brandGreen,
                             width: 1.4,
                           ),
@@ -622,7 +622,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     required bool isLast,
     bool isCurrent = false,
   }) {
-    const completedColor = HomeDesign.brandGreen;
+    final completedColor = HomeDesign.brandGreen;
     const pendingColor = HomeDesign.line;
     // The line below the current step leads to a pending step, so it stays grey.
     final lineColor =
@@ -651,7 +651,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       indicator = Container(
         width: 22,
         height: 22,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: completedColor,
         ),
@@ -993,7 +993,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(0, 44),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  side: const BorderSide(
+                  side: BorderSide(
                     color: HomeDesign.orange,
                     width: 1.4,
                   ),
@@ -1285,7 +1285,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(0, 50),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                side: const BorderSide(color: HomeDesign.orange, width: 1.4),
+                side: BorderSide(color: HomeDesign.orange, width: 1.4),
                 foregroundColor: HomeDesign.orange,
                 backgroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
@@ -1345,7 +1345,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                       label: Text(AppLocalizations.of(context)!.sendEmail),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(horizontal: 8),
-                        side: const BorderSide(
+                        side: BorderSide(
                           color: HomeDesign.brandGreen,
                           width: 1.4,
                         ),
@@ -1690,7 +1690,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                           value: progress,
                           minHeight: 8,
                           backgroundColor: HomeDesign.brandGreenSoft,
-                          valueColor: const AlwaysStoppedAnimation<Color>(
+                          valueColor: AlwaysStoppedAnimation<Color>(
                             HomeDesign.brandGreen,
                           ),
                         ),
@@ -1698,7 +1698,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                       const SizedBox(height: 8),
                       Text(
                         '${(progress * 100).toStringAsFixed(0)}%',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w800,
                           color: HomeDesign.brandGreen,
                         ),

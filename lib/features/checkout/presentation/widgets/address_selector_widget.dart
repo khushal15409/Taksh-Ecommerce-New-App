@@ -72,7 +72,7 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.edit_rounded,
                                 size: 12,
                                 color: HomeDesign.brandGreen,
@@ -120,11 +120,11 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
             Container(
               width: 38,
               height: 38,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.add_location_alt_rounded,
                 color: HomeDesign.brandGreen,
                 size: 19,
@@ -179,11 +179,11 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
               Container(
                 width: 38,
                 height: 38,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.home_rounded,
                   color: HomeDesign.brandGreen,
                   size: 19,
@@ -345,11 +345,11 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                                   Container(
                                     width: 76,
                                     height: 76,
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                       color: HomeDesign.brandGreenSoft,
                                       shape: BoxShape.circle,
                                     ),
-                                    child: const Icon(
+                                    child: Icon(
                                       Icons.location_off_rounded,
                                       size: 36,
                                       color: HomeDesign.brandGreen,
@@ -407,7 +407,7 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                                     label: const Text('Add New Address'),
                                     style: OutlinedButton.styleFrom(
                                       foregroundColor: HomeDesign.brandGreen,
-                                      side: const BorderSide(
+                                      side: BorderSide(
                                         color: HomeDesign.brandGreen,
                                         width: 1.4,
                                       ),
@@ -438,7 +438,7 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                           );
                         }
 
-                        return const Center(
+                        return Center(
                           child: CircularProgressIndicator(
                             color: HomeDesign.brandGreen,
                           ),
@@ -485,7 +485,7 @@ class _AddressListItem extends StatelessWidget {
                 width: 44,
                 height: 44,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),

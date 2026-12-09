@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/theme/app_palette.dart';
 
 /// App color palette - centralized color definitions
 /// All colors used throughout the app should be defined here
@@ -7,17 +8,19 @@ class AppColors {
   AppColors._(); // Private constructor to prevent instantiation
 
   // ============ Primary Colors (Saffron/Orange - Top of Indian Flag) ============
-  static const Color primaryOrange = Color(0xFFF97316);
-  static const Color primaryOrangeDark = Color(0xFFEA580C);
-  static const Color primaryOrangeLight = Color(0xFFFB923C);
+  // Brand colours follow the admin's App Theme (see AppPalette); the names are
+  // kept from the original design.
+  static Color get primaryOrange => AppThemeController.palette.legacyPrimary;
+  static Color get primaryOrangeDark => AppThemeController.palette.legacyPrimaryDark;
+  static Color get primaryOrangeLight => AppThemeController.palette.legacyPrimaryLight;
   static const Color saffron = Color(0xFFF97316); // Traditional saffron
   static const Color saffronLight = Color(0xFFFDBA74);
   static const Color saffronDark = Color(0xFFEA580C);
 
   // ============ Secondary Colors (Green - Bottom of Indian Flag) ============
-  static const Color secondaryGreen = Color(0xFF2F7A4B);
-  static const Color secondaryGreenDark = Color(0xFF2D5A3D);
-  static const Color secondaryGreenLight = Color(0xFF6FB383);
+  static Color get secondaryGreen => AppThemeController.palette.legacySecondary;
+  static Color get secondaryGreenDark => AppThemeController.palette.legacySecondaryDark;
+  static Color get secondaryGreenLight => AppThemeController.palette.legacySecondaryLight;
   static const Color indiaGreen = Color(0xFF2F7A4B); // Traditional India green
   static const Color indiaGreenLight = Color(0xFF6FB383);
   static const Color indiaGreenDark = Color(0xFF2D5A3D);
@@ -99,7 +102,7 @@ class IndiaGradients {
   IndiaGradients._();
 
   /// Full tricolor gradient (vertical) - Saffron to White to Green
-  static const LinearGradient tricolorVertical = LinearGradient(
+  static LinearGradient get tricolorVertical => LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [
@@ -113,7 +116,7 @@ class IndiaGradients {
   );
 
   /// Full tricolor gradient (horizontal) - Saffron to White to Green
-  static const LinearGradient tricolorHorizontal = LinearGradient(
+  static LinearGradient get tricolorHorizontal => LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
     colors: [
@@ -127,7 +130,7 @@ class IndiaGradients {
   );
 
   /// Saffron gradient (for top sections/headers)
-  static const LinearGradient saffronGradient = LinearGradient(
+  static LinearGradient get saffronGradient => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
@@ -138,7 +141,7 @@ class IndiaGradients {
   );
 
   /// Green gradient (for bottom sections/footers)
-  static const LinearGradient greenGradient = LinearGradient(
+  static LinearGradient get greenGradient => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
@@ -157,7 +160,7 @@ class IndiaGradients {
   );
 
   /// Splash screen gradient - beautiful tricolor blend
-  static const LinearGradient splashGradient = LinearGradient(
+  static LinearGradient get splashGradient => LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [
@@ -173,7 +176,7 @@ class IndiaGradients {
   );
 
   /// Header gradient - saffron dominant
-  static const LinearGradient headerGradient = LinearGradient(
+  static LinearGradient get headerGradient => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
@@ -184,7 +187,7 @@ class IndiaGradients {
   );
 
   /// Card accent gradient
-  static const LinearGradient cardAccentGradient = LinearGradient(
+  static LinearGradient get cardAccentGradient => LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
     colors: [
@@ -211,10 +214,10 @@ class IndiaGradients {
 class LightColors {
   LightColors._();
 
-  static const Color primary = AppColors.primaryOrange;
-  static const Color primaryVariant = AppColors.primaryOrangeDark;
-  static const Color secondary = AppColors.secondaryGreen;
-  static const Color secondaryVariant = AppColors.secondaryGreenDark;
+  static Color get primary => AppColors.primaryOrange;
+  static Color get primaryVariant => AppColors.primaryOrangeDark;
+  static Color get secondary => AppColors.secondaryGreen;
+  static Color get secondaryVariant => AppColors.secondaryGreenDark;
 
   static const Color background = AppColors.white;
   static const Color surface = AppColors.surfaceLight;
@@ -231,10 +234,10 @@ class LightColors {
 class DarkColors {
   DarkColors._();
 
-  static const Color primary = AppColors.primaryOrangeLight;
-  static const Color primaryVariant = AppColors.primaryOrange;
-  static const Color secondary = AppColors.secondaryGreenLight;
-  static const Color secondaryVariant = AppColors.secondaryGreen;
+  static Color get primary => AppColors.primaryOrangeLight;
+  static Color get primaryVariant => AppColors.primaryOrange;
+  static Color get secondary => AppColors.secondaryGreenLight;
+  static Color get secondaryVariant => AppColors.secondaryGreen;
 
   static const Color background = AppColors.backgroundDark;
   static const Color surface = AppColors.surfaceDark;

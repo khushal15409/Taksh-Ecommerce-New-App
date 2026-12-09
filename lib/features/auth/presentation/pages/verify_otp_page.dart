@@ -239,11 +239,11 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                             Container(
                               width: 52,
                               height: 52,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 color: HomeDesign.brandGreenSoft,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.phonelink_ring_rounded,
                                 size: 26,
                                 color: HomeDesign.brandGreen,

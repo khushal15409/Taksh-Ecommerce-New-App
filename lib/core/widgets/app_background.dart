@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/theme/app_palette.dart';
 
 /// The app-wide page backdrop: one soft, slightly darker light-green/blue image behind
 /// every screen. Purely decorative and static (no animation); ignores pointers and never
@@ -19,6 +20,21 @@ class AppBackground extends StatelessWidget {
     if (Theme.of(context).brightness == Brightness.dark) {
       return ColoredBox(
         color: Theme.of(context).colorScheme.surface,
+        child: child,
+      );
+    }
+    // Other themes than the original green: a soft wash in the theme's colour
+    // (the background picture is a green design).
+    final palette = AppThemeController.palette;
+    if (!palette.useBackgroundImage) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: palette.pageWash,
+          ),
+        ),
         child: child,
       );
     }

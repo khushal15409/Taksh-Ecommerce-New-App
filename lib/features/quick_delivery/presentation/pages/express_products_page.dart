@@ -213,7 +213,7 @@ class _ExpressProductsContentState extends State<_ExpressProductsContent> {
     return BlocBuilder<ExpressProductsCubit, ExpressProductsState>(
       builder: (context, state) {
         if (state.status == ExpressProductsStatus.loading) {
-          return const Center(
+          return Center(
             child: CircularProgressIndicator(
               color: AppColors.primaryOrange,
             ),
@@ -325,7 +325,7 @@ class _ExpressProductsContentState extends State<_ExpressProductsContent> {
                   ),
                 );
               }
-              return const Center(
+              return Center(
                 child: Padding(
                   padding: EdgeInsets.all(16),
                   child: CircularProgressIndicator(

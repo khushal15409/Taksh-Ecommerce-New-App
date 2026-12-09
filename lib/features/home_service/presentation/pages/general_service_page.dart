@@ -285,15 +285,15 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
       errorMaxLines: 2,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: HomeDesign.searchBorder),
+        borderSide: BorderSide(color: HomeDesign.searchBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: HomeDesign.searchBorder),
+        borderSide: BorderSide(color: HomeDesign.searchBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+        borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -723,7 +723,7 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                           ),
                           child: Text(
                             paymentStatus.toUpperCase(),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               color: HomeDesign.brandGreen,
@@ -749,7 +749,7 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        side: const BorderSide(color: HomeDesign.brandGreen),
+                        side: BorderSide(color: HomeDesign.brandGreen),
                       ),
                       child: const Text(
                         'Close',
@@ -813,7 +813,7 @@ class _ServiceHeaderCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: HomeDesign.servicesTile,
@@ -910,7 +910,7 @@ class _FormSection extends StatelessWidget {
                 Container(
                   width: 32,
                   height: 32,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreenSoft,
                     shape: BoxShape.circle,
                   ),

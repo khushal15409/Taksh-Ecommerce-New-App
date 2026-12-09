@@ -80,7 +80,7 @@ class SimilarProductCard extends StatelessWidget {
                             left: 0,
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3.5),
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 gradient: LinearGradient(
                                   colors: [HomeDesign.orange, HomeDesign.orangeDark],
                                   begin: Alignment.topLeft,
@@ -149,7 +149,7 @@ class SimilarProductCard extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: imageUrl,
       fit: BoxFit.contain,
-      placeholder: (context, url) => const Center(
+      placeholder: (context, url) => Center(
         child: CircularProgressIndicator(strokeWidth: 2, color: HomeDesign.brandGreen),
       ),
       errorWidget: (context, url, error) => fallback,

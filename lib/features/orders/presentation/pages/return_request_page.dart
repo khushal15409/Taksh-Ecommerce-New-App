@@ -386,7 +386,7 @@ class _ReturnRequestPageState extends State<ReturnRequestPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
+          Icon(
             Icons.account_balance_wallet_rounded,
             size: 20,
             color: AppColors.primaryOrange,

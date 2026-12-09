@@ -228,7 +228,7 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: HomeDesign.searchBorder),
+        borderSide: BorderSide(color: HomeDesign.searchBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -238,7 +238,7 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+        borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -284,7 +284,7 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
               Container(
                 width: 34,
                 height: 34,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
@@ -459,7 +459,7 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
+                Icon(
                   Icons.verified_user_rounded,
                   color: HomeDesign.brandGreen,
                   size: 20,

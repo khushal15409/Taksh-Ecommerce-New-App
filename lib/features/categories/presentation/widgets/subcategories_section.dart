@@ -57,7 +57,7 @@ class SubcategoriesSection extends StatelessWidget {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
-                borderSide: const BorderSide(color: AppColors.primaryOrange),
+                borderSide: BorderSide(color: AppColors.primaryOrange),
               ),
               filled: true,
               fillColor: Colors.white,

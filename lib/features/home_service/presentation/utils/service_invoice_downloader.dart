@@ -46,7 +46,7 @@ Future<void> downloadServiceInvoice(
                   value: value > 0 ? value : null,
                   minHeight: 8,
                   backgroundColor: HomeDesign.brandGreenSoft,
-                  valueColor: const AlwaysStoppedAnimation<Color>(
+                  valueColor: AlwaysStoppedAnimation<Color>(
                     HomeDesign.brandGreen,
                   ),
                 ),

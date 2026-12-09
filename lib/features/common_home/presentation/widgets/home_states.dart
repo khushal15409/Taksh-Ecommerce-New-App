@@ -103,7 +103,7 @@ class HomeMessageView extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(18),
-            decoration: const BoxDecoration(color: HomeDesign.brandGreenSoft, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: HomeDesign.brandGreenSoft, shape: BoxShape.circle),
             child: Icon(icon, size: 40, color: HomeDesign.brandGreen),
           ),
           const SizedBox(height: 16),
@@ -169,7 +169,7 @@ class LocationPromptCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Icon(Icons.location_on_rounded, color: HomeDesign.orange, size: 30),
+            Icon(Icons.location_on_rounded, color: HomeDesign.orange, size: 30),
             const SizedBox(width: 10),
             Expanded(
               child: Column(

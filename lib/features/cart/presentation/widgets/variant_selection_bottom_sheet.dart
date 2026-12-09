@@ -7,6 +7,7 @@ import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dar
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/utils/guest_cart_guard.dart';
 import 'package:taksh_e_commerce/features/home/domain/entities/product_variant_info.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 
 /// Bottom sheet for selecting a product variant before adding to cart.
 /// Inspired by Blinkit's variant selection flow.
@@ -343,7 +344,7 @@ class _VariantTile extends StatelessWidget {
             border: Border.all(color: AppColors.secondaryGreen, width: 1.5),
           ),
           child: isLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 16,
                   height: 16,
                   child: CircularProgressIndicator(
@@ -353,7 +354,7 @@ class _VariantTile extends StatelessWidget {
                     ),
                   ),
                 )
-              : const Text(
+              : Text(
                   'ADD',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -378,8 +379,8 @@ class _VariantTile extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minWidth: 72),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF43A047), Color(0xFF2F7A4B)],
+        gradient: LinearGradient(
+          colors: [HomeDesign.ctaLight, AppColors.secondaryGreen],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

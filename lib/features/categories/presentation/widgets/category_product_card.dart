@@ -157,7 +157,7 @@ class _CategoryProductCardState extends State<CategoryProductCard>
                           ? CachedNetworkImage(
                               imageUrl: imageUrl,
                               fit: BoxFit.contain,
-                              placeholder: (_, __) => const Center(
+                              placeholder: (_, __) => Center(
                                 child: SizedBox(
                                   width: 18,
                                   height: 18,

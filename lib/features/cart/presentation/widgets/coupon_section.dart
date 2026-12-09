@@ -102,7 +102,7 @@ class _CouponSectionState extends State<CouponSection> {
           ),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.local_offer_rounded,
                 size: 16,
                 color: HomeDesign.brandGreen,
@@ -154,7 +154,7 @@ class _CouponSectionState extends State<CouponSection> {
                     fillColor: const Color(0xFFF7FAF7),
                     hintText: 'Have a coupon code?',
                     hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13),
-                    prefixIcon: const Icon(
+                    prefixIcon: Icon(
                       Icons.local_offer_rounded,
                       size: 18,
                       color: HomeDesign.brandGreen,
@@ -171,7 +171,7 @@ class _CouponSectionState extends State<CouponSection> {
                       borderRadius: BorderRadius.all(Radius.circular(12)),
                       borderSide: BorderSide(color: HomeDesign.line),
                     ),
-                    focusedBorder: const OutlineInputBorder(
+                    focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(12)),
                       borderSide: BorderSide(
                         color: HomeDesign.brandGreen,
@@ -199,7 +199,7 @@ class _CouponSectionState extends State<CouponSection> {
                   ),
                 ),
                 child: _busy
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(

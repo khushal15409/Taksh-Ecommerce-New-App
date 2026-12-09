@@ -178,7 +178,7 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
             isDense: true,
             filled: true,
             fillColor: Colors.white,
-            prefixIcon: const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
+            prefixIcon: Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
             suffixIcon: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -197,15 +197,15 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
             contentPadding: const EdgeInsets.symmetric(vertical: 12),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-              borderSide: const BorderSide(color: HomeDesign.searchBorder),
+              borderSide: BorderSide(color: HomeDesign.searchBorder),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-              borderSide: const BorderSide(color: HomeDesign.searchBorder, width: 1.3),
+              borderSide: BorderSide(color: HomeDesign.searchBorder, width: 1.3),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-              borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+              borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
             ),
           ),
         ),
@@ -215,7 +215,7 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
 
   List<Widget> _body(AppLocalizations l10n) {
     if (_loading && _categories.isEmpty) {
-      return const [
+      return [
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 48),

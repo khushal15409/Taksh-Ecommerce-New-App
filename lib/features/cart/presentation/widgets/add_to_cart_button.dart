@@ -5,6 +5,8 @@ import 'package:taksh_e_commerce/features/cart/domain/entities/cart.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/utils/guest_cart_guard.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 
 /// A reusable add to cart button widget that shows:
 /// - "Add" button when product is not in cart
@@ -122,7 +124,7 @@ class AddToCartButton extends StatelessWidget {
     // Round "+" button (compact cards, e.g. cart suggestions).
     if (size == 'icon') {
       return Material(
-        color: const Color(0xFFF97316),
+        color: AppColors.primaryOrange,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
@@ -183,14 +185,14 @@ class AddToCartButton extends StatelessWidget {
     // Large button for product details page
     if (outlined) {
       // Dashboard brand green (HomeDesign.brandGreen).
-      const accent = Color(0xFF0E7A32);
+      final accent = HomeDesign.brandGreen;
       return SizedBox(
         width: double.infinity,
         child: OutlinedButton(
           onPressed: isLoading ? null : () => _addToCart(context),
           style: OutlinedButton.styleFrom(
             foregroundColor: accent,
-            side: const BorderSide(color: accent, width: 1.5),
+            side: BorderSide(color: accent, width: 1.5),
             padding: const EdgeInsets.symmetric(vertical: 10),
             minimumSize: const Size(0, 46),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -199,7 +201,7 @@ class AddToCartButton extends StatelessWidget {
             ),
           ),
           child: isLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 22,
                   height: 22,
                   child: CircularProgressIndicator(

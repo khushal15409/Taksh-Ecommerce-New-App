@@ -233,10 +233,10 @@ class AddressCard extends StatelessWidget {
         return const _AddressTypeStyle(
             Icons.home_rounded, AppColors.info);
       case AddressType.work:
-        return const _AddressTypeStyle(
+        return _AddressTypeStyle(
             Icons.work_rounded, AppColors.primaryOrange);
       case AddressType.other:
-        return const _AddressTypeStyle(
+        return _AddressTypeStyle(
             Icons.location_on_rounded, AppColors.secondaryGreen);
     }
   }
@@ -290,7 +290,7 @@ class _DefaultChip extends StatelessWidget {
         color: AppColors.secondaryGreen.withOpacity(0.12),
         borderRadius: AppTokens.borderRadiusXS,
       ),
-      child: const Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(

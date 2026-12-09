@@ -260,7 +260,7 @@ class _HomeHeaderState extends State<HomeHeader>
         _homeLogoAssetPath,
         fit: BoxFit.contain,
         filterQuality: FilterQuality.high,
-        errorBuilder: (context, error, stackTrace) => const Center(
+        errorBuilder: (context, error, stackTrace) => Center(
           child: Text(
             'Taksh',
             style: TextStyle(

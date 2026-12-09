@@ -165,7 +165,7 @@ class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage>
       builder: (context, state) {
         // Spinner until the first page was asked for (the location may still be loading).
         if (state.loading || !_started) {
-          return const Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
+          return Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
         }
         if (state.error != null) {
           return SingleChildScrollView(
@@ -211,7 +211,7 @@ class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage>
                     ),
                   ),
                   if (state.loadingMore)
-                    const SliverToBoxAdapter(
+                    SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.all(16),
                         child: Center(

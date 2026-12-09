@@ -215,7 +215,7 @@ class _LoginPageState extends State<LoginPage> {
                                   Container(
                                     width: 7,
                                     height: 7,
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                       color: HomeDesign.orange,
                                       shape: BoxShape.circle,
                                     ),
@@ -233,7 +233,7 @@ class _LoginPageState extends State<LoginPage> {
                                   Container(
                                     width: 7,
                                     height: 7,
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                       color: HomeDesign.brandGreen,
                                       shape: BoxShape.circle,
                                     ),
@@ -276,11 +276,11 @@ class _LoginPageState extends State<LoginPage> {
                                       Container(
                                         width: 34,
                                         height: 34,
-                                        decoration: const BoxDecoration(
+                                        decoration: BoxDecoration(
                                           color: HomeDesign.brandGreenSoft,
                                           shape: BoxShape.circle,
                                         ),
-                                        child: const Icon(
+                                        child: Icon(
                                           Icons.lock_outline_rounded,
                                           size: 18,
                                           color: HomeDesign.brandGreen,
@@ -363,7 +363,7 @@ class _LoginPageState extends State<LoginPage> {
                                           child: Row(
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
-                                              const Icon(
+                                              Icon(
                                                 Icons.phone_rounded,
                                                 color: HomeDesign.brandGreen,
                                                 size: 16,
@@ -406,7 +406,7 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(14),
-                                        borderSide: const BorderSide(
+                                        borderSide: BorderSide(
                                           color: HomeDesign.brandGreen,
                                           width: 1.6,
                                         ),
@@ -533,7 +533,7 @@ class _LoginPageState extends State<LoginPage> {
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: HomeDesign.brandGreen,
                                   backgroundColor: surface,
-                                  side: const BorderSide(
+                                  side: BorderSide(
                                     color: HomeDesign.brandGreen,
                                     width: 1.2,
                                   ),

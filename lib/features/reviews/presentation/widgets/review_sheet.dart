@@ -147,7 +147,7 @@ class _ReviewSheetState extends State<ReviewSheet> {
                 Center(
                   child: Text(
                     _labels[_rating],
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primaryOrange,

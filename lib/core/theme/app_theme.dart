@@ -118,7 +118,7 @@ class AppTheme {
             horizontal: AppSpacing.buttonPaddingHorizontal,
             vertical: AppSpacing.buttonPaddingVertical,
           ),
-          side: const BorderSide(
+          side: BorderSide(
             color: LightColors.primary,
             width: AppTokens.borderWidthMedium,
           ),
@@ -163,7 +163,7 @@ class AppTheme {
             width: AppTokens.borderWidthThin,
           ),
         ),
-        focusedBorder: const OutlineInputBorder(
+        focusedBorder: OutlineInputBorder(
           borderRadius: AppTokens.inputRadius,
           borderSide: BorderSide(
             color: LightColors.primary,
@@ -237,7 +237,7 @@ class AppTheme {
         backgroundColor: LightColors.surface,
         selectedItemColor: LightColors.primary,
         unselectedItemColor: AppColors.black,
-        selectedIconTheme: const IconThemeData(
+        selectedIconTheme: IconThemeData(
           size: AppTokens.iconMD,
           color: LightColors.primary,
         ),
@@ -296,7 +296,7 @@ class AppTheme {
       ),
 
       // Progress Indicator Theme
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
+      progressIndicatorTheme: ProgressIndicatorThemeData(
         color: LightColors.primary,
       ),
     );
@@ -399,7 +399,7 @@ class AppTheme {
             horizontal: AppSpacing.buttonPaddingHorizontal,
             vertical: AppSpacing.buttonPaddingVertical,
           ),
-          side: const BorderSide(
+          side: BorderSide(
             color: DarkColors.primary,
             width: AppTokens.borderWidthMedium,
           ),
@@ -444,7 +444,7 @@ class AppTheme {
             width: AppTokens.borderWidthThin,
           ),
         ),
-        focusedBorder: const OutlineInputBorder(
+        focusedBorder: OutlineInputBorder(
           borderRadius: AppTokens.inputRadius,
           borderSide: BorderSide(
             color: DarkColors.primary,
@@ -518,7 +518,7 @@ class AppTheme {
         backgroundColor: DarkColors.surface,
         selectedItemColor: DarkColors.primary,
         unselectedItemColor: AppColors.grey400,
-        selectedIconTheme: const IconThemeData(
+        selectedIconTheme: IconThemeData(
           size: AppTokens.iconMD,
           color: DarkColors.primary,
         ),
@@ -577,7 +577,7 @@ class AppTheme {
       ),
 
       // Progress Indicator Theme
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
+      progressIndicatorTheme: ProgressIndicatorThemeData(
         color: DarkColors.primary,
       ),
     );

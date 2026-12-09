@@ -206,11 +206,11 @@ class _MapPickerViewState extends State<_MapPickerView> {
                                 Container(
                                   width: 40,
                                   height: 40,
-                                  decoration: const BoxDecoration(
+                                  decoration: BoxDecoration(
                                     color: HomeDesign.brandGreenSoft,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.location_on_rounded,
                                     color: HomeDesign.brandGreen,
                                     size: 22,
@@ -300,7 +300,7 @@ class _MapPickerViewState extends State<_MapPickerView> {
                         borderRadius: HomeDesign.cardRadius,
                         boxShadow: HomeDesign.cardShadow,
                       ),
-                      child: const CircularProgressIndicator(color: HomeDesign.brandGreen),
+                      child: CircularProgressIndicator(color: HomeDesign.brandGreen),
                     ),
                   ),
                 ),

@@ -200,15 +200,15 @@ Future<void> _confirmCancel(
               fillColor: Colors.white,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                borderSide: BorderSide(color: HomeDesign.searchBorder),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                borderSide: BorderSide(color: HomeDesign.searchBorder),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(
+                borderSide: BorderSide(
                   color: HomeDesign.brandGreen,
                   width: 1.6,
                 ),
@@ -270,12 +270,12 @@ class _ServiceHistoryBody extends StatelessWidget {
                 shape: const StadiumBorder(),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
               ),
-              icon: const Icon(
+              icon: Icon(
                 Icons.add_circle_outline_rounded,
                 size: 18,
                 color: HomeDesign.brandGreen,
               ),
-              label: const Text(
+              label: Text(
                 'New Booking',
                 style: TextStyle(
                   color: HomeDesign.brandGreen,
@@ -291,7 +291,7 @@ class _ServiceHistoryBody extends StatelessWidget {
         listener: (context, state) {
           if (state is ServiceBookingCancelled) {
             AppToastMessenger.of(context).showSnackBar(
-              const SnackBar(
+              SnackBar(
                 content: Text('Booking cancelled successfully'),
                 backgroundColor: HomeDesign.brandGreen,
                 behavior: SnackBarBehavior.floating,
@@ -396,7 +396,7 @@ class _ServiceHistoryBody extends StatelessWidget {
               children: [
                 Text(
                   '$count',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: HomeDesign.brandGreen,
                     fontWeight: FontWeight.w900,
                     fontSize: 14,
@@ -439,7 +439,7 @@ class _ServiceHistoryBody extends StatelessWidget {
                       Container(
                         width: 44,
                         height: 44,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: HomeDesign.brandGreenSoft,
                           shape: BoxShape.circle,
                         ),
@@ -700,12 +700,12 @@ class _BookingCard extends StatelessWidget {
                           height: 40,
                           child: OutlinedButton.icon(
                             onPressed: () => _downloadInvoice(context, booking),
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.download_rounded,
                               size: 16,
                               color: HomeDesign.brandGreen,
                             ),
-                            label: const Text(
+                            label: Text(
                               'Invoice',
                               style: TextStyle(
                                 color: HomeDesign.brandGreen,
@@ -714,7 +714,7 @@ class _BookingCard extends StatelessWidget {
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(
+                              side: BorderSide(
                                 color: HomeDesign.brandGreen,
                               ),
                               shape: RoundedRectangleBorder(
@@ -794,7 +794,7 @@ class _DateInfo extends StatelessWidget {
           Container(
             width: 28,
             height: 28,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               shape: BoxShape.circle,
             ),
@@ -853,7 +853,7 @@ class _BookingDetailBody extends StatelessWidget {
       listener: (context, state) {
         if (state is ServiceBookingCancelled) {
           AppToastMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               content: Text('Booking cancelled successfully'),
               backgroundColor: HomeDesign.brandGreen,
               behavior: SnackBarBehavior.floating,
@@ -885,7 +885,7 @@ class _BookingDetailBody extends StatelessWidget {
                         .read<HomeServiceCubit>()
                         .fetchServiceBookingDetail(bookingId),
                   )
-                : const Center(
+                : Center(
                     child: CircularProgressIndicator(
                       color: HomeDesign.brandGreen,
                     ),
@@ -1242,7 +1242,7 @@ class _BookingDetailBody extends StatelessWidget {
                     icon: const Icon(Icons.email_rounded, size: 18),
                     label: const Text('Send us an email'),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: HomeDesign.brandGreen),
+                      side: BorderSide(color: HomeDesign.brandGreen),
                       foregroundColor: HomeDesign.brandGreen,
                       textStyle: const TextStyle(fontWeight: FontWeight.w800),
                       shape: RoundedRectangleBorder(
@@ -1259,17 +1259,17 @@ class _BookingDetailBody extends StatelessWidget {
                     onPressed: () {
                       // TODO: Implement callback request
                     },
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.phone_callback_rounded,
                       size: 18,
                       color: HomeDesign.brandGreen,
                     ),
-                    label: const Text(
+                    label: Text(
                       'Call me back',
                       style: TextStyle(color: HomeDesign.brandGreen),
                     ),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: HomeDesign.brandGreen),
+                      side: BorderSide(color: HomeDesign.brandGreen),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -1345,7 +1345,7 @@ class _SectionTitle extends StatelessWidget {
         Container(
           width: 32,
           height: 32,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
@@ -1522,11 +1522,11 @@ class _EmptyView extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.history_rounded,
                 size: 42,
                 color: HomeDesign.brandGreen,

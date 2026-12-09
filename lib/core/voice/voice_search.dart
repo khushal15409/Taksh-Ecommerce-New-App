@@ -51,8 +51,11 @@ class VoiceSearch {
 /// it can go next to any search field safely. [onResult] gets the spoken text.
 class VoiceSearchButton extends StatefulWidget {
   final ValueChanged<String> onResult;
-  final Color color;
+  final Color? _color;
   final double iconSize;
+
+  /// Mic colour; the theme's brand colour unless one is given.
+  Color get color => _color ?? HomeDesign.brandGreen;
 
   /// Pale green circle behind the mic (for search bars on white).
   final bool filled;
@@ -60,10 +63,10 @@ class VoiceSearchButton extends StatefulWidget {
   const VoiceSearchButton({
     super.key,
     required this.onResult,
-    this.color = HomeDesign.brandGreen,
+    Color? color,
     this.iconSize = 22,
     this.filled = false,
-  });
+  }) : _color = color;
 
   @override
   State<VoiceSearchButton> createState() => _VoiceSearchButtonState();
@@ -106,7 +109,7 @@ class _VoiceSearchButtonState extends State<VoiceSearchButton> {
                 ? Container(
                     width: widget.iconSize + 14,
                     height: widget.iconSize + 14,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: HomeDesign.brandGreenSoft,
                       shape: BoxShape.circle,
                     ),

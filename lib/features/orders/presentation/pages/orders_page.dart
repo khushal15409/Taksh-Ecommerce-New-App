@@ -105,11 +105,11 @@ class _OrdersPageState extends State<OrdersPage> {
             Container(
               width: 36,
               height: 36,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.receipt_long_rounded,
                 size: 19,
                 color: HomeDesign.brandGreen,
@@ -191,7 +191,7 @@ class _OrdersPageState extends State<OrdersPage> {
           },
           builder: (context, state) {
             if (state is OrdersLoading) {
-              return const Center(
+              return Center(
                 child: CircularProgressIndicator(color: HomeDesign.brandGreen),
               );
             }
@@ -292,7 +292,7 @@ class _OrdersPageState extends State<OrdersPage> {
               initialValue: selectedDeliveryType,
               isExpanded: true,
               style: HomeDesign.tileLabel,
-              icon: const Icon(
+              icon: Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 20,
                 color: HomeDesign.brandGreen,
@@ -315,7 +315,7 @@ class _OrdersPageState extends State<OrdersPage> {
               initialValue: selectedStatus,
               isExpanded: true,
               style: HomeDesign.tileLabel,
-              icon: const Icon(
+              icon: Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 20,
                 color: HomeDesign.brandGreen,
@@ -355,7 +355,7 @@ class _OrdersPageState extends State<OrdersPage> {
       border: pillBorder,
       enabledBorder: pillBorder,
       focusedBorder: pillBorder.copyWith(
-        borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.2),
+        borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.2),
       ),
     );
   }
@@ -501,7 +501,7 @@ class _OrdersPageState extends State<OrdersPage> {
     return Container(
       width: 96,
       height: 96,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: HomeDesign.brandGreenSoft,
         shape: BoxShape.circle,
       ),
@@ -629,11 +629,11 @@ class _OrdersPageState extends State<OrdersPage> {
                     Container(
                       width: 38,
                       height: 38,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: HomeDesign.brandGreenSoft,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.receipt_long_rounded,
                         size: 19,
                         color: HomeDesign.brandGreen,
@@ -726,11 +726,11 @@ class _OrdersPageState extends State<OrdersPage> {
                             Container(
                               width: 26,
                               height: 26,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 color: HomeDesign.brandGreenSoft,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.location_on_rounded,
                                 size: 14,
                                 color: HomeDesign.brandGreen,
@@ -833,7 +833,7 @@ class _OrdersPageState extends State<OrdersPage> {
                             shape: BoxShape.circle,
                             border: Border.all(color: HomeDesign.line),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.chevron_right_rounded,
                             size: 18,
                             color: HomeDesign.brandGreen,
@@ -856,7 +856,7 @@ class _OrdersPageState extends State<OrdersPage> {
                           style: OutlinedButton.styleFrom(
                             foregroundColor: HomeDesign.brandGreen,
                             backgroundColor: Colors.white,
-                            side: const BorderSide(
+                            side: BorderSide(
                               color: HomeDesign.brandGreen,
                               width: 1.4,
                             ),

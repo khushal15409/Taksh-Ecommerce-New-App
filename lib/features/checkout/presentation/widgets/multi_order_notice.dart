@@ -75,7 +75,7 @@ class MultiOrderNotice extends StatelessWidget {
                   color: HomeDesign.orange.withOpacity(0.12),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.call_split_rounded,
                   size: 16,
                   color: HomeDesign.orangeDark,

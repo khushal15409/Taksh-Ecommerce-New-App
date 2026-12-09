@@ -42,6 +42,9 @@ class ApiConstants {
 
   /// Common Quick + Standard screens (home_mode = common)
   static const String homeConfig = '/app/home-config';
+
+  /// Colour theme the admin picked for the customer app (Settings > App Theme).
+  static const String appTheme = '/app/theme';
   static const String commonDashboard = '/common/dashboard';
   static const String commonCategories = '/common/categories';
   static const String commonProducts = '/common/products';

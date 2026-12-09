@@ -471,7 +471,7 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
         ),
         child: Row(
           children: [
-            const SizedBox(
+            SizedBox(
               width: 18,
               height: 18,
               child: CircularProgressIndicator(
@@ -518,7 +518,7 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
               onPressed: _checkAndComparePrice,
               style: OutlinedButton.styleFrom(
                 foregroundColor: HomeDesign.brandGreen,
-                side: const BorderSide(color: HomeDesign.brandGreen),
+                side: BorderSide(color: HomeDesign.brandGreen),
                 textStyle: const TextStyle(fontWeight: FontWeight.w800),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -721,7 +721,7 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
       labelText: label,
       hintText: hint,
       labelStyle: HomeDesign.body.copyWith(fontSize: 13.5),
-      floatingLabelStyle: const TextStyle(
+      floatingLabelStyle: TextStyle(
         color: HomeDesign.brandGreen,
         fontWeight: FontWeight.w800,
       ),
@@ -735,15 +735,15 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
       errorMaxLines: 2,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: HomeDesign.searchBorder),
+        borderSide: BorderSide(color: HomeDesign.searchBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: HomeDesign.searchBorder),
+        borderSide: BorderSide(color: HomeDesign.searchBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+        borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -1067,11 +1067,11 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
                         Container(
                           width: 30,
                           height: 30,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: HomeDesign.brandGreenSoft,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.straighten_rounded,
                             size: 16,
                             color: HomeDesign.brandGreen,
@@ -1186,7 +1186,7 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.info_outline_rounded,
                           size: 14,
                           color: HomeDesign.orangeDark,
@@ -1197,7 +1197,7 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
                             _dimensionUnit == 'inch'
                                 ? 'Inches will be converted to cm for volumetric calculation'
                                 : 'Volumetric weight = (L×W×H) / 5000 kg → grams',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w600,
                               color: HomeDesign.orangeDark,
@@ -1421,11 +1421,11 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
               Container(
                 width: 32,
                 height: 32,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.analytics_rounded,
                   size: 17,
                   color: HomeDesign.brandGreen,
@@ -1618,15 +1618,18 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
 class _FormSection extends StatelessWidget {
   final String title;
   final IconData icon;
-  final Color accent;
+  final Color? _accent;
   final List<Widget> children;
+
+  /// Header colour; the theme's brand colour unless one is given.
+  Color get accent => _accent ?? HomeDesign.brandGreen;
 
   const _FormSection({
     required this.title,
     required this.icon,
-    this.accent = HomeDesign.brandGreen,
+    Color? accent,
     required this.children,
-  });
+  }) : _accent = accent;
 
   @override
   Widget build(BuildContext context) {
@@ -1840,11 +1843,11 @@ class _ImagePickerCard extends StatelessWidget {
             Container(
               width: 48,
               height: 48,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.camera_alt_rounded,
                 size: 22,
                 color: HomeDesign.brandGreen,

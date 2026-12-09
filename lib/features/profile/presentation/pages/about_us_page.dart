@@ -41,7 +41,7 @@ class AboutUsPage extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [HomeDesign.brandGreenSoft, Color(0xFFF6FCF3)],
@@ -59,7 +59,7 @@ class AboutUsPage extends StatelessWidget {
                       shape: BoxShape.circle,
                       boxShadow: HomeDesign.cardShadow,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.shopping_bag_rounded,
                       size: 38,
                       color: HomeDesign.brandGreen,
@@ -331,7 +331,7 @@ class AboutUsPage extends StatelessWidget {
         Container(
           width: 32,
           height: 32,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
@@ -424,7 +424,7 @@ class AboutUsPage extends StatelessWidget {
         Container(
           width: 46,
           height: 46,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
@@ -450,7 +450,7 @@ class AboutUsPage extends StatelessWidget {
         Container(
           width: 38,
           height: 38,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),

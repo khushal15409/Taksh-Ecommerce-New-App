@@ -158,7 +158,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
     return Scaffold(
       backgroundColor: kShopsPageBg,
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen))
+          ? Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen))
           : _error != null || _shop == null
               ? _errorView()
               : _content(_shop!),
@@ -177,11 +177,11 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                     Container(
                       width: 72,
                       height: 72,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: HomeDesign.brandGreenSoft,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.storefront_outlined,
+                      child: Icon(Icons.storefront_outlined,
                           size: 34, color: HomeDesign.brandGreen),
                     ),
                     const SizedBox(height: 14),
@@ -343,11 +343,11 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
               Container(
                 width: 26,
                 height: 26,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.location_on_outlined,
+                child: Icon(Icons.location_on_outlined,
                     size: 15, color: HomeDesign.brandGreen),
               ),
               const SizedBox(width: 6),
@@ -446,7 +446,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
               Container(
                 width: 34,
                 height: 34,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
@@ -525,7 +525,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                     Container(
                       width: 38,
                       height: 38,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: HomeDesign.brandGreenSoft,
                         shape: BoxShape.circle,
                       ),
@@ -643,11 +643,11 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                 Container(
                   width: 32,
                   height: 32,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreenSoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.shopping_bag_outlined,
+                  child: Icon(Icons.shopping_bag_outlined,
                       size: 17, color: HomeDesign.brandGreen),
                 ),
                 const SizedBox(width: 10),

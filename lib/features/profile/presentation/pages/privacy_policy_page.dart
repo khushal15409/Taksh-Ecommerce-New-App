@@ -226,7 +226,7 @@ class PrivacyPolicyPage extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [HomeDesign.brandGreenSoft, Color(0xFFF6FCF3)],
@@ -244,7 +244,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                       shape: BoxShape.circle,
                       boxShadow: HomeDesign.softShadow,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.shield_rounded,
                       color: HomeDesign.brandGreen,
                       size: 24,
@@ -295,7 +295,7 @@ class PrivacyPolicyPage extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [HomeDesign.brandGreenSoft, Color(0xFFF6FCF3)],
@@ -330,7 +330,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 const SizedBox(height: 5),
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.update_rounded,
                       size: 14,
                       color: HomeDesign.brandGreen,
@@ -410,7 +410,7 @@ class PrivacyPolicyPage extends StatelessWidget {
               Container(
                 width: 32,
                 height: 32,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
@@ -448,7 +448,7 @@ class PrivacyPolicyPage extends StatelessWidget {
       width: double.infinity,
       margin: const EdgeInsets.only(top: 14),
       padding: const EdgeInsets.only(left: 12),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
           left: BorderSide(color: HomeDesign.searchBorder, width: 3),
         ),
@@ -485,7 +485,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                   margin: const EdgeInsets.only(top: 7),
                   width: 6,
                   height: 6,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreen,
                     shape: BoxShape.circle,
                   ),

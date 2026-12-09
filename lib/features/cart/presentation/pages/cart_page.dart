@@ -37,7 +37,7 @@ class _CartPageState extends State<CartPage>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
-  static const Color _accent = HomeDesign.orange;
+  static Color get _accent => HomeDesign.orange;
 
   /// Light page background behind the white dashboard cards.
   static const Color _pageBg = Color(0xFFF4F7F4);
@@ -293,7 +293,7 @@ class _CartPageState extends State<CartPage>
               return Column(
                 children: [
                   _buildHeader(context, activeCart),
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: CircularProgressIndicator(
                         color: HomeDesign.brandGreen,
@@ -341,7 +341,7 @@ class _CartPageState extends State<CartPage>
                   ),
                 ),
                 if (state is CartLoading)
-                  const LinearProgressIndicator(
+                  LinearProgressIndicator(
                     minHeight: 2,
                     color: HomeDesign.brandGreen,
                     backgroundColor: HomeDesign.brandGreenSoft,
@@ -598,7 +598,7 @@ class _CartPageState extends State<CartPage>
           Container(
             width: 40,
             height: 40,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               shape: BoxShape.circle,
             ),
@@ -634,11 +634,11 @@ class _CartPageState extends State<CartPage>
               Container(
                 width: 120,
                 height: 120,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.shopping_cart_outlined,
                   size: 56,
                   color: HomeDesign.brandGreen,
@@ -816,7 +816,7 @@ class _CartPageState extends State<CartPage>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.check_circle_rounded,
                           size: 12,
                           color: HomeDesign.quickTagInk,
@@ -1022,11 +1022,11 @@ class _CartPageState extends State<CartPage>
               Container(
                 width: 30,
                 height: 30,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.receipt_long_rounded,
                   size: 16,
                   color: HomeDesign.brandGreen,

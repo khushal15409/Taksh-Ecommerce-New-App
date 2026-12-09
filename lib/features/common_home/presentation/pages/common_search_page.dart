@@ -121,7 +121,7 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
               isDense: true,
               filled: true,
               fillColor: Colors.white,
-              prefixIcon: const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
+              prefixIcon: Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -140,15 +140,15 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-                borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                borderSide: BorderSide(color: HomeDesign.searchBorder),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-                borderSide: const BorderSide(color: HomeDesign.searchBorder, width: 1.3),
+                borderSide: BorderSide(color: HomeDesign.searchBorder, width: 1.3),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-                borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+                borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
               ),
             ),
           ),
@@ -162,7 +162,7 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
             );
           }
           if (state.loading && state.results.isEmpty) {
-            return const Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
+            return Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
           }
           if (state.error != null) {
             return SingleChildScrollView(
@@ -184,7 +184,7 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
           }
           return Column(
             children: [
-              if (state.loading) const LinearProgressIndicator(minHeight: 2, color: HomeDesign.brandGreen),
+              if (state.loading) LinearProgressIndicator(minHeight: 2, color: HomeDesign.brandGreen),
               Expanded(
                 child: LayoutBuilder(
                   // 4 products in every row, like the dashboard's product rows.

@@ -492,7 +492,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               return Column(
                 children: [
                   header,
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: CircularProgressIndicator(
                         color: HomeDesign.brandGreen,
@@ -568,11 +568,11 @@ class _OrderItemsSectionState extends State<_OrderItemsSection> {
                     Container(
                       width: 64,
                       height: 64,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: HomeDesign.brandGreenSoft,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.location_off_rounded,
                         size: 30,
                         color: HomeDesign.brandGreen,
@@ -597,7 +597,7 @@ class _OrderItemsSectionState extends State<_OrderItemsSection> {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  const SizedBox(
+                  SizedBox(
                     width: 26,
                     height: 26,
                     child: CircularProgressIndicator(
@@ -697,7 +697,7 @@ class _OrderItemsSectionState extends State<_OrderItemsSection> {
                                       Container(
                                         width: 26,
                                         height: 26,
-                                        decoration: const BoxDecoration(
+                                        decoration: BoxDecoration(
                                           color: HomeDesign.brandGreenSoft,
                                           shape: BoxShape.circle,
                                         ),
@@ -1121,11 +1121,11 @@ class _CheckoutHeader extends StatelessWidget {
               width: 36,
               height: 36,
               margin: const EdgeInsets.only(right: 14),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.verified_user_rounded,
                 size: 18,
                 color: HomeDesign.brandGreen,

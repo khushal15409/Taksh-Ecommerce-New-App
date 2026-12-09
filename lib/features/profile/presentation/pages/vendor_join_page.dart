@@ -114,12 +114,12 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.camera_alt_rounded, color: HomeDesign.brandGreen),
+              leading: Icon(Icons.camera_alt_rounded, color: HomeDesign.brandGreen),
               title: const Text('Camera'),
               onTap: () => Navigator.pop(context, ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_rounded, color: HomeDesign.brandGreen),
+              leading: Icon(Icons.photo_library_rounded, color: HomeDesign.brandGreen),
               title: const Text('Gallery'),
               onTap: () => Navigator.pop(context, ImageSource.gallery),
             ),
@@ -1208,7 +1208,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
               color: HomeDesign.brandGreen.withOpacity(0.12),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.storefront_rounded,
               color: HomeDesign.brandGreen,
               size: 28,
@@ -1253,7 +1253,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
         Container(
           width: 34,
           height: 34,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
@@ -1368,7 +1368,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                           : HomeDesign.brandGreenSoft,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.location_on_rounded,
                       color: HomeDesign.brandGreen,
                       size: 18,
@@ -1485,7 +1485,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.add_photo_alternate_rounded,
                         color: HomeDesign.brandGreen,
                         size: 24,
@@ -1549,7 +1549,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 ),
               ),
               if (isSaved)
-                const Icon(
+                Icon(
                   Icons.check_circle_rounded,
                   color: HomeDesign.brandGreen,
                   size: 22,
@@ -1602,7 +1602,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
         Container(
           width: 44,
           height: 44,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
@@ -1682,7 +1682,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 color: Colors.white,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.check_circle_rounded,
                 color: HomeDesign.brandGreen,
                 size: 20,
@@ -1736,11 +1736,11 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
               Container(
                 width: 40,
                 height: 40,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.cloud_upload_rounded,
                   color: HomeDesign.brandGreen,
                   size: 22,

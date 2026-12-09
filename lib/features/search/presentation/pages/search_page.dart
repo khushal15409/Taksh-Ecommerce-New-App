@@ -181,7 +181,7 @@ class _SearchPageState extends State<SearchPage> {
             margin: const EdgeInsets.all(6),
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: [AppColors.primaryOrange, AppColors.primaryOrangeLight],
               ),
               borderRadius: BorderRadius.circular(16),
@@ -469,7 +469,7 @@ class _SearchResultCard extends StatelessWidget {
           children: [
             Text(
               price,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
                 color: AppColors.primaryOrange,
@@ -582,7 +582,7 @@ class _RecentSearchItem extends StatelessWidget {
                   color: AppColors.primaryOrange.withOpacity(0.08),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.search_rounded,
                   size: 16,
                   color: AppColors.primaryOrange,

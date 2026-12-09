@@ -312,7 +312,7 @@ class DesignedProductSection extends StatelessWidget {
                 top: 14,
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(10, 4, 12, 4),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.primaryOrange,
                     borderRadius: BorderRadius.only(
                       topRight: Radius.circular(10),

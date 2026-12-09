@@ -135,11 +135,11 @@ class _NotificationsPageState extends State<NotificationsPage> {
           width: 72,
           height: 72,
           padding: const EdgeInsets.all(22),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
-          child: const CircularProgressIndicator(
+          child: CircularProgressIndicator(
             strokeWidth: 2.6,
             color: HomeDesign.brandGreen,
           ),
@@ -186,7 +186,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
               separatorBuilder: (_, __) => const SizedBox(height: 12),
               itemBuilder: (context, i) {
                 if (i >= list.length) {
-                  return const Padding(
+                  return Padding(
                     padding: EdgeInsets.all(12),
                     child: Center(
                       child: SizedBox(

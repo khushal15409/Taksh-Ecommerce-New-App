@@ -29,7 +29,10 @@ BoxDecoration checkoutOptionDecoration({required bool selected}) => BoxDecoratio
 /// for checkout sections. Pass [expanded] + [onToggle] to make the body collapsible.
 class CheckoutSectionCard extends StatelessWidget {
   final IconData icon;
-  final Color iconColor;
+  final Color? _iconColor;
+
+  /// Header icon colour; the theme's brand colour unless one is given.
+  Color get iconColor => _iconColor ?? HomeDesign.brandGreen;
   final String title;
   final Widget child;
   final String? actionLabel;
@@ -43,13 +46,13 @@ class CheckoutSectionCard extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.child,
-    this.iconColor = HomeDesign.brandGreen,
+    Color? iconColor,
     this.actionLabel,
     this.onAction,
     this.expanded,
     this.onToggle,
     this.bodyPadding = const EdgeInsets.fromLTRB(14, 0, 14, 14),
-  });
+  }) : _iconColor = iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +130,10 @@ class CheckoutSectionCard extends StatelessWidget {
 /// green circle, a bold title and an optional trailing action.
 class CheckoutSectionTitle extends StatelessWidget {
   final IconData icon;
-  final Color iconColor;
+  final Color? _iconColor;
+
+  /// Icon colour; the theme's brand colour unless one is given.
+  Color get iconColor => _iconColor ?? HomeDesign.brandGreen;
   final String title;
   final Widget? trailing;
 
@@ -135,9 +141,9 @@ class CheckoutSectionTitle extends StatelessWidget {
     super.key,
     required this.icon,
     required this.title,
-    this.iconColor = HomeDesign.brandGreen,
+    Color? iconColor,
     this.trailing,
-  });
+  }) : _iconColor = iconColor;
 
   @override
   Widget build(BuildContext context) {

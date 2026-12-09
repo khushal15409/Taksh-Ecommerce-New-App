@@ -28,7 +28,7 @@ class HomeSectionHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(AppLocalizations.of(context)!.homeViewAll, style: HomeDesign.viewAll),
-                    const Icon(Icons.chevron_right_rounded, size: 20, color: HomeDesign.brandGreen),
+                    Icon(Icons.chevron_right_rounded, size: 20, color: HomeDesign.brandGreen),
                   ],
                 ),
               ),

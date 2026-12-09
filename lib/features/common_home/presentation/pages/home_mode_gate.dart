@@ -37,7 +37,7 @@ class _HomeModeGateState extends State<HomeModeGate> {
       buildWhen: (a, b) => a.ready != b.ready || a.useCommon != b.useCommon,
       builder: (context, state) {
         if (!state.ready) {
-          return const ColoredBox(
+          return ColoredBox(
             color: HomeDesign.page,
             child: Center(
               child: SizedBox(

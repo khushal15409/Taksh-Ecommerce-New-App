@@ -103,12 +103,12 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
             decoration: InputDecoration(
               hintText: AppLocalizations.of(context)!.searchAreaStreetName,
               hintStyle: HomeDesign.searchHint,
-              prefixIcon: const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
+              prefixIcon: Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (widget.isLoading)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.all(12),
                       child: SizedBox(
                         width: 20,
@@ -180,11 +180,11 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
                   leading: Container(
                     width: 34,
                     height: 34,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: HomeDesign.brandGreenSoft,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.location_on_rounded, size: 18, color: HomeDesign.brandGreen),
+                    child: Icon(Icons.location_on_rounded, size: 18, color: HomeDesign.brandGreen),
                   ),
                   title: Text.rich(
                     TextSpan(
@@ -242,11 +242,11 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
                   leading: Container(
                     width: 34,
                     height: 34,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: HomeDesign.brandGreenSoft,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.location_on_rounded, size: 18, color: HomeDesign.brandGreen),
+                    child: Icon(Icons.location_on_rounded, size: 18, color: HomeDesign.brandGreen),
                   ),
                   title: Text(
                     location.formattedAddress ?? 'Unknown location',

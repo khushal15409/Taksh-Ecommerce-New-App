@@ -221,13 +221,13 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
                     child: Row(
                       children: [
                         if (isLoading)
-                          const SizedBox(
+                          SizedBox(
                             width: 16,
                             height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2, color: HomeDesign.brandGreen),
                           )
                         else
-                          const Icon(Icons.location_searching_rounded, size: 16, color: HomeDesign.brandGreen),
+                          Icon(Icons.location_searching_rounded, size: 16, color: HomeDesign.brandGreen),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -354,11 +354,11 @@ class _OrderCard extends StatelessWidget {
                 Container(
                   width: 40,
                   height: 40,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreenSoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.delivery_dining_rounded, color: HomeDesign.brandGreen, size: 22),
+                  child: Icon(Icons.delivery_dining_rounded, color: HomeDesign.brandGreen, size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -383,7 +383,7 @@ class _OrderCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.local_shipping_rounded, size: 15, color: HomeDesign.brandGreenDark),
+                      Icon(Icons.local_shipping_rounded, size: 15, color: HomeDesign.brandGreenDark),
                       const SizedBox(width: 6),
                       Text(
                         orderStatus.isEmpty ? 'Pending' : orderStatus.toUpperCase(),

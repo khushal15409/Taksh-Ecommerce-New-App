@@ -189,18 +189,18 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
                           borderRadius:
                               BorderRadius.circular(HomeDesign.radiusPill),
                           borderSide:
-                              const BorderSide(color: HomeDesign.searchBorder),
+                              BorderSide(color: HomeDesign.searchBorder),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius:
                               BorderRadius.circular(HomeDesign.radiusPill),
                           borderSide:
-                              const BorderSide(color: HomeDesign.searchBorder),
+                              BorderSide(color: HomeDesign.searchBorder),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius:
                               BorderRadius.circular(HomeDesign.radiusPill),
-                          borderSide: const BorderSide(
+                          borderSide: BorderSide(
                               color: HomeDesign.brandGreen, width: 1.6),
                         ),
                       ),
@@ -276,7 +276,7 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
 
   Widget _content() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
+      return Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
     }
     if (_error != null) {
       return Center(
@@ -286,11 +286,11 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.wifi_off_rounded,
+              child: Icon(Icons.wifi_off_rounded,
                   size: 32, color: HomeDesign.brandGreen),
             ),
             const SizedBox(height: 14),
@@ -321,11 +321,11 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
             Container(
               width: 80,
               height: 80,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.inventory_2_outlined,
+              child: Icon(Icons.inventory_2_outlined,
                   size: 36, color: HomeDesign.brandGreen),
             ),
             const SizedBox(height: 14),
@@ -348,7 +348,7 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
         itemCount: _products.length + (_loadingMore ? 1 : 0),
         itemBuilder: (_, i) {
           if (i >= _products.length) {
-            return const Center(
+            return Center(
               child: SizedBox(
                 width: 24,
                 height: 24,

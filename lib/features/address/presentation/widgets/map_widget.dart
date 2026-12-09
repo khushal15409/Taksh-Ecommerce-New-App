@@ -179,7 +179,7 @@ class _MapWidgetState extends State<MapWidget> {
                   ),
                   boxShadow: HomeDesign.cardShadow,
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SizedBox(

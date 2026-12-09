@@ -665,7 +665,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.search_rounded,
                   color: AppColors.primaryOrange,
                   size: 22,
@@ -687,7 +687,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     color: AppColors.primaryOrange.withOpacity(0.08),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.mic_none_rounded,
                     color: AppColors.primaryOrange,
                     size: 18,

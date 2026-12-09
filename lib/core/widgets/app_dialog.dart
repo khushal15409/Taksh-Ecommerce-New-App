@@ -8,14 +8,15 @@ enum AppDialogTone { brand, info, success, warning, danger }
 extension AppDialogToneColors on AppDialogTone {
   Color get color => switch (this) {
         AppDialogTone.brand => HomeDesign.brandGreen,
-        AppDialogTone.success => HomeDesign.brandGreen,
+        // Success stays green in every theme.
+        AppDialogTone.success => const Color(0xFF0E7A32),
         AppDialogTone.info => const Color(0xFF1565C0),
         AppDialogTone.warning => const Color(0xFFE8730C),
         AppDialogTone.danger => HomeDesign.discountRed,
       };
 
   Color get colorLight => switch (this) {
-        AppDialogTone.brand => const Color(0xFF3FB86A),
+        AppDialogTone.brand => HomeDesign.ctaLight,
         AppDialogTone.success => const Color(0xFF3FB86A),
         AppDialogTone.info => const Color(0xFF4F9BEA),
         AppDialogTone.warning => const Color(0xFFFFA24C),

@@ -221,24 +221,24 @@ class _UpdateProfileDetailsPageState extends State<UpdateProfileDetailsPage> {
                             ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
+                              borderSide: BorderSide(
                                 color: HomeDesign.searchBorder,
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
+                              borderSide: BorderSide(
                                 color: HomeDesign.searchBorder,
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
+                              borderSide: BorderSide(
                                 color: HomeDesign.brandGreen,
                                 width: 1.6,
                               ),
                             ),
-                            suffixIcon: const Icon(
+                            suffixIcon: Icon(
                               Icons.cake_rounded,
                               color: HomeDesign.brandGreen,
                             ),
@@ -321,15 +321,15 @@ class _UpdateProfileDetailsPageState extends State<UpdateProfileDetailsPage> {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: HomeDesign.searchBorder),
+          borderSide: BorderSide(color: HomeDesign.searchBorder),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: HomeDesign.searchBorder),
+          borderSide: BorderSide(color: HomeDesign.searchBorder),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+          borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

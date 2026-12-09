@@ -222,7 +222,7 @@ class _ProductCardState extends State<ProductCard>
                           ? CachedNetworkImage(
                               imageUrl: imageUrl,
                               fit: BoxFit.contain,
-                              placeholder: (context, url) => const Center(
+                              placeholder: (context, url) => Center(
                                 child: SizedBox(
                                   width: 18,
                                   height: 18,
@@ -239,7 +239,7 @@ class _ProductCardState extends State<ProductCard>
                               ),
                             )
                           : _isResolvingImage
-                          ? const Center(
+                          ? Center(
                               child: SizedBox(
                                 width: 18,
                                 height: 18,

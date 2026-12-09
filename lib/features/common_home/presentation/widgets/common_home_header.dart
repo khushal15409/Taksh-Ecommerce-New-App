@@ -62,7 +62,7 @@ class CommonHomeHeader extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Row(
                       children: [
-                        const Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 24),
+                        Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 24),
                         const SizedBox(width: 2),
                         Expanded(
                           child: Column(
@@ -275,7 +275,7 @@ class HomeSearchBar extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark, size: 24),
+              Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark, size: 24),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

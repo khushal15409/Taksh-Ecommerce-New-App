@@ -197,7 +197,7 @@ class OrderPlacedPage extends StatelessWidget {
                               light ? HomeDesign.brandGreen : null,
                           backgroundColor: light ? Colors.white : null,
                           side: light
-                              ? const BorderSide(
+                              ? BorderSide(
                                   color: HomeDesign.brandGreen,
                                   width: 1.4,
                                 )
@@ -256,7 +256,7 @@ class OrderPlacedPage extends StatelessWidget {
             color: light ? Colors.white : null,
             gradient: light
                 ? null
-                : const LinearGradient(
+                : LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],

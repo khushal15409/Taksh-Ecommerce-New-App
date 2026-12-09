@@ -151,7 +151,7 @@ class _SplashPageState extends State<SplashPage> {
                       ),
                     ),
                     const SizedBox(height: 28),
-                    const FadeSlideIn(
+                    FadeSlideIn(
                       delay: Duration(milliseconds: 300),
                       child: Wrap(
                         alignment: WrapAlignment.center,
@@ -270,7 +270,7 @@ class _LoadingBar extends StatelessWidget {
           width: 150,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(6),
-            child: const LinearProgressIndicator(
+            child: LinearProgressIndicator(
               minHeight: 6,
               color: HomeDesign.brandGreen,
               backgroundColor: HomeDesign.brandGreenSoft,

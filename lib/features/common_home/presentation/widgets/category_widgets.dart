@@ -97,31 +97,12 @@ class _CategoryStripState extends State<CategoryStrip> {
                   child: Column(
                     children: [
                       const SizedBox(height: 3),
-                      Builder(builder: (context) {
-                        final p = CategoryPalette.of(i);
-                        return Container(
-                          width: 56,
-                          height: 56,
-                          padding: const EdgeInsets.all(3),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [p.top, p.bottom],
-                            ),
-                            shape: BoxShape.circle,
-                            border: Border.all(color: p.accent.withOpacity(0.22)),
-                            boxShadow: [
-                              BoxShadow(color: p.accent.withOpacity(0.14), blurRadius: 8, offset: const Offset(0, 3)),
-                            ],
-                          ),
-                          child: Container(
-                            padding: const EdgeInsets.all(7),
-                            decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                            child: _CategoryPicture(category: c, size: 34),
-                          ),
-                        );
-                      }),
+                      // Just the category picture: no ring, disc or border.
+                      SizedBox(
+                        width: 56,
+                        height: 56,
+                        child: Center(child: _CategoryPicture(category: c, size: 52)),
+                      ),
                       const SizedBox(height: 6),
                       Text(
                         c.name,

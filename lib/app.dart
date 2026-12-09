@@ -14,6 +14,7 @@ import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dar
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/core/routing/app_router.dart';
 import 'package:taksh_e_commerce/core/theme/theme.dart';
+import 'package:taksh_e_commerce/core/theme/app_palette.dart';
 import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_bloc.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_event.dart';
@@ -192,7 +193,10 @@ class TakshECommerceApp extends material.StatelessWidget {
             // Server messages follow the language the customer picked.
             ApiLanguage.code = locale.languageCode;
 
-            return material.MaterialApp.router(
+            // Rebuilt when the admin's App Theme changes (AppThemeController).
+            return material.ListenableBuilder(
+              listenable: AppThemeController.instance,
+              builder: (context, _) => material.MaterialApp.router(
               title: 'TakshAllInOne',
               locale: locale,
               localizationsDelegates: const [
@@ -210,8 +214,10 @@ class TakshECommerceApp extends material.StatelessWidget {
               darkTheme: AppTheme.darkTheme(),
               themeMode: themeMode,
               routerConfig: router.router,
-              builder: (context, child) =>
-                  AppBackground(child: AppUpdateGate(child: child)),
+              builder: (context, child) => ThemeRebuildScope(
+                child: AppBackground(child: AppUpdateGate(child: child)),
+              ),
+              ),
             );
           },
         ),
@@ -305,6 +311,11 @@ Future<void> runApp(AppConfig config) async {
             material.WidgetsBinding.instance.runtimeType.toString(),
       },
     );
+
+    // App Theme: apply the last known theme now (no colour flash), then ask the
+    // server for the admin's current choice in the background.
+    await AppThemeController.instance.loadCached();
+    AppThemeController.instance.refresh();
 
     // Run the app
     material.runApp(

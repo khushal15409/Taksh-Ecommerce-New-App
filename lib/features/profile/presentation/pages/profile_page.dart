@@ -86,7 +86,7 @@ class _ProfilePageState extends State<ProfilePage> {
               icon: Icons.person_outline_rounded,
             );
           }
-          return const Center(
+          return Center(
             child: CircularProgressIndicator(
               color: HomeDesign.brandGreen,
             ),
@@ -473,7 +473,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 );
               },
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.all(10),
                 child: Icon(
                   Icons.edit_rounded,
@@ -538,7 +538,7 @@ class _ProfilePageState extends State<ProfilePage> {
             Container(
               width: 38,
               height: 38,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
@@ -692,7 +692,7 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             const Spacer(),
             if (isSelected)
-              const Icon(
+              Icon(
                 Icons.check_circle_rounded,
                 color: HomeDesign.brandGreen,
                 size: 20,
@@ -755,7 +755,7 @@ class _ProfilePageState extends State<ProfilePage> {
           Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: HomeDesign.shopTile,
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -805,7 +805,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           shape: BoxShape.circle,
                           boxShadow: HomeDesign.softShadow,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.card_giftcard_rounded,
                           size: 28,
                           color: HomeDesign.orange,
@@ -842,7 +842,7 @@ class _ProfilePageState extends State<ProfilePage> {
               Container(
                 width: 44,
                 height: 44,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
@@ -1059,7 +1059,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: AppColors.secondaryGreen.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.phone_callback_rounded,
                     color: AppColors.secondaryGreen,
                   ),
@@ -1093,7 +1093,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: AppColors.primaryOrange.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.email_rounded,
                     color: AppColors.primaryOrange,
                   ),

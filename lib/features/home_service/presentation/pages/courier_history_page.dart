@@ -36,7 +36,7 @@ class CourierHistoryPage extends StatelessWidget {
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
-const _accent = HomeDesign.brandGreen;
+Color get _accent => HomeDesign.brandGreen;
 const _pageBg = Color(0xFFF4F7F4);
 const _softFill = Color(0xFFF7FAF7);
 
@@ -142,15 +142,15 @@ Future<void> _confirmCancel(
               fillColor: Colors.white,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                borderSide: BorderSide(color: HomeDesign.searchBorder),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                borderSide: BorderSide(color: HomeDesign.searchBorder),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(
+                borderSide: BorderSide(
                   color: HomeDesign.brandGreen,
                   width: 1.6,
                 ),
@@ -237,12 +237,12 @@ class _CourierHistoryBody extends StatelessWidget {
                 shape: const StadiumBorder(),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
               ),
-              icon: const Icon(
+              icon: Icon(
                 Icons.add_circle_outline_rounded,
                 size: 18,
                 color: HomeDesign.brandGreen,
               ),
-              label: const Text(
+              label: Text(
                 'New Booking',
                 style: TextStyle(
                   color: HomeDesign.brandGreen,
@@ -356,7 +356,7 @@ class _CourierHistoryBody extends StatelessWidget {
               children: [
                 Text(
                   '$count',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: HomeDesign.brandGreen,
                     fontWeight: FontWeight.w900,
                     fontSize: 14,
@@ -424,11 +424,11 @@ class _BookingCard extends StatelessWidget {
                     Container(
                       width: 44,
                       height: 44,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: HomeDesign.brandGreenSoft,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.local_shipping_rounded,
                         color: HomeDesign.brandGreen,
                         size: 21,
@@ -563,12 +563,12 @@ class _BookingCard extends StatelessWidget {
                                 booking.id,
                                 booking.bookingNumber,
                               ),
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.download_rounded,
                                 size: 16,
                                 color: _accent,
                               ),
-                              label: const Text(
+                              label: Text(
                                 'Invoice',
                                 style: TextStyle(
                                   color: _accent,
@@ -577,7 +577,7 @@ class _BookingCard extends StatelessWidget {
                                 ),
                               ),
                               style: OutlinedButton.styleFrom(
-                                side: const BorderSide(color: _accent),
+                                side: BorderSide(color: _accent),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
@@ -655,7 +655,7 @@ class _DateInfo extends StatelessWidget {
           Container(
             width: 28,
             height: 28,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               shape: BoxShape.circle,
             ),
@@ -740,7 +740,7 @@ class _BookingDetailBody extends StatelessWidget {
                         .read<HomeServiceCubit>()
                         .fetchCourierBookingDetail(bookingId),
                   )
-                : const Center(
+                : Center(
                     child: CircularProgressIndicator(
                       color: HomeDesign.brandGreen,
                     ),
@@ -778,11 +778,11 @@ class _BookingDetailBody extends StatelessWidget {
                 Container(
                   width: 50,
                   height: 50,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreenSoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.local_shipping_rounded,
                     color: HomeDesign.brandGreen,
                     size: 24,
@@ -1169,7 +1169,7 @@ class _BookingDetailBody extends StatelessWidget {
                     icon: const Icon(Icons.email_rounded, size: 18),
                     label: const Text('Send us an email'),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: HomeDesign.brandGreen),
+                      side: BorderSide(color: HomeDesign.brandGreen),
                       foregroundColor: HomeDesign.brandGreen,
                       textStyle: const TextStyle(fontWeight: FontWeight.w800),
                       shape: RoundedRectangleBorder(
@@ -1218,7 +1218,7 @@ class _SectionTitle extends StatelessWidget {
         Container(
           width: 32,
           height: 32,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
@@ -1401,7 +1401,7 @@ class _LoadingView extends StatelessWidget {
                   Container(
                     width: 44,
                     height: 44,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: HomeDesign.brandGreenSoft,
                       shape: BoxShape.circle,
                     ),
@@ -1439,11 +1439,11 @@ class _EmptyView extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.history_rounded,
                 size: 42,
                 color: HomeDesign.brandGreen,

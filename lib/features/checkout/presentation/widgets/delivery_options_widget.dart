@@ -38,7 +38,7 @@ class DeliveryOptionsWidget extends StatelessWidget {
             width: double.infinity,
             decoration: checkoutCardDecoration(),
             padding: const EdgeInsets.all(20),
-            child: const Center(
+            child: Center(
               child: CircularProgressIndicator(color: HomeDesign.brandGreen),
             ),
           );
@@ -98,7 +98,7 @@ class DeliveryOptionsWidget extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.info_outline_rounded,
                           size: 16,
                           color: HomeDesign.orangeDark,

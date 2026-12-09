@@ -14,6 +14,7 @@ import 'package:taksh_e_commerce/features/cart/presentation/widgets/variant_sele
 import 'package:taksh_e_commerce/features/home/domain/entities/product_variant_info.dart';
 import 'package:taksh_e_commerce/features/product/domain/usecases/get_ecommerce_product_details.dart';
 import 'package:taksh_e_commerce/features/product/domain/usecases/get_products.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 
 enum ProductAddToCartButtonStyle { elevatedWhite, outlinedGreen }
 
@@ -792,20 +793,20 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isOutlinedGreen
-              ? const [Color(0xFF43A047), Color(0xFF2F7A4B)]
+              ? [HomeDesign.ctaLight, AppColors.secondaryGreen]
               : [AppColors.primaryOrange, AppColors.primaryOrangeDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(isOutlinedGreen ? 17 : 12),
         border: isOutlinedGreen
-            ? Border.all(color: const Color(0xFF2F7A4B), width: 1.5)
+            ? Border.all(color: AppColors.secondaryGreen, width: 1.5)
             : null,
         boxShadow: [
           BoxShadow(
             color:
                 (isOutlinedGreen
-                        ? const Color(0xFF2F7A4B)
+                        ? AppColors.secondaryGreen
                         : AppColors.primaryOrange)
                     .withValues(alpha: 0.35),
             blurRadius: 6,
@@ -896,20 +897,20 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: isOutlinedGreen
-                ? const [Color(0xFF43A047), Color(0xFF2F7A4B)]
+                ? [HomeDesign.ctaLight, AppColors.secondaryGreen]
                 : [AppColors.primaryOrange, AppColors.primaryOrangeDark],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(isOutlinedGreen ? 17 : 12),
           border: isOutlinedGreen
-              ? Border.all(color: const Color(0xFF2F7A4B), width: 1.5)
+              ? Border.all(color: AppColors.secondaryGreen, width: 1.5)
               : null,
           boxShadow: [
             BoxShadow(
               color:
                   (isOutlinedGreen
-                          ? const Color(0xFF2F7A4B)
+                          ? AppColors.secondaryGreen
                           : AppColors.primaryOrange)
                       .withValues(alpha: 0.35),
               blurRadius: 6,

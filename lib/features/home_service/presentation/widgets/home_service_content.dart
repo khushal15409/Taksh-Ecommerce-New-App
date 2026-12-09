@@ -312,11 +312,11 @@ class _ServiceCard extends StatelessWidget {
                   Container(
                     width: 30,
                     height: 30,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: HomeDesign.brandGreenSoft,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.arrow_forward_rounded,
                       size: 16,
                       color: HomeDesign.brandGreen,
@@ -410,11 +410,11 @@ class _EmptyView extends StatelessWidget {
           Container(
             width: 72,
             height: 72,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.design_services_rounded,
               color: HomeDesign.brandGreen,
               size: 34,
@@ -532,11 +532,11 @@ class _ErrorView extends StatelessWidget {
           Container(
             width: 72,
             height: 72,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.error_outline_rounded,
               size: 36,
               color: HomeDesign.brandGreen,

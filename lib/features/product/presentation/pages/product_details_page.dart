@@ -78,8 +78,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   int _imageIndex = 0;
   bool _descriptionExpanded = false;
 
-  static const Color _accent = HomeDesign.orange;
-  static const Color _greenTint = HomeDesign.brandGreenSoft;
+  static Color get _accent => HomeDesign.orange;
+  static Color get _greenTint => HomeDesign.brandGreenSoft;
 
   @override
   void initState() {
@@ -259,7 +259,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             },
             builder: (context, state) {
               if (state is ProductDetailsLoading) {
-                return const Center(
+                return Center(
                   child: CircularProgressIndicator(color: HomeDesign.brandGreen),
                 );
               }
@@ -729,7 +729,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       decoration: BoxDecoration(
         borderRadius: HomeDesign.cardRadius,
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: HomeDesign.promoBanner,
@@ -863,7 +863,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   if (hasDiscount)
                     Text(
                       'You save ₹${_formatPrice(originalPrice - salePrice)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800,
                         color: HomeDesign.brandGreen,
@@ -946,7 +946,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         style: OutlinedButton.styleFrom(
           foregroundColor: HomeDesign.brandGreen,
           backgroundColor: HomeDesign.brandGreenSoft,
-          side: const BorderSide(color: HomeDesign.brandGreen, width: 1.5),
+          side: BorderSide(color: HomeDesign.brandGreen, width: 1.5),
           padding: const EdgeInsets.symmetric(vertical: 10),
           minimumSize: const Size(0, 46),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -1316,7 +1316,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       imageUrl: url,
       // Whole product, never cropped.
       fit: BoxFit.contain,
-      placeholder: (context, url) => const Center(
+      placeholder: (context, url) => Center(
         child: CircularProgressIndicator(
           strokeWidth: 2.4,
           color: HomeDesign.brandGreen,
@@ -1503,7 +1503,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           const SizedBox(height: 6),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.savings_outlined,
                 size: 16,
                 color: HomeDesign.brandGreen,
@@ -1512,7 +1512,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
               Flexible(
                 child: Text(
                   'You save ₹${_formatPrice(originalPrice - salePrice)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: HomeDesign.brandGreen,
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
@@ -1615,11 +1615,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             Container(
               width: 30,
               height: 30,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.location_on_rounded,
                 color: HomeDesign.brandGreen,
                 size: 17,
@@ -1659,7 +1659,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 color: Colors.white,
                 border: Border.all(color: HomeDesign.brandGreen, width: 1.5),
               ),
-              child: const Column(
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
@@ -1704,7 +1704,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   counterText: '',
                   filled: true,
                   fillColor: Colors.white,
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.pin_drop_outlined,
                     color: HomeDesign.brandGreen,
                   ),
@@ -1717,15 +1717,15 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                    borderSide: BorderSide(color: HomeDesign.searchBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                    borderSide: BorderSide(color: HomeDesign.searchBorder),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
+                    borderSide: BorderSide(
                       color: HomeDesign.brandGreen,
                       width: 1.5,
                     ),
@@ -1945,7 +1945,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         Container(
           width: 30,
           height: 30,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
@@ -2453,7 +2453,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   color: Color(0xFFFFEFE3),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.inventory_2_outlined,
                   size: 40,
                   color: HomeDesign.orange,

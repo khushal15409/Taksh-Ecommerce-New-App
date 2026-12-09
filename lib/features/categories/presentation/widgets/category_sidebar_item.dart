@@ -87,7 +87,7 @@ class CategorySidebarItem extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isSelected
-              ? [HomeDesign.brandGreen, const Color(0xFF3FB86A)]
+              ? [HomeDesign.brandGreen, HomeDesign.ctaLight]
               : [accent.withOpacity(0.20), accent.withOpacity(0.06)],
         ),
       ),

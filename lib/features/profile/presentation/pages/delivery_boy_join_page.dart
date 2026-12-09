@@ -122,7 +122,7 @@ class _DeliveryBoyJoinPageState extends State<DeliveryBoyJoinPage> {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
+                          gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
@@ -143,7 +143,7 @@ class _DeliveryBoyJoinPageState extends State<DeliveryBoyJoinPage> {
                                 shape: BoxShape.circle,
                                 boxShadow: HomeDesign.softShadow,
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.delivery_dining_rounded,
                                 color: HomeDesign.brandGreen,
                                 size: 26,
@@ -373,11 +373,11 @@ class _DeliveryBoyJoinPageState extends State<DeliveryBoyJoinPage> {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: HomeDesign.searchBorder),
+          borderSide: BorderSide(color: HomeDesign.searchBorder),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(
+          borderSide: BorderSide(
             color: HomeDesign.brandGreen,
             width: 1.6,
           ),

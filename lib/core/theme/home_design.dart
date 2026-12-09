@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:taksh_e_commerce/core/theme/app_palette.dart';
 
 /// Design tokens of the common home (and the screens it opens: categories,
 /// search, shop products). Taken from the home reference design: white page,
@@ -11,11 +12,19 @@ class HomeDesign {
   HomeDesign._();
 
   // ---------------------------------------------------------------- colours
-  static const Color brandGreen = Color(0xFF0E7A32);
-  static const Color brandGreenDark = Color(0xFF075A22);
-  static const Color brandGreenSoft = Color(0xFFE4F8E5);
-  static const Color orange = Color(0xFFFB7208);
-  static const Color orangeDark = Color(0xFFD82900);
+  // Brand colours follow the admin's App Theme (see AppPalette); the names are
+  // kept from the original green design.
+  static Color get brandGreen => AppThemeController.palette.primary;
+  static Color get brandGreenDark => AppThemeController.palette.primaryDark;
+  static Color get brandGreenSoft => AppThemeController.palette.primarySoft;
+  static Color get orange => AppThemeController.palette.accent;
+  static Color get orangeDark => AppThemeController.palette.accentDark;
+
+  /// Lighter start of the add-to-cart gradient (ends in AppColors.secondaryGreen).
+  static Color get ctaLight => AppThemeController.palette.ctaLight;
+
+  /// Darker start of the page-header gradient (ends in AppColors.primaryOrange).
+  static Color get headerStart => AppThemeController.palette.headerStart;
   static const Color discountRed = Color(0xFFE12D2E);
   static const Color starYellow = Color(0xFFF7A600);
 
@@ -26,23 +35,23 @@ class HomeDesign {
   static const Color line = Color(0xFFE8EDE9);
 
   /// Title ink of the Services tile and the promo banner's first line.
-  static const Color heroInk = Color(0xFF0F2A17);
-  static const Color searchBorder = Color(0xFFCDE8D3);
+  static Color get heroInk => AppThemeController.palette.heroInk;
+  static Color get searchBorder => AppThemeController.palette.searchBorder;
 
   /// Quick delivery tag.
-  static const Color quickTagBg = Color(0xFFE3F6E8);
-  static const Color quickTagInk = Color(0xFF0B6B38);
+  static Color get quickTagBg => AppThemeController.palette.quickTagBg;
+  static Color get quickTagInk => AppThemeController.palette.quickTagInk;
 
   /// Standard delivery tag.
   static const Color standardTagBg = Color(0xFFF1F3F5);
   static const Color standardTagInk = Color(0xFF52585E);
 
   /// Hero tiles (Services green, Shop orange).
-  static const List<Color> servicesTile = [Color(0xFFEAF9E5), Color(0xFFD9F2CF)];
-  static const List<Color> shopTile = [Color(0xFFFEF2E1), Color(0xFFFFE0B5)];
+  static List<Color> get servicesTile => AppThemeController.palette.servicesTile;
+  static List<Color> get shopTile => AppThemeController.palette.shopTile;
 
   /// "Daily Essentials at Best Prices!" promo banner (light green wash).
-  static const List<Color> promoBanner = [Color(0xFFF3FBEA), Color(0xFFDDF2C9)];
+  static List<Color> get promoBanner => AppThemeController.palette.promoBanner;
 
   /// Pale backgrounds that rotate over category and service tiles.
   static const List<Color> tileTints = [

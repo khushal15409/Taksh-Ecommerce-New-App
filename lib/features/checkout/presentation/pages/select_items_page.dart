@@ -96,11 +96,11 @@ class SelectItemsPage extends StatelessWidget {
                       Container(
                         width: 76,
                         height: 76,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: HomeDesign.brandGreenSoft,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.shopping_bag_outlined,
                           size: 34,
                           color: HomeDesign.brandGreen,
@@ -142,7 +142,7 @@ class SelectItemsPage extends StatelessWidget {
               );
             }
 
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(color: HomeDesign.brandGreen),
             );
           },

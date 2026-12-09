@@ -145,7 +145,7 @@ class NotificationDetailPage extends StatelessWidget {
                   color: HomeDesign.orange.withOpacity(0.12),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.card_giftcard_rounded,
                   size: 19,
                   color: HomeDesign.orangeDark,
@@ -314,7 +314,7 @@ class NotificationDetailPage extends StatelessWidget {
                     color: HomeDesign.brandGreen.withOpacity(0.15),
                   ),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.notifications_off_outlined,
                   size: 38,
                   color: HomeDesign.brandGreen,

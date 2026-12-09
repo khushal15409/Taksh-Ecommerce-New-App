@@ -181,7 +181,7 @@ class _ShopsPageState extends State<ShopsPage> {
                   ),
                 ),
                 trailing: _sort == e.key
-                    ? const Icon(Icons.check_circle_rounded, color: HomeDesign.brandGreen)
+                    ? Icon(Icons.check_circle_rounded, color: HomeDesign.brandGreen)
                     : null,
                 onTap: () => Navigator.pop(ctx, e.key),
               ),
@@ -275,7 +275,7 @@ class _ShopsPageState extends State<ShopsPage> {
                   decoration: InputDecoration(
                     hintText: 'Search shops, brands or categories...',
                     hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13.5),
-                    prefixIcon: const Icon(Icons.search_rounded, color: HomeDesign.brandGreen),
+                    prefixIcon: Icon(Icons.search_rounded, color: HomeDesign.brandGreen),
                     suffixIcon: VoiceSearchButton(onResult: _onVoice),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(vertical: 14),
@@ -295,7 +295,7 @@ class _ShopsPageState extends State<ShopsPage> {
                   border: Border.all(color: HomeDesign.searchBorder, width: 1.4),
                   boxShadow: HomeDesign.softShadow,
                 ),
-                child: const Icon(Icons.tune_rounded, color: HomeDesign.brandGreen),
+                child: Icon(Icons.tune_rounded, color: HomeDesign.brandGreen),
               ),
             ),
           ],
@@ -350,7 +350,7 @@ class _ShopsPageState extends State<ShopsPage> {
                   children: [
                     Text('Sort: ${_sorts[_sort]}',
                         style: HomeDesign.viewAll.copyWith(fontSize: 12.5)),
-                    const Icon(Icons.keyboard_arrow_down_rounded,
+                    Icon(Icons.keyboard_arrow_down_rounded,
                         size: 20, color: HomeDesign.brandGreen),
                   ],
                 ),
@@ -381,7 +381,7 @@ class _ShopsPageState extends State<ShopsPage> {
                     Container(
                       width: 84,
                       height: 84,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: HomeDesign.brandGreenSoft,
                         borderRadius: HomeDesign.tileRadius,
                       ),
@@ -405,11 +405,11 @@ class _ShopsPageState extends State<ShopsPage> {
                 Container(
                   width: 72,
                   height: 72,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreenSoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.wifi_off_rounded,
+                  child: Icon(Icons.wifi_off_rounded,
                       size: 32, color: HomeDesign.brandGreen),
                 ),
                 const SizedBox(height: 14),
@@ -445,11 +445,11 @@ class _ShopsPageState extends State<ShopsPage> {
                 Container(
                   width: 80,
                   height: 80,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: HomeDesign.brandGreenSoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.storefront_outlined,
+                  child: Icon(Icons.storefront_outlined,
                       size: 38, color: HomeDesign.brandGreen),
                 ),
                 const SizedBox(height: 14),
@@ -471,7 +471,7 @@ class _ShopsPageState extends State<ShopsPage> {
         ),
       ),
       if (_loadingMore)
-        const SliverToBoxAdapter(
+        SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.all(16),
             child: Center(

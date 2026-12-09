@@ -177,11 +177,11 @@ class _PayNowPageState extends State<PayNowPage> {
           width: 72,
           height: 72,
           padding: const EdgeInsets.all(20),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: HomeDesign.brandGreenSoft,
             shape: BoxShape.circle,
           ),
-          child: const CircularProgressIndicator(
+          child: CircularProgressIndicator(
             strokeWidth: 3,
             color: HomeDesign.brandGreen,
           ),
@@ -262,7 +262,7 @@ class _PayNowPageState extends State<PayNowPage> {
             label: const Text('My Orders'),
             style: OutlinedButton.styleFrom(
               foregroundColor: HomeDesign.brandGreen,
-              side: const BorderSide(color: HomeDesign.brandGreen, width: 1.4),
+              side: BorderSide(color: HomeDesign.brandGreen, width: 1.4),
               textStyle: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
