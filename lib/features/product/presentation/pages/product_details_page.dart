@@ -1,4 +1,5 @@
 import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
+import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/utils/guest_cart_guard.dart';
 import 'package:taksh_e_commerce/core/location/guest_location.dart';
 import 'package:taksh_e_commerce/features/address/presentation/utils/guest_location_picker.dart';
@@ -366,8 +367,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   /// Asks the server for this product's availability at the selected address.
   /// Standard products are never gated. Repeats for an unchanged
   /// product / variant / address are ignored here and in the cubit.
+  /// Product whose Go Live answer was asked ahead (once per product and place).
+  String? _goLivePrefetchKey;
+
   void _syncAvailability(Product product, {bool force = false}) {
     if (!mounted) return;
+    final prefetchKey = '${product.id}|${DeliveryContext.instance.pincode}|${DeliveryContext.instance.serverAddressId}';
+    if (_goLivePrefetchKey != prefetchKey) {
+      _goLivePrefetchKey = prefetchKey;
+      GoLiveGuard.prefetch(productId: product.id);
+    }
     if (!product.isExpress30) {
       _lastAvailabilityKey = null;
       _availabilityCubit.reset();
@@ -1137,11 +1146,18 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
     // Browsing is open to everyone; buying needs a login.
     if (!ensureLoggedInForCart(context)) return;
+    if (_isBuyNowLoading) return;
 
     // Go Live: the shop must deliver to the customer's pincode / address. Buy Now never
-    // goes on without an `available` answer (by PRODUCT id).
-    if (!await GoLiveGuard.ensureCanBuy(context, productId: product.id)) return;
+    // goes on without an `available` answer (by PRODUCT id). The button shows its
+    // spinner from the tap on, so the check is not mistaken for a tap that did nothing.
+    setState(() => _isBuyNowLoading = true);
+    final canBuy = await GoLiveGuard.ensureCanBuy(context, productId: product.id);
     if (!mounted) return;
+    if (!canBuy) {
+      setState(() => _isBuyNowLoading = false);
+      return;
+    }
 
     final cartCubit = context.read<CartCubit>();
     final cart = _getCartFromState(cartCubit.state);

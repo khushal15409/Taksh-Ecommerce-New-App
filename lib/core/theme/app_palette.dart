@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
+import 'package:taksh_e_commerce/core/festival/festival_controller.dart';
 import 'package:taksh_e_commerce/core/network/api_client.dart';
 
 /// Every brand colour of the app for one theme.
@@ -235,8 +236,12 @@ class AppThemeController extends ChangeNotifier with WidgetsBindingObserver {
       final response = await getIt<ApiClient>().get(ApiConstants.appTheme);
       final body = response.data;
       if (body is Map && body['success'] == true && body['data'] is Map) {
-        final key = (body['data'] as Map)['theme']?.toString();
+        final data = body['data'] as Map;
+        final key = data['theme']?.toString();
         if (key != null) await apply(key);
+        // Festival look on top of the theme (null / absent = none). An older
+        // server without it sends nothing, which also means none.
+        await FestivalController.instance.applyJson(data['festival']);
       }
     } catch (_) {
       // Keep the current theme.

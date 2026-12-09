@@ -7,6 +7,7 @@ import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart';
 import 'package:taksh_e_commerce/features/common_home/domain/entities/common_dashboard.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/home_navigation.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/category_widgets.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/home_section_header.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/nearby_shops_section.dart';
@@ -18,6 +19,7 @@ import 'package:taksh_e_commerce/features/home/data/models/dashboard_section_mod
 import 'package:taksh_e_commerce/features/home/presentation/widgets/banner_carousel.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/banner_slots.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/designed_product_section.dart';
+import 'package:taksh_e_commerce/features/home_service/presentation/widgets/service_card.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
 /// How one dashboard section is drawn. Pure, so it is unit tested.
@@ -42,6 +44,12 @@ enum HomeSectionKind {
 
   /// One horizontal row of products (the default).
   productRail,
+
+  /// Services an admin picked for the section (a row of service cards).
+  services,
+
+  /// Shops an admin picked for the section (a row of shop cards).
+  shops,
 }
 
 HomeSectionKind homeSectionKindOf(DashboardSectionModel section) {
@@ -54,6 +62,12 @@ HomeSectionKind homeSectionKindOf(DashboardSectionModel section) {
   }
   if (section.contentType == 'categories') {
     return section.categories.isEmpty ? HomeSectionKind.hidden : HomeSectionKind.categoryCards;
+  }
+  if (section.contentType == 'services') {
+    return section.sectionServices.isEmpty ? HomeSectionKind.hidden : HomeSectionKind.services;
+  }
+  if (section.contentType == 'shops') {
+    return section.sectionShops.isEmpty ? HomeSectionKind.hidden : HomeSectionKind.shops;
   }
   if (section.products.isEmpty) return HomeSectionKind.hidden;
   if (SectionDesign.isKnown(section.design)) return HomeSectionKind.designedProducts;
@@ -165,6 +179,57 @@ class CommonHomeSections extends StatelessWidget {
               ProductRail(
                 products: section.products,
                 onProductTap: (p) => openCommonProduct(context, p),
+              ),
+            ],
+          )));
+        case HomeSectionKind.services:
+          children.add(gap(Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              HomeSectionHeader(
+                title: section.key.isEmpty ? l10n.homePopularServices : section.key,
+                onViewAll: () => context.push(ServicesPage.route),
+              ),
+              SizedBox(
+                height: 212,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: HomeDesign.pagePadding, vertical: 4),
+                  clipBehavior: Clip.none,
+                  itemCount: section.sectionServices.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: HomeDesign.itemGap),
+                  itemBuilder: (context, i) => SizedBox(
+                    width: 156,
+                    child: ServiceCard(
+                      service: section.sectionServices[i],
+                      descriptionLines: 1,
+                      onTap: () => openHomeService(context, section.sectionServices[i]),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          )));
+        case HomeSectionKind.shops:
+          children.add(gap(Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              HomeSectionHeader(
+                title: section.key.isEmpty ? l10n.homeRecommendedShops : section.key,
+                onViewAll: () => context.push(AppRoutes.shops),
+              ),
+              SizedBox(
+                height: 92,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: HomeDesign.pagePadding),
+                  itemCount: section.sectionShops.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: HomeDesign.itemGap),
+                  itemBuilder: (context, i) => ShopCardCompact(
+                    shop: section.sectionShops[i],
+                    onTap: () => context.push(AppRoutes.shopDetails(section.sectionShops[i].id)),
+                  ),
+                ),
               ),
             ],
           )));

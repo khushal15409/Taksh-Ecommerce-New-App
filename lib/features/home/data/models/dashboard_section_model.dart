@@ -3,13 +3,25 @@ import 'package:taksh_e_commerce/core/utils/typedef.dart';
 import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
 import 'package:taksh_e_commerce/features/home/domain/entities/dashboard_section_entity.dart';
+import 'package:taksh_e_commerce/features/home_service/data/models/home_service_model.dart';
+import 'package:taksh_e_commerce/features/home_service/domain/entities/home_service.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/category.dart';
+import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
 
 part 'dashboard_section_model.g.dart';
 
 /// Model for Dashboard Section data from API
 @JsonSerializable(fieldRename: FieldRename.snake)
 class DashboardSectionModel extends DashboardSectionEntity {
+  /// Services an admin picked for a `services` section (sent in `services`,
+  /// with an empty `data`, so older apps just hide the section).
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final List<HomeService> sectionServices;
+
+  /// Shops an admin picked for a `shops` section (sent in `shops`).
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final List<Shop> sectionShops;
+
   const DashboardSectionModel({
     required super.key,
     required super.data,
@@ -19,6 +31,8 @@ class DashboardSectionModel extends DashboardSectionEntity {
     super.rows,
     super.itemsPerRow,
     super.contentType,
+    this.sectionServices = const [],
+    this.sectionShops = const [],
   });
 
   factory DashboardSectionModel.fromJson(DataMap json) {
@@ -55,6 +69,20 @@ class DashboardSectionModel extends DashboardSectionEntity {
     int? asInt(dynamic v) => v is num ? v.toInt() : int.tryParse('$v');
     final design = json['design'];
 
+    // Picked services / shops: a bad item is skipped, never the whole home.
+    List<T> listOf<T>(String field, T Function(Map<String, dynamic>) parse) {
+      final raw = json[field];
+      if (raw is! List) return <T>[];
+      final out = <T>[];
+      for (final item in raw) {
+        if (item is! Map) continue;
+        try {
+          out.add(parse(Map<String, dynamic>.from(item)));
+        } catch (_) {}
+      }
+      return out;
+    }
+
     return DashboardSectionModel(
       key: key,
       data: parsedData,
@@ -64,8 +92,15 @@ class DashboardSectionModel extends DashboardSectionEntity {
       rows: asInt(json['rows']),
       itemsPerRow: asInt(json['items_per_row']),
       contentType: contentType,
+      sectionServices: contentType == 'services'
+          ? listOf<HomeService>('services', HomeServiceModel.fromJson)
+          : const [],
+      sectionShops: contentType == 'shops' ? listOf<Shop>('shops', Shop.fromJson) : const [],
     );
   }
+
+  @override
+  List<Object?> get props => [...super.props, sectionServices, sectionShops];
 
   DataMap toJson() => _$DashboardSectionModelToJson(this);
 

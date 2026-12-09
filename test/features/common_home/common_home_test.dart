@@ -150,6 +150,35 @@ void main() {
       expect(homeSectionKindOf(section({'key': 'Trending', 'data': []})), HomeSectionKind.hidden);
     });
 
+    test('services picked by the admin become a services row', () {
+      final s = section({
+        'key': 'Book a pro',
+        'content_type': 'services',
+        'data': [],
+        'services': [
+          {'id': 2, 'name': 'Electrician', 'slug': 'electrician', 'service_charge': 99},
+          'not a service',
+        ],
+      });
+      expect(s.sectionServices.map((e) => e.name), ['Electrician']);
+      expect(s.products, isEmpty);
+      expect(homeSectionKindOf(s), HomeSectionKind.services);
+      expect(homeSectionKindOf(section({'key': 'X', 'content_type': 'services', 'data': []})), HomeSectionKind.hidden);
+    });
+
+    test('shops picked by the admin become a shops row', () {
+      final s = section({
+        'key': 'Top stores',
+        'content_type': 'shops',
+        'data': [],
+        'shops': [
+          {'id': 7, 'name': 'Relish', 'products_count': 9},
+        ],
+      });
+      expect(s.sectionShops.single.id, 7);
+      expect(homeSectionKindOf(s), HomeSectionKind.shops);
+    });
+
     test('one row is a rail, more rows a grid', () {
       final data = [_product(1, quick: true), _product(2, quick: false)];
       expect(homeSectionKindOf(section({'key': 'Trending', 'data': data})), HomeSectionKind.productRail);

@@ -97,6 +97,14 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
   /// Whether we're currently fetching product details
   bool _isFetchingVariant = false;
 
+  /// The running variant lookup, so a tap during it waits for it instead of
+  /// giving up (which needed a second tap).
+  Future<bool>? _variantFetch;
+
+  /// An "Add" tap is being handled (availability check, variant lookup...):
+  /// the button shows a spinner at once and further taps are ignored.
+  bool _addInProgress = false;
+
   /// Variants discovered via product-details API for homepage products
   /// where the dashboard API doesn't include a variants array.
   List<ProductVariantInfo>? _discoveredVariants;
@@ -312,10 +320,19 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
     await _fetchVariantsFromDetails(showErrors: false);
   }
 
-  Future<bool> _fetchVariantsFromDetails({required bool showErrors}) async {
-    if (_isFetchingVariant) {
-      return _discoveredVariants != null;
-    }
+  Future<bool> _fetchVariantsFromDetails({required bool showErrors}) {
+    // A lookup is already running (e.g. the background one started with the
+    // card): wait for its answer rather than reporting "not found".
+    final running = _variantFetch;
+    if (running != null) return running;
+    final future = _fetchVariantsFromDetailsNow(showErrors: showErrors);
+    _variantFetch = future;
+    return future.whenComplete(() {
+      if (identical(_variantFetch, future)) _variantFetch = null;
+    });
+  }
+
+  Future<bool> _fetchVariantsFromDetailsNow({required bool showErrors}) async {
 
     if (mounted) {
       setState(() => _isFetchingVariant = true);
@@ -498,7 +515,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
           // No items in cart yet – show "ADD / X options"
           return _buildAddButton(
             context,
-            isLoading: _isFetchingVariant,
+            isLoading: _isFetchingVariant || _addInProgress,
             showOptionsCount: true,
           );
         }
@@ -533,7 +550,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
         return _buildAddButton(
           context,
-          isLoading: isCartLoading || _isFetchingVariant,
+          isLoading: isCartLoading || _isFetchingVariant || _addInProgress,
         );
       },
     );
@@ -985,11 +1002,31 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
   /// Add item to cart - fetches variant ID if not available
   Future<void> _addToCart() async {
+    if (_addInProgress) return;
     if (!ensureLoggedInForCart(context)) return;
 
+    // Taken now: the card may be rebuilt while the checks below run.
+    final cartCubit = context.read<CartCubit>();
+    setState(() => _addInProgress = true);
+    try {
+      await _addToCartChecked(cartCubit);
+    } finally {
+      if (mounted) setState(() => _addInProgress = false);
+    }
+  }
+
+  Future<void> _addToCartChecked(CartCubit cartCubit) async {
     // Go Live: the shop must deliver to the customer's pincode / address.
     if (!await GoLiveGuard.ensureCanBuy(context, productId: widget.productId)) return;
-    if (!mounted) return;
+    if (!mounted) {
+      // The list was rebuilt meanwhile (e.g. the pincode just entered reloaded
+      // the home): still add what the customer tapped when it is clear which one.
+      final variantId = _effectiveVariantId;
+      if (variantId != null && !_hasMultipleVariants && !_needsVariantEnrichment) {
+        _addToCartWithVariant(variantId, cubit: cartCubit);
+      }
+      return;
+    }
 
     if (_needsVariantEnrichment && _discoveredVariants == null) {
       final resolved = await _fetchVariantsFromDetails(showErrors: true);
@@ -1006,7 +1043,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
     // If we already have a variant ID and variants are resolved, add directly
     if (_effectiveVariantId != null) {
-      _addToCartWithVariant(_effectiveVariantId!);
+      _addToCartWithVariant(_effectiveVariantId!, cubit: cartCubit);
       return;
     }
 
@@ -1021,7 +1058,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
     }
 
     if (_effectiveVariantId != null) {
-      _addToCartWithVariant(_effectiveVariantId!);
+      _addToCartWithVariant(_effectiveVariantId!, cubit: cartCubit);
     } else if (_effectiveVariants != null && mounted) {
       _showOutOfStockMessage(_effectiveVariants!);
     }
@@ -1029,7 +1066,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
   /// Add to cart with known variant ID
   /// Checks if item already exists in cart and updates quantity instead of adding duplicate
-  void _addToCartWithVariant(int variantId) {
+  void _addToCartWithVariant(int variantId, {CartCubit? cubit}) {
     if (widget.isQuickDelivery) {
       debugPrint(
         'Quick add variant resolution: '
@@ -1040,7 +1077,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
       );
     }
 
-    final cartCubit = context.read<CartCubit>();
+    final cartCubit = cubit ?? context.read<CartCubit>();
     final cart = _getCartFromState(cartCubit.state);
 
     // Check if this variant already exists in the cart

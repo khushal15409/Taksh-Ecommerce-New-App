@@ -48,6 +48,9 @@ dependencies:
 
   # UI/UX
   cached_network_image: ^3.3.0
+  # Video banners (auto-play with sound) and pausing them when off screen.
+  video_player: ^2.9.2
+  visibility_detector: ^0.4.0+2
   flutter_secure_storage: ^10.0.0
   talker_flutter: ^4.0.0
   talker: 4.0.0
@@ -116,6 +119,7 @@ flutter:
     - assets/images/illustrations/
     - assets/images/shops/
     - assets/images/home/
+    - assets/images/festival/
     # - assets/icons/
 
   # fonts:

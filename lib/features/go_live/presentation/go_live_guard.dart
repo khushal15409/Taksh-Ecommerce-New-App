@@ -33,7 +33,9 @@ class GoLiveGuard {
     // Place first: a pincode or a selected address. Without one, ask for it.
     if (!DeliveryContext.instance.hasLocation) {
       final picked = await _askForLocation(context);
-      if (picked == null || !context.mounted) return false;
+      // The tapped card may be rebuilt by the new location; the check below
+      // needs no context, so the customer's tap still goes on (one tap).
+      if (picked == null) return false;
     }
 
     // A pincode change by "Try another pincode" re-checks; loop until the customer gives up.
@@ -59,6 +61,14 @@ class GoLiveGuard {
       if (!retry || !context.mounted) return false;
       // The customer picked another pincode: it is in DeliveryContext now. Check again.
     }
+  }
+
+  /// Asks the Go Live answer for a product ahead of time (the product page does it when it
+  /// opens), so the first "Add to cart" / "Buy now" tap gets the cached answer at once.
+  /// Silent: nothing is shown, nothing is blocked, errors are ignored.
+  static void prefetch({required int productId}) {
+    if (!DeliveryContext.instance.hasLocation) return;
+    _check(productId: productId).then((_) {}, onError: (_) {});
   }
 
   static Future<GoLiveAnswer> _check({int? productId, int? variantId}) async {

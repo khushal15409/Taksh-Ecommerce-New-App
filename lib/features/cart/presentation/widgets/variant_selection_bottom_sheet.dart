@@ -179,8 +179,21 @@ class _VariantTile extends StatelessWidget {
       ? CartCubit.deliveryTypeExpress
       : CartCubit.deliveryTypeStandard;
 
+  /// Variants whose "Add" tap is being checked (Go Live) before the cart call:
+  /// a spinner shows from the tap on and more taps are ignored.
+  static final ValueNotifier<Set<String>> _pending = ValueNotifier<Set<String>>(<String>{});
+
+  String get _pendingKey => '${variant.id}|$_deliveryType';
+
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: _pending,
+      builder: (context, pending, _) => _buildTile(context, pending.contains(_pendingKey)),
+    );
+  }
+
+  Widget _buildTile(BuildContext context, bool tapPending) {
     return BlocBuilder<CartCubit, CartState>(
       builder: (context, cartState) {
         final cart = _getCartFromState(cartState);
@@ -299,7 +312,7 @@ class _VariantTile extends StatelessWidget {
                 )
               else
                 isSellable
-                    ? _buildAddButton(context, isLoading: isLoading)
+                    ? _buildAddButton(context, isLoading: isLoading || tapPending)
                     : _buildOutOfStockButton(),
             ],
           ),
@@ -474,13 +487,22 @@ class _VariantTile extends StatelessWidget {
   }
 
   Future<void> _addToCart(BuildContext context) async {
+    final key = _pendingKey;
+    if (_pending.value.contains(key)) return;
     if (!ensureLoggedInForCart(context)) return;
 
-    // Go Live: the shop must deliver to the customer's pincode / address.
-    if (!await GoLiveGuard.ensureCanBuy(context, variantId: variant.id)) return;
-    if (!context.mounted) return;
-
+    // Taken before the check: the tile may be rebuilt while it runs.
     final cartCubit = context.read<CartCubit>();
+    _pending.value = {..._pending.value, key};
+    final bool canBuy;
+    try {
+      // Go Live: the shop must deliver to the customer's pincode / address.
+      canBuy = await GoLiveGuard.ensureCanBuy(context, variantId: variant.id);
+    } finally {
+      _pending.value = {..._pending.value}..remove(key);
+    }
+    if (!canBuy) return;
+
     final cart = _getCartFromState(cartCubit.state);
 
     // Check if this variant already exists in the cart

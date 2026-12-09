@@ -1,3 +1,5 @@
+import 'package:taksh_e_commerce/core/festival/festival_controller.dart';
+import 'package:taksh_e_commerce/core/festival/festival_widgets.dart';
 import 'package:flutter/material.dart' as material;
 import 'package:taksh_e_commerce/core/network/api_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -215,7 +217,10 @@ class TakshECommerceApp extends material.StatelessWidget {
               themeMode: themeMode,
               routerConfig: router.router,
               builder: (context, child) => ThemeRebuildScope(
-                child: AppBackground(child: AppUpdateGate(child: child)),
+                child: AppBackground(
+                  // Festival animation over every screen (ignores touches).
+                  child: FestivalLayer(child: AppUpdateGate(child: child)),
+                ),
               ),
               ),
             );
@@ -315,6 +320,7 @@ Future<void> runApp(AppConfig config) async {
     // App Theme: apply the last known theme now (no colour flash), then ask the
     // server for the admin's current choice in the background.
     await AppThemeController.instance.loadCached();
+    await FestivalController.instance.loadCached();
     AppThemeController.instance.refresh();
 
     // Run the app

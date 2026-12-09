@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/festival/festival_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/location/guest_location.dart';
 import 'package:taksh_e_commerce/features/address/presentation/utils/guest_location_picker.dart';
@@ -545,6 +546,10 @@ class _HomePageState extends State<_HomePageContent> {
                             parent: AlwaysScrollableScrollPhysics(),
                           ),
                           slivers: [
+                            // The admin's festival greeting (takes no space without one).
+                            const SliverToBoxAdapter(
+                              child: FestivalHomeBanner(padding: EdgeInsets.fromLTRB(16, 10, 16, 4)),
+                            ),
                             SliverToBoxAdapter(child: _buildContent()),
                           ],
                         ),

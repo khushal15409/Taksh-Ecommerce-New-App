@@ -51,8 +51,21 @@ class AddToCartButton extends StatelessWidget {
       ? CartCubit.deliveryTypeExpress
       : CartCubit.deliveryTypeStandard;
 
+  /// Variants whose "Add" tap is being handled (availability check before the
+  /// cart call): their button shows a spinner from the tap on and ignores more taps.
+  static final ValueNotifier<Set<String>> _pending = ValueNotifier<Set<String>>(<String>{});
+
+  String get _pendingKey => '$productVariantId|$_deliveryType';
+
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: _pending,
+      builder: (context, pending, _) => _buildForCart(context, pending.contains(_pendingKey)),
+    );
+  }
+
+  Widget _buildForCart(BuildContext context, bool tapPending) {
     return BlocBuilder<CartCubit, CartState>(
       builder: (context, state) {
         // Get current cart and find this item
@@ -82,7 +95,7 @@ class AddToCartButton extends StatelessWidget {
           );
         }
 
-        return _buildAddButton(context, isLoading: isLoading);
+        return _buildAddButton(context, isLoading: isLoading || tapPending);
       },
     );
   }
@@ -416,13 +429,22 @@ class AddToCartButton extends StatelessWidget {
   /// Add item to cart
   /// Checks if item already exists in cart and updates quantity instead of adding duplicate
   Future<void> _addToCart(BuildContext context) async {
+    final key = _pendingKey;
+    if (_pending.value.contains(key)) return;
     if (!ensureLoggedInForCart(context)) return;
 
-    // Go Live: the shop must deliver to the customer's pincode / address.
-    if (!await GoLiveGuard.ensureCanBuy(context, productId: productId)) return;
-    if (!context.mounted) return;
-
+    // Taken before the check: the button may be rebuilt while it runs.
     final cartCubit = context.read<CartCubit>();
+    _pending.value = {..._pending.value, key};
+    final bool canBuy;
+    try {
+      // Go Live: the shop must deliver to the customer's pincode / address.
+      canBuy = await GoLiveGuard.ensureCanBuy(context, productId: productId);
+    } finally {
+      _pending.value = {..._pending.value}..remove(key);
+    }
+    if (!canBuy) return;
+
     final cart = _getCartFromState(cartCubit.state);
 
     // Check if this variant already exists in the cart

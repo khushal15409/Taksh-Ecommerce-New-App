@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/festival/festival_widgets.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -155,7 +156,12 @@ class _CommonHomeViewState extends State<_CommonHomeView> {
       ],
       child: Scaffold(
         backgroundColor: HomeDesign.page,
-        body: SafeArea(
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            // Festival wash / animation behind the home (nothing without a festival).
+            const Positioned.fill(child: FestivalHomeBackdrop()),
+            SafeArea(
           bottom: false,
           child: Column(
             children: [
@@ -176,6 +182,8 @@ class _CommonHomeViewState extends State<_CommonHomeView> {
                   child: CustomScrollView(
                     physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
                     slivers: [
+                      // The admin's festival greeting (takes no space without one).
+                      const SliverToBoxAdapter(child: FestivalHomeBanner()),
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: const EdgeInsets.only(top: 4, bottom: 16),
@@ -193,6 +201,8 @@ class _CommonHomeViewState extends State<_CommonHomeView> {
               ),
             ],
           ),
+        ),
+          ],
         ),
       ),
     );
