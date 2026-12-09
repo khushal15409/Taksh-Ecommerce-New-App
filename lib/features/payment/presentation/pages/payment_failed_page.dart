@@ -80,20 +80,33 @@ class _PaymentFailedPageState extends State<PaymentFailedPage> {
                     width: 120,
                     height: 120,
                     decoration: BoxDecoration(
-                      color: Colors.red,
+                      color: Colors.red.withOpacity(0.10),
                       shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.red.withOpacity(0.22),
+                      ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.red.withOpacity(0.3),
-                          blurRadius: 20,
-                          spreadRadius: 5,
+                          color: Colors.red.withOpacity(0.12),
+                          blurRadius: 18,
+                          offset: const Offset(0, 6),
                         ),
                       ],
                     ),
-                    child: const Icon(
-                      Icons.close_rounded,
-                      color: Colors.white,
-                      size: 60,
+                    child: Center(
+                      child: Container(
+                        width: 78,
+                        height: 78,
+                        decoration: BoxDecoration(
+                          color: Colors.red.withOpacity(0.16),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.close_rounded,
+                          color: Colors.red,
+                          size: 46,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 32),

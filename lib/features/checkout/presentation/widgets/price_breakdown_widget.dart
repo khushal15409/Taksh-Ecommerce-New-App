@@ -1,7 +1,6 @@
 import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
 import 'package:flutter/material.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
-import 'package:taksh_e_commerce/core/widgets/dashed_divider.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/widgets/checkout_section_card.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/extra_charge.dart';
@@ -24,17 +23,19 @@ class PriceBreakdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Container(
+      width: double.infinity,
+      decoration: checkoutCardDecoration(),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CheckoutSectionTitle(
-          icon: Icons.description_rounded,
-          iconColor: AppColors.grey900,
+          icon: Icons.receipt_long_rounded,
           title: AppLocalizations.of(context)!.priceDetails,
         ),
-        Container(
-          decoration: checkoutCardDecoration(),
-          padding: const EdgeInsets.fromLTRB(15, 10, 15, 8),
+        const Divider(height: 1, color: HomeDesign.line),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
           child: Column(
             children: [
               _buildPriceRow(
@@ -72,9 +73,7 @@ class PriceBreakdownWidget extends StatelessWidget {
                   isDiscount: true,
                 ),
               if (deliveryEstimated) const EstimatedDeliveryNote(),
-              const SizedBox(height: 2),
-              const DashedDivider(),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               _buildPriceRow(
                 context,
                 'Grand Total',
@@ -85,6 +84,7 @@ class PriceBreakdownWidget extends StatelessWidget {
           ),
         ),
       ],
+      ),
     );
   }
 
@@ -97,49 +97,57 @@ class PriceBreakdownWidget extends StatelessWidget {
     bool isFree = false,
     bool isDiscount = false,
   }) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: isTotal ? 0 : 7),
+    // Regular rows form a table with thin dividers; the total sits in a soft green band.
+    return Container(
+      padding: isTotal
+          ? const EdgeInsets.symmetric(horizontal: 12, vertical: 11)
+          : const EdgeInsets.symmetric(vertical: 10),
+      decoration: isTotal
+          ? BoxDecoration(
+              color: HomeDesign.brandGreenSoft,
+              borderRadius: BorderRadius.circular(12),
+            )
+          : const BoxDecoration(
+              border: Border(bottom: BorderSide(color: HomeDesign.line)),
+            ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            label,
-            style: isTotal
-                ? const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.grey900,
-                  )
-                : const TextStyle(fontSize: 11, color: AppColors.grey700),
+          Flexible(
+            child: Text(
+              label,
+              style: isTotal
+                  ? HomeDesign.headerStrong.copyWith(fontSize: 15)
+                  : HomeDesign.body,
+            ),
           ),
           const SizedBox(width: 16),
           if (isFree)
-            const Text(
-              'FREE',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: AppColors.secondaryGreen,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              decoration: BoxDecoration(
+                color: HomeDesign.quickTagBg,
+                borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+              ),
+              child: Text(
+                'FREE',
+                style: HomeDesign.tag.copyWith(fontSize: 11),
               ),
             )
           else
             Text(
               '${isDiscount ? '-' : ''}₹${amount.abs().toStringAsFixed(2)}',
               style: isTotal
-                  ? const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.primaryOrange,
+                  ? HomeDesign.price.copyWith(
+                      fontSize: 18,
+                      color: HomeDesign.brandGreen,
                     )
-                  : TextStyle(
-                      fontSize: 11,
-                      color: isDiscount
-                          ? AppColors.secondaryGreen
-                          : AppColors.grey900,
-                      fontWeight: isDiscount
-                          ? FontWeight.bold
-                          : FontWeight.w500,
+                  : HomeDesign.productName.copyWith(
+                      fontSize: 13.5,
+                      color: isDiscount ? HomeDesign.brandGreen : HomeDesign.ink,
+                      fontWeight:
+                          isDiscount ? FontWeight.w800 : FontWeight.w700,
                     ),
             ),
         ],

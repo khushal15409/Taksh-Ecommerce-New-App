@@ -27,8 +27,8 @@ class NotificationVisual {
       case NotificationType.delivery:
         return const NotificationVisual(
           Icons.local_shipping_rounded,
-          Color(0xFF3CAE5C),
-          Color(0xFFE6F6EA),
+          Color(0xFF0E7A32),
+          Color(0xFFEAF6EE),
         );
       case NotificationType.promotion:
         return const NotificationVisual(

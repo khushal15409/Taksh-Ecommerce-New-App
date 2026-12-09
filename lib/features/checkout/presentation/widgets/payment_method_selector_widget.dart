@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/network/api_client.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/checkout/domain/entities/payment_method_selection.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_bloc.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_event.dart';
@@ -91,16 +91,19 @@ class _PaymentMethodSelectorWidgetState
     if (!codOn && !onlineOn) return const SizedBox.shrink();
     _fixSelection();
 
-    return Column(
+    return Container(
+      width: double.infinity,
+      decoration: checkoutCardDecoration(),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CheckoutSectionTitle(
           icon: Icons.credit_card_rounded,
           title: AppLocalizations.of(context)!.paymentMethod,
         ),
-        Container(
-          decoration: checkoutCardDecoration(),
-          padding: const EdgeInsets.fromLTRB(6, 1, 6, 6),
+        const Divider(height: 1, color: HomeDesign.line),
+        Padding(
+          padding: const EdgeInsets.all(12),
           child: Column(
             children: [
               // COD Payment Method
@@ -113,7 +116,7 @@ class _PaymentMethodSelectorWidgetState
                 isSelected: _selectedMethod.type == PaymentMethodType.cod,
                 onTap: () => _selectPaymentMethod(PaymentMethodSelection.cod),
               ),
-              if (codOn && onlineOn) const SizedBox(height: 6),
+              if (codOn && onlineOn) const SizedBox(height: 10),
               // Online Payment Method
               if (onlineOn)
               _buildPaymentMethodTile(
@@ -130,6 +133,7 @@ class _PaymentMethodSelectorWidgetState
           ),
         ),
       ],
+      ),
     );
   }
 
@@ -142,21 +146,14 @@ class _PaymentMethodSelectorWidgetState
     required VoidCallback onTap,
     Widget? trailing,
   }) {
-    return InkWell(
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: HomeDesign.tileRadius,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(9, 8, 12, 8),
-        decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFFFF4E6) : Colors.white,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: isSelected
-                ? AppColors.primaryOrange
-                : Colors.black.withOpacity(0.06),
-            width: isSelected ? 1.1 : 1,
-          ),
-        ),
+        padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
+        decoration: checkoutOptionDecoration(selected: isSelected),
         child: Row(
           crossAxisAlignment: trailing != null
               ? CrossAxisAlignment.start
@@ -164,23 +161,19 @@ class _PaymentMethodSelectorWidgetState
           children: [
             // Icon
             Container(
-              width: 39,
+              width: 38,
               height: 38,
               decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.primaryOrange.withOpacity(0.18)
-                    : const Color(0xFFEDEDED),
-                borderRadius: BorderRadius.circular(8),
+                color: isSelected ? Colors.white : kCheckoutPageBg,
+                shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
-                color: isSelected
-                    ? AppColors.primaryOrange
-                    : AppColors.grey900,
-                size: 22,
+                color: isSelected ? HomeDesign.brandGreen : HomeDesign.inkSoft,
+                size: 19,
               ),
             ),
-            const SizedBox(width: 13),
+            const SizedBox(width: 12),
             // Title and subtitle
             Expanded(
               child: Column(
@@ -188,44 +181,43 @@ class _PaymentMethodSelectorWidgetState
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                    style: HomeDesign.productName.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
                       color: isSelected
-                          ? AppColors.primaryOrange
-                          : AppColors.grey900,
+                          ? HomeDesign.brandGreenDark
+                          : HomeDesign.ink,
                     ),
                   ),
-                  const SizedBox(height: 1),
+                  const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      fontSize: 10.5,
-                      color: AppColors.grey600,
-                    ),
+                    style: HomeDesign.caption,
                   ),
                   if (trailing != null) ...[
-                    const SizedBox(height: 7),
+                    const SizedBox(height: 8),
                     trailing,
                   ],
                 ],
               ),
             ),
             // Radio indicator (the whole tile is tappable)
+            const SizedBox(width: 8),
             Padding(
-              padding: EdgeInsets.only(top: trailing != null ? 4 : 10),
+              padding: EdgeInsets.only(top: trailing != null ? 8 : 0),
               child: Icon(
                 isSelected
-                    ? Icons.radio_button_checked_rounded
+                    ? Icons.check_circle_rounded
                     : Icons.radio_button_unchecked_rounded,
-                size: 17,
+                size: 22,
                 color: isSelected
-                    ? AppColors.primaryOrange
-                    : AppColors.grey900,
+                    ? HomeDesign.brandGreen
+                    : HomeDesign.inkMuted,
               ),
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -255,9 +247,9 @@ class _PaymentMethodSelectorWidgetState
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: color.withOpacity(0.3)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+        border: Border.all(color: color.withOpacity(0.25)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -268,7 +260,7 @@ class _PaymentMethodSelectorWidgetState
             label,
             style: TextStyle(
               fontSize: 10.5,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
               color: color,
             ),
           ),

@@ -253,23 +253,32 @@ class OrderPlacedPage extends StatelessWidget {
           width: 104,
           height: 104,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
-            ),
+            color: light ? Colors.white : null,
+            gradient: light
+                ? null
+                : const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
+                  ),
             shape: BoxShape.circle,
+            border: light
+                ? Border.all(
+                    color: HomeDesign.brandGreen.withOpacity(0.25),
+                    width: 1.5,
+                  )
+                : null,
             boxShadow: [
               BoxShadow(
-                color: HomeDesign.brandGreen.withOpacity(0.35),
+                color: HomeDesign.brandGreen.withOpacity(light ? 0.18 : 0.35),
                 blurRadius: 22,
                 offset: const Offset(0, 8),
               ),
             ],
           ),
-          child: const Icon(
+          child: Icon(
             Icons.check_rounded,
-            color: Colors.white,
+            color: light ? HomeDesign.brandGreen : Colors.white,
             size: 58,
           ),
         ),

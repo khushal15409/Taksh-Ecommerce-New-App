@@ -37,20 +37,21 @@ class ComingSoonWidget extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(32),
                 decoration: BoxDecoration(
-                  gradient: gradient,
+                  color: accentColor.withOpacity(0.12),
                   shape: BoxShape.circle,
-                  boxShadow: [
+                  border: Border.all(color: accentColor.withOpacity(0.2)),
+                  boxShadow: const [
                     BoxShadow(
-                      color: accentColor.withOpacity(0.3),
-                      blurRadius: 20,
-                      offset: const Offset(0, 8),
+                      color: Color(0x14000000),
+                      blurRadius: 18,
+                      offset: Offset(0, 6),
                     ),
                   ],
                 ),
                 child: Icon(
                   icon,
                   size: 64,
-                  color: Colors.white,
+                  color: accentColor,
                 ),
               ),
               const SizedBox(height: 32),

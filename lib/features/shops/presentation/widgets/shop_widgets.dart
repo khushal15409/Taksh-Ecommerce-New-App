@@ -427,7 +427,7 @@ class ShopsBanner extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'assets/images/shops/shops_banner.png',
+              'assets/images/shops/shops_banner_light.png',
               fit: BoxFit.cover,
               alignment: Alignment.centerRight,
               errorBuilder: (_, __, ___) => Container(
@@ -440,13 +440,15 @@ class ShopsBanner extends StatelessWidget {
                 ),
               ),
             ),
-            // Pale peach wash keeps the banner light; the art shows through softly.
+            // Light wash on the left only, so the title stays crisp; the
+            // (already light) bag art on the right shows in full colour.
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
-                  colors: [Color(0xF5FFF7F0), Color(0xB3FFF3E8)],
+                  colors: [Color(0xCCFFF7F0), Color(0x00FFF7F0)],
+                  stops: [0.35, 0.7],
                 ),
               ),
             ),
