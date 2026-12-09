@@ -217,10 +217,8 @@ class _CommonHomeViewState extends State<_CommonHomeView> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (!hasLocation)
-                  LocationPromptCard(onSetLocation: _chooseLocation)
-                else
-                  QuickAvailabilityNotice(available: state.dashboard.quickServiceable),
+                // One dashboard: no Quick / Standard strip, only the location prompt when needed.
+                if (!hasLocation) LocationPromptCard(onSetLocation: _chooseLocation),
                 if (state.dashboard.isEmpty)
                   HomeMessageView(
                     icon: Icons.storefront_outlined,

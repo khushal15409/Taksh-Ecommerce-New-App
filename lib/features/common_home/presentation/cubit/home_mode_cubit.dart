@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:taksh_e_commerce/core/error/failures.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/features/common_home/domain/entities/home_config.dart';
 import 'package:taksh_e_commerce/features/common_home/domain/usecases/common_catalog_usecases.dart';
@@ -19,31 +20,43 @@ class HomeModeState extends Equatable {
   /// The common home failed this session: the old home is used until restart.
   final bool fellBack;
 
+  /// The server has the common catalog API. False only when it answered 404
+  /// (an admin without it, e.g. before it is deployed there).
+  final bool commonAvailable;
+
   const HomeModeState({
     this.config = const HomeConfig(),
     this.ready = false,
     this.fellBack = false,
+    this.commonAvailable = true,
   });
 
-  /// The common home is shown.
-  bool get useCommon => ready && config.isCommon && !fellBack;
+  /// The common home is shown. The app has one dashboard: it is used whatever
+  /// `home_mode` the server sends. The old Quick / Standard home is only a
+  /// safety net, for a server without the common API or one that keeps failing.
+  bool get useCommon => ready && commonAvailable && !fellBack;
 
-  HomeModeState copyWith({HomeConfig? config, bool? ready, bool? fellBack}) => HomeModeState(
+  HomeModeState copyWith({HomeConfig? config, bool? ready, bool? fellBack, bool? commonAvailable}) => HomeModeState(
         config: config ?? this.config,
         ready: ready ?? this.ready,
         fellBack: fellBack ?? this.fellBack,
+        commonAvailable: commonAvailable ?? this.commonAvailable,
       );
 
   @override
-  List<Object?> get props => [config, ready, fellBack];
+  List<Object?> get props => [config, ready, fellBack, commonAvailable];
 }
 
-/// Remote switch between the old Quick / Standard homes ("legacy") and the
-/// common home ("common"). App-wide singleton.
+/// Decides between the common home (the app's one dashboard) and the old
+/// Quick / Standard homes, which are kept only as a fallback. App-wide singleton.
 ///
-/// Safe by default: no answer, a bad answer or an error all mean "legacy".
+/// - The server answers /app/home-config (any home_mode): common home.
+/// - The server answers 404 (no common API there): old home.
+/// - No connection or another error: the last known answer, else common home
+///   (which itself falls back to the old home if its API keeps failing).
 class HomeModeCubit extends Cubit<HomeModeState> {
   static const String _prefsKey = 'home_config_v1';
+  static const String _availableKey = 'home_common_available_v1';
 
   /// A first launch (nothing saved) waits this long for the server.
   static const Duration firstLaunchWait = Duration(seconds: 4);
@@ -62,13 +75,16 @@ class HomeModeCubit extends Cubit<HomeModeState> {
 
   Future<void> _load() async {
     final saved = await _readSaved();
+    final savedAvailable = await _readAvailable();
     if (saved != null && !isClosed) {
-      emit(state.copyWith(config: saved, ready: true));
+      emit(state.copyWith(config: saved, ready: true, commonAvailable: savedAvailable ?? true));
+    } else if (savedAvailable == false && !isClosed) {
+      emit(state.copyWith(ready: true, commonAvailable: false));
     }
 
     final fetch = _fetch();
-    if (saved == null) {
-      // First launch: wait a little for the server, then go on with legacy.
+    if (saved == null && savedAvailable == null) {
+      // First launch: wait a little for the server, then go on with the common home.
       await fetch.timeout(firstLaunchWait, onTimeout: () {});
       if (!isClosed && !state.ready) emit(state.copyWith(ready: true));
     }
@@ -80,13 +96,20 @@ class HomeModeCubit extends Cubit<HomeModeState> {
     if (isClosed) return;
     result.fold(
       (failure) {
+        if (failure is NotFoundFailure) {
+          _log.warnWithContext('Server has no common catalog API; using the old home', {'message': failure.message});
+          _saveAvailable(false);
+          emit(state.copyWith(ready: true, commonAvailable: false));
+          return;
+        }
         _log.warnWithContext('Home config not loaded; keeping current', {'message': failure.message});
         if (!state.ready) emit(state.copyWith(ready: true));
       },
       (config) {
         _save(config);
+        _saveAvailable(true);
         _log.infoWithContext('Home config loaded', {'home_mode': config.homeMode});
-        emit(state.copyWith(config: config, ready: true));
+        emit(state.copyWith(config: config, ready: true, commonAvailable: true));
       },
     );
   }
@@ -107,6 +130,24 @@ class HomeModeCubit extends Cubit<HomeModeState> {
       return HomeConfig.fromJson(Map<String, dynamic>.from(jsonDecode(raw) as Map));
     } catch (_) {
       return null;
+    }
+  }
+
+  Future<bool?> _readAvailable() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getBool(_availableKey);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _saveAvailable(bool available) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_availableKey, available);
+    } catch (_) {
+      // Not saved: the next launch asks the server again.
     }
   }
 

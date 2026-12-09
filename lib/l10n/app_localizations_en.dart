@@ -2520,7 +2520,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSetLocationBody =>
-      'Choose an address to see quick delivery products near you.';
+      'Choose an address to see products available near you.';
 
   @override
   String get homeSetLocationAction => 'Set location';

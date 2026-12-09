@@ -32,6 +32,9 @@ class CommonCatalogRepositoryImpl implements CommonCatalogRepository {
       return Left(NetworkFailure(e.message));
     } on TimeoutException catch (e) {
       return Left(TimeoutFailure(e.message));
+    } on NotFoundException catch (e) {
+      // 404: this server has no common catalog API (e.g. an older admin).
+      return Left(NotFoundFailure(e.message));
     } on AppException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {

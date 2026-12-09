@@ -2518,7 +2518,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeSetLocationBody =>
-      'अपने पास क्विक डिलीवरी वाले प्रोडक्ट देखने के लिए पता चुनें।';
+      'अपने पास उपलब्ध प्रोडक्ट देखने के लिए पता चुनें।';
 
   @override
   String get homeSetLocationAction => 'लोकेशन सेट करें';

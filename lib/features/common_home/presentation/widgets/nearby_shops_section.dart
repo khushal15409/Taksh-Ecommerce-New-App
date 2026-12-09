@@ -150,17 +150,14 @@ class ShopCardCompact extends StatelessWidget {
                       const SizedBox(height: 2),
                       Row(
                         children: [
-                          Icon(shop.quickAvailable ? Icons.bolt_rounded : Icons.near_me_outlined,
-                              size: 13, color: shop.quickAvailable ? HomeDesign.quickTagInk : HomeDesign.inkMuted),
+                          const Icon(Icons.near_me_outlined, size: 13, color: HomeDesign.inkMuted),
                           const SizedBox(width: 3),
                           Flexible(
                             child: Text(
                               l10n.homeShopDistance(shop.distanceKm!.toStringAsFixed(1)),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: HomeDesign.caption.copyWith(
-                                color: shop.quickAvailable ? HomeDesign.quickTagInk : HomeDesign.inkMuted,
-                              ),
+                              style: HomeDesign.caption,
                             ),
                           ),
                         ],

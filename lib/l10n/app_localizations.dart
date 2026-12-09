@@ -4673,7 +4673,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSetLocationBody.
   ///
   /// In en, this message translates to:
-  /// **'Choose an address to see quick delivery products near you.'**
+  /// **'Choose an address to see products available near you.'**
   String get homeSetLocationBody;
 
   /// No description provided for @homeSetLocationAction.

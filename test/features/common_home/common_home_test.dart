@@ -267,14 +267,41 @@ void main() {
       await cubit.close();
     });
 
-    test('server error with nothing saved: legacy', () async {
+    test('server says legacy: still the one common dashboard', () async {
+      SharedPreferences.setMockInitialValues({});
+      final repo = _FakeRepo()..config = const Right(HomeConfig(homeMode: HomeConfig.legacy));
+      final cubit = HomeModeCubit(getHomeConfig: GetHomeConfig(repo));
+      await cubit.load();
+      expect(cubit.state.ready, isTrue);
+      expect(cubit.state.useCommon, isTrue);
+      await cubit.close();
+    });
+
+    test('server error with nothing saved: common (the home falls back itself if needed)', () async {
       SharedPreferences.setMockInitialValues({});
       final repo = _FakeRepo()..config = const Left(ServerFailure());
       final cubit = HomeModeCubit(getHomeConfig: GetHomeConfig(repo));
       await cubit.load();
       expect(cubit.state.ready, isTrue);
+      expect(cubit.state.useCommon, isTrue);
+      await cubit.close();
+    });
+
+    test('server without the common API (404): old home, remembered for the next launch', () async {
+      SharedPreferences.setMockInitialValues({});
+      final repo = _FakeRepo()..config = const Left(NotFoundFailure());
+      final cubit = HomeModeCubit(getHomeConfig: GetHomeConfig(repo));
+      await cubit.load();
+      expect(cubit.state.ready, isTrue);
       expect(cubit.state.useCommon, isFalse);
       await cubit.close();
+
+      // Next launch, offline: the saved answer is used.
+      final offline = _FakeRepo()..config = const Left(NetworkFailure());
+      final next = HomeModeCubit(getHomeConfig: GetHomeConfig(offline));
+      await next.load();
+      expect(next.state.useCommon, isFalse);
+      await next.close();
     });
 
     test('saved copy is used, and falling back turns the common home off', () async {

@@ -13,14 +13,16 @@ import 'package:taksh_e_commerce/features/common_home/domain/usecases/common_cat
 import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/cubit/common_listing_cubit.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/home_navigation.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/common_product_card.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/home_states.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/product_layouts.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
 /// Categories of the common mode: one list for Quick and Standard (no tabs).
-/// Left rail of parent categories, sub-category chips, and the products of
-/// the choice, each in the version available at the customer's location.
+/// Shop and Services menus on top, then a left rail of parent categories,
+/// sub-category chips, and the products of the choice, each in the version
+/// available at the customer's location.
 class CommonCategoriesPage extends StatefulWidget {
   final int? initialCategoryId;
   final int? initialSubcategoryId;
@@ -154,7 +156,16 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
             ),
           ],
         ),
-        body: _body(l10n),
+        body: Column(
+          children: [
+            _MenuRow(
+              onShop: () => context.push(AppRoutes.shops),
+              onServices: () => context.push(ServicesPage.route),
+            ),
+            const Divider(height: 1, color: HomeDesign.line),
+            Expanded(child: _body(l10n)),
+          ],
+        ),
       ),
     );
   }
@@ -242,6 +253,107 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
           ),
         );
       },
+    );
+  }
+}
+
+/// "Shop" and "Services" menus at the top of Categories (same colours as the
+/// home's hero tiles): they open the Shops list and the Services screen.
+class _MenuRow extends StatelessWidget {
+  final VoidCallback onShop;
+  final VoidCallback onServices;
+
+  const _MenuRow({required this.onShop, required this.onServices});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, 4, HomeDesign.pagePadding, 10),
+      child: Row(
+        children: [
+          Expanded(
+            child: _MenuTile(
+              label: l10n.homeShopTitle,
+              icon: Icons.storefront_rounded,
+              colors: HomeDesign.shopTile,
+              accent: HomeDesign.orange,
+              onTap: onShop,
+            ),
+          ),
+          const SizedBox(width: HomeDesign.itemGap),
+          Expanded(
+            child: _MenuTile(
+              label: l10n.homeServicesTitle,
+              icon: Icons.home_repair_service_rounded,
+              colors: HomeDesign.servicesTile,
+              accent: HomeDesign.brandGreenDark,
+              onTap: onServices,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MenuTile extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final List<Color> colors;
+  final Color accent;
+  final VoidCallback onTap;
+
+  const _MenuTile({
+    required this.label,
+    required this.icon,
+    required this.colors,
+    required this.accent,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: HomeDesign.tileRadius,
+          child: Ink(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: HomeDesign.tileRadius,
+              gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
+              boxShadow: HomeDesign.softShadow,
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                  child: Icon(icon, size: 20, color: accent),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: HomeDesign.productName.copyWith(fontSize: 15, fontWeight: FontWeight.w900),
+                  ),
+                ),
+                Icon(Icons.arrow_forward_ios_rounded, size: 14, color: accent),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

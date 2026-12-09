@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/widgets/product_add_to_cart_button.dart';
-import 'package:taksh_e_commerce/features/common_home/presentation/widgets/delivery_tag.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/wishlist_heart_button.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
@@ -21,7 +20,8 @@ int? discountPercentOf(ProductModel product) {
 String formatRupees(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2);
 
 /// Product card of the common home design: discount pill, wishlist heart,
-/// image, delivery tag, name, price + MRP and the orange add button.
+/// image, name, price + MRP and the orange add button. No Quick / Standard tag:
+/// the app has one dashboard (the cart still files the product by its version).
 class CommonProductCard extends StatelessWidget {
   final ProductModel product;
   final VoidCallback? onTap;
@@ -103,8 +103,6 @@ class CommonProductCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 6),
-              DeliveryTag(product: product, compact: true),
-              const SizedBox(height: 5),
               SizedBox(
                 height: 32,
                 child: Text(

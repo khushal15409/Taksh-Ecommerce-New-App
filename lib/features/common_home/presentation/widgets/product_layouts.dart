@@ -6,7 +6,7 @@ import 'package:taksh_e_commerce/features/common_home/presentation/widgets/commo
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
 
 /// Height of a product card for a given width (image area grows with width).
-double commonCardHeight(double width) => width * 0.86 + 112;
+double commonCardHeight(double width) => width * 0.86 + 94;
 
 /// Horizontal slider of product cards (the default section layout).
 class ProductRail extends StatelessWidget {

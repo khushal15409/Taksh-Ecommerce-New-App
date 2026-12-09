@@ -988,7 +988,7 @@
   "homeQuickAvailable": "Quick delivery available at your location",
   "homeQuickUnavailable": "Quick delivery isn't available here yet. Showing standard delivery products.",
   "homeSetLocationTitle": "Set your delivery location",
-  "homeSetLocationBody": "Choose an address to see quick delivery products near you.",
+  "homeSetLocationBody": "Choose an address to see products available near you.",
   "homeSetLocationAction": "Set location",
   "homeEmptyTitle": "Nothing to show here yet",
   "homeEmptyBody": "Products for your location will appear here soon. Try another address.",
