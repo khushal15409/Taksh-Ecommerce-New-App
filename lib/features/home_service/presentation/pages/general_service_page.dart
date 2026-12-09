@@ -7,6 +7,7 @@ import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/services/razorpay_service.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/home_service/domain/entities/home_service.dart';
 import 'package:taksh_e_commerce/features/home_service/domain/entities/service_booking_payment.dart';
 import 'package:taksh_e_commerce/features/home_service/domain/usecases/book_service.dart';
@@ -267,23 +268,39 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      prefixIcon: prefixIcon != null ? Icon(prefixIcon, size: 20) : null,
+      labelStyle: HomeDesign.body.copyWith(color: HomeDesign.inkMuted),
+      floatingLabelStyle: HomeDesign.body.copyWith(
+        color: HomeDesign.brandGreen,
+        fontWeight: FontWeight.w800,
+      ),
+      hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13.5),
+      prefixIcon: prefixIcon != null
+          ? Icon(prefixIcon, size: 20, color: HomeDesign.brandGreen)
+          : null,
       alignLabelWithHint: alignLabelWithHint,
       filled: true,
-      fillColor: Colors.grey[50],
+      fillColor: Colors.white,
       counterText: '',
       errorMaxLines: 2,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.grey[300]!),
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.searchBorder),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.grey[300]!),
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.searchBorder),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: _theme.gradient.first, width: 1.5),
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.discountRed),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.discountRed, width: 1.6),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     );
@@ -294,19 +311,47 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
     final payableCharge = widget.service.serviceCharge;
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: const Color(0xFFF4F7F4),
       appBar: AppBar(
-        title: Text(widget.service.name),
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        iconTheme: const IconThemeData(color: HomeDesign.ink),
+        title: Text(
+          widget.service.name,
+          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
+        ),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, thickness: 1, color: HomeDesign.line),
+        ),
         actions: [
-          TextButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) =>
-                    ServiceHistoryPage(serviceId: widget.service.id),
+          Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      ServiceHistoryPage(serviceId: widget.service.id),
+                ),
               ),
+              style: TextButton.styleFrom(
+                foregroundColor: HomeDesign.brandGreen,
+                backgroundColor: HomeDesign.brandGreenSoft,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                visualDensity: VisualDensity.compact,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                ),
+                textStyle: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              icon: const Icon(Icons.history_rounded, size: 18),
+              label: const Text('History'),
             ),
-            icon: const Icon(Icons.history_rounded, size: 20),
-            label: const Text('History'),
           ),
         ],
       ),
@@ -334,13 +379,17 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
           key: _formKey,
           autovalidateMode: _autoMode,
           child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.screenPaddingHorizontal),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
             children: [
+              // ── Service summary ──
+              _ServiceHeaderCard(service: widget.service, theme: _theme),
+
+              const SizedBox(height: 12),
+
               // ── Customer Details Section ──
               _FormSection(
                 title: 'Customer Details',
                 icon: Icons.person_rounded,
-                gradient: _theme.gradient,
                 children: [
                   TextFormField(
                     key: _nameKey,
@@ -371,13 +420,12 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                 ],
               ),
 
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: 12),
 
               // ── Address Section ──
               _FormSection(
                 title: 'Your Address',
                 icon: Icons.location_on_rounded,
-                gradient: _theme.gradient,
                 children: [
                   TextFormField(
                     key: _addressKey,
@@ -456,13 +504,12 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                 ],
               ),
 
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: 12),
 
               // ── Service Description Section ──
               _FormSection(
                 title: 'Service Description',
                 icon: Icons.description_rounded,
-                gradient: _theme.gradient,
                 children: [
                   TextFormField(
                     key: _descriptionKey,
@@ -505,28 +552,21 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                       ? 'Book Service • ₹${_formatAmount(payableCharge)}'
                       : 'Book Service';
 
-                  return Container(
+                  return SizedBox(
                     width: double.infinity,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(colors: _theme.gradient),
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _theme.gradient.first.withValues(alpha: 0.35),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
+                    height: 52,
                     child: ElevatedButton(
                       onPressed: loading ? null : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.transparent,
-                        shadowColor: Colors.transparent,
+                        backgroundColor: HomeDesign.brandGreen,
+                        disabledBackgroundColor: HomeDesign.brandGreen
+                            .withValues(alpha: 0.7),
                         foregroundColor: Colors.white,
+                        disabledForegroundColor: Colors.white,
+                        elevation: 0,
+                        shadowColor: Colors.transparent,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                       ),
                       child: loading
@@ -543,14 +583,18 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                               children: [
                                 const Icon(
                                   Icons.check_circle_rounded,
-                                  size: 22,
+                                  size: 20,
                                 ),
                                 const SizedBox(width: 8),
-                                Text(
-                                  label,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
+                                Flexible(
+                                  child: Text(
+                                    label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -576,7 +620,9 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
@@ -586,14 +632,14 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
               Container(
                 width: 72,
                 height: 72,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: _theme.gradient),
+                decoration: const BoxDecoration(
+                  color: HomeDesign.brandGreen,
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: _theme.gradient.first.withValues(alpha: 0.3),
+                      color: Color(0x330E7A32),
                       blurRadius: 16,
-                      offset: const Offset(0, 6),
+                      offset: Offset(0, 6),
                     ),
                   ],
                 ),
@@ -606,14 +652,12 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
               const SizedBox(height: AppSpacing.md),
               Text(
                 'Booking Confirmed',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: HomeDesign.headerStrong.copyWith(fontSize: 19),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 'Your ${widget.service.name} service has been booked.',
-                style: TextStyle(color: Colors.grey[600], height: 1.4),
+                style: HomeDesign.body,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -621,32 +665,25 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
               // ── Booking summary card ──
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
+                width: double.infinity,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      _theme.gradient.first.withValues(alpha: 0.08),
-                      _theme.gradient.first.withValues(alpha: 0.03),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: _theme.gradient.first.withValues(alpha: 0.2),
-                  ),
+                  color: const Color(0xFFF4F7F4),
+                  borderRadius: HomeDesign.cardRadius,
+                  border: Border.all(color: HomeDesign.line),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Booking Number',
-                      style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                      style: HomeDesign.caption.copyWith(fontSize: 12.5),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       bookingNumber,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 24,
-                        color: _theme.gradient.first,
+                      style: HomeDesign.headerStrong.copyWith(
+                        fontSize: 22,
+                        color: HomeDesign.brandGreen,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
@@ -654,10 +691,7 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                       children: [
                         Text(
                           'Status',
-                          style: TextStyle(
-                            color: Colors.grey[600],
-                            fontSize: 13,
-                          ),
+                          style: HomeDesign.caption.copyWith(fontSize: 12.5),
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Container(
@@ -666,16 +700,17 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFF8E1),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFFFE082)),
+                            color: const Color(0xFFFFF4E0),
+                            borderRadius: BorderRadius.circular(
+                              HomeDesign.radiusPill,
+                            ),
                           ),
                           child: Text(
                             status.toUpperCase(),
                             style: const TextStyle(
                               fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFFF57F17),
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFFD97706),
                             ),
                           ),
                         ),
@@ -686,10 +721,7 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                       children: [
                         Text(
                           'Payment',
-                          style: TextStyle(
-                            color: Colors.grey[600],
-                            fontSize: 13,
-                          ),
+                          style: HomeDesign.caption.copyWith(fontSize: 12.5),
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Container(
@@ -698,16 +730,17 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE8F5E9),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFA5D6A7)),
+                            color: HomeDesign.brandGreenSoft,
+                            borderRadius: BorderRadius.circular(
+                              HomeDesign.radiusPill,
+                            ),
                           ),
                           child: Text(
                             paymentStatus.toUpperCase(),
                             style: const TextStyle(
                               fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF2F7A4B),
+                              fontWeight: FontWeight.w800,
+                              color: HomeDesign.brandGreen,
                             ),
                           ),
                         ),
@@ -725,23 +758,23 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                     child: OutlinedButton(
                       onPressed: () => Navigator.pop(ctx),
                       style: OutlinedButton.styleFrom(
+                        foregroundColor: HomeDesign.brandGreen,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        side: BorderSide(color: Colors.grey[300]!),
+                        side: const BorderSide(color: HomeDesign.brandGreen),
                       ),
-                      child: const Text('Close'),
+                      child: const Text(
+                        'Close',
+                        style: TextStyle(fontWeight: FontWeight.w800),
+                      ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     flex: 2,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: _theme.gradient),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
+                    child: SizedBox(
                       child: ElevatedButton(
                         onPressed: () {
                           Navigator.pop(ctx);
@@ -754,17 +787,18 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                           );
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.transparent,
+                          backgroundColor: HomeDesign.brandGreen,
+                          elevation: 0,
                           shadowColor: Colors.transparent,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: const Text(
                           'View History',
-                          style: TextStyle(fontWeight: FontWeight.w700),
+                          style: TextStyle(fontWeight: FontWeight.w800),
                         ),
                       ),
                     ),
@@ -779,17 +813,88 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
   }
 }
 
+// ─── Service summary card ──────────────────────────────────────────────────
+class _ServiceHeaderCard extends StatelessWidget {
+  final HomeService service;
+  final _ServiceTheme theme;
+
+  const _ServiceHeaderCard({required this.service, required this.theme});
+
+  @override
+  Widget build(BuildContext context) {
+    final description = service.displayDescription;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: HomeDesign.servicesTile,
+        ),
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.searchBorder),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 54,
+            height: 54,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: HomeDesign.tileRadius,
+              border: Border.all(color: theme.borderColor),
+            ),
+            child: Icon(theme.icon, color: theme.gradient.first, size: 28),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  service.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: HomeDesign.headerStrong.copyWith(
+                    fontSize: 17,
+                    color: HomeDesign.heroInk,
+                  ),
+                ),
+                if (description.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    description,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: HomeDesign.heroBody,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 // ─── Form Section Card ─────────────────────────────────────────────────────
 class _FormSection extends StatelessWidget {
   final String title;
   final IconData icon;
-  final List<Color> gradient;
   final List<Widget> children;
 
   const _FormSection({
     required this.title,
     required this.icon,
-    required this.gradient,
     required this.children,
   });
 
@@ -798,65 +903,44 @@ class _FormSection extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: const [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
+            color: Color(0x14000000),
+            blurRadius: 18,
+            offset: Offset(0, 6),
           ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ── Gradient-accented header ──
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  gradient.first.withValues(alpha: 0.08),
-                  gradient.last.withValues(alpha: 0.03),
-                ],
-              ),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(18),
-              ),
-              border: Border(
-                bottom: BorderSide(
-                  color: gradient.first.withValues(alpha: 0.12),
-                ),
-              ),
-            ),
+          // ── Section header: green icon in a soft circle + bold title ──
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
             child: Row(
               children: [
                 Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: gradient),
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                        color: gradient.first.withValues(alpha: 0.25),
-                        blurRadius: 6,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
+                  width: 32,
+                  height: 32,
+                  decoration: const BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, color: Colors.white, size: 18),
+                  child: Icon(icon, color: HomeDesign.brandGreen, size: 17),
                 ),
-                const SizedBox(width: AppSpacing.sm),
-                Text(
-                  title,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: HomeDesign.headerStrong.copyWith(fontSize: 15),
+                  ),
                 ),
               ],
             ),
           ),
+          const Divider(height: 1, thickness: 1, color: HomeDesign.line),
           Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(children: children),

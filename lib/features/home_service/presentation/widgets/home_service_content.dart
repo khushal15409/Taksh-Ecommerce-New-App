@@ -2,8 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/home_service/domain/entities/home_service.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_service_cubit.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_service_state.dart';
@@ -172,8 +172,8 @@ class _ServicesViewState extends State<_ServicesView> {
           itemCount: items.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
-            mainAxisSpacing: AppSpacing.md,
-            crossAxisSpacing: AppSpacing.md,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
             mainAxisExtent: mainAxisExtent,
           ),
           itemBuilder: (context, index) {
@@ -211,12 +211,7 @@ class _ServicesViewState extends State<_ServicesView> {
         }
 
         return Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.screenPaddingHorizontal,
-            AppSpacing.md,
-            AppSpacing.screenPaddingHorizontal,
-            AppSpacing.lg,
-          ),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, AppSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -253,18 +248,18 @@ class _ServiceCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: HomeDesign.cardRadius,
         child: Ink(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: style.borderColor),
-            boxShadow: [
+            borderRadius: HomeDesign.cardRadius,
+            border: Border.all(color: HomeDesign.line),
+            boxShadow: const [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 14,
-                offset: const Offset(0, 8),
+                color: Color(0x14000000),
+                blurRadius: 18,
+                offset: Offset(0, 6),
               ),
             ],
           ),
@@ -277,30 +272,27 @@ class _ServiceCard extends StatelessWidget {
                   _ServiceVisual(service: service, style: style),
                 ],
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: 10),
               Text(
                 service.name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.black,
-                  height: 1.25,
+                style: HomeDesign.productName.copyWith(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w900,
+                  height: 1.2,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               Expanded(
                 child: Text(
                   description.isNotEmpty ? description : service.category.name,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Colors.grey[600],
-                    height: 1.35,
-                  ),
+                  style: HomeDesign.caption.copyWith(height: 1.35),
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: 8),
               Row(
                 children: [
                   if (service.serviceCharge > 0)
@@ -309,9 +301,9 @@ class _ServiceCard extends StatelessWidget {
                         'From ₹${_formatPrice(service.serviceCharge)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: style.gradient.first,
-                          fontWeight: FontWeight.w700,
+                        style: HomeDesign.viewAll.copyWith(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
                         ),
                       ),
                     )
@@ -320,14 +312,14 @@ class _ServiceCard extends StatelessWidget {
                   Container(
                     width: 30,
                     height: 30,
-                    decoration: BoxDecoration(
-                      color: style.gradient.first.withValues(alpha: 0.1),
+                    decoration: const BoxDecoration(
+                      color: HomeDesign.brandGreenSoft,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.arrow_forward_rounded,
                       size: 16,
-                      color: style.gradient.first,
+                      color: HomeDesign.brandGreen,
                     ),
                   ),
                 ],
@@ -351,21 +343,25 @@ class _ServiceVisual extends StatelessWidget {
     final imageUrl = service.primaryImageUrl;
 
     return Container(
-      width: 64,
-      height: 64,
+      width: 60,
+      height: 60,
       decoration: BoxDecoration(
         color: style.surfaceColor,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: HomeDesign.tileRadius,
+        border: Border.all(color: style.borderColor),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: HomeDesign.tileRadius,
         child: imageUrl != null
-            ? CachedNetworkImage(
-                imageUrl: imageUrl,
-                fit: BoxFit.contain,
-                placeholder: (context, url) => _ServiceIcon(style: style),
-                errorWidget: (context, url, error) =>
-                    _ServiceIcon(style: style),
+            ? Padding(
+                padding: const EdgeInsets.all(6),
+                child: CachedNetworkImage(
+                  imageUrl: imageUrl,
+                  fit: BoxFit.contain,
+                  placeholder: (context, url) => _ServiceIcon(style: style),
+                  errorWidget: (context, url, error) =>
+                      _ServiceIcon(style: style),
+                ),
               )
             : _ServiceIcon(style: style),
       ),
@@ -380,12 +376,8 @@ class _ServiceIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(colors: style.gradient),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Icon(style.icon, color: Colors.white, size: 30),
+    return Center(
+      child: Icon(style.icon, color: style.gradient.first, size: 30),
     );
   }
 }
@@ -399,24 +391,32 @@ class _EmptyView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFFFE7D7)),
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
       ),
       child: Column(
         children: [
           Container(
             width: 72,
             height: 72,
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFF4EB),
-              borderRadius: BorderRadius.circular(22),
+            decoration: const BoxDecoration(
+              color: HomeDesign.brandGreenSoft,
+              shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.design_services_rounded,
-              color: AppColors.primaryOrange,
+              color: HomeDesign.brandGreen,
               size: 34,
             ),
           ),
@@ -424,10 +424,7 @@ class _EmptyView extends StatelessWidget {
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[700],
-              height: 1.4,
-            ),
+            style: HomeDesign.body,
           ),
         ],
       ),
@@ -441,39 +438,35 @@ class _LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.screenPaddingHorizontal,
-        AppSpacing.md,
-        AppSpacing.screenPaddingHorizontal,
-        AppSpacing.lg,
-      ),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, AppSpacing.lg),
       child: GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: 4,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          crossAxisSpacing: AppSpacing.md,
-          mainAxisSpacing: AppSpacing.md,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
           mainAxisExtent: 210,
         ),
         itemBuilder: (context, index) {
           return Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.grey[200]!),
+              borderRadius: HomeDesign.cardRadius,
+              border: Border.all(color: HomeDesign.line),
+              boxShadow: HomeDesign.softShadow,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: 64,
-                  height: 64,
+                  width: 60,
+                  height: 60,
                   decoration: BoxDecoration(
                     color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: HomeDesign.tileRadius,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
@@ -539,39 +532,44 @@ class _ErrorView extends StatelessWidget {
           Container(
             width: 72,
             height: 72,
-            decoration: BoxDecoration(
-              color: AppColors.error.withValues(alpha: 0.08),
+            decoration: const BoxDecoration(
+              color: HomeDesign.brandGreenSoft,
               shape: BoxShape.circle,
             ),
-            child: Icon(
+            child: const Icon(
               Icons.error_outline_rounded,
               size: 36,
-              color: AppColors.error.withValues(alpha: 0.7),
+              color: HomeDesign.brandGreen,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
             l10n.couldNotLoadServices,
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            textAlign: TextAlign.center,
+            style: HomeDesign.headerStrong,
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.grey[600]),
+            style: HomeDesign.body,
           ),
           const SizedBox(height: AppSpacing.lg),
           SizedBox(
-            height: 44,
+            height: 48,
             child: ElevatedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded, size: 20),
               label: Text(l10n.retry),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryOrange,
+                backgroundColor: HomeDesign.brandGreen,
                 foregroundColor: Colors.white,
+                elevation: 0,
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                textStyle: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),

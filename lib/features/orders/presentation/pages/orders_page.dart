@@ -230,7 +230,7 @@ class _OrdersPageState extends State<OrdersPage> {
                               controller: _ordersScroll,
                               // Keeps pull-to-refresh working on short lists
                               physics: const AlwaysScrollableScrollPhysics(),
-                              padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+                              padding: const EdgeInsets.fromLTRB(14, 6, 14, 28),
                               itemCount: orders.length,
                               itemBuilder: (context, index) {
                                 return _buildOrderCard(context, orders[index]);
@@ -283,7 +283,7 @@ class _OrdersPageState extends State<OrdersPage> {
         : null;
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
       width: double.infinity,
       child: Row(
         children: [
@@ -578,18 +578,26 @@ class _OrdersPageState extends State<OrdersPage> {
         !settled.contains(order.paymentStatus.toLowerCase());
   }
 
+  /// Lifted "shadow card" look: a strong soft drop shadow plus a faint green
+  /// glow, so each order card clearly floats above the page background.
+  static const List<BoxShadow> _liftedShadow = [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+    BoxShadow(color: Color(0x0A0E7A32), blurRadius: 6, offset: Offset(0, 1)),
+  ];
+
   Widget _buildOrderCard(BuildContext context, Order order) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: HomeDesign.cardRadius,
         border: Border.all(color: HomeDesign.line),
-        boxShadow: HomeDesign.softShadow,
+        boxShadow: _liftedShadow,
       ),
       child: Material(
         color: Colors.transparent,
         borderRadius: HomeDesign.cardRadius,
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () async {
             final statusMessage = await context.push<String?>(
@@ -609,15 +617,29 @@ class _OrdersPageState extends State<OrdersPage> {
             );
           },
           borderRadius: HomeDesign.cardRadius,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header: Order ID, placed date and Statuses
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header: Order ID, placed date and Statuses
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 14, 12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: const BoxDecoration(
+                        color: HomeDesign.brandGreenSoft,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.receipt_long_rounded,
+                        size: 19,
+                        color: HomeDesign.brandGreen,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -626,6 +648,7 @@ class _OrdersPageState extends State<OrdersPage> {
                             '#ORD-${order.orderNumber}',
                             style: HomeDesign.headerStrong.copyWith(
                               fontSize: 15,
+                              letterSpacing: 0.2,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -673,134 +696,188 @@ class _OrdersPageState extends State<OrdersPage> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                const Divider(height: 1, thickness: 1, color: HomeDesign.line),
-                const SizedBox(height: 12),
-                // Product Preview Section
-                _OrderProductPreview(
-                  order: order,
-                  resolveImageUrl: _resolveOrderItemImageUrl,
-                ),
-                // Address Section
-                if (order.address != null) ...[
-                  const SizedBox(height: 12),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF7FAF7),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: HomeDesign.line),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(
-                          Icons.location_on_rounded,
-                          size: 16,
-                          color: HomeDesign.brandGreen,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            _formatAddress(order.address!),
-                            style: HomeDesign.caption.copyWith(
-                              color: HomeDesign.inkSoft,
-                              height: 1.4,
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                // Delivery type and order total
-                Row(
+              ),
+              const Divider(height: 1, thickness: 1, color: HomeDesign.line),
+              // Body: product preview and delivery address
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
-                        ),
+                    // Product Preview Section
+                    _OrderProductPreview(
+                      order: order,
+                      resolveImageUrl: _resolveOrderItemImageUrl,
+                    ),
+                    // Address Section
+                    if (order.address != null) ...[
+                      const SizedBox(height: 14),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
                         decoration: BoxDecoration(
-                          color: order.isExpress
-                              ? HomeDesign.quickTagBg
-                              : HomeDesign.standardTagBg,
-                          borderRadius: BorderRadius.circular(
-                            HomeDesign.radiusPill,
-                          ),
+                          color: const Color(0xFFF7FAF7),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: HomeDesign.line),
                         ),
                         child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(
-                              order.isExpress
-                                  ? Icons.flash_on_rounded
-                                  : Icons.local_shipping_rounded,
-                              size: 13,
-                              color: order.isExpress
-                                  ? HomeDesign.quickTagInk
-                                  : HomeDesign.standardTagInk,
+                            Container(
+                              width: 26,
+                              height: 26,
+                              decoration: const BoxDecoration(
+                                color: HomeDesign.brandGreenSoft,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.location_on_rounded,
+                                size: 14,
+                                color: HomeDesign.brandGreen,
+                              ),
                             ),
-                            const SizedBox(width: 4),
-                            Flexible(
-                              child: Text(
-                                _formatDeliveryTypeLabel(context, order),
-                                style: HomeDesign.tag.copyWith(
-                                  color: order.isExpress
-                                      ? HomeDesign.quickTagInk
-                                      : HomeDesign.standardTagInk,
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 1),
+                                child: Text(
+                                  _formatAddress(order.address!),
+                                  style: HomeDesign.caption.copyWith(
+                                    color: HomeDesign.inkSoft,
+                                    height: 1.4,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ],
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    const Spacer(),
-                    Text('₹${order.totalAmount}', style: HomeDesign.price),
+                    ],
                   ],
                 ),
-                // An online order that is still unpaid can be paid (again) from here.
-                if (_canPayNow(order)) ...[
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: () => context.push(
-                        AppRoutes.payNowPath(
-                          orderId: order.id,
-                          orderNumber: order.orderNumber,
+              ),
+              // Footer: delivery type, order total and actions
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(16, 12, 14, 14),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFF9FBF9),
+                  border: Border(top: BorderSide(color: HomeDesign.line)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Delivery type and order total
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: order.isExpress
+                                  ? HomeDesign.quickTagBg
+                                  : HomeDesign.standardTagBg,
+                              borderRadius: BorderRadius.circular(
+                                HomeDesign.radiusPill,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  order.isExpress
+                                      ? Icons.flash_on_rounded
+                                      : Icons.local_shipping_rounded,
+                                  size: 13,
+                                  color: order.isExpress
+                                      ? HomeDesign.quickTagInk
+                                      : HomeDesign.standardTagInk,
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    _formatDeliveryTypeLabel(context, order),
+                                    style: HomeDesign.tag.copyWith(
+                                      color: order.isExpress
+                                          ? HomeDesign.quickTagInk
+                                          : HomeDesign.standardTagInk,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: HomeDesign.brandGreen,
-                        side: const BorderSide(
-                          color: HomeDesign.brandGreen,
-                          width: 1.2,
+                        const SizedBox(width: 8),
+                        const Spacer(),
+                        Text(
+                          '₹${order.totalAmount}',
+                          style: HomeDesign.price.copyWith(
+                            fontSize: 18,
+                            color: HomeDesign.brandGreenDark,
+                          ),
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                        const SizedBox(width: 8),
+                        Container(
+                          width: 28,
+                          height: 28,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: HomeDesign.line),
+                          ),
+                          child: const Icon(
+                            Icons.chevron_right_rounded,
+                            size: 18,
+                            color: HomeDesign.brandGreen,
+                          ),
                         ),
-                        padding: const EdgeInsets.symmetric(vertical: 11),
-                        textStyle: HomeDesign.headerStrong.copyWith(
-                          fontSize: 14,
-                        ),
-                      ),
-                      icon: const Icon(Icons.payment_rounded, size: 18),
-                      label: const Text('Pay now'),
+                      ],
                     ),
-                  ),
-                ],
-              ],
-            ),
+                    // An online order that is still unpaid can be paid (again) from here.
+                    if (_canPayNow(order)) ...[
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => context.push(
+                            AppRoutes.payNowPath(
+                              orderId: order.id,
+                              orderNumber: order.orderNumber,
+                            ),
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: HomeDesign.brandGreen,
+                            backgroundColor: Colors.white,
+                            side: const BorderSide(
+                              color: HomeDesign.brandGreen,
+                              width: 1.4,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            minimumSize: const Size(0, 46),
+                            padding: const EdgeInsets.symmetric(vertical: 11),
+                            textStyle: HomeDesign.headerStrong.copyWith(
+                              fontSize: 14.5,
+                            ),
+                          ),
+                          icon: const Icon(Icons.payment_rounded, size: 18),
+                          label: const Text('Pay now'),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -871,17 +948,18 @@ class _OrdersPageState extends State<OrdersPage> {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+        border: Border.all(color: textColor.withOpacity(0.22)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 6,
-            height: 6,
+            width: 7,
+            height: 7,
             decoration: BoxDecoration(color: textColor, shape: BoxShape.circle),
           ),
           const SizedBox(width: 5),
@@ -890,7 +968,7 @@ class _OrdersPageState extends State<OrdersPage> {
               displayText,
               style: HomeDesign.badge.copyWith(
                 color: textColor,
-                fontSize: 10.5,
+                fontSize: 11,
                 letterSpacing: 0.4,
               ),
               maxLines: 1,
@@ -1149,12 +1227,13 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
     return Row(
       children: [
         Container(
-          width: 64,
-          height: 64,
-          padding: const EdgeInsets.all(6),
+          width: 72,
+          height: 72,
+          padding: const EdgeInsets.all(7),
           decoration: BoxDecoration(
             color: HomeDesign.tint(0),
             borderRadius: HomeDesign.tileRadius,
+            border: Border.all(color: HomeDesign.line),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8),
@@ -1170,7 +1249,7 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
                 : const Icon(Icons.image_rounded, color: HomeDesign.inkMuted),
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1211,7 +1290,9 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
                 child: Text(
                   '₹${item.price} × ${item.qty}',
                   style: HomeDesign.tileLabel.copyWith(
-                    color: HomeDesign.inkSoft,
+                    color: HomeDesign.ink,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
@@ -1232,12 +1313,14 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
           return Padding(
             padding: const EdgeInsets.only(right: 8),
             child: Container(
-              width: 52,
-              height: 52,
-              padding: const EdgeInsets.all(5),
+              width: 58,
+              height: 58,
+              padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 color: HomeDesign.tint(entry.key),
                 borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.white, width: 2),
+                boxShadow: HomeDesign.softShadow,
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(7),
@@ -1263,11 +1346,12 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
         }),
         if (items.length > 3)
           Container(
-            width: 52,
-            height: 52,
+            width: 58,
+            height: 58,
             decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: HomeDesign.searchBorder),
             ),
             child: Center(
               child: Text(
@@ -1281,14 +1365,22 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
           ),
         const SizedBox(width: 12),
         Flexible(
-          child: Text(
-            '${items.length} items',
-            style: HomeDesign.tileLabel.copyWith(
-              color: HomeDesign.inkSoft,
-              fontSize: 13,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: HomeDesign.standardTagBg,
+              borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            child: Text(
+              '${items.length} items',
+              style: HomeDesign.tileLabel.copyWith(
+                color: HomeDesign.inkSoft,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ],

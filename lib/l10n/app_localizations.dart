@@ -4613,7 +4613,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeShopTitle.
   ///
   /// In en, this message translates to:
-  /// **'Shop'**
+  /// **'Shops'**
   String get homeShopTitle;
 
   /// No description provided for @homeShopBody.

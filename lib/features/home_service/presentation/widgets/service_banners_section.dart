@@ -3,6 +3,7 @@ import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/network/api_client.dart';
 import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/banner_carousel.dart';
@@ -49,9 +50,14 @@ class ServiceBannersSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (banners.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      padding: const EdgeInsets.only(top: 2, bottom: AppSpacing.sm + 2),
       // The parent already applies the screen padding.
-      child: BannerCarousel(banners: banners, horizontalPadding: 0),
+      // The banner itself is drawn as a rounded card with a soft shadow.
+      child: BannerCarousel(
+        banners: banners,
+        horizontalPadding: 0,
+        activeDotColor: HomeDesign.brandGreen,
+      ),
     );
   }
 }

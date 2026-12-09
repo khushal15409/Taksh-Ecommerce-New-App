@@ -113,7 +113,7 @@ class _SplashPageState extends State<SplashPage> {
               SafeArea(
                 child: Column(
                   children: [
-                    const Spacer(flex: 4),
+                    const Spacer(flex: 3),
                     FadeSlideIn(
                       offset: -16,
                       duration: const Duration(milliseconds: 700),
@@ -158,13 +158,33 @@ class _SplashPageState extends State<SplashPage> {
                         spacing: 8,
                         runSpacing: 8,
                         children: [
-                          _Offer(icon: Icons.shopping_basket_rounded, label: 'Shop', color: HomeDesign.orange),
+                          _Offer(icon: Icons.storefront_rounded, label: 'Shops', color: HomeDesign.orange),
                           _Offer(icon: Icons.home_repair_service_rounded, label: 'Services', color: HomeDesign.brandGreen),
                           _Offer(icon: Icons.local_shipping_rounded, label: 'Delivery', color: HomeDesign.brandGreenDark),
                         ],
                       ),
                     ),
-                    const Spacer(flex: 5),
+                    const Spacer(flex: 2),
+                    // Branded shopping-cart artwork.
+                    Flexible(
+                      flex: 6,
+                      child: FadeSlideIn(
+                        delay: const Duration(milliseconds: 420),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 28),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(22),
+                            child: Image.asset(
+                              'assets/images/redesign/splash_art.png',
+                              fit: BoxFit.contain,
+                              filterQuality: FilterQuality.medium,
+                              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Spacer(flex: 2),
                     const FadeSlideIn(
                       delay: Duration(milliseconds: 500),
                       child: _LoadingBar(),
@@ -202,7 +222,7 @@ class _Glow extends StatelessWidget {
   }
 }
 
-/// "Shop", "Services", "Delivery" pill under the logo.
+/// "Shops", "Services", "Delivery" pill under the logo.
 class _Offer extends StatelessWidget {
   final IconData icon;
   final String label;

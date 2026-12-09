@@ -3,12 +3,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
 import 'package:taksh_e_commerce/features/wallet/domain/entities/bank_account.dart';
 import 'package:taksh_e_commerce/features/wallet/domain/entities/wallet_summary.dart';
 import 'package:taksh_e_commerce/features/wallet/domain/entities/withdrawal_response.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/cubit/wallet_state.dart';
+
+/// Light page background behind the wallet's shadow cards.
+const Color _kWalletPageBg = Color(0xFFF4F7F4);
+
+/// Soft card shadow shared by the wallet's white cards.
+const List<BoxShadow> _kWalletCardShadow = [
+  BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+];
+
+/// White rounded shadow card with a thin line border.
+BoxDecoration _walletCardDecoration() => BoxDecoration(
+      color: Colors.white,
+      borderRadius: HomeDesign.cardRadius,
+      border: Border.all(color: HomeDesign.line),
+      boxShadow: _kWalletCardShadow,
+    );
 
 /// Wallet page showing points balance, reward formula, and withdrawal
 class WalletPage extends StatelessWidget {
@@ -17,15 +34,18 @@ class WalletPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: _kWalletPageBg,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'My Wallet',
-          style: TextStyle(fontWeight: FontWeight.w700),
+          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
         ),
         elevation: 0,
+        scrolledUnderElevation: 0,
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
+        foregroundColor: HomeDesign.ink,
+        iconTheme: const IconThemeData(color: HomeDesign.ink),
       ),
       body: BlocConsumer<WalletCubit, WalletState>(
         listener: (context, state) {
@@ -82,9 +102,11 @@ class WalletPage extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -92,31 +114,20 @@ class WalletPage extends StatelessWidget {
               Container(
                 width: 80,
                 height: 80,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    colors: [
-                      AppColors.success.withOpacity(0.15),
-                      AppColors.secondaryGreen.withOpacity(0.15),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: HomeDesign.brandGreenSoft,
                 ),
                 child: const Icon(
                   Icons.check_circle_rounded,
-                  color: AppColors.success,
-                  size: 52,
+                  color: HomeDesign.brandGreen,
+                  size: 48,
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 'Withdrawal Submitted!',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.grey900,
-                ),
+                style: HomeDesign.headerStrong.copyWith(fontSize: 19),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
@@ -124,14 +135,10 @@ class WalletPage extends StatelessWidget {
                 'Your withdrawal of ${withdrawal.points} points '
                 '(₹${withdrawal.amountRupees}) has been submitted '
                 'successfully.',
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.grey600,
-                  height: 1.5,
-                ),
+                style: HomeDesign.body.copyWith(height: 1.5),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
@@ -139,7 +146,8 @@ class WalletPage extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: Colors.amber.shade50,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                  border: Border.all(color: Colors.amber.shade200),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -148,9 +156,9 @@ class WalletPage extends StatelessWidget {
                     const SizedBox(width: 6),
                     Text(
                       'Status: ${withdrawal.status.toUpperCase()}',
-                      style: TextStyle(
+                      style: HomeDesign.caption.copyWith(
                         fontSize: 12,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w800,
                         color: Colors.amber[800],
                       ),
                     ),
@@ -163,27 +171,21 @@ class WalletPage extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.grey100,
+                    color: HomeDesign.tint(0),
                     borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: HomeDesign.line),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'To: ${withdrawal.bankDetail!.bankName}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.grey800,
-                        ),
+                        style: HomeDesign.productName,
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'A/C: ${withdrawal.bankDetail!.accountNumber}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.grey500,
-                        ),
+                        style: HomeDesign.caption,
                       ),
                     ],
                   ),
@@ -192,7 +194,7 @@ class WalletPage extends StatelessWidget {
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
-                height: 48,
+                height: 52,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(dialogContext).pop();
@@ -200,16 +202,16 @@ class WalletPage extends StatelessWidget {
                     context.read<WalletCubit>().loadWallet();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.secondaryGreen,
+                    backgroundColor: HomeDesign.brandGreen,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     elevation: 0,
                   ),
                   child: const Text(
                     'Done',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                   ),
                 ),
               ),
@@ -229,7 +231,7 @@ class _WalletLoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
       child: Column(
         children: [
           // Shimmer balance card
@@ -237,19 +239,19 @@ class _WalletLoadingView extends StatelessWidget {
             width: double.infinity,
             height: 180,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: AppColors.grey200,
+              borderRadius: BorderRadius.circular(18),
+              color: HomeDesign.brandGreenSoft,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: Container(
                   height: 90,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    color: AppColors.grey200,
+                    borderRadius: HomeDesign.cardRadius,
+                    color: HomeDesign.line,
                   ),
                 ),
               ),
@@ -258,8 +260,8 @@ class _WalletLoadingView extends StatelessWidget {
                 child: Container(
                   height: 90,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    color: AppColors.grey200,
+                    borderRadius: HomeDesign.cardRadius,
+                    color: HomeDesign.line,
                   ),
                 ),
               ),
@@ -270,17 +272,17 @@ class _WalletLoadingView extends StatelessWidget {
             width: double.infinity,
             height: 100,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: AppColors.grey200,
+              borderRadius: HomeDesign.cardRadius,
+              color: HomeDesign.line,
             ),
           ),
           const SizedBox(height: 20),
           Container(
             width: double.infinity,
-            height: 56,
+            height: 52,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
-              color: AppColors.grey200,
+              color: HomeDesign.line,
             ),
           ),
         ],
@@ -301,61 +303,63 @@ class _WalletErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.error.withOpacity(0.1),
-              ),
-              child: const Icon(
-                Icons.error_outline_rounded,
-                color: AppColors.error,
-                size: 40,
-              ),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'Oops! Something went wrong',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: AppColors.grey900,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              message,
-              style: const TextStyle(
-                fontSize: 14,
-                color: AppColors.grey500,
-                height: 1.5,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh_rounded, size: 20),
-              label: const Text('Try Again'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryOrange,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+        padding: const EdgeInsets.all(16),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
+          decoration: _walletCardDecoration(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 80,
+                height: 80,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: HomeDesign.brandGreenSoft,
                 ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 12,
+                child: const Icon(
+                  Icons.error_outline_rounded,
+                  color: HomeDesign.brandGreen,
+                  size: 40,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 20),
+              Text(
+                'Oops! Something went wrong',
+                style: HomeDesign.headerStrong.copyWith(fontSize: 18),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                message,
+                style: HomeDesign.body.copyWith(height: 1.5),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: onRetry,
+                  icon: const Icon(Icons.refresh_rounded, size: 20),
+                  label: const Text(
+                    'Try Again',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: HomeDesign.brandGreen,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -379,7 +383,7 @@ class _WalletContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () => context.read<WalletCubit>().loadWallet(),
-      color: AppColors.primaryOrange,
+      color: HomeDesign.brandGreen,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
@@ -388,15 +392,15 @@ class _WalletContentView extends StatelessWidget {
           children: [
             // ── Balance Card ──
             _BalanceCard(summary: summary),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
 
             // ── Stats Row ──
             _StatsRow(summary: summary),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
 
             // ── Reward Info Card ──
             _RewardInfoCard(summary: summary),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
 
             // ── Withdraw Button ──
             _WithdrawButton(
@@ -404,7 +408,7 @@ class _WalletContentView extends StatelessWidget {
               bankAccounts: bankAccounts,
               isWithdrawing: isWithdrawing,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
 
             // ── Info Note ──
             _InfoNote(summary: summary),
@@ -426,17 +430,17 @@ class _BalanceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFF97316), Color(0xFFF97316), Color(0xFFFFA726)],
+          colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFF97316).withOpacity(0.35),
+            color: HomeDesign.brandGreen.withOpacity(0.28),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -451,8 +455,8 @@ class _BalanceCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.white.withOpacity(0.18),
+                  shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.account_balance_wallet_rounded,
@@ -461,14 +465,14 @@ class _BalanceCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Total Balance',
-                  style: TextStyle(
-                    color: Colors.white70,
+                  style: HomeDesign.body.copyWith(
+                    color: Colors.white.withOpacity(0.85),
                     fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.3,
                   ),
                 ),
               ),
@@ -479,8 +483,9 @@ class _BalanceCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.white.withOpacity(0.18),
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                  border: Border.all(color: Colors.white.withOpacity(0.25)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -493,10 +498,10 @@ class _BalanceCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       '1 pt = ₹${summary.rupeesPerPoint}',
-                      style: const TextStyle(
+                      style: HomeDesign.caption.copyWith(
                         color: Colors.white,
                         fontSize: 11,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ],
@@ -504,30 +509,30 @@ class _BalanceCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 22),
           // Points number
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
                 '${summary.balancePoints}',
-                style: const TextStyle(
+                style: HomeDesign.price.copyWith(
                   color: Colors.white,
-                  fontSize: 48,
+                  fontSize: 46,
                   fontWeight: FontWeight.w900,
                   height: 1.0,
-                  letterSpacing: 1,
+                  letterSpacing: 0.5,
                 ),
               ),
               const SizedBox(width: 8),
-              const Padding(
-                padding: EdgeInsets.only(bottom: 6),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
                 child: Text(
                   'points',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
+                  style: HomeDesign.body.copyWith(
+                    color: Colors.white.withOpacity(0.8),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -536,10 +541,10 @@ class _BalanceCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             '≈ ₹${summary.balanceRupeesEquivalent}',
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.85),
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
+            style: HomeDesign.body.copyWith(
+              color: Colors.white.withOpacity(0.9),
+              fontSize: 15.5,
+              fontWeight: FontWeight.w800,
             ),
           ),
         ],
@@ -562,8 +567,9 @@ class _StatsRow extends StatelessWidget {
         Expanded(
           child: _StatCard(
             icon: Icons.check_circle_outline_rounded,
-            iconColor: AppColors.success,
-            bgColor: AppColors.success.withOpacity(0.08),
+            iconColor: HomeDesign.brandGreen,
+            bgColor: HomeDesign.brandGreenSoft,
+            valueColor: HomeDesign.brandGreen,
             label: 'Available',
             value: '${summary.availablePoints}',
             subtitle: '≈ ₹${summary.availableRupeesEquivalent}',
@@ -573,8 +579,9 @@ class _StatsRow extends StatelessWidget {
         Expanded(
           child: _StatCard(
             icon: Icons.schedule_rounded,
-            iconColor: Colors.amber[700]!,
-            bgColor: Colors.amber.withOpacity(0.08),
+            iconColor: HomeDesign.discountRed,
+            bgColor: HomeDesign.discountRed.withOpacity(0.08),
+            valueColor: HomeDesign.discountRed,
             label: 'Pending',
             value: '${summary.pendingWithdrawalPoints}',
             subtitle: 'In withdrawal',
@@ -592,6 +599,7 @@ class _StatCard extends StatelessWidget {
   final String label;
   final String value;
   final String subtitle;
+  final Color valueColor;
 
   const _StatCard({
     required this.icon,
@@ -600,43 +608,35 @@ class _StatCard extends StatelessWidget {
     required this.label,
     required this.value,
     required this.subtitle,
+    this.valueColor = HomeDesign.ink,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.all(14),
+      decoration: _walletCardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(6),
+                width: 30,
+                height: 30,
                 decoration: BoxDecoration(
                   color: bgColor,
-                  borderRadius: BorderRadius.circular(8),
+                  shape: BoxShape.circle,
                 ),
                 child: Icon(icon, color: iconColor, size: 16),
               ),
               const SizedBox(width: 8),
               Text(
                 label,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.grey500,
+                style: HomeDesign.caption.copyWith(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: HomeDesign.inkSoft,
                 ),
               ),
             ],
@@ -644,20 +644,15 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             '$value pts',
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: AppColors.grey900,
+            style: HomeDesign.price.copyWith(
+              fontSize: 21,
+              color: valueColor,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             subtitle,
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.grey400,
-              fontWeight: FontWeight.w500,
-            ),
+            style: HomeDesign.caption,
           ),
         ],
       ),
@@ -678,82 +673,60 @@ class _RewardInfoCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8E0FF), width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.all(16),
+      decoration: _walletCardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      const Color(0xFF7C4DFF).withOpacity(0.12),
-                      const Color(0xFFB388FF).withOpacity(0.12),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(10),
+                width: 32,
+                height: 32,
+                decoration: const BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.emoji_events_rounded,
-                  color: Color(0xFF7C4DFF),
-                  size: 20,
+                  color: HomeDesign.brandGreen,
+                  size: 18,
                 ),
               ),
-              const SizedBox(width: 12),
-              const Expanded(
+              const SizedBox(width: 10),
+              Expanded(
                 child: Text(
                   'How You Earn Points',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.grey900,
-                  ),
+                  style: HomeDesign.headerStrong,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
 
           // Simple explanation
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8F5FF),
+              color: HomeDesign.tint(1),
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: HomeDesign.line),
             ),
-            child: const Row(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
+                const Icon(
                   Icons.card_giftcard_rounded,
                   size: 18,
-                  color: Color(0xFF7C4DFF),
+                  color: HomeDesign.orange,
                 ),
-                SizedBox(width: 10),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     'Earn 1 point for every ₹100 you spend on orders',
-                    style: TextStyle(
+                    style: HomeDesign.productName.copyWith(
                       fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.grey800,
                       height: 1.4,
                     ),
                   ),
@@ -761,7 +734,7 @@ class _RewardInfoCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
 
           // Example
           if (reward.example.isNotEmpty)
@@ -769,25 +742,24 @@ class _RewardInfoCard extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: AppColors.success.withOpacity(0.06),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.success.withOpacity(0.15)),
+                color: HomeDesign.brandGreenSoft,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: HomeDesign.searchBorder),
               ),
               child: Row(
                 children: [
                   const Icon(
                     Icons.lightbulb_outline_rounded,
                     size: 18,
-                    color: AppColors.success,
+                    color: HomeDesign.brandGreen,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       reward.example,
-                      style: const TextStyle(
+                      style: HomeDesign.body.copyWith(
                         fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.grey700,
+                        color: HomeDesign.quickTagInk,
                       ),
                     ),
                   ),
@@ -819,21 +791,20 @@ class _WithdrawButton extends StatelessWidget {
 
     return SizedBox(
       width: double.infinity,
-      height: 56,
+      height: 52,
       child: ElevatedButton(
         onPressed: isWithdrawing || !canWithdraw
             ? null
             : () => _showWithdrawBottomSheet(context),
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF2F7A4B),
-          disabledBackgroundColor: AppColors.grey300,
+          backgroundColor: HomeDesign.brandGreen,
+          disabledBackgroundColor: HomeDesign.line,
           foregroundColor: Colors.white,
-          disabledForegroundColor: AppColors.grey500,
+          disabledForegroundColor: HomeDesign.inkMuted,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          elevation: canWithdraw ? 3 : 0,
-          shadowColor: const Color(0xFF2F7A4B).withOpacity(0.3),
+          elevation: 0,
         ),
         child: isWithdrawing
             ? const Row(
@@ -850,22 +821,22 @@ class _WithdrawButton extends StatelessWidget {
                   SizedBox(width: 12),
                   Text(
                     'Processing...',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                   ),
                 ],
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.account_balance_rounded, size: 22),
+                  const Icon(Icons.account_balance_rounded, size: 20),
                   const SizedBox(width: 10),
                   Text(
                     canWithdraw
                         ? 'Withdraw to Bank Account'
                         : 'Minimum ${summary.minWithdrawalPoints} pts required',
                     style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ],
@@ -902,15 +873,23 @@ class _InfoNote extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF0F4FF),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFD0DCFF)),
-      ),
+      decoration: _walletCardDecoration(),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline_rounded, color: Colors.blue[700], size: 18),
+          Container(
+            width: 30,
+            height: 30,
+            decoration: const BoxDecoration(
+              color: HomeDesign.brandGreenSoft,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.info_outline_rounded,
+              color: HomeDesign.brandGreen,
+              size: 17,
+            ),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -918,9 +897,8 @@ class _InfoNote extends StatelessWidget {
               'Maximum 1000 points per request. '
               'Points are converted at ₹${summary.rupeesPerPoint} per point '
               'and transferred to your bank account.',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.blue[900],
+              style: HomeDesign.body.copyWith(
+                fontSize: 12.5,
                 height: 1.5,
               ),
             ),
@@ -1044,7 +1022,7 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                       height: 4,
                       margin: const EdgeInsets.only(bottom: 16),
                       decoration: BoxDecoration(
-                        color: AppColors.grey300,
+                        color: HomeDesign.line,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -1054,32 +1032,29 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF2F7A4B).withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(10),
+                        width: 34,
+                        height: 34,
+                        decoration: const BoxDecoration(
+                          color: HomeDesign.brandGreenSoft,
+                          shape: BoxShape.circle,
                         ),
                         child: const Icon(
                           Icons.account_balance_rounded,
-                          color: Color(0xFF2F7A4B),
-                          size: 20,
+                          color: HomeDesign.brandGreen,
+                          size: 18,
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Withdraw Points',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.grey900,
-                          ),
+                          style: HomeDesign.headerStrong.copyWith(fontSize: 19),
                         ),
                       ),
                       IconButton(
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.close_rounded, size: 22),
-                        color: AppColors.grey500,
+                        color: HomeDesign.inkMuted,
                       ),
                     ],
                   ),
@@ -1093,34 +1068,24 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.success.withOpacity(0.06),
-                          AppColors.success.withOpacity(0.02),
-                        ],
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: AppColors.success.withOpacity(0.15),
-                      ),
+                      color: HomeDesign.brandGreenSoft,
+                      borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                      border: Border.all(color: HomeDesign.searchBorder),
                     ),
                     child: Row(
                       children: [
                         const Icon(
                           Icons.check_circle_outline_rounded,
                           size: 18,
-                          color: AppColors.success,
+                          color: HomeDesign.brandGreen,
                         ),
                         const SizedBox(width: 8),
                         Text(
                           'Available: ${widget.summary.availablePoints} points '
                           '(≈ ₹${widget.summary.availableRupeesEquivalent})',
-                          style: const TextStyle(
+                          style: HomeDesign.productName.copyWith(
                             fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.grey700,
+                            color: HomeDesign.quickTagInk,
                           ),
                         ),
                       ],
@@ -1129,13 +1094,9 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                   const SizedBox(height: 20),
 
                   // Points input
-                  const Text(
+                  Text(
                     'Points to Withdraw',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.grey800,
-                    ),
+                    style: HomeDesign.productName.copyWith(fontSize: 14),
                   ),
                   const SizedBox(height: 8),
                   TextFormField(
@@ -1146,23 +1107,15 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                       FilteringTextInputFormatter.digitsOnly,
                       LengthLimitingTextInputFormatter(5),
                     ],
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.grey900,
-                    ),
+                    style: HomeDesign.price.copyWith(fontSize: 18),
                     decoration: InputDecoration(
                       hintText: 'Enter points',
-                      hintStyle: const TextStyle(
-                        fontSize: 16,
-                        color: AppColors.grey400,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      hintStyle: HomeDesign.searchHint,
                       prefixIcon: const Padding(
                         padding: EdgeInsets.only(left: 14, right: 8),
                         child: Icon(
                           Icons.stars_rounded,
-                          color: Color(0xFFF97316),
+                          color: HomeDesign.brandGreen,
                           size: 22,
                         ),
                       ),
@@ -1172,48 +1125,50 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                       ),
                       helperText:
                           'Min: $_minPoints  •  Max: $_maxPoints points',
-                      helperStyle: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.grey500,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      helperStyle: HomeDesign.caption.copyWith(fontSize: 12),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: const BorderSide(color: AppColors.grey300),
+                        borderSide:
+                            const BorderSide(color: HomeDesign.searchBorder),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: const BorderSide(color: AppColors.grey300),
+                        borderSide:
+                            const BorderSide(color: HomeDesign.searchBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: const BorderSide(
-                          color: Color(0xFF2F7A4B),
-                          width: 2,
+                          color: HomeDesign.brandGreen,
+                          width: 1.6,
                         ),
                       ),
                       errorBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: const BorderSide(color: AppColors.error),
+                        borderSide:
+                            const BorderSide(color: HomeDesign.discountRed),
+                      ),
+                      focusedErrorBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: const BorderSide(
+                          color: HomeDesign.discountRed,
+                          width: 1.6,
+                        ),
                       ),
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 16,
                       ),
                       filled: true,
-                      fillColor: const Color(0xFFF9FAFB),
+                      fillColor: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 20),
 
                   // Bank account selector
-                  const Text(
+                  Text(
                     'Bank Account',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.grey800,
-                    ),
+                    style: HomeDesign.productName.copyWith(fontSize: 14),
                   ),
                   const SizedBox(height: 8),
 
@@ -1239,14 +1194,14 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                           ? null
                           : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2F7A4B),
-                        disabledBackgroundColor: AppColors.grey300,
+                        backgroundColor: HomeDesign.brandGreen,
+                        disabledBackgroundColor: HomeDesign.line,
                         foregroundColor: Colors.white,
+                        disabledForegroundColor: HomeDesign.inkMuted,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        elevation: 2,
-                        shadowColor: const Color(0xFF2F7A4B).withOpacity(0.3),
+                        elevation: 0,
                       ),
                       child: _isSubmitting
                           ? const SizedBox(
@@ -1262,8 +1217,8 @@ class _WithdrawBottomSheetState extends State<_WithdrawBottomSheet> {
                           : const Text(
                               'Confirm Withdrawal',
                               style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                     ),
@@ -1288,7 +1243,7 @@ class _NoBankAccountsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.amber.shade50,
         borderRadius: BorderRadius.circular(14),
@@ -1296,26 +1251,33 @@ class _NoBankAccountsCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(
-            Icons.account_balance_rounded,
-            size: 36,
-            color: Colors.amber[800],
+          Container(
+            width: 52,
+            height: 52,
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.account_balance_rounded,
+              size: 26,
+              color: Colors.amber[800],
+            ),
           ),
           const SizedBox(height: 12),
           Text(
             'No Bank Accounts Found',
-            style: TextStyle(
+            style: HomeDesign.headerStrong.copyWith(
               fontSize: 15,
-              fontWeight: FontWeight.w700,
               color: Colors.amber[900],
             ),
           ),
           const SizedBox(height: 6),
           Text(
             'Please add a bank account from your profile to withdraw points.',
-            style: TextStyle(
+            style: HomeDesign.body.copyWith(
               fontSize: 13,
-              color: Colors.amber[800],
+              color: Colors.amber[900],
               height: 1.4,
             ),
             textAlign: TextAlign.center,
@@ -1344,8 +1306,8 @@ class _BankAccountDropdown extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.grey300),
-        color: const Color(0xFFF9FAFB),
+        border: Border.all(color: HomeDesign.searchBorder),
+        color: Colors.white,
       ),
       child: DropdownButtonFormField<int>(
         initialValue: selected?.id,
@@ -1362,12 +1324,13 @@ class _BankAccountDropdown extends StatelessWidget {
           enabledBorder: InputBorder.none,
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFF2F7A4B), width: 2),
+            borderSide:
+                const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
           ),
         ),
         icon: const Icon(
           Icons.keyboard_arrow_down_rounded,
-          color: AppColors.grey600,
+          color: HomeDesign.inkMuted,
         ),
         isExpanded: true,
         dropdownColor: Colors.white,
@@ -1378,15 +1341,16 @@ class _BankAccountDropdown extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1565C0).withOpacity(0.08),
-                    borderRadius: BorderRadius.circular(8),
+                  width: 30,
+                  height: 30,
+                  decoration: const BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.account_balance_rounded,
                     size: 16,
-                    color: Color(0xFF1565C0),
+                    color: HomeDesign.brandGreen,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -1397,19 +1361,12 @@ class _BankAccountDropdown extends StatelessWidget {
                     children: [
                       Text(
                         account.bankName,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.grey800,
-                        ),
+                        style: HomeDesign.productName.copyWith(fontSize: 14),
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
                         '${account.accountHolderName} • ${account.accountNumber}',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: AppColors.grey500,
-                        ),
+                        style: HomeDesign.caption.copyWith(fontSize: 11),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],

@@ -175,34 +175,42 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   /// Build order details content
   Widget _buildOrderDetails(BuildContext context, Order order) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 28),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildOrderHeaderCard(order),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           _buildOrderTimelineSection(order),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           _buildOrderItemsSection(order),
-          const SizedBox(height: 10),
-          _buildOrderSummarySection(order),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           if (order.address != null) ...[
             _buildDeliveryAddressSection(order),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
           ],
+          _buildPaymentSection(order),
+          const SizedBox(height: 12),
+          _buildOrderSummarySection(order),
+          const SizedBox(height: 12),
           _buildActionButtons(order),
         ],
       ),
     );
   }
 
+  /// Lifted "shadow card" shadow: a strong soft drop plus a faint green glow.
+  static const List<BoxShadow> _liftedShadow = [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+    BoxShadow(color: Color(0x0A0E7A32), blurRadius: 6, offset: Offset(0, 1)),
+  ];
+
   /// White rounded card (dashboard card style) shared by every section.
   BoxDecoration get _cardDecoration => BoxDecoration(
     color: Colors.white,
     borderRadius: HomeDesign.cardRadius,
     border: Border.all(color: HomeDesign.line),
-    boxShadow: HomeDesign.softShadow,
+    boxShadow: _liftedShadow,
   );
 
   /// White rounded section card with an icon + title header.
@@ -220,7 +228,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   }) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       decoration: _cardDecoration,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -228,25 +236,27 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           Row(
             children: [
               Container(
-                width: 30,
-                height: 30,
+                width: 34,
+                height: 34,
                 decoration: const BoxDecoration(
                   color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: iconColor, size: 16),
+                child: Icon(icon, color: iconColor, size: 17),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   title,
-                  style: HomeDesign.headerStrong.copyWith(fontSize: 15),
+                  style: HomeDesign.headerStrong.copyWith(fontSize: 15.5),
                 ),
               ),
               if (trailing != null) trailing,
             ],
           ),
           const SizedBox(height: 12),
+          const Divider(height: 1, thickness: 1, color: HomeDesign.line),
+          const SizedBox(height: 14),
           child,
         ],
       ),
@@ -254,219 +264,317 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   }
 
   /// Build order header card
+  ///
+  /// Strong summary card: a green band with the order number, placed date,
+  /// status pill and order total, then the estimated delivery and the main
+  /// order actions on white.
   Widget _buildOrderHeaderCard(Order order) {
     final l10n = AppLocalizations.of(context)!;
-    final isPaid = order.paymentStatus.toLowerCase() == 'paid';
     final canCancel = ![
       'delivered',
       'cancelled',
       'returned',
     ].contains(order.orderStatus.toLowerCase());
-
-    Widget infoCell(
-      IconData icon,
-      Color tint,
-      String value,
-      String label, {
-      Color? valueColor,
-    }) {
-      return Expanded(
-        child: Row(
-          children: [
-            Container(
-              width: 30,
-              height: 30,
-              decoration: BoxDecoration(
-                color: tint.withOpacity(0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: tint, size: 16),
-            ),
-            const SizedBox(width: 7),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    value,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: HomeDesign.tileLabel.copyWith(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w800,
-                      color: valueColor ?? HomeDesign.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 1),
-                  Text(
-                    label,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: HomeDesign.caption.copyWith(fontSize: 10.5),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    Widget cellDivider() => Container(
-      width: 1,
-      height: 28,
-      margin: const EdgeInsets.symmetric(horizontal: 6),
-      color: HomeDesign.line,
-    );
+    final headerTotal = _parseAmount(order.totalAmount);
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      clipBehavior: Clip.antiAlias,
       decoration: _cardDecoration,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: HomeDesign.brandGreenSoft,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Icon(
-                  Icons.receipt_long_rounded,
-                  color: HomeDesign.brandGreen,
-                  size: 22,
-                ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 16, 14, 16),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Text(
-                      l10n.orderNumber(order.orderNumber),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: HomeDesign.headerStrong.copyWith(fontSize: 15),
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: const Color(0x29FFFFFF),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0x33FFFFFF)),
+                      ),
+                      child: const Icon(
+                        Icons.receipt_long_rounded,
+                        color: Colors.white,
+                        size: 22,
+                      ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.placedOn(_formatDateTimeAmPm(order.createdAt)),
-                      style: HomeDesign.caption,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.orderNumber(order.orderNumber),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: HomeDesign.headerStrong.copyWith(
+                              fontSize: 16,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            l10n.placedOn(_formatDateTimeAmPm(order.createdAt)),
+                            style: HomeDesign.caption.copyWith(
+                              color: const Color(0xD9FFFFFF),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(
+                          HomeDesign.radiusPill,
+                        ),
+                      ),
+                      child: _buildStatusChip(order.orderStatus),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(width: 6),
-              _buildStatusChip(order.orderStatus),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF8FAF8),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: HomeDesign.line),
+                const SizedBox(height: 16),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 11,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0x1FFFFFFF),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0x33FFFFFF)),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.totalAmount,
+                          style: HomeDesign.tileLabel.copyWith(
+                            fontSize: 13,
+                            color: const Color(0xE6FFFFFF),
+                          ),
+                        ),
+                      ),
+                      Text(
+                        headerTotal != null
+                            ? '₹${headerTotal.toStringAsFixed(2)}'
+                            : '₹${order.totalAmount}',
+                        style: HomeDesign.price.copyWith(
+                          fontSize: 20,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            child: Row(
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                infoCell(
-                  Icons.local_shipping_rounded,
-                  HomeDesign.brandGreen,
-                  _formatDeliveryType(context, order.deliveryType, order.isExpress),
-                  l10n.deliveryType,
-                ),
-                cellDivider(),
-                infoCell(
-                  Icons.credit_card_rounded,
-                  HomeDesign.brandGreen,
-                  order.paymentMethod.toUpperCase(),
-                  l10n.paymentMethod,
-                ),
-                cellDivider(),
-                infoCell(
-                  Icons.account_balance_wallet_rounded,
-                  isPaid ? HomeDesign.brandGreen : HomeDesign.orange,
-                  order.paymentStatus.toUpperCase(),
-                  l10n.paymentStatus,
-                  valueColor: isPaid
-                      ? HomeDesign.brandGreen
-                      : HomeDesign.orange,
+                if (order.estimatedDeliveryTime != null) ...[
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF7FAF7),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: HomeDesign.line),
+                    ),
+                    child: _buildInfoRow(
+                      Icons.access_time_rounded,
+                      l10n.estimatedDelivery,
+                      _formatDate(order.estimatedDeliveryTime!),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                ],
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 12,
+                      child: OutlinedButton.icon(
+                        onPressed: () => _downloadInvoice(order),
+                        icon: const Icon(Icons.download_rounded, size: 18),
+                        label: const Text('Download Invoice'),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          side: const BorderSide(
+                            color: HomeDesign.brandGreen,
+                            width: 1.4,
+                          ),
+                          foregroundColor: Colors.white,
+                          backgroundColor: HomeDesign.brandGreen,
+                          minimumSize: const Size(0, 48),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          textStyle: HomeDesign.tileLabel.copyWith(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (canCancel) ...[
+                      const SizedBox(width: 10),
+                      Expanded(
+                        flex: 10,
+                        child: OutlinedButton.icon(
+                          onPressed: () => _cancelOrder(order),
+                          icon: const Icon(Icons.cancel_outlined, size: 18),
+                          label: Text(l10n.cancelOrder),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            side: const BorderSide(
+                              color: HomeDesign.discountRed,
+                              width: 1.4,
+                            ),
+                            foregroundColor: HomeDesign.discountRed,
+                            backgroundColor: Colors.white,
+                            minimumSize: const Size(0, 48),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            textStyle: HomeDesign.tileLabel.copyWith(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ],
             ),
           ),
-          if (order.estimatedDeliveryTime != null) ...[
-            const SizedBox(height: 12),
-            _buildInfoRow(
-              Icons.access_time_rounded,
-              l10n.estimatedDelivery,
-              _formatDate(order.estimatedDeliveryTime!),
+        ],
+      ),
+    );
+  }
+
+  /// Payment card: payment method and status plus the delivery type (moved
+  /// here from the header card's info strip).
+  Widget _buildPaymentSection(Order order) {
+    final l10n = AppLocalizations.of(context)!;
+    final isPaid = order.paymentStatus.toLowerCase() == 'paid';
+    final statusColor = isPaid ? HomeDesign.brandGreen : HomeDesign.orange;
+
+    Widget infoRow(
+      IconData icon,
+      String label,
+      Widget value,
+    ) {
+      return Row(
+        children: [
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: HomeDesign.tint(1),
+              shape: BoxShape.circle,
             ),
-          ],
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                flex: 12,
-                child: OutlinedButton.icon(
-                  onPressed: () => _downloadInvoice(order),
-                  icon: const Icon(Icons.download_rounded, size: 17),
-                  label: const Text('Download Invoice'),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    side: const BorderSide(
-                      color: HomeDesign.brandGreen,
-                      width: 1.4,
-                    ),
-                    foregroundColor: HomeDesign.brandGreen,
-                    backgroundColor: HomeDesign.brandGreenSoft,
-                    minimumSize: const Size(0, 46),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    textStyle: HomeDesign.tileLabel.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
+            child: Icon(icon, color: HomeDesign.brandGreen, size: 15),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: HomeDesign.body.copyWith(fontSize: 13),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(child: value),
+        ],
+      );
+    }
+
+    Widget valueText(String text, {Color? color}) => Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.end,
+      style: HomeDesign.tileLabel.copyWith(
+        fontSize: 13,
+        fontWeight: FontWeight.w800,
+        color: color ?? HomeDesign.ink,
+      ),
+    );
+
+    return _sectionCard(
+      icon: Icons.credit_card_rounded,
+      iconColor: HomeDesign.brandGreen,
+      title: l10n.paymentMethod,
+      child: Column(
+        children: [
+          infoRow(
+            Icons.credit_card_rounded,
+            l10n.paymentMethod,
+            valueText(order.paymentMethod.toUpperCase()),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 10),
+            child: Divider(height: 1, thickness: 1, color: HomeDesign.line),
+          ),
+          infoRow(
+            Icons.account_balance_wallet_rounded,
+            l10n.paymentStatus,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: statusColor.withOpacity(0.12),
+                borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+              ),
+              child: Text(
+                order.paymentStatus.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: HomeDesign.badge.copyWith(
+                  color: statusColor,
+                  fontSize: 10.5,
+                  letterSpacing: 0.3,
                 ),
               ),
-              if (canCancel) ...[
-                const SizedBox(width: 10),
-                Expanded(
-                  flex: 10,
-                  child: OutlinedButton.icon(
-                    onPressed: () => _cancelOrder(order),
-                    icon: const Icon(Icons.cancel_outlined, size: 17),
-                    label: Text(l10n.cancelOrder),
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      side: const BorderSide(
-                        color: HomeDesign.discountRed,
-                        width: 1.4,
-                      ),
-                      foregroundColor: HomeDesign.discountRed,
-                      backgroundColor: Colors.white,
-                      minimumSize: const Size(0, 46),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      textStyle: HomeDesign.tileLabel.copyWith(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ],
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 10),
+            child: Divider(height: 1, thickness: 1, color: HomeDesign.line),
+          ),
+          infoRow(
+            Icons.local_shipping_rounded,
+            l10n.deliveryType,
+            valueText(
+              _formatDeliveryType(context, order.deliveryType, order.isExpress),
+            ),
           ),
         ],
       ),
@@ -512,17 +620,17 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     final Widget indicator;
     if (isCurrent) {
       indicator = Container(
-        width: 26,
-        height: 26,
+        width: 30,
+        height: 30,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: completedColor,
-          border: Border.all(color: HomeDesign.brandGreenSoft, width: 4),
+          border: Border.all(color: HomeDesign.brandGreenSoft, width: 5),
           boxShadow: [
             BoxShadow(
-              color: HomeDesign.brandGreen.withOpacity(0.25),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
+              color: HomeDesign.brandGreen.withOpacity(0.30),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
             ),
           ],
         ),
@@ -530,18 +638,18 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       );
     } else if (step.isCompleted) {
       indicator = Container(
-        width: 20,
-        height: 20,
+        width: 22,
+        height: 22,
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
           color: completedColor,
         ),
-        child: const Icon(Icons.check_rounded, size: 13, color: Colors.white),
+        child: const Icon(Icons.check_rounded, size: 14, color: Colors.white),
       );
     } else {
       indicator = Container(
-        width: 20,
-        height: 20,
+        width: 22,
+        height: 22,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
@@ -564,15 +672,15 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 30,
+            width: 32,
             child: Column(
               children: [
                 indicator,
                 if (!isLast)
                   Expanded(
                     child: Container(
-                      width: 2,
-                      margin: const EdgeInsets.symmetric(vertical: 3),
+                      width: 2.5,
+                      margin: const EdgeInsets.symmetric(vertical: 4),
                       decoration: BoxDecoration(
                         color: lineColor,
                         borderRadius: BorderRadius.circular(1),
@@ -585,8 +693,27 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           const SizedBox(width: 10),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(bottom: isLast ? 0 : 14, top: 1),
-              child: Column(
+              padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
+              child: Container(
+                width: double.infinity,
+                padding: EdgeInsets.fromLTRB(
+                  isCurrent ? 12 : 2,
+                  isCurrent ? 9 : 2,
+                  isCurrent ? 12 : 2,
+                  isCurrent ? 10 : 2,
+                ),
+                decoration: BoxDecoration(
+                  color: isCurrent
+                      ? HomeDesign.brandGreenSoft
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: isCurrent
+                        ? HomeDesign.searchBorder
+                        : Colors.transparent,
+                  ),
+                ),
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -611,19 +738,34 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     ),
                   ),
                   if (step.timeLabel.isNotEmpty) ...[
-                    const SizedBox(height: 2),
-                    Text(
-                      step.timeLabel,
-                      style: HomeDesign.caption.copyWith(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: step.isCompleted
-                            ? HomeDesign.brandGreen
-                            : HomeDesign.inkMuted,
-                      ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.schedule_rounded,
+                          size: 12,
+                          color: step.isCompleted
+                              ? HomeDesign.brandGreen
+                              : HomeDesign.inkMuted,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            step.timeLabel,
+                            style: HomeDesign.caption.copyWith(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: step.isCompleted
+                                  ? HomeDesign.brandGreen
+                                  : HomeDesign.inkMuted,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ],
+              ),
               ),
             ),
           ),
@@ -758,10 +900,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         order.orderStatus.toLowerCase() == 'delivered';
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(10),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color(0xFFFBFCFB),
         borderRadius: HomeDesign.tileRadius,
         border: Border.all(color: HomeDesign.line),
       ),
@@ -780,9 +922,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                       productName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: HomeDesign.productName.copyWith(fontSize: 13.5),
+                      style: HomeDesign.productName.copyWith(fontSize: 14),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     if (variantLabel.isNotEmpty)
                       Text(
                         variantLabel,
@@ -793,12 +935,26 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                         'SKU: $sku',
                         style: HomeDesign.caption,
                       ),
-                    Text(
-                      AppLocalizations.of(
-                        context,
-                      )!.qtyPrice(qty, unitPrice.toStringAsFixed(2)),
-                      style: HomeDesign.caption.copyWith(
-                        color: HomeDesign.inkSoft,
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: HomeDesign.standardTagBg,
+                        borderRadius: BorderRadius.circular(
+                          HomeDesign.radiusPill,
+                        ),
+                      ),
+                      child: Text(
+                        AppLocalizations.of(
+                          context,
+                        )!.qtyPrice(qty, unitPrice.toStringAsFixed(2)),
+                        style: HomeDesign.caption.copyWith(
+                          color: HomeDesign.inkSoft,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
@@ -807,7 +963,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               const SizedBox(width: 8),
               Text(
                 '₹${totalPrice.toStringAsFixed(2)}',
-                style: HomeDesign.price.copyWith(fontSize: 15.5),
+                style: HomeDesign.price.copyWith(
+                  fontSize: 16,
+                  color: HomeDesign.brandGreenDark,
+                ),
               ),
             ],
           ),
@@ -828,6 +987,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     width: 1.4,
                   ),
                   foregroundColor: HomeDesign.orange,
+                  backgroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -868,31 +1028,63 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              address.name,
-              style: HomeDesign.productName.copyWith(fontSize: 14),
-            ),
-            const SizedBox(height: 4),
             Row(
               children: [
-                const Icon(
-                  Icons.phone_rounded,
-                  size: 14,
-                  color: HomeDesign.brandGreen,
+                _addressIcon(Icons.person_rounded),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    address.name,
+                    style: HomeDesign.productName.copyWith(fontSize: 14.5),
+                  ),
                 ),
-                const SizedBox(width: 6),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                _addressIcon(Icons.phone_rounded),
+                const SizedBox(width: 10),
                 Expanded(child: Text(address.mobile, style: bodyStyle)),
               ],
             ),
-            const SizedBox(height: 2),
-            Text(addressLine, style: bodyStyle),
-            Text(
-              '${address.landmark != null && address.landmark!.isNotEmpty ? '${address.landmark}, ' : ''}${address.pincode}',
-              style: bodyStyle,
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _addressIcon(Icons.home_rounded),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(addressLine, style: bodyStyle),
+                      Text(
+                        '${address.landmark != null && address.landmark!.isNotEmpty ? '${address.landmark}, ' : ''}${address.pincode}',
+                        style: bodyStyle,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ],
         ),
       ),
+    );
+  }
+
+  /// Small white circle with a green icon, used by the address rows.
+  Widget _addressIcon(IconData icon) {
+    return Container(
+      width: 26,
+      height: 26,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+        border: Border.all(color: HomeDesign.line),
+      ),
+      child: Icon(icon, size: 14, color: HomeDesign.brandGreen),
     );
   }
 
@@ -981,10 +1173,11 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           const Divider(height: 1, thickness: 1, color: HomeDesign.line),
           const SizedBox(height: 12),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: HomeDesign.searchBorder),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -996,7 +1189,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                 Text(
                   '₹${totalAmount.toStringAsFixed(2)}',
                   style: HomeDesign.price.copyWith(
-                    fontSize: 18,
+                    fontSize: 19,
                     color: HomeDesign.brandGreenDark,
                   ),
                 ),
@@ -1079,7 +1272,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               icon: const Icon(Icons.keyboard_return_rounded, size: 18),
               label: Text(AppLocalizations.of(context)!.returnOrder),
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size(0, 46),
+                minimumSize: const Size(0, 50),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 side: const BorderSide(color: HomeDesign.orange, width: 1.4),
                 foregroundColor: HomeDesign.orange,
@@ -1094,7 +1287,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
               ),
             ),
           ),
-        if (canReturn) const SizedBox(height: 10),
+        if (canReturn) const SizedBox(height: 12),
 
         // Need Help Section
         _sectionCard(
@@ -1124,7 +1317,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        minimumSize: const Size(0, 46),
+                        minimumSize: const Size(0, 48),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         textStyle: HomeDesign.tileLabel.copyWith(
                           fontSize: 13.5,
@@ -1150,7 +1343,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        minimumSize: const Size(0, 46),
+                        minimumSize: const Size(0, 48),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         textStyle: HomeDesign.tileLabel.copyWith(
                           fontSize: 13.5,
@@ -1756,12 +1949,13 @@ class _OrderItemThumbnailState extends State<_OrderItemThumbnail> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 58,
-      height: 58,
-      padding: const EdgeInsets.all(5),
+      width: 64,
+      height: 64,
+      padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
         color: HomeDesign.tint(widget.item.id),
         borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: HomeDesign.line),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),

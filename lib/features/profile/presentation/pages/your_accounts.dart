@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
 import 'package:taksh_e_commerce/features/profile/domain/entities/bank_detail.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/bloc/bank_detail_bloc.dart';
@@ -145,7 +146,26 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
         },
         builder: (context, state) {
           return Scaffold(
-            appBar: AppBar(title: const Text('Your Account'), elevation: 0),
+            backgroundColor: _isLight(theme) ? _pageBackground : null,
+            appBar: AppBar(
+              title: Text(
+                'Your Account',
+                style: _isLight(theme)
+                    ? HomeDesign.headerStrong.copyWith(fontSize: 17)
+                    : HomeDesign.headerStrong.copyWith(
+                        fontSize: 17,
+                        color: theme.appBarTheme.foregroundColor,
+                      ),
+              ),
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              backgroundColor: _isLight(theme) ? Colors.white : null,
+              surfaceTintColor: _isLight(theme) ? Colors.white : null,
+              foregroundColor: _isLight(theme) ? HomeDesign.ink : null,
+              shape: _isLight(theme)
+                  ? const Border(bottom: BorderSide(color: HomeDesign.line))
+                  : null,
+            ),
             body: _buildForm(theme, context),
           );
         },
@@ -221,211 +241,288 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
     );
   }
 
+  static const Color _pageBackground = Color(0xFFF4F7F4);
+
+  bool _isLight(ThemeData theme) => theme.brightness == Brightness.light;
+
+  /// Styled input used by every field of the form.
+  InputDecoration _inputDecoration(
+    ThemeData theme, {
+    required String label,
+    required String hint,
+    required IconData icon,
+    String? helperText,
+  }) {
+    final isLight = _isLight(theme);
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13.5),
+      labelStyle: isLight
+          ? HomeDesign.body.copyWith(color: HomeDesign.inkMuted)
+          : null,
+      floatingLabelStyle: HomeDesign.body.copyWith(
+        color: HomeDesign.brandGreen,
+        fontWeight: FontWeight.w800,
+      ),
+      helperText: helperText,
+      helperStyle: isLight ? HomeDesign.caption : null,
+      prefixIcon: Icon(icon, color: HomeDesign.brandGreen, size: 21),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.searchBorder),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(
+          color: isLight ? HomeDesign.searchBorder : Colors.grey[700]!,
+        ),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.discountRed),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: HomeDesign.discountRed, width: 1.6),
+      ),
+      filled: true,
+      fillColor: isLight ? Colors.white : Colors.grey[900],
+    );
+  }
+
+  /// White shadow card with a green icon header, a title and a subtitle.
+  Widget _formCard(
+    ThemeData theme, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required List<Widget> children,
+  }) {
+    final isLight = _isLight(theme);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isLight ? Colors.white : theme.cardColor,
+        borderRadius: HomeDesign.cardRadius,
+        border: isLight ? Border.all(color: HomeDesign.line) : null,
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: const BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: HomeDesign.brandGreen, size: 18),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  title,
+                  style: isLight
+                      ? HomeDesign.headerStrong
+                      : HomeDesign.headerStrong.copyWith(
+                          color: theme.textTheme.bodyLarge?.color,
+                        ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            subtitle,
+            style: HomeDesign.body.copyWith(
+              fontSize: 13,
+              color: isLight ? HomeDesign.inkMuted : Colors.grey[400],
+            ),
+          ),
+          const SizedBox(height: 18),
+          ...children,
+        ],
+      ),
+    );
+  }
+
   Widget _buildForm(ThemeData theme, BuildContext context) {
     return Form(
       key: _formKey,
       child: ListView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           // Header Section
-          Text(
-            'Bank Account Details',
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Please provide your bank account details for refunds and payments',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[600],
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Account Holder Name
-          TextFormField(
-            controller: _accountHolderNameController,
-            decoration: InputDecoration(
-              labelText: 'Account Holder Name *',
-              hintText: 'Enter full name as per bank account',
-              prefixIcon: const Icon(Icons.person_outline_rounded),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+          _formCard(
+            theme,
+            icon: Icons.account_balance_rounded,
+            title: 'Bank Account Details',
+            subtitle:
+                'Please provide your bank account details for refunds and payments',
+            children: [
+              // Account Holder Name
+              TextFormField(
+                controller: _accountHolderNameController,
+                decoration: _inputDecoration(
+                  theme,
+                  label: 'Account Holder Name *',
+                  hint: 'Enter full name as per bank account',
+                  icon: Icons.person_outline_rounded,
+                ),
+                textCapitalization: TextCapitalization.words,
+                keyboardType: TextInputType.name,
+                validator: _validateAccountHolderName,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+                ],
               ),
-              filled: true,
-              fillColor: theme.brightness == Brightness.light
-                  ? Colors.grey[50]
-                  : Colors.grey[900],
-            ),
-            textCapitalization: TextCapitalization.words,
-            keyboardType: TextInputType.name,
-            validator: _validateAccountHolderName,
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')),
+              const SizedBox(height: 14),
+
+              // Account Number
+              TextFormField(
+                controller: _accountNumberController,
+                decoration: _inputDecoration(
+                  theme,
+                  label: 'Account Number *',
+                  hint: 'Enter your account number',
+                  icon: Icons.account_balance_rounded,
+                ),
+                keyboardType: TextInputType.number,
+                validator: _validateAccountNumber,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(18),
+                ],
+              ),
+              const SizedBox(height: 14),
+
+              // IFSC Code
+              TextFormField(
+                controller: _ifscCodeController,
+                decoration: _inputDecoration(
+                  theme,
+                  label: 'IFSC Code *',
+                  hint: 'Enter IFSC code (e.g., SBIN0001234)',
+                  icon: Icons.code_rounded,
+                ),
+                textCapitalization: TextCapitalization.characters,
+                keyboardType: TextInputType.text,
+                validator: _validateIfscCode,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')),
+                  LengthLimitingTextInputFormatter(11),
+                  TextInputFormatter.withFunction((oldValue, newValue) {
+                    return newValue.copyWith(text: newValue.text.toUpperCase());
+                  }),
+                ],
+              ),
+              const SizedBox(height: 14),
+
+              // Bank Name
+              TextFormField(
+                controller: _bankNameController,
+                decoration: _inputDecoration(
+                  theme,
+                  label: 'Bank Name *',
+                  hint: 'Enter your bank name',
+                  icon: Icons.account_balance_rounded,
+                ),
+                textCapitalization: TextCapitalization.words,
+                keyboardType: TextInputType.text,
+                validator: _validateBankName,
+              ),
+              const SizedBox(height: 14),
+
+              // Branch Name
+              TextFormField(
+                controller: _branchNameController,
+                decoration: _inputDecoration(
+                  theme,
+                  label: 'Branch Name *',
+                  hint: 'Enter your branch name',
+                  icon: Icons.location_on_rounded,
+                ),
+                textCapitalization: TextCapitalization.words,
+                keyboardType: TextInputType.text,
+                validator: _validateBranchName,
+              ),
             ],
           ),
-          const SizedBox(height: 16),
-
-          // Account Number
-          TextFormField(
-            controller: _accountNumberController,
-            decoration: InputDecoration(
-              labelText: 'Account Number *',
-              hintText: 'Enter your account number',
-              prefixIcon: const Icon(Icons.account_balance_rounded),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              filled: true,
-              fillColor: theme.brightness == Brightness.light
-                  ? Colors.grey[50]
-                  : Colors.grey[900],
-            ),
-            keyboardType: TextInputType.number,
-            validator: _validateAccountNumber,
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(18),
-            ],
-          ),
-          const SizedBox(height: 16),
-
-          // IFSC Code
-          TextFormField(
-            controller: _ifscCodeController,
-            decoration: InputDecoration(
-              labelText: 'IFSC Code *',
-              hintText: 'Enter IFSC code (e.g., SBIN0001234)',
-              prefixIcon: const Icon(Icons.code_rounded),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              filled: true,
-              fillColor: theme.brightness == Brightness.light
-                  ? Colors.grey[50]
-                  : Colors.grey[900],
-            ),
-            textCapitalization: TextCapitalization.characters,
-            keyboardType: TextInputType.text,
-            validator: _validateIfscCode,
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')),
-              LengthLimitingTextInputFormatter(11),
-              TextInputFormatter.withFunction((oldValue, newValue) {
-                return newValue.copyWith(text: newValue.text.toUpperCase());
-              }),
-            ],
-          ),
-          const SizedBox(height: 16),
-
-          // Bank Name
-          TextFormField(
-            controller: _bankNameController,
-            decoration: InputDecoration(
-              labelText: 'Bank Name *',
-              hintText: 'Enter your bank name',
-              prefixIcon: const Icon(Icons.account_balance_rounded),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              filled: true,
-              fillColor: theme.brightness == Brightness.light
-                  ? Colors.grey[50]
-                  : Colors.grey[900],
-            ),
-            textCapitalization: TextCapitalization.words,
-            keyboardType: TextInputType.text,
-            validator: _validateBankName,
-          ),
-          const SizedBox(height: 16),
-
-          // Branch Name
-          TextFormField(
-            controller: _branchNameController,
-            decoration: InputDecoration(
-              labelText: 'Branch Name *',
-              hintText: 'Enter your branch name',
-              prefixIcon: const Icon(Icons.location_on_rounded),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              filled: true,
-              fillColor: theme.brightness == Brightness.light
-                  ? Colors.grey[50]
-                  : Colors.grey[900],
-            ),
-            textCapitalization: TextCapitalization.words,
-            keyboardType: TextInputType.text,
-            validator: _validateBranchName,
-          ),
-          const SizedBox(height: 24),
-
-          // Divider
-          const Divider(height: 32),
+          const SizedBox(height: 12),
 
           // UPI Section
-          Text(
-            'UPI Details (Optional)',
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'You can also provide your UPI ID for faster payments',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[600],
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          // UPI ID
-          TextFormField(
-            controller: _upiIdController,
-            decoration: InputDecoration(
-              labelText: 'UPI ID',
-              hintText: 'username@bankname',
-              prefixIcon: const Icon(Icons.payment_rounded),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+          _formCard(
+            theme,
+            icon: Icons.payment_rounded,
+            title: 'UPI Details (Optional)',
+            subtitle: 'You can also provide your UPI ID for faster payments',
+            children: [
+              // UPI ID
+              TextFormField(
+                controller: _upiIdController,
+                decoration: _inputDecoration(
+                  theme,
+                  label: 'UPI ID',
+                  hint: 'username@bankname',
+                  icon: Icons.payment_rounded,
+                  helperText: 'Example: yourname@paytm, yourname@phonepe',
+                ),
+                keyboardType: TextInputType.emailAddress,
+                validator: _validateUpiId,
               ),
-              filled: true,
-              fillColor: theme.brightness == Brightness.light
-                  ? Colors.grey[50]
-                  : Colors.grey[900],
-              helperText: 'Example: yourname@paytm, yourname@phonepe',
-            ),
-            keyboardType: TextInputType.emailAddress,
-            validator: _validateUpiId,
+            ],
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 12),
 
           // Info Card
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: Colors.blue[50],
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.blue[200]!),
+              color: _isLight(theme)
+                  ? HomeDesign.brandGreenSoft
+                  : HomeDesign.brandGreen.withOpacity(0.15),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: HomeDesign.searchBorder),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.info_outline_rounded, color: Colors.blue[700], size: 20),
+                const Icon(
+                  Icons.verified_user_rounded,
+                  color: HomeDesign.brandGreen,
+                  size: 20,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'Your account details are secured and will only be used for refunds and payment processing.',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: Colors.blue[900],
+                    style: HomeDesign.body.copyWith(
+                      fontSize: 12.5,
+                      color: _isLight(theme)
+                          ? HomeDesign.brandGreenDark
+                          : Colors.green[200],
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
 
           // Submit Button
           SizedBox(
@@ -433,21 +530,30 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
             child: ElevatedButton(
               onPressed: _isLoading ? null : () => _submitForm(context),
               style: ElevatedButton.styleFrom(
+                backgroundColor: HomeDesign.brandGreen,
+                foregroundColor: Colors.white,
+                disabledBackgroundColor:
+                    HomeDesign.brandGreen.withOpacity(0.55),
+                disabledForegroundColor: Colors.white,
+                elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
               ),
               child: _isLoading
                   ? const SizedBox(
                       height: 20,
                       width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
-                  : const Text(
+                  : Text(
                       'Save Account Details',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                      style: HomeDesign.headerStrong.copyWith(
+                        fontSize: 15,
+                        color: Colors.white,
                       ),
                     ),
             ),

@@ -1,16 +1,29 @@
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 
 class WalletPage extends StatelessWidget {
   const WalletPage({super.key});
 
+  static const Color _pageBackground = Color(0xFFF4F7F4);
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
-      appBar: AppBar(title: const Text('My Gift Cards'), elevation: 0),
+      backgroundColor: _pageBackground,
+      appBar: AppBar(
+        title: Text(
+          'My Gift Cards',
+          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
+        ),
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        foregroundColor: HomeDesign.ink,
+        shape: const Border(bottom: BorderSide(color: HomeDesign.line)),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -19,19 +32,19 @@ class WalletPage extends StatelessWidget {
             // Points Balance Card
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Colors.orange.shade600, Colors.deepOrange.shade700],
+                gradient: const LinearGradient(
+                  colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: HomeDesign.cardRadius,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.orange.withOpacity(0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
+                    color: HomeDesign.brandGreen.withOpacity(0.28),
+                    blurRadius: 18,
+                    offset: const Offset(0, 8),
                   ),
                 ],
               ),
@@ -41,92 +54,121 @@ class WalletPage extends StatelessWidget {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(8),
+                        width: 40,
+                        height: 40,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.white.withOpacity(0.18),
+                          shape: BoxShape.circle,
                         ),
                         child: const Icon(
                           Icons.account_balance_wallet_rounded,
                           color: Colors.white,
-                          size: 24,
+                          size: 22,
                         ),
                       ),
                       const SizedBox(width: 12),
-                      const Text(
+                      Text(
                         'Available Points',
-                        style: TextStyle(
+                        style: HomeDesign.body.copyWith(
                           color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
-                  const Text(
+                  const SizedBox(height: 18),
+                  Text(
                     '1000',
-                    style: TextStyle(
+                    style: HomeDesign.price.copyWith(
                       color: Colors.white,
-                      fontSize: 48,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1.5,
+                      fontSize: 44,
+                      height: 1.05,
+                      letterSpacing: 1,
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  const Text(
+                  const SizedBox(height: 2),
+                  Text(
                     'Points',
-                    style: TextStyle(color: Colors.white70, fontSize: 16),
+                    style: HomeDesign.body.copyWith(
+                      color: Colors.white70,
+                      fontSize: 14,
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 12),
 
-            // Withdraw Button
-            SizedBox(
-              width: double.infinity,
-              height: 56,
-              child: ElevatedButton.icon(
-                onPressed: () {
-                  _showWithdrawDialog(context);
-                },
-                icon: const Icon(Icons.account_balance_rounded, size: 24),
-                label: const Text(
-                  'Withdraw to Bank Account',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green.shade600,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 2,
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // Info Card
+            // Withdraw and info, in a shadow card
             Container(
+              width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.blue[50],
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.blue[200]!),
+                color: Colors.white,
+                borderRadius: HomeDesign.cardRadius,
+                border: Border.all(color: HomeDesign.line),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x14000000),
+                    blurRadius: 18,
+                    offset: Offset(0, 6),
+                  ),
+                ],
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(Icons.info_outline_rounded, color: Colors.blue[700], size: 20),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      'Minimum 100 points required for withdrawal. Points will be converted to cash (1 Point = ₹1) and transferred to your registered bank account.',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: Colors.blue[900],
-                        height: 1.4,
+                  // Info row
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 34,
+                        height: 34,
+                        decoration: const BoxDecoration(
+                          color: HomeDesign.brandGreenSoft,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.info_outline_rounded,
+                          color: HomeDesign.brandGreen,
+                          size: 18,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Minimum 100 points required for withdrawal. Points will be converted to cash (1 Point = ₹1) and transferred to your registered bank account.',
+                          style: HomeDesign.body.copyWith(fontSize: 12.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Withdraw Button
+                  SizedBox(
+                    height: 50,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        _showWithdrawDialog(context);
+                      },
+                      icon: const Icon(Icons.account_balance_rounded, size: 22),
+                      label: Text(
+                        'Withdraw to Bank Account',
+                        style: HomeDesign.headerStrong.copyWith(
+                          fontSize: 15,
+                          color: Colors.white,
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: HomeDesign.brandGreen,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        elevation: 0,
                       ),
                     ),
                   ),
@@ -162,9 +204,24 @@ class WalletPage extends StatelessWidget {
                 decoration: InputDecoration(
                   labelText: 'Points to withdraw',
                   hintText: 'Enter amount',
-                  prefixIcon: const Icon(Icons.currency_rupee_rounded),
+                  prefixIcon: const Icon(
+                    Icons.currency_rupee_rounded,
+                    color: HomeDesign.brandGreen,
+                  ),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: HomeDesign.searchBorder),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(
+                      color: HomeDesign.brandGreen,
+                      width: 1.6,
+                    ),
                   ),
                   helperText: 'Available: 1000 points',
                 ),
@@ -226,8 +283,12 @@ class WalletPage extends StatelessWidget {
                 }
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green.shade600,
+                backgroundColor: HomeDesign.brandGreen,
                 foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: const Text('Withdraw'),
             ),

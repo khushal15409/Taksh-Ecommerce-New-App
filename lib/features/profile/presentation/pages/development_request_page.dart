@@ -1,9 +1,9 @@
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:taksh_e_commerce/core/constants/app_constants.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
 import 'package:taksh_e_commerce/core/utils/validators.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
@@ -32,6 +32,11 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
   final _descriptionController = TextEditingController();
 
   bool _isSubmitting = false;
+
+  static const Color _pageBackground = Color(0xFFF4F7F4);
+  static const List<BoxShadow> _cardShadow = [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+  ];
 
   @override
   void initState() {
@@ -76,14 +81,33 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
     return BlocProvider(
       create: (context) => getIt<DevelopmentBloc>(),
       child: Scaffold(
+        backgroundColor: Theme.of(context).brightness == Brightness.light
+            ? _pageBackground
+            : null,
         appBar: AppBar(
           title: Text(
             widget.requestType.getDisplayName(context),
-            style: const TextStyle(fontWeight: FontWeight.w600),
+            style: HomeDesign.headerStrong.copyWith(
+              fontSize: 17,
+              color: Theme.of(context).brightness == Brightness.light
+                  ? HomeDesign.ink
+                  : Theme.of(context).appBarTheme.foregroundColor,
+            ),
           ),
-          backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
-          foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
+          backgroundColor: Theme.of(context).brightness == Brightness.light
+              ? Colors.white
+              : Theme.of(context).appBarTheme.backgroundColor,
+          surfaceTintColor: Theme.of(context).brightness == Brightness.light
+              ? Colors.white
+              : null,
+          foregroundColor: Theme.of(context).brightness == Brightness.light
+              ? HomeDesign.ink
+              : Theme.of(context).appBarTheme.foregroundColor,
           elevation: 0,
+          scrolledUnderElevation: 0,
+          shape: Theme.of(context).brightness == Brightness.light
+              ? const Border(bottom: BorderSide(color: HomeDesign.line))
+              : null,
         ),
         body: BlocListener<DevelopmentBloc, DevelopmentState>(
           listener: (context, state) {
@@ -105,8 +129,10 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
           },
           child: Builder(
             builder: (context) {
+              final bool isLight =
+                  Theme.of(context).brightness == Brightness.light;
               return SingleChildScrollView(
-                padding: const EdgeInsets.all(AppConstants.defaultPadding),
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 28),
                 child: Form(
                   key: _formKey,
                   child: Column(
@@ -116,21 +142,44 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: AppColors.primaryOrange.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(12),
+                          gradient: isLight
+                              ? const LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [
+                                    HomeDesign.brandGreenSoft,
+                                    Color(0xFFF6FCF3),
+                                  ],
+                                )
+                              : null,
+                          color: isLight
+                              ? null
+                              : HomeDesign.brandGreen.withOpacity(0.12),
+                          borderRadius: HomeDesign.cardRadius,
                           border: Border.all(
-                            color: AppColors.primaryOrange.withOpacity(0.3),
+                            color: isLight
+                                ? HomeDesign.searchBorder
+                                : HomeDesign.brandGreen.withOpacity(0.3),
                           ),
                         ),
                         child: Row(
                           children: [
-                            Icon(
-                              widget.requestType ==
-                                      DevelopmentRequestType.appDevelopment
-                                  ? Icons.phone_android_rounded
-                                  : Icons.web_rounded,
-                              color: AppColors.primaryOrange,
-                              size: 24,
+                            Container(
+                              width: 48,
+                              height: 48,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                                boxShadow: HomeDesign.softShadow,
+                              ),
+                              child: Icon(
+                                widget.requestType ==
+                                        DevelopmentRequestType.appDevelopment
+                                    ? Icons.phone_android_rounded
+                                    : Icons.web_rounded,
+                                color: HomeDesign.brandGreen,
+                                size: 24,
+                              ),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -142,108 +191,146 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
                                       .getDisplayName(context)
                                       .toLowerCase(),
                                 ),
-                                style: TextStyle(
-                                  color: Theme.of(
-                                    context,
-                                  ).textTheme.bodySmall?.color,
-                                  fontSize: 14,
+                                style: HomeDesign.body.copyWith(
+                                  height: 1.45,
+                                  color: isLight
+                                      ? HomeDesign.heroInk
+                                      : Theme.of(
+                                          context,
+                                        ).textTheme.bodySmall?.color,
                                 ),
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 12),
 
-                      // Name field (optional)
-                      _buildTextField(
-                        label: AppLocalizations.of(context)!.nameLabel,
-                        controller: _nameController,
-                        textInputAction: TextInputAction.next,
-                        validator: (value) {
-                          if (value != null && value.trim().isNotEmpty) {
-                            return Validators.getNameError(context, value);
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 16),
+                      // Form fields card
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: isLight
+                              ? Colors.white
+                              : Theme.of(context).cardColor,
+                          borderRadius: HomeDesign.cardRadius,
+                          border: Border.all(
+                            color: isLight
+                                ? HomeDesign.line
+                                : Theme.of(context).dividerColor,
+                          ),
+                          boxShadow: isLight ? _cardShadow : null,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // Name field (optional)
+                            _buildTextField(
+                              label: AppLocalizations.of(context)!.nameLabel,
+                              controller: _nameController,
+                              textInputAction: TextInputAction.next,
+                              prefixIcon: Icons.person_outline_rounded,
+                              validator: (value) {
+                                if (value != null && value.trim().isNotEmpty) {
+                                  return Validators.getNameError(context, value);
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 14),
 
-                      // Mobile field (required, read-only)
-                      _buildTextField(
-                        label: '${AppLocalizations.of(context)!.mobileLabel} *',
-                        controller: _mobileController,
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.next,
-                        readOnly: true,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return AppLocalizations.of(context)!.mobileRequired;
-                          }
-                          return Validators.getPhoneError(context, value);
-                        },
-                      ),
-                      const SizedBox(height: 16),
+                            // Mobile field (required, read-only)
+                            _buildTextField(
+                              label:
+                                  '${AppLocalizations.of(context)!.mobileLabel} *',
+                              controller: _mobileController,
+                              keyboardType: TextInputType.phone,
+                              textInputAction: TextInputAction.next,
+                              readOnly: true,
+                              prefixIcon: Icons.phone_outlined,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return AppLocalizations.of(
+                                    context,
+                                  )!.mobileRequired;
+                                }
+                                return Validators.getPhoneError(context, value);
+                              },
+                            ),
+                            const SizedBox(height: 14),
 
-                      // Email field (required, read-only)
-                      _buildTextField(
-                        label: '${AppLocalizations.of(context)!.emailLabel} *',
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        readOnly: true,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return AppLocalizations.of(context)!.emailRequired;
-                          }
-                          return Validators.getEmailError(context, value);
-                        },
-                      ),
-                      const SizedBox(height: 16),
+                            // Email field (required, read-only)
+                            _buildTextField(
+                              label:
+                                  '${AppLocalizations.of(context)!.emailLabel} *',
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              readOnly: true,
+                              prefixIcon: Icons.email_outlined,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return AppLocalizations.of(
+                                    context,
+                                  )!.emailRequired;
+                                }
+                                return Validators.getEmailError(context, value);
+                              },
+                            ),
+                            const SizedBox(height: 14),
 
-                      // Description field (required)
-                      _buildTextField(
-                        label:
-                            '${AppLocalizations.of(context)!.descriptionLabel} *',
-                        controller: _descriptionController,
-                        textInputAction: TextInputAction.done,
-                        maxLines: 5,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return AppLocalizations.of(
-                              context,
-                            )!.descriptionRequired;
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 8),
+                            // Description field (required)
+                            _buildTextField(
+                              label:
+                                  '${AppLocalizations.of(context)!.descriptionLabel} *',
+                              controller: _descriptionController,
+                              textInputAction: TextInputAction.done,
+                              maxLines: 5,
+                              prefixIcon: Icons.notes_rounded,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return AppLocalizations.of(
+                                    context,
+                                  )!.descriptionRequired;
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 10),
 
-                      // Required fields note
-                      Text(
-                        AppLocalizations.of(context)!.requiredFieldsNote,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Theme.of(context).textTheme.bodySmall?.color,
-                          fontStyle: FontStyle.italic,
+                            // Required fields note
+                            Text(
+                              AppLocalizations.of(context)!.requiredFieldsNote,
+                              style: HomeDesign.caption.copyWith(
+                                fontStyle: FontStyle.italic,
+                                color: isLight
+                                    ? HomeDesign.inkMuted
+                                    : Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall?.color,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 20),
 
                       // Submit button
                       SizedBox(
-                        height: 48,
+                        height: 52,
                         child: ElevatedButton(
                           onPressed: _isSubmitting
                               ? null
                               : () => _submit(context),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryOrange,
+                            backgroundColor: HomeDesign.brandGreen,
                             foregroundColor: Colors.white,
-                            disabledBackgroundColor: AppColors.primaryOrange
+                            disabledBackgroundColor: HomeDesign.brandGreen
                                 .withOpacity(0.6),
+                            disabledForegroundColor: Colors.white,
+                            elevation: 0,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(14),
                             ),
                           ),
                           child: _isSubmitting
@@ -260,9 +347,9 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
                                 )
                               : Text(
                                   AppLocalizations.of(context)!.submitRequest,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
+                                  style: HomeDesign.headerStrong.copyWith(
+                                    fontSize: 15,
+                                    color: Colors.white,
                                   ),
                                 ),
                         ),
@@ -286,7 +373,9 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
     String? Function(String?)? validator,
     int maxLines = 1,
     bool readOnly = false,
+    IconData? prefixIcon,
   }) {
+    final bool isLight = Theme.of(context).brightness == Brightness.light;
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
@@ -294,22 +383,39 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
       validator: validator,
       maxLines: maxLines,
       readOnly: readOnly,
+      style: isLight ? HomeDesign.productName.copyWith(fontSize: 14.5) : null,
       decoration: InputDecoration(
         labelText: label,
+        labelStyle: isLight ? HomeDesign.searchHint : null,
+        floatingLabelStyle: isLight
+            ? HomeDesign.viewAll.copyWith(fontSize: 13)
+            : null,
+        alignLabelWithHint: maxLines > 1,
+        prefixIcon: prefixIcon == null || maxLines > 1
+            ? null
+            : Icon(prefixIcon, size: 20, color: HomeDesign.brandGreen),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
         filled: true,
         fillColor: readOnly
             ? (Theme.of(context).brightness == Brightness.light
                   ? AppColors.grey100
                   : Theme.of(context).colorScheme.surfaceContainerHighest)
-            : Theme.of(context).cardColor,
+            : (isLight ? Colors.white : Theme.of(context).cardColor),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor),
+          borderSide: BorderSide(
+            color: isLight
+                ? HomeDesign.searchBorder
+                : Theme.of(context).dividerColor,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.primaryOrange, width: 1.5),
+          borderSide: const BorderSide(color: HomeDesign.brandGreen, width: 1.6),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -317,7 +423,7 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.6),
         ),
       ),
     );

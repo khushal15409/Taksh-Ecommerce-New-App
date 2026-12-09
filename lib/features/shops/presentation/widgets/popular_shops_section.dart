@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
 import 'package:taksh_e_commerce/features/shops/presentation/widgets/shop_widgets.dart';
 
@@ -45,24 +46,20 @@ class _PopularShopsSectionState extends State<PopularShopsSection> {
             padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
             child: Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text('Popular Shops on Taksh',
-                      style:
-                          TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+                      style: HomeDesign.sectionTitle.copyWith(fontSize: 17)),
                 ),
                 GestureDetector(
                   onTap: () => context.push(AppRoutes.shops),
-                  child: const Text('View All  →',
-                      style: TextStyle(
-                          color: kShopAccentDark,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800)),
+                  child: Text('View All  →',
+                      style: HomeDesign.viewAll.copyWith(fontSize: 13)),
                 ),
               ],
             ),
           ),
           SizedBox(
-            height: 112,
+            height: 120,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -77,14 +74,9 @@ class _PopularShopsSectionState extends State<PopularShopsSection> {
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(18),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.07),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+                      borderRadius: HomeDesign.cardRadius,
+                      border: Border.all(color: HomeDesign.line),
+                      boxShadow: HomeDesign.cardShadow,
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -96,8 +88,8 @@ class _PopularShopsSectionState extends State<PopularShopsSection> {
                           child: Text(s.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  fontSize: 12.5, fontWeight: FontWeight.w800)),
+                              style: HomeDesign.productName
+                                  .copyWith(fontSize: 12.5, fontWeight: FontWeight.w800)),
                         ),
                         const SizedBox(height: 2),
                         RatingChip(

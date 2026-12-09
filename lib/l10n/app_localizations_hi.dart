@@ -2483,7 +2483,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeServicesBody => 'घर पर भरोसेमंद प्रोफेशनल बुक करें';
 
   @override
-  String get homeShopTitle => 'शॉप';
+  String get homeShopTitle => 'शॉप्स';
 
   @override
   String get homeShopBody =>

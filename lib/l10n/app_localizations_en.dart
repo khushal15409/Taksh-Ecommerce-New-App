@@ -2485,7 +2485,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeServicesBody => 'Book trusted professionals at your home';
 
   @override
-  String get homeShopTitle => 'Shop';
+  String get homeShopTitle => 'Shops';
 
   @override
   String get homeShopBody =>

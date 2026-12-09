@@ -5,6 +5,7 @@ import 'package:taksh_e_commerce/features/go_live/presentation/try_another_pinco
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/categories/presentation/widgets/category_product_card.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
@@ -68,12 +69,13 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
     final a = _availability;
     if (a == null || a.available || a.notDeployed) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: const Color(0xFFFFEBEE),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: HomeDesign.tileRadius,
+          border: Border.all(color: const Color(0xFFFFCDD2)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,9 +156,9 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8F1),
+      backgroundColor: kShopsPageBg,
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: kShopAccent))
+          ? const Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen))
           : _error != null || _shop == null
               ? _errorView()
               : _content(_shop!),
@@ -172,11 +174,30 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(_error ?? 'Shop not found'),
-                    const SizedBox(height: 12),
+                    Container(
+                      width: 72,
+                      height: 72,
+                      decoration: const BoxDecoration(
+                        color: HomeDesign.brandGreenSoft,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.storefront_outlined,
+                          size: 34, color: HomeDesign.brandGreen),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(_error ?? 'Shop not found',
+                        textAlign: TextAlign.center, style: HomeDesign.body),
+                    const SizedBox(height: 14),
                     FilledButton(
-                      style:
-                          FilledButton.styleFrom(backgroundColor: kShopAccent),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: HomeDesign.brandGreen,
+                        elevation: 0,
+                        minimumSize: const Size(140, 48),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                        textStyle: const TextStyle(
+                            fontSize: 15, fontWeight: FontWeight.w800),
+                      ),
                       onPressed: _load,
                       child: const Text('Retry'),
                     ),
@@ -190,15 +211,36 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
 
   Widget _content(Shop shop) {
     return RefreshIndicator(
-      color: kShopAccent,
+      color: HomeDesign.brandGreen,
       onRefresh: _load,
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          _hero(shop),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
-            child: _info(shop),
+          // Header shadow card: banner, logo and the shop's info.
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: HomeDesign.cardRadius,
+                  border: Border.all(color: HomeDesign.line),
+                  boxShadow: kShopsCardShadow,
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _hero(shop),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                      child: _info(shop),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
           _availabilityBanner(),
           _tabs(),
@@ -214,7 +256,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
 
   Widget _hero(Shop shop) {
     return SizedBox(
-      height: 250,
+      height: 206,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -229,29 +271,27 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.black.withOpacity(0.35), Colors.transparent],
+                  colors: [Colors.black.withOpacity(0.30), Colors.transparent],
                 ),
               ),
             ),
           ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
-              child: Row(
-                children: [
-                  _roundBtn(Icons.arrow_back_rounded,
-                      () => context.canPop() ? context.pop() : context.go(AppRoutes.home)),
-                  const Spacer(),
-                  _roundBtn(Icons.favorite_border_rounded,
-                      () => context.push(AppRoutes.wishlist)),
-                ],
-              ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+            child: Row(
+              children: [
+                _roundBtn(Icons.arrow_back_rounded,
+                    () => context.canPop() ? context.pop() : context.go(AppRoutes.home)),
+                const Spacer(),
+                _roundBtn(Icons.favorite_border_rounded,
+                    () => context.push(AppRoutes.wishlist)),
+              ],
             ),
           ),
           Positioned(
-            left: 18,
+            left: 16,
             bottom: 0,
-            child: ShopLogo(shop: shop, size: 78),
+            child: ShopLogo(shop: shop, size: 72),
           ),
         ],
       ),
@@ -264,10 +304,11 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.92),
+            color: Colors.white.withOpacity(0.95),
             shape: BoxShape.circle,
+            boxShadow: HomeDesign.softShadow,
           ),
-          child: Icon(icon, size: 22),
+          child: Icon(icon, size: 21, color: HomeDesign.ink),
         ),
       );
 
@@ -279,8 +320,8 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
           children: [
             Flexible(
               child: Text(shop.name,
-                  style: const TextStyle(
-                      fontSize: 25, fontWeight: FontWeight.w900)),
+                  style: HomeDesign.headerStrong
+                      .copyWith(fontSize: 22, height: 1.2)),
             ),
             const SizedBox(width: 6),
             const Icon(Icons.verified_rounded,
@@ -291,23 +332,30 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
           Padding(
             padding: const EdgeInsets.only(top: 3),
             child: Text(shop.categories.take(3).join(' • '),
-                style: const TextStyle(fontSize: 13.5, color: Colors.black54)),
+                style: HomeDesign.caption.copyWith(fontSize: 13)),
           ),
         const SizedBox(height: 10),
         Row(
           children: [
-            RatingChip(rating: shop.rating, reviews: shop.reviewsCount, size: 14),
+            RatingChip(rating: shop.rating, reviews: shop.reviewsCount, size: 13),
             if (shop.location != null) ...[
-              const SizedBox(width: 14),
-              const Icon(Icons.location_on_outlined,
-                  size: 17, color: Colors.black54),
-              const SizedBox(width: 2),
+              const SizedBox(width: 12),
+              Container(
+                width: 26,
+                height: 26,
+                decoration: const BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.location_on_outlined,
+                    size: 15, color: HomeDesign.brandGreen),
+              ),
+              const SizedBox(width: 6),
               Flexible(
                 child: Text(shop.location!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style:
-                        const TextStyle(fontSize: 13, color: Colors.black87)),
+                    style: HomeDesign.body.copyWith(fontSize: 13)),
               ),
             ],
           ],
@@ -318,10 +366,13 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
             Expanded(
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  backgroundColor: kShopAccent,
-                  minimumSize: const Size.fromHeight(46),
+                  backgroundColor: HomeDesign.brandGreen,
+                  elevation: 0,
+                  minimumSize: const Size.fromHeight(48),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(12)),
+                  textStyle: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w800),
                 ),
                 onPressed: () => _openProducts(),
                 icon: const Icon(Icons.shopping_bag_outlined, size: 20),
@@ -337,12 +388,14 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
   Widget _tabs() {
     const labels = ['Products', 'Categories', 'About'];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       child: Container(
+        padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: Colors.black.withOpacity(0.08)),
-          ),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+          border: Border.all(color: HomeDesign.line),
+          boxShadow: HomeDesign.softShadow,
         ),
         child: Row(
           children: [
@@ -351,23 +404,20 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _tab = i),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 11),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
-                      border: Border(
-                        bottom: BorderSide(
-                          color: _tab == i ? kShopAccent : Colors.transparent,
-                          width: 2.5,
-                        ),
-                      ),
+                      color: _tab == i ? HomeDesign.brandGreen : Colors.transparent,
+                      borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
                     ),
                     child: Text(
                       labels[i],
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: _tab == i ? FontWeight.w800 : FontWeight.w600,
-                        color: _tab == i ? kShopAccentDark : Colors.black87,
+                      style: HomeDesign.tileLabel.copyWith(
+                        fontSize: 13.5,
+                        fontWeight: _tab == i ? FontWeight.w800 : FontWeight.w700,
+                        color: _tab == i ? Colors.white : HomeDesign.inkSoft,
                       ),
                     ),
                   ),
@@ -381,45 +431,60 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
 
   Widget _about(Shop shop) {
     Widget row(IconData icon, String label, String value) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 11),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(icon, size: 20, color: kShopAccent),
+              Container(
+                width: 34,
+                height: 34,
+                decoration: const BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 18, color: HomeDesign.brandGreen),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label,
-                        style: const TextStyle(
-                            fontSize: 11.5, color: Colors.black54)),
+                    Text(label, style: HomeDesign.caption),
+                    const SizedBox(height: 1),
                     Text(value,
-                        style: const TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w700)),
+                        style: HomeDesign.productName.copyWith(
+                            fontSize: 14, fontWeight: FontWeight.w800)),
                   ],
                 ),
               ),
             ],
           ),
         );
+    final rows = <Widget>[
+      row(Icons.storefront_rounded, 'Shop', shop.name),
+      if (shop.location != null)
+        row(Icons.location_on_outlined, 'Location', shop.location!),
+      if (shop.categories.isNotEmpty)
+        row(Icons.category_outlined, 'Sells', shop.categories.join(', ')),
+      row(Icons.inventory_2_outlined, 'Products', '${shop.productsCount}'),
+    ];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: Colors.black.withOpacity(0.05)),
+          borderRadius: HomeDesign.cardRadius,
+          border: Border.all(color: HomeDesign.line),
+          boxShadow: kShopsCardShadow,
         ),
         child: Column(
           children: [
-            row(Icons.storefront_rounded, 'Shop', shop.name),
-            if (shop.location != null)
-              row(Icons.location_on_outlined, 'Location', shop.location!),
-            if (shop.categories.isNotEmpty)
-              row(Icons.category_outlined, 'Sells', shop.categories.join(', ')),
-            row(Icons.inventory_2_outlined, 'Products', '${shop.productsCount}'),
+            for (var i = 0; i < rows.length; i++) ...[
+              if (i > 0)
+                const Divider(height: 1, thickness: 1, color: HomeDesign.line),
+              rows[i],
+            ],
           ],
         ),
       ),
@@ -434,13 +499,14 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
       (Icons.support_agent_rounded, 'Customer\nSupport'),
     ];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
+      padding: const EdgeInsets.fromLTRB(12, 16, 12, 4),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: Colors.black.withOpacity(0.05)),
+          borderRadius: HomeDesign.cardRadius,
+          border: Border.all(color: HomeDesign.line),
+          boxShadow: kShopsCardShadow,
         ),
         child: Row(
           children: [
@@ -448,14 +514,20 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
               Expanded(
                 child: Column(
                   children: [
-                    Icon(it.$1, color: kShopAccent, size: 24),
-                    const SizedBox(height: 4),
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: const BoxDecoration(
+                        color: HomeDesign.brandGreenSoft,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(it.$1, color: HomeDesign.brandGreen, size: 20),
+                    ),
+                    const SizedBox(height: 6),
                     Text(it.$2,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            fontSize: 10.5,
-                            height: 1.2,
-                            fontWeight: FontWeight.w600)),
+                        style: HomeDesign.tileLabel.copyWith(
+                            fontSize: 10.5, color: HomeDesign.inkSoft)),
                   ],
                 ),
               ),
@@ -467,13 +539,14 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
 
   Widget _categories(Shop shop) {
     if (shop.categoryList.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(32),
-        child: Center(child: Text('No categories yet')),
+      return Padding(
+        padding: const EdgeInsets.all(32),
+        child: Center(
+            child: Text('No categories yet', style: HomeDesign.body)),
       );
     }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
       child: Wrap(
         spacing: 10,
         runSpacing: 10,
@@ -483,16 +556,17 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
               onTap: () => _openProducts(categoryId: c.id),
               child: Container(
                 width: (MediaQuery.of(context).size.width - 32 - 20) / 3,
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: Colors.black.withOpacity(0.05)),
+                  borderRadius: HomeDesign.cardRadius,
+                  border: Border.all(color: HomeDesign.line),
+                  boxShadow: HomeDesign.cardShadow,
                 ),
                 child: Column(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: HomeDesign.tileRadius,
                       child: ShopImage(
                         url: c.imageUrl,
                         width: 64,
@@ -500,9 +574,9 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                         fallback: Container(
                           width: 64,
                           height: 64,
-                          color: kShopAccentSoft,
+                          color: HomeDesign.tint(c.id),
                           child: Icon(ShopCategoryTile.iconFor(c.name),
-                              size: 30, color: kShopAccent),
+                              size: 30, color: HomeDesign.brandGreen),
                         ),
                       ),
                     ),
@@ -511,11 +585,10 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            fontSize: 12, fontWeight: FontWeight.w700)),
+                        style: HomeDesign.tileLabel.copyWith(fontSize: 12)),
+                    const SizedBox(height: 2),
                     Text('${c.count} items',
-                        style: const TextStyle(
-                            fontSize: 10.5, color: Colors.black54)),
+                        style: HomeDesign.caption.copyWith(fontSize: 10.5)),
                   ],
                 ),
               ),
@@ -528,31 +601,38 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
   Widget _topProducts(Shop shop) {
     if (_products.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 18),
+      padding: const EdgeInsets.only(top: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             child: Row(
               children: [
-                const Expanded(
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: const BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.shopping_bag_outlined,
+                      size: 17, color: HomeDesign.brandGreen),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
                   child: Text('Products',
-                      style:
-                          TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+                      style: HomeDesign.headerStrong.copyWith(fontSize: 17)),
                 ),
                 GestureDetector(
                   onTap: () => _openProducts(),
-                  child: const Text('View All  →',
-                      style: TextStyle(
-                          color: kShopAccentDark,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800)),
+                  child: Text('View All  →',
+                      style: HomeDesign.viewAll.copyWith(fontSize: 13)),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

@@ -27,26 +27,29 @@ class _OnboardingPageState extends State<OnboardingPage> {
   static const double _topBarHeight = 72;
 
   static const List<_OnboardingStep> _steps = [
+    // Branded illustrations (Taksh delivery, shopping, home services) in the
+    // dashboard's green / orange.
     _OnboardingStep(
-      image: 'assets/images/illustrations/onboarding_delivery.svg',
+      image: 'assets/images/onboarding/onboarding_delivery_bg.jpg',
       titleKey: _TitleKey.title1,
       subtitleKey: _TitleKey.subtitle1,
-      backgroundColor: Color(0xFFFFF7F0), // Soft peach white
-      accent: Color(0xFFF97316),
+      backgroundColor: Color(0xFFF1FAEC), // Soft mint white
+      accent: Color(0xFF0E7A32),
     ),
     _OnboardingStep(
-      image: 'assets/images/illustrations/onboarding_shop.svg',
+      image: 'assets/images/onboarding/onboarding_shop_bg.jpg',
       titleKey: _TitleKey.title2,
       subtitleKey: _TitleKey.subtitle2,
-      backgroundColor: Color(0xFFF1FAF4), // Soft mint white
-      accent: Color(0xFF2F7A4B),
+      backgroundColor: Color(0xFFFFF5EC), // Soft peach white
+      accent: Color(0xFFE85F00),
     ),
     _OnboardingStep(
-      image: 'assets/images/illustrations/onboarding_service.svg',
+      image: 'assets/images/home/services_hero.png',
       titleKey: _TitleKey.title3,
       subtitleKey: _TitleKey.subtitle3,
-      backgroundColor: Color(0xFFF6F1FF), // Soft lilac white
-      accent: Color(0xFF7C3AED),
+      backgroundColor: Color(0xFFEEF8EA), // Soft green white
+      accent: Color(0xFF075A22),
+      cover: false,
     ),
   ];
 
@@ -175,21 +178,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: step.accent.withOpacity(0.08),
-                              borderRadius: BorderRadius.circular(32),
-                              border: Border.all(
-                                color: step.accent.withOpacity(0.15),
-                              ),
-                            ),
-                            padding: const EdgeInsets.all(16),
-                            child: SvgPicture.asset(
-                              step.image,
-                              fit: BoxFit.contain,
-                            ),
-                          ),
+                          child: _StepArt(step: step),
                         ),
                       ),
                       Padding(
@@ -358,13 +347,62 @@ class _OnboardingStep {
   final Color backgroundColor;
   final Color accent;
 
+  /// Fill the card with the picture (true) or show it whole (false).
+  final bool cover;
+
   const _OnboardingStep({
     required this.image,
     required this.titleKey,
     required this.subtitleKey,
     required this.backgroundColor,
     required this.accent,
+    this.cover = true,
   });
+}
+
+/// The step's illustration in a rounded shadow card.
+class _StepArt extends StatelessWidget {
+  final _OnboardingStep step;
+
+  const _StepArt({required this.step});
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    // Decode at screen size: the source pictures are large.
+    final cacheWidth = (media.size.width * media.devicePixelRatio).round();
+    final fallback = Center(
+      child: Icon(Icons.image_outlined, size: 56, color: step.accent.withOpacity(0.4)),
+    );
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: step.cover ? Colors.white : step.accent.withOpacity(0.08),
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: Colors.white, width: 3),
+        boxShadow: [
+          BoxShadow(
+            color: step.accent.withOpacity(0.18),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(25),
+        child: step.image.endsWith('.svg')
+            ? SvgPicture.asset(step.image, fit: BoxFit.contain)
+            : Image.asset(
+                step.image,
+                fit: step.cover ? BoxFit.cover : BoxFit.contain,
+                alignment: step.cover ? Alignment.topCenter : Alignment.bottomCenter,
+                cacheWidth: cacheWidth,
+                filterQuality: FilterQuality.medium,
+                errorBuilder: (_, __, ___) => fallback,
+              ),
+      ),
+    );
+  }
 }
 
 /// Discriminates which title/subtitle string to read from [AppLocalizations].

@@ -6,6 +6,7 @@ import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:taksh_e_commerce/features/home_service/domain/entities/courier_booking_history.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_service_cubit.dart';
@@ -34,7 +35,19 @@ class CourierHistoryPage extends StatelessWidget {
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
-const _gradient = [Color(0xFFF97316), Color(0xFFF97316)];
+const _accent = HomeDesign.brandGreen;
+const _pageBg = Color(0xFFF4F7F4);
+const _softFill = Color(0xFFF7FAF7);
+
+/// White rounded shadow card of the dashboard theme.
+const _cardDecoration = BoxDecoration(
+  color: Colors.white,
+  borderRadius: HomeDesign.cardRadius,
+  border: Border.fromBorderSide(BorderSide(color: HomeDesign.line)),
+  boxShadow: [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+  ],
+);
 final _dateFormat = DateFormat('dd MMM yyyy, hh:mm a');
 
 String _formatDate(DateTime? date) =>
@@ -49,7 +62,7 @@ Color _statusColor(String status) {
   switch (status.toLowerCase().replaceAll(' ', '_')) {
     case 'delivered':
     case 'paid':
-      return const Color(0xFF2F7A4B);
+      return HomeDesign.brandGreen;
     case 'pending':
     case 'payment_pending':
       return const Color(0xFFF57F17);
@@ -104,8 +117,13 @@ Future<void> _confirmCancel(
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      title: const Text('Cancel Booking?'),
+      title: Text(
+        'Cancel Booking?',
+        style: HomeDesign.headerStrong.copyWith(fontSize: 18),
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +131,7 @@ Future<void> _confirmCancel(
           Text(
             'This will cancel your courier booking. Paid bookings are refunded '
             'as per the cancellation policy.',
-            style: TextStyle(color: Colors.grey[700], height: 1.4),
+            style: HomeDesign.body,
           ),
           const SizedBox(height: AppSpacing.md),
           TextField(
@@ -122,8 +140,23 @@ Future<void> _confirmCancel(
             decoration: InputDecoration(
               labelText: 'Reason (optional)',
               hintText: 'Tell us why you are cancelling',
+              hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13),
+              filled: true,
+              fillColor: Colors.white,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: HomeDesign.searchBorder),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: HomeDesign.searchBorder),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(
+                  color: HomeDesign.brandGreen,
+                  width: 1.6,
+                ),
               ),
             ),
           ),
@@ -132,15 +165,21 @@ Future<void> _confirmCancel(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
+          style: TextButton.styleFrom(
+            foregroundColor: HomeDesign.inkSoft,
+            textStyle: const TextStyle(fontWeight: FontWeight.w700),
+          ),
           child: const Text('Keep Booking'),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(ctx, true),
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.error,
+            backgroundColor: HomeDesign.discountRed,
             foregroundColor: Colors.white,
+            elevation: 0,
+            textStyle: const TextStyle(fontWeight: FontWeight.w800),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
           child: const Text('Cancel Booking'),
@@ -170,16 +209,14 @@ void _downloadInvoice(BuildContext context, int id, String bookingNumber) {
 
 PreferredSizeWidget _gradientAppBar(String title, {List<Widget>? actions}) {
   return AppBar(
-    title: Text(title),
-    flexibleSpace: Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFFF97316), Color(0xFFFFA726)],
-        ),
-      ),
-    ),
-    foregroundColor: Colors.white,
+    title: Text(title, style: HomeDesign.headerStrong.copyWith(fontSize: 17)),
+    backgroundColor: Colors.white,
+    surfaceTintColor: Colors.white,
+    foregroundColor: HomeDesign.ink,
+    iconTheme: const IconThemeData(color: HomeDesign.ink),
     elevation: 0,
+    scrolledUnderElevation: 0,
+    shape: const Border(bottom: BorderSide(color: HomeDesign.line)),
     actions: actions,
   );
 }
@@ -188,7 +225,7 @@ void _toast(BuildContext context, String message, {bool error = false}) {
   AppToastMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(message),
-      backgroundColor: error ? AppColors.error : const Color(0xFF2F7A4B),
+      backgroundColor: error ? AppColors.error : HomeDesign.brandGreen,
       behavior: SnackBarBehavior.floating,
     ),
   );
@@ -202,22 +239,32 @@ class _CourierHistoryBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: _pageBg,
       appBar: _gradientAppBar(
         'Courier History',
         actions: [
-          TextButton.icon(
-            onPressed: () => Navigator.pop(context),
-            icon: const Icon(
-              Icons.add_circle_outline_rounded,
-              size: 20,
-              color: Colors.white,
-            ),
-            label: const Text(
-              'New Booking',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: TextButton.icon(
+              onPressed: () => Navigator.pop(context),
+              style: TextButton.styleFrom(
+                foregroundColor: HomeDesign.brandGreen,
+                backgroundColor: HomeDesign.brandGreenSoft,
+                shape: const StadiumBorder(),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+              ),
+              icon: const Icon(
+                Icons.add_circle_outline_rounded,
+                size: 18,
+                color: HomeDesign.brandGreen,
+              ),
+              label: const Text(
+                'New Booking',
+                style: TextStyle(
+                  color: HomeDesign.brandGreen,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                ),
               ),
             ),
           ),
@@ -259,12 +306,10 @@ class _CourierHistoryBody extends StatelessWidget {
                 onRefresh: () => context
                     .read<HomeServiceCubit>()
                     .fetchCourierBookings(perPage: 30),
-                color: AppColors.primaryOrange,
+                color: HomeDesign.brandGreen,
                 child: ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(
-                    AppSpacing.screenPaddingHorizontal,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
                   itemCount: bookings.length + 1,
                   itemBuilder: (context, index) {
                     if (index == 0) {
@@ -272,7 +317,7 @@ class _CourierHistoryBody extends StatelessWidget {
                     }
                     final booking = bookings[index - 1];
                     return Padding(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                      padding: const EdgeInsets.only(bottom: 12),
                       child: _BookingCard(
                         booking: booking,
                         onTap: () => _openDetails(context, booking),
@@ -310,32 +355,43 @@ class _CourierHistoryBody extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, int count) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md, top: AppSpacing.xs),
+      padding: const EdgeInsets.only(bottom: 12, top: 2),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFFF97316), Color(0xFFFFA726)],
-              ),
-              borderRadius: BorderRadius.circular(10),
+              color: HomeDesign.brandGreen,
+              borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+              boxShadow: [
+                BoxShadow(
+                  color: HomeDesign.brandGreen.withValues(alpha: 0.25),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
-            child: Text(
-              '$count',
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
-                fontSize: 14,
-              ),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.xs),
-          Text(
-            count == 1 ? 'Booking' : 'Bookings',
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: Colors.grey[700],
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '$count',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  count == 1 ? 'Booking' : 'Bookings',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -370,73 +426,63 @@ class _BookingCard extends StatelessWidget {
       shipmentStatus: booking.shipmentStatus,
     );
 
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.grey[200]!),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(colors: _gradient),
-                      borderRadius: BorderRadius.circular(12),
+    return Container(
+      decoration: _cardDecoration,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: HomeDesign.cardRadius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: const BoxDecoration(
+                        color: HomeDesign.brandGreenSoft,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.local_shipping_rounded,
+                        color: HomeDesign.brandGreen,
+                        size: 21,
+                      ),
                     ),
-                    child: const Icon(
-                      Icons.local_shipping_rounded,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          booking.courierName.isNotEmpty
-                              ? booking.courierName
-                              : 'Courier Booking',
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          'Booking #${booking.bookingNumber}',
-                          style: TextStyle(
-                            color: Colors.grey[500],
-                            fontSize: 12,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            booking.courierName.isNotEmpty
+                                ? booking.courierName
+                                : 'Courier Booking',
+                            style: HomeDesign.headerStrong.copyWith(
+                              fontSize: 15,
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 2),
+                          Text(
+                            'Booking #${booking.bookingNumber}',
+                            style: HomeDesign.caption.copyWith(fontSize: 12),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  _StatusPill(label: label, color: sColor, small: true),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 8,
+                    const SizedBox(width: 8),
+                    _StatusPill(label: label, color: sColor, small: true),
+                  ],
                 ),
-                decoration: BoxDecoration(
-                  color: Colors.grey[50],
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
+                const SizedBox(height: 12),
+                const Divider(height: 1, thickness: 1, color: HomeDesign.line),
+                const SizedBox(height: 12),
+                Row(
                   children: [
                     Expanded(
                       child: _DateInfo(
@@ -445,7 +491,7 @@ class _BookingCard extends StatelessWidget {
                         icon: Icons.calendar_today_rounded,
                       ),
                     ),
-                    Container(width: 1, height: 28, color: Colors.grey[300]),
+                    Container(width: 1, height: 30, color: HomeDesign.line),
                     Expanded(
                       child: _DateInfo(
                         label: booking.awbCode != null ? 'AWB' : 'Route',
@@ -459,101 +505,114 @@ class _BookingCard extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Total Amount',
-                    style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
                   ),
-                  Text(
-                    '₹${_formatAmount(booking.totalAmount)}',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
-                      color: _gradient.first,
-                    ),
+                  decoration: BoxDecoration(
+                    color: _softFill,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Total Amount',
+                        style: HomeDesign.body.copyWith(fontSize: 13),
+                      ),
+                      Text(
+                        '₹${_formatAmount(booking.totalAmount)}',
+                        style: HomeDesign.price.copyWith(
+                          fontSize: 16,
+                          color: _accent,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (showCancel || booking.isPaid) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      if (showCancel) ...[
+                        Expanded(
+                          child: SizedBox(
+                            height: 40,
+                            child: OutlinedButton.icon(
+                              onPressed: onCancel,
+                              icon: const Icon(
+                                Icons.cancel_rounded,
+                                size: 16,
+                                color: HomeDesign.discountRed,
+                              ),
+                              label: const Text(
+                                'Cancel',
+                                style: TextStyle(
+                                  color: HomeDesign.discountRed,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              style: OutlinedButton.styleFrom(
+                                side: BorderSide(
+                                  color: HomeDesign.discountRed.withValues(
+                                    alpha: 0.4,
+                                  ),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (booking.isPaid) const SizedBox(width: 10),
+                      ],
+                      if (booking.isPaid)
+                        Expanded(
+                          child: SizedBox(
+                            height: 40,
+                            child: OutlinedButton.icon(
+                              onPressed: () => _downloadInvoice(
+                                context,
+                                booking.id,
+                                booking.bookingNumber,
+                              ),
+                              icon: const Icon(
+                                Icons.download_rounded,
+                                size: 16,
+                                color: _accent,
+                              ),
+                              label: const Text(
+                                'Invoice',
+                                style: TextStyle(
+                                  color: _accent,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              style: OutlinedButton.styleFrom(
+                                side: const BorderSide(color: _accent),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ],
-              ),
-              if (showCancel || booking.isPaid) ...[
-                const SizedBox(height: AppSpacing.sm),
-                Row(
-                  children: [
-                    if (showCancel) ...[
-                      Expanded(
-                        child: SizedBox(
-                          height: 36,
-                          child: OutlinedButton.icon(
-                            onPressed: onCancel,
-                            icon: Icon(
-                              Icons.cancel_rounded,
-                              size: 16,
-                              color: Colors.red[400],
-                            ),
-                            label: Text(
-                              'Cancel',
-                              style: TextStyle(
-                                color: Colors.red[400],
-                                fontSize: 12,
-                              ),
-                            ),
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(color: Colors.red[200]!),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      if (booking.isPaid) const SizedBox(width: 8),
-                    ],
-                    if (booking.isPaid)
-                      Expanded(
-                        child: SizedBox(
-                          height: 36,
-                          child: OutlinedButton.icon(
-                            onPressed: () => _downloadInvoice(
-                              context,
-                              booking.id,
-                              booking.bookingNumber,
-                            ),
-                            icon: Icon(
-                              Icons.download_rounded,
-                              size: 16,
-                              color: _gradient.first,
-                            ),
-                            label: Text(
-                              'Invoice',
-                              style: TextStyle(
-                                color: _gradient.first,
-                                fontSize: 12,
-                              ),
-                            ),
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(
-                                color: _gradient.first.withValues(alpha: 0.4),
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -577,18 +636,18 @@ class _StatusPill extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: small ? 10 : 12,
-        vertical: small ? 4 : 6,
+        vertical: small ? 5 : 6,
       ),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(small ? 8 : 10),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
       ),
       child: Text(
         label.toUpperCase(),
         style: TextStyle(
-          fontSize: small ? 10 : 12,
-          fontWeight: FontWeight.w700,
+          fontSize: small ? 10 : 11.5,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.3,
           color: color,
         ),
       ),
@@ -613,21 +672,27 @@ class _DateInfo extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
         children: [
-          Icon(icon, size: 14, color: Colors.grey[500]),
-          const SizedBox(width: 6),
+          Container(
+            width: 28,
+            height: 28,
+            decoration: const BoxDecoration(
+              color: HomeDesign.brandGreenSoft,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 14, color: HomeDesign.brandGreen),
+          ),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  label,
-                  style: TextStyle(fontSize: 10, color: Colors.grey[500]),
-                ),
+                Text(label, style: HomeDesign.caption.copyWith(fontSize: 10.5)),
                 Text(
                   value,
                   style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: HomeDesign.ink,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -686,7 +751,7 @@ class _BookingDetailBody extends StatelessWidget {
             return _buildDetail(context, state.booking);
           }
           return Scaffold(
-            backgroundColor: Colors.transparent,
+            backgroundColor: _pageBg,
             appBar: _gradientAppBar('Booking Details'),
             body: state is CourierBookingDetailError
                 ? _ErrorView(
@@ -697,7 +762,7 @@ class _BookingDetailBody extends StatelessWidget {
                   )
                 : const Center(
                     child: CircularProgressIndicator(
-                      color: AppColors.primaryOrange,
+                      color: HomeDesign.brandGreen,
                     ),
                   ),
           );
@@ -720,31 +785,30 @@ class _BookingDetailBody extends StatelessWidget {
     final unit = booking.dimensionUnit;
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: _pageBg,
       appBar: _gradientAppBar('Booking #${booking.bookingNumber}'),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.screenPaddingHorizontal),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         children: [
-          const SizedBox(height: AppSpacing.sm),
 
           // ── Courier + Status header ──
           _SectionCard(
             child: Row(
               children: [
                 Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(colors: _gradient),
-                    borderRadius: BorderRadius.circular(14),
+                  width: 50,
+                  height: 50,
+                  decoration: const BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.local_shipping_rounded,
-                    color: Colors.white,
+                    color: HomeDesign.brandGreen,
                     size: 24,
                   ),
                 ),
-                const SizedBox(width: AppSpacing.sm),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -753,12 +817,12 @@ class _BookingDetailBody extends StatelessWidget {
                         booking.courierName.isNotEmpty
                             ? booking.courierName
                             : 'Courier Booking',
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                        style: HomeDesign.headerStrong.copyWith(fontSize: 17),
                       ),
+                      const SizedBox(height: 2),
                       Text(
                         'Booking #${booking.bookingNumber}',
-                        style: TextStyle(color: Colors.grey[500], fontSize: 13),
+                        style: HomeDesign.caption.copyWith(fontSize: 12.5),
                       ),
                     ],
                   ),
@@ -767,7 +831,7 @@ class _BookingDetailBody extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: 12),
 
           // ── Pickup ──
           _SectionCard(
@@ -786,7 +850,7 @@ class _BookingDetailBody extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: 12),
 
           // ── Delivery ──
           _SectionCard(
@@ -805,7 +869,7 @@ class _BookingDetailBody extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: 12),
 
           // ── Parcel ──
           _SectionCard(
@@ -842,7 +906,7 @@ class _BookingDetailBody extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: 12),
 
           // ── Courier & tracking ──
           if (booking.courierName.isNotEmpty || booking.awbCode != null) ...[
@@ -872,6 +936,12 @@ class _BookingDetailBody extends StatelessWidget {
                           Uri.parse(booking.trackingUrl!),
                           mode: LaunchMode.externalApplication,
                         ),
+                        style: TextButton.styleFrom(
+                          foregroundColor: HomeDesign.brandGreen,
+                          textStyle: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
                         icon: const Icon(Icons.open_in_new_rounded, size: 16),
                         label: const Text('Track shipment'),
                       ),
@@ -879,7 +949,7 @@ class _BookingDetailBody extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: 12),
           ],
 
           // ── Payment ──
@@ -917,7 +987,7 @@ class _BookingDetailBody extends StatelessWidget {
                   label: 'Total',
                   amount: booking.totalAmount,
                   isBold: true,
-                  color: _gradient.first,
+                  color: _accent,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Container(
@@ -927,15 +997,15 @@ class _BookingDetailBody extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.grey[100],
-                    borderRadius: BorderRadius.circular(10),
+                    color: _softFill,
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         'Payment Status',
-                        style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                        style: HomeDesign.body.copyWith(fontSize: 13),
                       ),
                       _StatusPill(
                         label: booking.paymentStatus,
@@ -949,13 +1019,13 @@ class _BookingDetailBody extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     'Refund: ${booking.refundStatus!.replaceAll('_', ' ')}',
-                    style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                    style: HomeDesign.caption.copyWith(fontSize: 12),
                   ),
                 ],
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: 12),
 
           // ── Timeline ──
           if (booking.timeline.isNotEmpty || booking.createdAt != null) ...[
@@ -990,7 +1060,7 @@ class _BookingDetailBody extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: 12),
           ],
 
           // ── Cancel + Download Invoice ──
@@ -1007,56 +1077,55 @@ class _BookingDetailBody extends StatelessWidget {
                           context.read<HomeServiceCubit>(),
                           booking.id,
                         ),
-                        icon: Icon(
+                        icon: const Icon(
                           Icons.cancel_rounded,
                           size: 18,
-                          color: Colors.red[400],
+                          color: HomeDesign.discountRed,
                         ),
-                        label: Text(
+                        label: const Text(
                           'Cancel Booking',
                           style: TextStyle(
-                            color: Colors.red[400],
-                            fontWeight: FontWeight.w600,
+                            color: HomeDesign.discountRed,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                         style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: Colors.red[200]!),
+                          backgroundColor: Colors.white,
+                          side: BorderSide(
+                            color: HomeDesign.discountRed.withValues(
+                              alpha: 0.45,
+                            ),
+                          ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                       ),
                     ),
                   ),
-                  if (booking.isPaid) const SizedBox(width: AppSpacing.sm),
+                  if (booking.isPaid) const SizedBox(width: 10),
                 ],
                 if (booking.isPaid)
                   Expanded(
                     child: SizedBox(
                       height: 48,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(colors: _gradient),
-                          borderRadius: BorderRadius.circular(14),
+                      child: ElevatedButton.icon(
+                        onPressed: () => _downloadInvoice(
+                          context,
+                          booking.id,
+                          booking.bookingNumber,
                         ),
-                        child: ElevatedButton.icon(
-                          onPressed: () => _downloadInvoice(
-                            context,
-                            booking.id,
-                            booking.bookingNumber,
-                          ),
-                          icon: const Icon(Icons.download_rounded, size: 18),
-                          label: const Text(
-                            'Download Invoice',
-                            style: TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.transparent,
-                            shadowColor: Colors.transparent,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
+                        icon: const Icon(Icons.download_rounded, size: 18),
+                        label: const Text(
+                          'Download Invoice',
+                          style: TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: HomeDesign.brandGreen,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                       ),
@@ -1064,34 +1133,21 @@ class _BookingDetailBody extends StatelessWidget {
                   ),
               ],
             ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: 16),
 
           // ── Need Help ──
           _SectionCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
-                  children: [
-                    Icon(
-                      Icons.help_outline_rounded,
-                      color: AppColors.primaryOrange,
-                      size: 22,
-                    ),
-                    SizedBox(width: 8),
-                    Text(
-                      'Need Help?',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
+                const _SectionTitle(
+                  icon: Icons.help_outline_rounded,
+                  title: 'Need Help?',
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 Text(
                   'Do you have any issues with this booking?',
-                  style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                  style: HomeDesign.body.copyWith(fontSize: 13),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 SizedBox(
@@ -1108,8 +1164,10 @@ class _BookingDetailBody extends StatelessWidget {
                     ),
                     label: const Text('Chat with us'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryOrange,
+                      backgroundColor: HomeDesign.brandGreen,
                       foregroundColor: Colors.white,
+                      elevation: 0,
+                      textStyle: const TextStyle(fontWeight: FontWeight.w800),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -1131,8 +1189,9 @@ class _BookingDetailBody extends StatelessWidget {
                     icon: const Icon(Icons.email_rounded, size: 18),
                     label: const Text('Send us an email'),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: AppColors.primaryOrange),
-                      foregroundColor: AppColors.primaryOrange,
+                      side: const BorderSide(color: HomeDesign.brandGreen),
+                      foregroundColor: HomeDesign.brandGreen,
+                      textStyle: const TextStyle(fontWeight: FontWeight.w800),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -1142,7 +1201,7 @@ class _BookingDetailBody extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.xl),
+          const SizedBox(height: 24),
         ],
       ),
     );
@@ -1159,18 +1218,8 @@ class _SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.all(16),
+      decoration: _cardDecoration,
       child: child,
     );
   }
@@ -1187,21 +1236,16 @@ class _SectionTitle extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 30,
-          height: 30,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: _gradient),
-            borderRadius: BorderRadius.circular(8),
+          width: 32,
+          height: 32,
+          decoration: const BoxDecoration(
+            color: HomeDesign.brandGreenSoft,
+            shape: BoxShape.circle,
           ),
-          child: Icon(icon, color: Colors.white, size: 16),
+          child: Icon(icon, color: HomeDesign.brandGreen, size: 17),
         ),
-        const SizedBox(width: 8),
-        Text(
-          title,
-          style: Theme.of(
-            context,
-          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-        ),
+        const SizedBox(width: 10),
+        Text(title, style: HomeDesign.headerStrong.copyWith(fontSize: 15)),
       ],
     );
   }
@@ -1224,13 +1268,17 @@ class _DetailRow extends StatelessWidget {
             width: 110,
             child: Text(
               label,
-              style: TextStyle(color: Colors.grey[600], fontSize: 13),
+              style: HomeDesign.caption.copyWith(fontSize: 13),
             ),
           ),
           Expanded(
             child: Text(
               value.isEmpty ? '—' : value,
-              style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 13,
+                color: HomeDesign.ink,
+              ),
             ),
           ),
         ],
@@ -1268,19 +1316,19 @@ class _PriceRow extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              color: Colors.grey[isBold ? 800 : 600],
-              fontSize: isBold ? 14 : 13,
-              fontWeight: isBold ? FontWeight.w700 : FontWeight.normal,
+              color: isBold ? HomeDesign.ink : HomeDesign.inkSoft,
+              fontSize: isBold ? 14.5 : 13,
+              fontWeight: isBold ? FontWeight.w900 : FontWeight.w600,
             ),
           ),
           Text(
             displayAmount,
             style: TextStyle(
-              fontWeight: isBold ? FontWeight.w800 : FontWeight.w500,
-              fontSize: isBold ? 16 : 13,
+              fontWeight: isBold ? FontWeight.w900 : FontWeight.w700,
+              fontSize: isBold ? 17 : 13,
               color: isDiscount
-                  ? const Color(0xFF2F7A4B)
-                  : (color ?? Colors.grey[800]),
+                  ? HomeDesign.brandGreen
+                  : (color ?? HomeDesign.ink),
             ),
           ),
         ],
@@ -1308,12 +1356,16 @@ class _TimelineRow extends StatelessWidget {
               Container(
                 width: 12,
                 height: 12,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFF97316),
+                decoration: BoxDecoration(
+                  color: HomeDesign.brandGreen,
                   shape: BoxShape.circle,
+                  border: Border.all(
+                    color: HomeDesign.brandGreenSoft,
+                    width: 2,
+                  ),
                 ),
               ),
-              Container(width: 2, height: 22, color: Colors.grey[300]),
+              Container(width: 2, height: 22, color: HomeDesign.line),
             ],
           ),
           const SizedBox(width: 10),
@@ -1324,19 +1376,20 @@ class _TimelineRow extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w800,
                     fontSize: 13,
+                    color: HomeDesign.ink,
                   ),
                 ),
                 if (at != null)
                   Text(
                     _formatDate(at),
-                    style: TextStyle(color: Colors.grey[500], fontSize: 11),
+                    style: HomeDesign.caption.copyWith(fontSize: 11),
                   ),
                 if (note != null && note!.isNotEmpty)
                   Text(
                     note!,
-                    style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                    style: HomeDesign.body.copyWith(fontSize: 12),
                   ),
               ],
             ),
@@ -1353,27 +1406,24 @@ class _LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.screenPaddingHorizontal),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Column(
         children: List.generate(
           3,
           (index) => Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            padding: const EdgeInsets.only(bottom: 12),
             child: Container(
               height: 140,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              padding: const EdgeInsets.all(AppSpacing.md),
+              decoration: _cardDecoration,
+              padding: const EdgeInsets.all(14),
               child: Row(
                 children: [
                   Container(
                     width: 44,
                     height: 44,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(12),
+                    decoration: const BoxDecoration(
+                      color: HomeDesign.brandGreenSoft,
+                      shape: BoxShape.circle,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -1381,8 +1431,8 @@ class _LoadingView extends StatelessWidget {
                     width: 120,
                     height: 14,
                     decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(4),
+                      color: HomeDesign.line,
+                      borderRadius: BorderRadius.circular(6),
                     ),
                   ),
                 ],
@@ -1409,32 +1459,22 @@ class _EmptyView extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.primaryOrange.withValues(alpha: 0.1),
-                    AppColors.primaryOrange.withValues(alpha: 0.05),
-                  ],
-                ),
+              decoration: const BoxDecoration(
+                color: HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.history_rounded,
-                size: 44,
-                color: AppColors.primaryOrange.withValues(alpha: 0.5),
+                size: 42,
+                color: HomeDesign.brandGreen,
               ),
             ),
-            const SizedBox(height: AppSpacing.lg),
-            Text(
-              'No previous bookings',
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: AppSpacing.xs),
+            const SizedBox(height: 20),
+            Text('No previous bookings', style: HomeDesign.headerStrong),
+            const SizedBox(height: 6),
             Text(
               'Your courier booking history\nwill appear here',
-              style: TextStyle(color: Colors.grey[600], height: 1.5),
+              style: HomeDesign.body,
               textAlign: TextAlign.center,
             ),
           ],
@@ -1462,38 +1502,39 @@ class _ErrorView extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: AppColors.error.withValues(alpha: 0.08),
+                color: HomeDesign.discountRed.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.error_outline_rounded,
                 size: 36,
-                color: AppColors.error.withValues(alpha: 0.7),
+                color: HomeDesign.discountRed,
               ),
             ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              'Could not load bookings',
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: AppSpacing.xs),
+            const SizedBox(height: 16),
+            Text('Could not load bookings', style: HomeDesign.headerStrong),
+            const SizedBox(height: 6),
             Text(
               message,
-              style: TextStyle(color: Colors.grey[600]),
+              style: HomeDesign.body,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: 20),
             SizedBox(
-              height: 44,
+              height: 48,
               child: ElevatedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh_rounded, size: 20),
                 label: const Text('Retry'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryOrange,
+                  backgroundColor: HomeDesign.brandGreen,
                   foregroundColor: Colors.white,
+                  elevation: 0,
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  textStyle: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

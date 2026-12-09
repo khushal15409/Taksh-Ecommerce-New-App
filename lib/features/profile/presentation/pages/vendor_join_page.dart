@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:taksh_e_commerce/core/constants/app_constants.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/validators.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/location.dart';
 import 'package:taksh_e_commerce/features/address/presentation/pages/map_picker_page.dart';
@@ -113,12 +114,12 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.camera_alt_rounded),
+              leading: const Icon(Icons.camera_alt_rounded, color: HomeDesign.brandGreen),
               title: const Text('Camera'),
               onTap: () => Navigator.pop(context, ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_rounded),
+              leading: const Icon(Icons.photo_library_rounded, color: HomeDesign.brandGreen),
               title: const Text('Gallery'),
               onTap: () => Navigator.pop(context, ImageSource.gallery),
             ),
@@ -294,309 +295,341 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
         }
       },
       child: Scaffold(
+        backgroundColor: const Color(0xFFF4F7F4),
         appBar: AppBar(
           title: Text(
             l10n.joinAsVendorTitle,
-            style: const TextStyle(fontWeight: FontWeight.w600),
+            style: HomeDesign.headerStrong.copyWith(fontSize: 17),
           ),
-          backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
-          foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.white,
+          foregroundColor: HomeDesign.ink,
+          iconTheme: const IconThemeData(color: HomeDesign.ink),
           elevation: 0,
+          scrolledUnderElevation: 0,
         ),
         body: Form(
           key: _formKey,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppConstants.defaultPadding),
+            padding: const EdgeInsets.fromLTRB(
+              AppConstants.defaultPadding - 2,
+              14,
+              AppConstants.defaultPadding - 2,
+              14,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // Info card
                 _buildInfoCard(l10n),
-                const SizedBox(height: 24),
+                const SizedBox(height: 12),
 
                 // ── Owner Details ────────────────────────────────────────────
-                _buildSectionHeader(
-                  title: '${l10n.vendorOwnerDetails} *',
-                  subtitle: l10n.vendorOwnerDetailsSubtitle,
-                ),
-                const SizedBox(height: 16),
+                _formCard(
+                  children: [
+                    _buildSectionHeader(
+                      icon: Icons.person_rounded,
+                      title: '${l10n.vendorOwnerDetails} *',
+                      subtitle: l10n.vendorOwnerDetailsSubtitle,
+                    ),
+                    const SizedBox(height: 16),
 
-                _buildTextField(
-                  label: l10n.vendorOwnerName,
-                  hint: l10n.vendorOwnerNameHint,
-                  controller: _ownerNameController,
-                  isRequired: true,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.vendorOwnerNameRequired;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
+                    _buildTextField(
+                      label: l10n.vendorOwnerName,
+                      icon: Icons.person_outline_rounded,
+                      hint: l10n.vendorOwnerNameHint,
+                      controller: _ownerNameController,
+                      isRequired: true,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.vendorOwnerNameRequired;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                _buildTextField(
-                  label: l10n.vendorOwnerAddress,
-                  hint: l10n.vendorOwnerAddressHint,
-                  controller: _ownerAddressController,
-                  isRequired: true,
-                  maxLines: 3,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.vendorOwnerAddressRequired;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
+                    _buildTextField(
+                      label: l10n.vendorOwnerAddress,
+                      icon: Icons.home_outlined,
+                      hint: l10n.vendorOwnerAddressHint,
+                      controller: _ownerAddressController,
+                      isRequired: true,
+                      maxLines: 3,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.vendorOwnerAddressRequired;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                _buildTextField(
-                  label: l10n.vendorOwnerPincode,
-                  hint: l10n.vendorOwnerPincodeHint,
-                  controller: _ownerPincodeController,
-                  isRequired: true,
-                  keyboardType: TextInputType.number,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.vendorOwnerPincodeRequired;
-                    }
-                    if (!RegExp(r'^\d{6}$').hasMatch(v.trim())) {
-                      return AppLocalizations.of(context)!.pincodeInvalidLength;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
+                    _buildTextField(
+                      label: l10n.vendorOwnerPincode,
+                      icon: Icons.pin_drop_outlined,
+                      hint: l10n.vendorOwnerPincodeHint,
+                      controller: _ownerPincodeController,
+                      isRequired: true,
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.vendorOwnerPincodeRequired;
+                        }
+                        if (!RegExp(r'^\d{6}$').hasMatch(v.trim())) {
+                          return AppLocalizations.of(context)!.pincodeInvalidLength;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                // Owner Location picker
-                _buildLocationRow(
-                  label: l10n.vendorOwnerLocation,
-                  location: _ownerLocation,
-                  onTap: () => _pickLocation(
-                    current: _ownerLocation,
-                    onPicked: (loc) => _ownerLocation = loc,
-                  ),
-                ),
-                const SizedBox(height: 16),
+                    // Owner Location picker
+                    _buildLocationRow(
+                      label: l10n.vendorOwnerLocation,
+                      location: _ownerLocation,
+                      onTap: () => _pickLocation(
+                        current: _ownerLocation,
+                        onPicked: (loc) => _ownerLocation = loc,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
 
-                _buildTextField(
-                  label: l10n.vendorMobileNumber,
-                  hint: l10n.vendorMobileNumberHint,
-                  controller: _ownerMobileController,
-                  isRequired: true,
-                  keyboardType: TextInputType.phone,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.vendorMobileNumberRequired;
-                    }
-                    return Validators.getPhoneError(context, v.trim());
-                  },
-                ),
-                const SizedBox(height: 16),
+                    _buildTextField(
+                      label: l10n.vendorMobileNumber,
+                      icon: Icons.phone_outlined,
+                      hint: l10n.vendorMobileNumberHint,
+                      controller: _ownerMobileController,
+                      isRequired: true,
+                      keyboardType: TextInputType.phone,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.vendorMobileNumberRequired;
+                        }
+                        return Validators.getPhoneError(context, v.trim());
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                _buildTextField(
-                  label: l10n.vendorEmailId,
-                  hint: l10n.vendorEmailIdHint,
-                  controller: _ownerEmailController,
-                  isRequired: true,
-                  keyboardType: TextInputType.emailAddress,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.vendorEmailRequired;
-                    }
-                    return Validators.getEmailError(context, v.trim());
-                  },
-                ),
-                const SizedBox(height: 16),
+                    _buildTextField(
+                      label: l10n.vendorEmailId,
+                      icon: Icons.mail_outline_rounded,
+                      hint: l10n.vendorEmailIdHint,
+                      controller: _ownerEmailController,
+                      isRequired: true,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.vendorEmailRequired;
+                        }
+                        return Validators.getEmailError(context, v.trim());
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                // Owner Image (single)
-                _buildFileUploadSection(
-                  label: l10n.vendorOwnerImage,
-                  subtitle: l10n.vendorOwnerImageSubtitle,
-                  file: _ownerImage,
-                  onTap: () async {
-                    final file = await _pickDocument();
-                    if (file != null) setState(() => _ownerImage = file);
-                  },
-                  onRemove: () => setState(() => _ownerImage = null),
-                  uploadLabel: l10n.vendorUploadDocument,
-                  uploadHint: l10n.vendorUploadDocumentHint,
+                    // Owner Image (single)
+                    _buildFileUploadSection(
+                      label: l10n.vendorOwnerImage,
+                      subtitle: l10n.vendorOwnerImageSubtitle,
+                      file: _ownerImage,
+                      onTap: () async {
+                        final file = await _pickDocument();
+                        if (file != null) setState(() => _ownerImage = file);
+                      },
+                      onRemove: () => setState(() => _ownerImage = null),
+                      uploadLabel: l10n.vendorUploadDocument,
+                      uploadHint: l10n.vendorUploadDocumentHint,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 12),
 
                 // ── Shop Details ────────────────────────────────────────────
-                _buildSectionHeader(
-                  title: '${l10n.vendorShopDetails} *',
-                  subtitle: l10n.vendorShopDetailsSubtitle,
-                ),
-                const SizedBox(height: 16),
+                _formCard(
+                  children: [
+                    _buildSectionHeader(
+                      icon: Icons.storefront_rounded,
+                      title: '${l10n.vendorShopDetails} *',
+                      subtitle: l10n.vendorShopDetailsSubtitle,
+                    ),
+                    const SizedBox(height: 16),
 
-                _buildTextField(
-                  label: l10n.vendorShopName,
-                  hint: l10n.vendorShopNameHint,
-                  controller: _shopNameController,
-                  isRequired: true,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.vendorShopNameRequired;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
+                    _buildTextField(
+                      label: l10n.vendorShopName,
+                      icon: Icons.storefront_outlined,
+                      hint: l10n.vendorShopNameHint,
+                      controller: _shopNameController,
+                      isRequired: true,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.vendorShopNameRequired;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                _buildTextField(
-                  label: l10n.vendorShopAddress,
-                  hint: l10n.vendorShopAddressHint,
-                  controller: _shopAddressController,
-                  isRequired: true,
-                  maxLines: 3,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.vendorShopAddressRequired;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
+                    _buildTextField(
+                      label: l10n.vendorShopAddress,
+                      icon: Icons.location_city_outlined,
+                      hint: l10n.vendorShopAddressHint,
+                      controller: _shopAddressController,
+                      isRequired: true,
+                      maxLines: 3,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.vendorShopAddressRequired;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                _buildTextField(
-                  label: l10n.vendorShopPincode,
-                  hint: l10n.vendorShopPincodeHint,
-                  controller: _shopPincodeController,
-                  isRequired: true,
-                  keyboardType: TextInputType.number,
-                  validator: (v) {
-                    if (v == null || v.trim().isEmpty) {
-                      return l10n.vendorShopPincodeRequired;
-                    }
-                    if (!RegExp(r'^\d{6}$').hasMatch(v.trim())) {
-                      return AppLocalizations.of(context)!.pincodeInvalidLength;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
+                    _buildTextField(
+                      label: l10n.vendorShopPincode,
+                      icon: Icons.pin_drop_outlined,
+                      hint: l10n.vendorShopPincodeHint,
+                      controller: _shopPincodeController,
+                      isRequired: true,
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) {
+                          return l10n.vendorShopPincodeRequired;
+                        }
+                        if (!RegExp(r'^\d{6}$').hasMatch(v.trim())) {
+                          return AppLocalizations.of(context)!.pincodeInvalidLength;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                // Shop Location picker
-                _buildLocationRow(
-                  label: l10n.vendorShopLocation,
-                  location: _shopLocation,
-                  onTap: () => _pickLocation(
-                    current: _shopLocation,
-                    onPicked: (loc) => _shopLocation = loc,
-                  ),
-                ),
-                const SizedBox(height: 16),
+                    // Shop Location picker
+                    _buildLocationRow(
+                      label: l10n.vendorShopLocation,
+                      location: _shopLocation,
+                      onTap: () => _pickLocation(
+                        current: _shopLocation,
+                        onPicked: (loc) => _shopLocation = loc,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
 
-                // Shop Images
-                _buildImageSection(
-                  label: l10n.vendorShopImages,
-                  subtitle: l10n.vendorShopImagesSubtitle,
-                  images: _shopImages,
-                  maxCount: 5,
-                  addLabel: l10n.vendorAddImage,
-                  onAdd: () => _pickImage(_shopImages, maxCount: 5),
-                  onRemove: (i) => setState(() => _shopImages.removeAt(i)),
+                    // Shop Images
+                    _buildImageSection(
+                      label: l10n.vendorShopImages,
+                      subtitle: l10n.vendorShopImagesSubtitle,
+                      images: _shopImages,
+                      maxCount: 5,
+                      addLabel: l10n.vendorAddImage,
+                      onAdd: () => _pickImage(_shopImages, maxCount: 5),
+                      onRemove: (i) => setState(() => _shopImages.removeAt(i)),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 12),
 
                 // ── Documents ────────────────────────────────────────────────
-                _buildSectionHeader(
-                  title: '${l10n.vendorDocuments} *',
-                  subtitle: l10n.vendorDocumentsSubtitle,
-                ),
-                const SizedBox(height: 16),
+                _formCard(
+                  children: [
+                    _buildSectionHeader(
+                      icon: Icons.folder_copy_rounded,
+                      title: '${l10n.vendorDocuments} *',
+                      subtitle: l10n.vendorDocumentsSubtitle,
+                    ),
+                    const SizedBox(height: 16),
 
-                // Document rows
-                _buildDocumentRow(
-                  icon: Icons.badge_rounded,
-                  title: l10n.vendorAadharCard,
-                  isSaved: _aadharSaved,
-                  onTap: () => _showAadharSheet(l10n),
-                ),
-                const SizedBox(height: 12),
-                _buildDocumentRow(
-                  icon: Icons.credit_card_rounded,
-                  title: l10n.vendorPanCard,
-                  isSaved: _panSaved,
-                  onTap: () => _showPanSheet(l10n),
-                ),
-                const SizedBox(height: 12),
-                _buildDocumentRow(
-                  icon: Icons.account_balance_rounded,
-                  title: l10n.vendorBankAccount,
-                  isSaved: _bankSaved,
-                  onTap: () => _showBankSheet(l10n),
-                ),
-                const SizedBox(height: 12),
-                _buildDocumentRow(
-                  icon: Icons.receipt_long_rounded,
-                  title: l10n.vendorGstNumber,
-                  isSaved: _gstSaved,
-                  onTap: () => _showGstSheet(l10n),
-                ),
-                const SizedBox(height: 24),
+                    // Document rows
+                    _buildDocumentRow(
+                      icon: Icons.badge_rounded,
+                      title: l10n.vendorAadharCard,
+                      isSaved: _aadharSaved,
+                      onTap: () => _showAadharSheet(l10n),
+                    ),
+                    const SizedBox(height: 12),
+                    _buildDocumentRow(
+                      icon: Icons.credit_card_rounded,
+                      title: l10n.vendorPanCard,
+                      isSaved: _panSaved,
+                      onTap: () => _showPanSheet(l10n),
+                    ),
+                    const SizedBox(height: 12),
+                    _buildDocumentRow(
+                      icon: Icons.account_balance_rounded,
+                      title: l10n.vendorBankAccount,
+                      isSaved: _bankSaved,
+                      onTap: () => _showBankSheet(l10n),
+                    ),
+                    const SizedBox(height: 12),
+                    _buildDocumentRow(
+                      icon: Icons.receipt_long_rounded,
+                      title: l10n.vendorGstNumber,
+                      isSaved: _gstSaved,
+                      onTap: () => _showGstSheet(l10n),
+                    ),
+                    const SizedBox(height: 24),
 
-                // Non-GST Certificate
-                _buildFileUploadSection(
-                  label: l10n.vendorNonGstCertificate,
-                  subtitle: l10n.vendorNonGstCertificateSubtitle,
-                  file: _nonGstCertificate,
-                  onTap: () async {
-                    final file = await _pickDocument();
-                    if (file != null) setState(() => _nonGstCertificate = file);
-                  },
-                  onRemove: () => setState(() => _nonGstCertificate = null),
-                  uploadLabel: l10n.vendorUploadDocument,
-                  uploadHint: l10n.vendorUploadDocumentHint,
-                ),
-                const SizedBox(height: 16),
+                    // Non-GST Certificate
+                    _buildFileUploadSection(
+                      label: l10n.vendorNonGstCertificate,
+                      subtitle: l10n.vendorNonGstCertificateSubtitle,
+                      file: _nonGstCertificate,
+                      onTap: () async {
+                        final file = await _pickDocument();
+                        if (file != null) setState(() => _nonGstCertificate = file);
+                      },
+                      onRemove: () => setState(() => _nonGstCertificate = null),
+                      uploadLabel: l10n.vendorUploadDocument,
+                      uploadHint: l10n.vendorUploadDocumentHint,
+                    ),
+                    const SizedBox(height: 16),
 
-                // MSME Certificate
-                _buildFileUploadSection(
-                  label: l10n.vendorMsmeCertificate,
-                  subtitle: l10n.vendorMsmeCertificateSubtitle,
-                  file: _msmeCertificate,
-                  onTap: () async {
-                    final file = await _pickDocument();
-                    if (file != null) setState(() => _msmeCertificate = file);
-                  },
-                  onRemove: () => setState(() => _msmeCertificate = null),
-                  uploadLabel: l10n.vendorUploadDocument,
-                  uploadHint: l10n.vendorUploadDocumentHint,
-                ),
-                const SizedBox(height: 16),
+                    // MSME Certificate
+                    _buildFileUploadSection(
+                      label: l10n.vendorMsmeCertificate,
+                      subtitle: l10n.vendorMsmeCertificateSubtitle,
+                      file: _msmeCertificate,
+                      onTap: () async {
+                        final file = await _pickDocument();
+                        if (file != null) setState(() => _msmeCertificate = file);
+                      },
+                      onRemove: () => setState(() => _msmeCertificate = null),
+                      uploadLabel: l10n.vendorUploadDocument,
+                      uploadHint: l10n.vendorUploadDocumentHint,
+                    ),
+                    const SizedBox(height: 16),
 
-                // FSSAI Certificate
-                _buildFileUploadSection(
-                  label: l10n.vendorFssaiCertificate,
-                  subtitle: l10n.vendorFssaiCertificateSubtitle,
-                  file: _fssaiCertificate,
-                  onTap: () async {
-                    final file = await _pickDocument();
-                    if (file != null) setState(() => _fssaiCertificate = file);
-                  },
-                  onRemove: () => setState(() => _fssaiCertificate = null),
-                  uploadLabel: l10n.vendorUploadDocument,
-                  uploadHint: l10n.vendorUploadDocumentHint,
-                ),
-                const SizedBox(height: 16),
+                    // FSSAI Certificate
+                    _buildFileUploadSection(
+                      label: l10n.vendorFssaiCertificate,
+                      subtitle: l10n.vendorFssaiCertificateSubtitle,
+                      file: _fssaiCertificate,
+                      onTap: () async {
+                        final file = await _pickDocument();
+                        if (file != null) setState(() => _fssaiCertificate = file);
+                      },
+                      onRemove: () => setState(() => _fssaiCertificate = null),
+                      uploadLabel: l10n.vendorUploadDocument,
+                      uploadHint: l10n.vendorUploadDocumentHint,
+                    ),
+                    const SizedBox(height: 16),
 
-                // Shop Agreement
-                _buildFileUploadSection(
-                  label: l10n.vendorShopAgreement,
-                  subtitle: l10n.vendorShopAgreementSubtitle,
-                  file: _shopAgreement,
-                  onTap: () async {
-                    final file = await _pickDocument();
-                    if (file != null) setState(() => _shopAgreement = file);
-                  },
-                  onRemove: () => setState(() => _shopAgreement = null),
-                  uploadLabel: l10n.vendorUploadDocument,
-                  uploadHint: l10n.vendorUploadDocumentHint,
+                    // Shop Agreement
+                    _buildFileUploadSection(
+                      label: l10n.vendorShopAgreement,
+                      subtitle: l10n.vendorShopAgreementSubtitle,
+                      file: _shopAgreement,
+                      onTap: () async {
+                        final file = await _pickDocument();
+                        if (file != null) setState(() => _shopAgreement = file);
+                      },
+                      onRemove: () => setState(() => _shopAgreement = null),
+                      uploadLabel: l10n.vendorUploadDocument,
+                      uploadHint: l10n.vendorUploadDocumentHint,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 20),
 
                 // Submit button
                 SizedBox(
@@ -604,12 +637,14 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                   child: ElevatedButton(
                     onPressed: _isSubmitting ? null : _submit,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryOrange,
+                      backgroundColor: HomeDesign.brandGreen,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: AppColors.primaryOrange
+                      disabledBackgroundColor: HomeDesign.brandGreen
                           .withOpacity(0.6),
+                      elevation: 0,
+                      shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                     child: _isSubmitting
@@ -625,9 +660,9 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                           )
                         : Text(
                             l10n.vendorSubmitApplication,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                            style: HomeDesign.headerStrong.copyWith(
+                              fontSize: 15,
+                              color: Colors.white,
                             ),
                           ),
                   ),
@@ -690,10 +725,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 const SizedBox(height: 16),
                 Text(
                   l10n.vendorAadharDocument,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: HomeDesign.tileLabel.copyWith(fontSize: 13.5),
                 ),
                 const SizedBox(height: 8),
                 _buildSheetFileUpload(
@@ -708,7 +740,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
-                  height: 48,
+                  height: 50,
                   child: ElevatedButton(
                     onPressed: () {
                       if (sheetFormKey.currentState?.validate() != true) return;
@@ -728,17 +760,19 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                       Navigator.pop(ctx);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryOrange,
+                      backgroundColor: HomeDesign.brandGreen,
                       foregroundColor: Colors.white,
+                      elevation: 0,
+                      shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                     child: Text(
                       l10n.vendorSaveAndVerify,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                      style: HomeDesign.headerStrong.copyWith(
+                        fontSize: 15,
+                        color: Colors.white,
                       ),
                     ),
                   ),
@@ -800,10 +834,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 const SizedBox(height: 16),
                 Text(
                   l10n.vendorPanDocument,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: HomeDesign.tileLabel.copyWith(fontSize: 13.5),
                 ),
                 const SizedBox(height: 8),
                 _buildSheetFileUpload(
@@ -818,7 +849,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
-                  height: 48,
+                  height: 50,
                   child: ElevatedButton(
                     onPressed: () {
                       if (sheetFormKey.currentState?.validate() != true) return;
@@ -838,17 +869,19 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                       Navigator.pop(ctx);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryOrange,
+                      backgroundColor: HomeDesign.brandGreen,
                       foregroundColor: Colors.white,
+                      elevation: 0,
+                      shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                     child: Text(
                       l10n.vendorSaveAndVerify,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                      style: HomeDesign.headerStrong.copyWith(
+                        fontSize: 15,
+                        color: Colors.white,
                       ),
                     ),
                   ),
@@ -933,25 +966,17 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 const SizedBox(height: 16),
                 Text(
                   l10n.vendorUploadBankProof,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: HomeDesign.headerStrong.copyWith(fontSize: 14),
                 ),
+                const SizedBox(height: 2),
                 Text(
                   l10n.vendorUploadBankProofSubtitle,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Theme.of(context).textTheme.bodySmall?.color,
-                  ),
+                  style: HomeDesign.caption.copyWith(fontSize: 12),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   l10n.vendorBankDocument,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: HomeDesign.tileLabel.copyWith(fontSize: 13.5),
                 ),
                 const SizedBox(height: 8),
                 _buildSheetFileUpload(
@@ -966,7 +991,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
-                  height: 48,
+                  height: 50,
                   child: ElevatedButton(
                     onPressed: () {
                       if (sheetFormKey.currentState?.validate() != true) return;
@@ -988,17 +1013,19 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                       Navigator.pop(ctx);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryOrange,
+                      backgroundColor: HomeDesign.brandGreen,
                       foregroundColor: Colors.white,
+                      elevation: 0,
+                      shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                     child: Text(
                       l10n.vendorSaveAndVerify,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                      style: HomeDesign.headerStrong.copyWith(
+                        fontSize: 15,
+                        color: Colors.white,
                       ),
                     ),
                   ),
@@ -1055,10 +1082,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 const SizedBox(height: 16),
                 Text(
                   l10n.vendorGstDocument,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: HomeDesign.tileLabel.copyWith(fontSize: 13.5),
                 ),
                 const SizedBox(height: 8),
                 _buildSheetFileUpload(
@@ -1073,7 +1097,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
-                  height: 48,
+                  height: 50,
                   child: ElevatedButton(
                     onPressed: () {
                       if (sheetFormKey.currentState?.validate() != true) return;
@@ -1093,17 +1117,19 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                       Navigator.pop(ctx);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryOrange,
+                      backgroundColor: HomeDesign.brandGreen,
                       foregroundColor: Colors.white,
+                      elevation: 0,
+                      shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                     child: Text(
                       l10n.vendorSaveAndVerify,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                      style: HomeDesign.headerStrong.copyWith(
+                        fontSize: 15,
+                        color: Colors.white,
                       ),
                     ),
                   ),
@@ -1118,25 +1144,96 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
 
   // ══ WIDGET BUILDERS ════════════════════════════════════════════════════════
 
-  Widget _buildInfoCard(AppLocalizations l10n) {
+  static const Color _inputFill = Color(0xFFF9FBF9);
+  static const List<BoxShadow> _cardShadow = [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+  ];
+
+  /// White shadow card that groups one form section.
+  Widget _formCard({required List<Widget> children}) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.primaryOrange.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.primaryOrange.withOpacity(0.3)),
+        color: Colors.white,
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: _cardShadow,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
+  }
+
+  Widget _fieldLabel(String text) {
+    return Text(
+      text,
+      style: HomeDesign.tileLabel.copyWith(fontSize: 13.5),
+    );
+  }
+
+  OutlineInputBorder _inputBorder(Color color, [double width = 1]) {
+    return OutlineInputBorder(
+      borderRadius: HomeDesign.tileRadius,
+      borderSide: BorderSide(color: color, width: width),
+    );
+  }
+
+  Widget _buildInfoCard(AppLocalizations l10n) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: HomeDesign.cardRadius,
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x330E7A32),
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
       ),
       child: Row(
         children: [
-          const Icon(Icons.info_outline_rounded, color: AppColors.primaryOrange, size: 24),
-          const SizedBox(width: 12),
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.18),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.storefront_rounded,
+              color: Colors.white,
+              size: 28,
+            ),
+          ),
+          const SizedBox(width: 14),
           Expanded(
-            child: Text(
-              l10n.vendorFillDetails,
-              style: TextStyle(
-                color: Theme.of(context).textTheme.bodySmall?.color,
-                fontSize: 14,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.joinAsVendorTitle,
+                  style: HomeDesign.headerStrong.copyWith(
+                    fontSize: 18,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.vendorFillDetails,
+                  style: HomeDesign.body.copyWith(
+                    fontSize: 13,
+                    color: Colors.white.withOpacity(0.9),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -1145,38 +1242,37 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
   }
 
   Widget _buildSectionHeader({
+    IconData icon = Icons.storefront_rounded,
     required String title,
     required String subtitle,
   }) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.primaryOrange.withOpacity(0.12),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.primaryOrange.withOpacity(0.25)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primaryOrange,
-            ),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 34,
+          height: 34,
+          decoration: const BoxDecoration(
+            color: HomeDesign.brandGreenSoft,
+            shape: BoxShape.circle,
           ),
-          const SizedBox(height: 2),
-          Text(
-            subtitle,
-            style: TextStyle(
-              fontSize: 13,
-              color: Theme.of(context).textTheme.bodySmall?.color,
-            ),
+          child: Icon(icon, color: HomeDesign.brandGreen, size: 18),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: HomeDesign.headerStrong),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                style: HomeDesign.caption.copyWith(fontSize: 12.5),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -1184,6 +1280,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
     required String label,
     required String hint,
     required TextEditingController controller,
+    IconData? icon,
     TextInputType? keyboardType,
     TextInputAction? textInputAction,
     String? Function(String?)? validator,
@@ -1194,10 +1291,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          isRequired ? '$label *' : label,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-        ),
+        _fieldLabel(isRequired ? '$label *' : label),
         const SizedBox(height: 8),
         TextFormField(
           controller: controller,
@@ -1206,30 +1300,24 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
           validator: validator,
           maxLines: maxLines,
           textCapitalization: textCapitalization,
+          style: HomeDesign.body.copyWith(color: HomeDesign.ink, fontSize: 14),
           decoration: InputDecoration(
             hintText: hint,
+            hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13.5),
+            prefixIcon: icon == null
+                ? null
+                : Icon(icon, color: HomeDesign.brandGreen, size: 20),
             filled: true,
-            fillColor: Theme.of(context).cardColor,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor),
+            fillColor: _inputFill,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 14,
             ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(
-                color: AppColors.primaryOrange,
-                width: 1.5,
-              ),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.error),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.error, width: 1.5),
-            ),
+            border: _inputBorder(HomeDesign.searchBorder),
+            enabledBorder: _inputBorder(HomeDesign.searchBorder),
+            focusedBorder: _inputBorder(HomeDesign.brandGreen, 1.6),
+            errorBorder: _inputBorder(AppColors.error),
+            focusedErrorBorder: _inputBorder(AppColors.error, 1.6),
           ),
         ),
       ],
@@ -1250,54 +1338,62 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-        ),
+        _fieldLabel(label),
         const SizedBox(height: 8),
-        InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: hasLocation
-                    ? AppColors.primaryOrange.withOpacity(0.5)
-                    : Theme.of(context).dividerColor,
-              ),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.location_on_rounded,
+        Material(
+          color: hasLocation ? HomeDesign.brandGreenSoft : _inputFill,
+          borderRadius: HomeDesign.tileRadius,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: HomeDesign.tileRadius,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+              decoration: BoxDecoration(
+                borderRadius: HomeDesign.tileRadius,
+                border: Border.all(
                   color: hasLocation
-                      ? AppColors.primaryOrange
-                      : Theme.of(context).iconTheme.color,
-                  size: 20,
+                      ? HomeDesign.brandGreen.withOpacity(0.5)
+                      : HomeDesign.searchBorder,
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    displayText,
-                    style: TextStyle(
-                      fontSize: 14,
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
                       color: hasLocation
-                          ? Theme.of(context).textTheme.bodyMedium?.color
-                          : Theme.of(context).hintColor,
+                          ? Colors.white
+                          : HomeDesign.brandGreenSoft,
+                      shape: BoxShape.circle,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    child: const Icon(
+                      Icons.location_on_rounded,
+                      color: HomeDesign.brandGreen,
+                      size: 18,
+                    ),
                   ),
-                ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: Theme.of(context).iconTheme.color,
-                  size: 20,
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      displayText,
+                      style: hasLocation
+                          ? HomeDesign.body.copyWith(
+                              color: HomeDesign.ink,
+                              fontSize: 13.5,
+                            )
+                          : HomeDesign.searchHint.copyWith(fontSize: 13.5),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: HomeDesign.inkMuted,
+                    size: 22,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -1317,35 +1413,33 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-        ),
+        _fieldLabel(label),
         const SizedBox(height: 2),
-        Text(
-          subtitle,
-          style: TextStyle(
-            fontSize: 12,
-            color: Theme.of(context).textTheme.bodySmall?.color,
-          ),
-        ),
-        const SizedBox(height: 10),
+        Text(subtitle, style: HomeDesign.caption.copyWith(fontSize: 12)),
+        const SizedBox(height: 12),
         Wrap(
-          spacing: 10,
-          runSpacing: 10,
+          spacing: 12,
+          runSpacing: 12,
           children: [
             // Existing images
             ...images.asMap().entries.map((entry) {
               return Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.file(
-                      File(entry.value.path),
-                      width: 72,
-                      height: 72,
-                      fit: BoxFit.cover,
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: HomeDesign.tileRadius,
+                      border: Border.all(color: HomeDesign.line),
+                      boxShadow: HomeDesign.softShadow,
+                    ),
+                    child: ClipRRect(
+                      borderRadius: HomeDesign.tileRadius,
+                      child: Image.file(
+                        File(entry.value.path),
+                        width: 72,
+                        height: 72,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                   Positioned(
@@ -1354,15 +1448,16 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                     child: GestureDetector(
                       onTap: () => onRemove(entry.key),
                       child: Container(
-                        width: 20,
-                        height: 20,
-                        decoration: const BoxDecoration(
-                          color: AppColors.error,
+                        width: 22,
+                        height: 22,
+                        decoration: BoxDecoration(
+                          color: HomeDesign.discountRed,
                           shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white, width: 2),
                         ),
                         child: const Icon(
                           Icons.close_rounded,
-                          size: 14,
+                          size: 13,
                           color: Colors.white,
                         ),
                       ),
@@ -1379,10 +1474,11 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                   width: 72,
                   height: 72,
                   decoration: BoxDecoration(
-                    color: AppColors.primaryOrange.withOpacity(0.08),
-                    borderRadius: BorderRadius.circular(10),
+                    color: HomeDesign.brandGreenSoft.withOpacity(0.6),
+                    borderRadius: HomeDesign.tileRadius,
                     border: Border.all(
-                      color: AppColors.primaryOrange.withOpacity(0.5),
+                      color: HomeDesign.brandGreen.withOpacity(0.35),
+                      width: 1.2,
                     ),
                   ),
                   child: Column(
@@ -1390,16 +1486,15 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                     children: [
                       const Icon(
                         Icons.add_photo_alternate_rounded,
-                        color: AppColors.primaryOrange,
-                        size: 26,
+                        color: HomeDesign.brandGreen,
+                        size: 24,
                       ),
                       const SizedBox(height: 4),
                       Text(
                         addLabel,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: AppColors.primaryOrange,
-                          fontWeight: FontWeight.w500,
+                        style: HomeDesign.tileLabel.copyWith(
+                          fontSize: 10.5,
+                          color: HomeDesign.brandGreen,
                         ),
                       ),
                     ],
@@ -1418,54 +1513,54 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
     required bool isSaved,
     required VoidCallback onTap,
   }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: isSaved
-                ? AppColors.secondaryGreen.withOpacity(0.5)
-                : Theme.of(context).dividerColor,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.primaryOrange.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(icon, color: AppColors.primaryOrange, size: 20),
+    return Material(
+      color: isSaved ? HomeDesign.brandGreenSoft.withOpacity(0.55) : _inputFill,
+      borderRadius: HomeDesign.tileRadius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: HomeDesign.tileRadius,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: HomeDesign.tileRadius,
+            border: Border.all(
+              color: isSaved
+                  ? HomeDesign.brandGreen.withOpacity(0.45)
+                  : HomeDesign.searchBorder,
             ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: isSaved ? Colors.white : HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: HomeDesign.brandGreen, size: 19),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  title,
+                  style: HomeDesign.productName.copyWith(fontSize: 14.5),
                 ),
               ),
-            ),
-            if (isSaved)
-              Icon(
-                Icons.check_circle_rounded,
-                color: AppColors.secondaryGreen,
-                size: 20,
-              )
-            else
-              Icon(
-                Icons.chevron_right_rounded,
-                color: Theme.of(context).iconTheme.color,
-                size: 20,
-              ),
-          ],
+              if (isSaved)
+                const Icon(
+                  Icons.check_circle_rounded,
+                  color: HomeDesign.brandGreen,
+                  size: 22,
+                )
+              else
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: HomeDesign.inkMuted,
+                  size: 22,
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -1483,18 +1578,9 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-        ),
+        _fieldLabel(label),
         const SizedBox(height: 2),
-        Text(
-          subtitle,
-          style: TextStyle(
-            fontSize: 12,
-            color: Theme.of(context).textTheme.bodySmall?.color,
-          ),
-        ),
+        Text(subtitle, style: HomeDesign.caption.copyWith(fontSize: 12)),
         const SizedBox(height: 8),
         _buildSheetFileUpload(
           file: file,
@@ -1515,17 +1601,17 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
         Container(
           width: 44,
           height: 44,
-          decoration: BoxDecoration(
-            color: AppColors.primaryOrange.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(10),
+          decoration: const BoxDecoration(
+            color: HomeDesign.brandGreenSoft,
+            shape: BoxShape.circle,
           ),
-          child: Icon(icon, color: AppColors.primaryOrange, size: 22),
+          child: Icon(icon, color: HomeDesign.brandGreen, size: 22),
         ),
         const SizedBox(width: 14),
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            style: HomeDesign.headerStrong.copyWith(fontSize: 18),
           ),
         ),
       ],
@@ -1546,28 +1632,27 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
       textInputAction: TextInputAction.next,
       validator: validator,
       textCapitalization: textCapitalization,
+      style: HomeDesign.body.copyWith(color: HomeDesign.ink, fontSize: 14),
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
+        labelStyle: HomeDesign.body.copyWith(fontSize: 13.5),
+        floatingLabelStyle: HomeDesign.tileLabel.copyWith(
+          fontSize: 13,
+          color: HomeDesign.brandGreen,
+        ),
+        hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13.5),
         filled: true,
-        fillColor: Theme.of(context).scaffoldBackgroundColor,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor),
+        fillColor: _inputFill,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.primaryOrange, width: 1.5),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
-        ),
+        border: _inputBorder(HomeDesign.searchBorder),
+        enabledBorder: _inputBorder(HomeDesign.searchBorder),
+        focusedBorder: _inputBorder(HomeDesign.brandGreen, 1.6),
+        errorBorder: _inputBorder(AppColors.error),
+        focusedErrorBorder: _inputBorder(AppColors.error, 1.6),
       ),
     );
   }
@@ -1581,70 +1666,107 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
   }) {
     if (file != null) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: AppColors.secondaryGreen.withOpacity(0.08),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.secondaryGreen.withOpacity(0.4)),
+          color: HomeDesign.brandGreenSoft.withOpacity(0.7),
+          borderRadius: HomeDesign.tileRadius,
+          border: Border.all(color: HomeDesign.brandGreen.withOpacity(0.4)),
         ),
         child: Row(
           children: [
-            const Icon(Icons.check_circle_rounded, color: AppColors.secondaryGreen, size: 20),
+            Container(
+              width: 34,
+              height: 34,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.check_circle_rounded,
+                color: HomeDesign.brandGreen,
+                size: 20,
+              ),
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 file.name,
-                style: const TextStyle(fontSize: 13),
+                style: HomeDesign.productName.copyWith(fontSize: 13),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
             GestureDetector(
               onTap: onRemove,
-              child: const Icon(Icons.close_rounded, color: AppColors.error, size: 20),
+              child: Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: HomeDesign.discountRed.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.close_rounded,
+                  color: HomeDesign.discountRed,
+                  size: 17,
+                ),
+              ),
             ),
           ],
         ),
       );
     }
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Theme.of(context).dividerColor),
-        ),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.cloud_upload_rounded,
-              color: AppColors.primaryOrange,
-              size: 28,
+    return Material(
+      color: _inputFill,
+      borderRadius: HomeDesign.tileRadius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: HomeDesign.tileRadius,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          decoration: BoxDecoration(
+            borderRadius: HomeDesign.tileRadius,
+            border: Border.all(
+              color: HomeDesign.brandGreen.withOpacity(0.3),
+              width: 1.2,
             ),
-            const SizedBox(width: 14),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  uploadLabel,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primaryOrange,
-                  ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
                 ),
-                Text(
-                  uploadHint,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Theme.of(context).textTheme.bodySmall?.color,
-                  ),
+                child: const Icon(
+                  Icons.cloud_upload_rounded,
+                  color: HomeDesign.brandGreen,
+                  size: 22,
                 ),
-              ],
-            ),
-          ],
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      uploadLabel,
+                      style: HomeDesign.tileLabel.copyWith(
+                        fontSize: 13.5,
+                        color: HomeDesign.brandGreen,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      uploadHint,
+                      style: HomeDesign.caption.copyWith(fontSize: 11.5),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
