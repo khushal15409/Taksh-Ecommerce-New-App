@@ -4,6 +4,14 @@ import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/money_format.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 
+/// Soft shadow of the card.
+const List<BoxShadow> _cardShadow = [
+  BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 5)),
+];
+
+/// Pale wash behind the product picture.
+const Color _imageWash = Color(0xFFF6F8F6);
+
 /// Compact product card widget for displaying similar products
 ///
 /// Used in horizontal scrollable lists on the product details page, in the
@@ -26,6 +34,9 @@ class SimilarProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const radius = BorderRadius.all(Radius.circular(14));
+    // Height budget (parent: 140 x 214, default 200): the picture box takes 3/5
+    // of the inner height, the info block 2/5 (>= 75dp), which holds a 2-line
+    // name (~29), brand (~14), price (~19) and 6dp top padding.
     return SizedBox(
       width: width,
       height: height,
@@ -37,9 +48,10 @@ class SimilarProductCard extends StatelessWidget {
           borderRadius: radius,
           child: Ink(
             decoration: BoxDecoration(
+              color: Colors.white,
               borderRadius: radius,
               border: Border.all(color: HomeDesign.line),
-              boxShadow: HomeDesign.softShadow,
+              boxShadow: _cardShadow,
             ),
             padding: const EdgeInsets.all(6),
             child: Column(
@@ -50,31 +62,38 @@ class SimilarProductCard extends StatelessWidget {
                   flex: 3,
                   child: Container(
                     width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: HomeDesign.tint(product.id),
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
+                    decoration: const BoxDecoration(
+                      color: _imageWash,
+                      borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
                           child: _buildProductImage(),
                         ),
                         if (product.hasDiscount && product.discountLabel != null)
                           Positioned(
-                            top: 5,
-                            left: 5,
+                            top: 0,
+                            left: 0,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                              decoration: BoxDecoration(
-                                color: HomeDesign.discountRed,
-                                borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3.5),
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [HomeDesign.orange, HomeDesign.orangeDark],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(10),
+                                  bottomRight: Radius.circular(10),
+                                ),
                               ),
                               child: Text(
                                 product.discountLabel!,
-                                style: HomeDesign.badge.copyWith(fontSize: 9),
+                                style: HomeDesign.badge.copyWith(fontSize: 9, letterSpacing: 0.2),
                               ),
                             ),
                           ),
@@ -149,7 +168,7 @@ class SimilarProductCard extends StatelessWidget {
         // Sale price (or original if no sale)
         Text(
           '₹${formatRupees(salePrice ?? originalPrice ?? 0)}',
-          style: HomeDesign.price.copyWith(fontSize: 14),
+          style: HomeDesign.price.copyWith(fontSize: 14.5),
         ),
         // Original price (crossed out)
         if (hasDiscount && originalPrice != null) ...[
@@ -157,7 +176,7 @@ class SimilarProductCard extends StatelessWidget {
           Flexible(
             child: Text(
               '₹${formatRupees(originalPrice)}',
-              style: HomeDesign.mrp.copyWith(fontSize: 10),
+              style: HomeDesign.mrp.copyWith(fontSize: 10.5),
               overflow: TextOverflow.ellipsis,
             ),
           ),

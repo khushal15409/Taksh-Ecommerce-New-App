@@ -74,12 +74,12 @@ class ShopLogo extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(size * 0.26),
+        borderRadius: BorderRadius.circular(size * 0.28),
         border: Border.all(color: HomeDesign.line),
-        boxShadow: HomeDesign.softShadow,
+        boxShadow: kShopsCardShadow,
       ),
       clipBehavior: Clip.antiAlias,
-      padding: const EdgeInsets.all(2),
+      padding: EdgeInsets.all(size >= 48 ? 3 : 2),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(size * 0.22),
         child: ShopImage(
@@ -134,22 +134,25 @@ class RatingChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF6E0),
+        color: HomeDesign.brandGreen,
         borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.star_rounded, size: size + 3, color: HomeDesign.starYellow),
+          Icon(Icons.star_rounded, size: size + 3, color: Colors.white),
           const SizedBox(width: 2),
           Text(rating.toStringAsFixed(1),
               style: TextStyle(
                   fontSize: size,
-                  fontWeight: FontWeight.w800,
-                  color: HomeDesign.ink)),
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white)),
           const SizedBox(width: 3),
           Text('($reviews)',
-              style: TextStyle(fontSize: size - 1, color: HomeDesign.inkMuted)),
+              style: TextStyle(
+                  fontSize: size - 1,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white.withOpacity(0.85))),
         ],
       ),
     );
@@ -169,7 +172,7 @@ class ShopListCard extends StatelessWidget {
     return GestureDetector(
       onTap: () => context.push(AppRoutes.shopDetails(shop.id)),
       child: Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: HomeDesign.cardRadius,
@@ -188,17 +191,27 @@ class ShopListCard extends StatelessWidget {
                   height: 84,
                   decoration: BoxDecoration(
                     color: HomeDesign.tint(shop.id),
-                    borderRadius: HomeDesign.tileRadius,
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: HomeDesign.line),
+                    boxShadow: HomeDesign.softShadow,
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
                       ShopImage(url: shop.coverUrl ?? shop.logoUrl),
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.transparent, Color(0x33000000)],
+                          ),
+                        ),
+                      ),
                       Positioned(
-                        left: 4,
-                        bottom: 4,
+                        left: 5,
+                        bottom: 5,
                         child: ShopLogo(shop: shop, size: 30),
                       ),
                     ],
@@ -217,7 +230,7 @@ class ShopListCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: HomeDesign.headerStrong
-                                  .copyWith(fontSize: 15.5),
+                                  .copyWith(fontSize: 16, color: HomeDesign.ink),
                             ),
                           ),
                           const SizedBox(width: 4),
@@ -227,12 +240,21 @@ class ShopListCard extends StatelessWidget {
                       ),
                       if (shop.tagline.isNotEmpty)
                         Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Text(
-                            shop.tagline,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: HomeDesign.caption,
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.sell_outlined,
+                                  size: 13, color: HomeDesign.brandGreen),
+                              const SizedBox(width: 4),
+                              Expanded(
+                                child: Text(
+                                  shop.tagline,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: HomeDesign.caption,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       const SizedBox(height: 8),
@@ -296,16 +318,21 @@ class ShopListCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(top: 2),
-                  child: Icon(Icons.chevron_right_rounded,
-                      color: HomeDesign.inkMuted),
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: const BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.chevron_right_rounded,
+                      size: 20, color: HomeDesign.brandGreen),
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             const Divider(height: 1, thickness: 1, color: HomeDesign.line),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Row(
               children: [
                 for (final url in previews) ...[
@@ -314,7 +341,7 @@ class ShopListCard extends StatelessWidget {
                     height: 40,
                     decoration: BoxDecoration(
                       color: HomeDesign.tint(previews.indexOf(url)),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: HomeDesign.line),
                     ),
                     clipBehavior: Clip.antiAlias,
@@ -330,18 +357,30 @@ class ShopListCard extends StatelessWidget {
                   child: Container(
                     height: 40,
                     alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
                     decoration: BoxDecoration(
                       color: HomeDesign.brandGreenSoft,
                       borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: HomeDesign.searchBorder),
                     ),
-                    child: Text(
-                      '${shop.productsCount} Products',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: HomeDesign.viewAll.copyWith(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w800,
-                          color: HomeDesign.brandGreenDark),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.shopping_bag_outlined,
+                            size: 15, color: HomeDesign.brandGreen),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            '${shop.productsCount} Products',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: HomeDesign.viewAll.copyWith(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w800,
+                                color: HomeDesign.brandGreenDark),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -378,7 +417,9 @@ class ShopsBanner extends StatelessWidget {
       child: Container(
         height: height,
         decoration: const BoxDecoration(
+          color: Color(0xFFFFF7F0),
           borderRadius: HomeDesign.cardRadius,
+          border: Border.fromBorderSide(BorderSide(color: Color(0x33FB7208))),
           boxShadow: kShopsCardShadow,
         ),
         clipBehavior: Clip.antiAlias,
@@ -394,8 +435,18 @@ class ShopsBanner extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
+                    colors: HomeDesign.shopTile,
                   ),
+                ),
+              ),
+            ),
+            // Pale peach wash keeps the banner light; the art shows through softly.
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: [Color(0xF5FFF7F0), Color(0xB3FFF3E8)],
                 ),
               ),
             ),
@@ -407,19 +458,19 @@ class ShopsBanner extends StatelessWidget {
                 children: [
                   const Text('Discover',
                       style: TextStyle(
-                          color: Color(0xFFFFE6C9),
+                          color: HomeDesign.orangeDark,
                           fontSize: 15,
                           fontWeight: FontWeight.w800)),
                   Text(title,
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: HomeDesign.ink,
                           fontSize: 24,
                           height: 1.05,
                           fontWeight: FontWeight.w900)),
                   const SizedBox(height: 6),
                   Text(subtitle,
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 11, height: 1.25)),
+                          color: HomeDesign.inkSoft, fontSize: 11, height: 1.25)),
                   if (buttonLabel != null) ...[
                     const SizedBox(height: 8),
                     Container(
@@ -429,6 +480,8 @@ class ShopsBanner extends StatelessWidget {
                         color: Colors.white,
                         borderRadius:
                             BorderRadius.circular(HomeDesign.radiusPill),
+                        border: Border.all(
+                            color: HomeDesign.brandGreen.withOpacity(0.25)),
                       ),
                       child: Text('$buttonLabel  →',
                           style: const TextStyle(
@@ -523,7 +576,14 @@ class ShopChip extends StatelessWidget {
           border: Border.all(
             color: selected ? HomeDesign.brandGreen : HomeDesign.line,
           ),
-          boxShadow: selected ? HomeDesign.softShadow : null,
+          boxShadow: selected
+              ? const [
+                  BoxShadow(
+                      color: Color(0x330E7A32),
+                      blurRadius: 10,
+                      offset: Offset(0, 3)),
+                ]
+              : HomeDesign.softShadow,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -607,7 +667,14 @@ class ShopCategoryTile extends StatelessWidget {
           border: Border.all(
             color: selected ? HomeDesign.brandGreen : HomeDesign.line,
           ),
-          boxShadow: HomeDesign.softShadow,
+          boxShadow: selected
+              ? const [
+                  BoxShadow(
+                      color: Color(0x330E7A32),
+                      blurRadius: 10,
+                      offset: Offset(0, 3)),
+                ]
+              : HomeDesign.softShadow,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -618,6 +685,9 @@ class ShopCategoryTile extends StatelessWidget {
               decoration: BoxDecoration(
                 color: selected ? Colors.white : HomeDesign.brandGreenSoft,
                 shape: BoxShape.circle,
+                border: Border.all(
+                  color: selected ? Colors.white : HomeDesign.searchBorder,
+                ),
               ),
               clipBehavior: Clip.antiAlias,
               alignment: Alignment.center,
@@ -640,7 +710,7 @@ class ShopCategoryTile extends StatelessWidget {
                 style: HomeDesign.tileLabel.copyWith(
                   fontSize: 13,
                   fontWeight: selected ? FontWeight.w800 : FontWeight.w700,
-                  color: selected ? Colors.white : HomeDesign.inkSoft,
+                  color: selected ? Colors.white : HomeDesign.ink,
                 ),
               ),
             ),

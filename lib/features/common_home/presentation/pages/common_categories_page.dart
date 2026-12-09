@@ -294,7 +294,7 @@ class CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    const radius = BorderRadius.all(Radius.circular(14));
+    const radius = HomeDesign.cardRadius;
     final picture = category.picture;
     final count = category.productsCount;
     Widget fallback() => const Center(child: Icon(Icons.category_outlined, size: 30, color: HomeDesign.brandGreen));
@@ -313,7 +313,7 @@ class CategoryCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: radius,
               border: Border.all(color: HomeDesign.line),
-              boxShadow: HomeDesign.softShadow,
+              boxShadow: const [BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 5))],
             ),
             padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
             child: Column(
@@ -324,18 +324,40 @@ class CategoryCard extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       color: HomeDesign.tint(index),
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
+                      borderRadius: const BorderRadius.all(Radius.circular(12)),
                     ),
                     clipBehavior: Clip.antiAlias,
-                    padding: const EdgeInsets.all(8),
-                    child: picture == null
-                        ? fallback()
-                        : CachedNetworkImage(
-                            imageUrl: picture,
-                            fit: BoxFit.contain,
-                            placeholder: (_, __) => const SizedBox.shrink(),
-                            errorWidget: (_, __, ___) => fallback(),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // Soft round backdrop behind the picture.
+                        Center(
+                          child: FractionallySizedBox(
+                            heightFactor: 0.86,
+                            child: AspectRatio(
+                              aspectRatio: 1,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.7),
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                            ),
                           ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: picture == null
+                              ? fallback()
+                              : CachedNetworkImage(
+                                  imageUrl: picture,
+                                  fit: BoxFit.contain,
+                                  placeholder: (_, __) => const SizedBox.shrink(),
+                                  errorWidget: (_, __, ___) => fallback(),
+                                ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -348,7 +370,7 @@ class CategoryCard extends StatelessWidget {
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.tileLabel.copyWith(fontSize: 12, fontWeight: FontWeight.w800),
+                        style: HomeDesign.tileLabel.copyWith(fontSize: 12, fontWeight: FontWeight.w800, color: HomeDesign.ink),
                       ),
                       if (count > 0)
                         Padding(

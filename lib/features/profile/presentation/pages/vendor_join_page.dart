@@ -1185,14 +1185,15 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
+          colors: [Color(0xFFF1FAF3), Color(0xFFEAF6EE)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.brandGreen.withOpacity(0.2)),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x330E7A32),
+            color: Color(0x14000000),
             blurRadius: 18,
             offset: Offset(0, 6),
           ),
@@ -1204,12 +1205,12 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.18),
+              color: HomeDesign.brandGreen.withOpacity(0.12),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.storefront_rounded,
-              color: Colors.white,
+              color: HomeDesign.brandGreen,
               size: 28,
             ),
           ),
@@ -1222,7 +1223,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                   l10n.joinAsVendorTitle,
                   style: HomeDesign.headerStrong.copyWith(
                     fontSize: 18,
-                    color: Colors.white,
+                    color: HomeDesign.ink,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -1230,7 +1231,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
                   l10n.vendorFillDetails,
                   style: HomeDesign.body.copyWith(
                     fontSize: 13,
-                    color: Colors.white.withOpacity(0.9),
+                    color: HomeDesign.inkSoft,
                   ),
                 ),
               ],

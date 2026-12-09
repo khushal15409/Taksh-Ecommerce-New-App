@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/widgets/location_permission_handler.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
@@ -21,17 +22,27 @@ class LocationPermissionPrompt extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Theme.of(context).primaryColor,
-            Theme.of(context).primaryColor.withOpacity(0.8),
-          ],
+          colors: Theme.of(context).brightness == Brightness.light
+              ? [
+                  Color.alphaBlend(Theme.of(context).primaryColor.withOpacity(0.12), Colors.white),
+                  Colors.white,
+                ]
+              : [
+                  Theme.of(context).primaryColor,
+                  Theme.of(context).primaryColor.withOpacity(0.8),
+                ],
         ),
         borderRadius: BorderRadius.circular(16),
+        border: Theme.of(context).brightness == Brightness.light
+            ? Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2))
+            : null,
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).primaryColor.withOpacity(0.3),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Theme.of(context).brightness == Brightness.light
+                ? const Color(0x14000000)
+                : Theme.of(context).primaryColor.withOpacity(0.3),
+            blurRadius: Theme.of(context).brightness == Brightness.light ? 18 : 10,
+            offset: Offset(0, Theme.of(context).brightness == Brightness.light ? 6 : 4),
           ),
         ],
       ),
@@ -42,7 +53,9 @@ class LocationPermissionPrompt extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
+              color: Theme.of(context).brightness == Brightness.light
+                  ? Theme.of(context).primaryColor.withOpacity(0.12)
+                  : Theme.of(context).cardColor,
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -58,7 +71,7 @@ class LocationPermissionPrompt extends StatelessWidget {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Theme.of(context).brightness == Brightness.light ? Colors.white : Theme.of(context).textTheme.bodyLarge?.color,
+              color: Theme.of(context).brightness == Brightness.light ? HomeDesign.ink : Theme.of(context).textTheme.bodyLarge?.color,
             ),
           ),
           const SizedBox(height: 8),
@@ -68,7 +81,7 @@ class LocationPermissionPrompt extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
-              color: Theme.of(context).brightness == Brightness.light ? Colors.white70 : Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
+              color: Theme.of(context).brightness == Brightness.light ? HomeDesign.inkSoft : Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
             ),
           ),
           const SizedBox(height: 20),
@@ -81,8 +94,8 @@ class LocationPermissionPrompt extends StatelessWidget {
                     onSkip?.call();
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: Theme.of(context).brightness == Brightness.light ? Colors.white : Theme.of(context).textTheme.bodyLarge?.color,
-                    side: BorderSide(color: Theme.of(context).brightness == Brightness.light ? Colors.white : (Theme.of(context).textTheme.bodyLarge?.color ?? Colors.white)),
+                    foregroundColor: Theme.of(context).brightness == Brightness.light ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge?.color,
+                    side: BorderSide(color: Theme.of(context).brightness == Brightness.light ? Theme.of(context).primaryColor : (Theme.of(context).textTheme.bodyLarge?.color ?? Colors.white)),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: Text(AppLocalizations.of(context)!.maybeLater),
@@ -101,8 +114,8 @@ class LocationPermissionPrompt extends StatelessWidget {
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).brightness == Brightness.light ? Colors.white : Theme.of(context).cardColor,
-                    foregroundColor: Theme.of(context).primaryColor,
+                    backgroundColor: Theme.of(context).brightness == Brightness.light ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                    foregroundColor: Theme.of(context).brightness == Brightness.light ? Colors.white : Theme.of(context).primaryColor,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: Text(AppLocalizations.of(context)!.enable),

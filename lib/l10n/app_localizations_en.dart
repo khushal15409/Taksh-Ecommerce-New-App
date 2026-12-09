@@ -2339,6 +2339,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Electrician, Plumber, Salon, Cleaning and more at your doorstep.';
 
   @override
+  String get onboardingTitle4 => 'Safe & Easy Payments';
+
+  @override
+  String get onboardingSubtitle4 =>
+      'Pay your way with UPI, cards, wallets or cash on delivery.';
+
+  @override
   String get exitAppSavedNote =>
       'Your shopping cart and progress will be saved.';
 

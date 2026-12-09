@@ -95,25 +95,26 @@ class _CategoryStripState extends State<CategoryStrip> {
                   borderRadius: HomeDesign.tileRadius,
                   child: Column(
                     children: [
+                      const SizedBox(height: 3),
                       Container(
-                        width: 60,
+                        width: 56,
                         height: 56,
-                        padding: const EdgeInsets.all(6),
+                        padding: const EdgeInsets.all(9),
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
+                          color: HomeDesign.tint(i),
+                          shape: BoxShape.circle,
                           border: Border.all(color: HomeDesign.line),
-                          boxShadow: HomeDesign.cardShadow,
+                          boxShadow: HomeDesign.softShadow,
                         ),
-                        child: _CategoryPicture(category: c, size: 44),
+                        child: _CategoryPicture(category: c, size: 36),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 6),
                       Text(
                         c.name,
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.tileLabel.copyWith(fontSize: 10.5),
+                        style: HomeDesign.tileLabel.copyWith(fontSize: 10.5, fontWeight: FontWeight.w800),
                       ),
                     ],
                   ),
@@ -169,39 +170,55 @@ class CategoryCardsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 116,
+      height: 128,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: HomeDesign.pagePadding),
+        // Bottom room so the card shadow is not clipped by the list.
+        padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, 2, HomeDesign.pagePadding, 12),
         itemCount: categories.length,
         separatorBuilder: (_, __) => const SizedBox(width: HomeDesign.itemGap),
         itemBuilder: (context, i) {
           final c = categories[i];
           return Container(
-            decoration: const BoxDecoration(borderRadius: HomeDesign.tileRadius, boxShadow: HomeDesign.softShadow),
+            decoration: const BoxDecoration(
+              borderRadius: HomeDesign.cardRadius,
+              boxShadow: [BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 5))],
+            ),
             child: Material(
-              color: HomeDesign.tint(i),
-              borderRadius: HomeDesign.tileRadius,
+              color: Colors.white,
+              borderRadius: HomeDesign.cardRadius,
               child: InkWell(
                 onTap: () => onTap(c),
-                borderRadius: HomeDesign.tileRadius,
-                child: SizedBox(
+                borderRadius: HomeDesign.cardRadius,
+                child: Ink(
                   width: 98,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
-                    child: Column(
-                      children: [
-                        Expanded(child: _CategoryPicture(category: c, size: 64)),
-                        const SizedBox(height: 6),
-                        Text(
-                          c.name,
-                          maxLines: 2,
-                          textAlign: TextAlign.center,
-                          overflow: TextOverflow.ellipsis,
-                          style: HomeDesign.tileLabel,
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    borderRadius: HomeDesign.cardRadius,
+                    border: Border.all(color: HomeDesign.line),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: HomeDesign.tint(i),
+                            borderRadius: const BorderRadius.all(Radius.circular(12)),
+                          ),
+                          child: Center(child: _CategoryPicture(category: c, size: 52)),
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        c.name,
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        style: HomeDesign.tileLabel.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                    ],
                   ),
                 ),
               ),

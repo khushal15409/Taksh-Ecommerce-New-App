@@ -4364,6 +4364,18 @@ abstract class AppLocalizations {
   /// **'Electrician, Plumber, Salon, Cleaning and more at your doorstep.'**
   String get onboardingSubtitle3;
 
+  /// No description provided for @onboardingTitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe & Easy Payments'**
+  String get onboardingTitle4;
+
+  /// No description provided for @onboardingSubtitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay your way with UPI, cards, wallets or cash on delivery.'**
+  String get onboardingSubtitle4;
+
   /// No description provided for @exitAppSavedNote.
   ///
   /// In en, this message translates to:

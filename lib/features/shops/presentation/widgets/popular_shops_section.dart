@@ -73,10 +73,15 @@ class _PopularShopsSectionState extends State<PopularShopsSection> {
                     width: 92,
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: const [0, 0.55],
+                        colors: [HomeDesign.tint(i), Colors.white],
+                      ),
                       borderRadius: HomeDesign.cardRadius,
                       border: Border.all(color: HomeDesign.line),
-                      boxShadow: HomeDesign.cardShadow,
+                      boxShadow: kShopsCardShadow,
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -88,8 +93,9 @@ class _PopularShopsSectionState extends State<PopularShopsSection> {
                           child: Text(s.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
                               style: HomeDesign.productName
-                                  .copyWith(fontSize: 12.5, fontWeight: FontWeight.w800)),
+                                  .copyWith(fontSize: 12.5, fontWeight: FontWeight.w900)),
                         ),
                         const SizedBox(height: 2),
                         RatingChip(

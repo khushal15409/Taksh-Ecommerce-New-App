@@ -1479,12 +1479,15 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
                 width: 72,
                 height: 72,
                 decoration: BoxDecoration(
-                  color: HomeDesign.brandGreen,
+                  color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
-                  border: Border.all(color: HomeDesign.brandGreenSoft, width: 6),
+                  border: Border.all(
+                    color: HomeDesign.brandGreen.withValues(alpha: 0.2),
+                    width: 1.5,
+                  ),
                   boxShadow: [
                     BoxShadow(
-                      color: HomeDesign.brandGreen.withValues(alpha: 0.25),
+                      color: HomeDesign.brandGreen.withValues(alpha: 0.12),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     ),
@@ -1492,7 +1495,7 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
                 ),
                 child: const Icon(
                   Icons.check_rounded,
-                  color: Colors.white,
+                  color: HomeDesign.brandGreen,
                   size: 36,
                 ),
               ),

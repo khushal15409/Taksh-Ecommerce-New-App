@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:taksh_e_commerce/features/reviews/domain/repositories/review_repository.dart';
 import 'package:taksh_e_commerce/features/reviews/presentation/cubit/review_submit_cubit.dart';
 
@@ -96,7 +97,7 @@ class _ReviewSheetState extends State<ReviewSheet> {
     return BlocConsumer<ReviewSubmitCubit, ReviewSubmitState>(
       listener: (context, state) {
         if (state.status == ReviewSubmitStatus.success) {
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          AppToastMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
                 state.result?.message ?? 'Thank you! Your rating has been submitted',

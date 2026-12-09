@@ -54,6 +54,7 @@ class DesignedProductSection extends StatelessWidget {
   });
 
   static const _gold = Color(0xFFFFC857);
+  static const _goldDeep = Color(0xFF8A5A00);
 
   bool get _hasDesign => SectionDesign.isKnown(section.design);
 
@@ -100,13 +101,13 @@ class DesignedProductSection extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF241608), Color(0xFF4A3015), Color(0xFF2B1B0E)],
+          colors: [Color(0xFFFFF8E6), Color(0xFFFFF1D4), Color(0xFFFFFAF0)],
         ),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: _gold.withOpacity(0.6), width: 1.2),
+        border: Border.all(color: _gold.withOpacity(0.55), width: 1.2),
         boxShadow: [
           BoxShadow(
-            color: _gold.withOpacity(0.25),
+            color: _gold.withOpacity(0.18),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -135,7 +136,7 @@ class DesignedProductSection extends StatelessWidget {
             child: Icon(
               Icons.workspace_premium_rounded,
               size: 64,
-              color: _gold.withOpacity(0.1),
+              color: _gold.withOpacity(0.18),
             ),
           ),
           Padding(
@@ -145,11 +146,11 @@ class DesignedProductSection extends StatelessWidget {
               children: [
                 _header(
                   icon: Icons.workspace_premium_rounded,
-                  iconColor: _gold,
-                  titleColor: _gold,
-                  viewAllColor: _gold,
+                  iconColor: const Color(0xFFC98A00),
+                  titleColor: _goldDeep,
+                  viewAllColor: _goldDeep,
                   subtitle: 'Handpicked premium picks',
-                  subtitleColor: Colors.white70,
+                  subtitleColor: const Color(0xFF4A4F55),
                 ),
                 const SizedBox(height: 12),
                 _rowsOf(items),
@@ -189,7 +190,7 @@ class DesignedProductSection extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFFE5242B), Color(0xFFFF6A1F)],
+                  colors: [Color(0xFFFFE6E0), Color(0xFFFFEFE2)],
                 ),
               ),
               child: Row(
@@ -197,9 +198,9 @@ class DesignedProductSection extends StatelessWidget {
                   Expanded(
                     child: _header(
                       icon: Icons.local_fire_department_rounded,
-                      iconColor: const Color(0xFFFFD54F),
-                      titleColor: Colors.white,
-                      viewAllColor: Colors.white,
+                      iconColor: const Color(0xFFE5242B),
+                      titleColor: const Color(0xFFB3261E),
+                      viewAllColor: const Color(0xFFB3261E),
                     ),
                   ),
                 ],

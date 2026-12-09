@@ -2339,6 +2339,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'इलेक्ट्रीशियन, प्लंबर, सैलून, क्लीनिंग और बहुत कुछ आपके दरवाज़े पर।';
 
   @override
+  String get onboardingTitle4 => 'सुरक्षित और आसान पेमेंट';
+
+  @override
+  String get onboardingSubtitle4 =>
+      'UPI, कार्ड, वॉलेट या कैश ऑन डिलीवरी — जैसे चाहें वैसे पेमेंट करें।';
+
+  @override
   String get exitAppSavedNote => 'आपकी शॉपिंग कार्ट और प्रगति सहेज ली जाएगी।';
 
   @override

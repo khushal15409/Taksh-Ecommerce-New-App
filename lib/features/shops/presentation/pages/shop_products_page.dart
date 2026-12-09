@@ -239,11 +239,15 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
         ),
       );
 
-  Widget _chips() => SizedBox(
+  Widget _chips() => Container(
         height: 56,
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(bottom: BorderSide(color: HomeDesign.line)),
+        ),
         child: ListView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+          padding: const EdgeInsets.fromLTRB(12, 9, 12, 8),
           children: [
             ShopChip(
               label: 'All',
@@ -334,7 +338,7 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
       final cols = c.maxWidth >= 760 ? 3 : 2;
       return GridView.builder(
         controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: cols,
           mainAxisExtent: 214,

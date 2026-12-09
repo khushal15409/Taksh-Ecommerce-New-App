@@ -395,7 +395,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
           border: Border.all(color: HomeDesign.line),
-          boxShadow: HomeDesign.softShadow,
+          boxShadow: kShopsCardShadow,
         ),
         child: Row(
           children: [
@@ -410,6 +410,14 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                     decoration: BoxDecoration(
                       color: _tab == i ? HomeDesign.brandGreen : Colors.transparent,
                       borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                      boxShadow: _tab == i
+                          ? const [
+                              BoxShadow(
+                                  color: Color(0x330E7A32),
+                                  blurRadius: 10,
+                                  offset: Offset(0, 3)),
+                            ]
+                          : null,
                     ),
                     child: Text(
                       labels[i],
@@ -546,7 +554,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
       );
     }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Wrap(
         spacing: 10,
         runSpacing: 10,
@@ -556,27 +564,37 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
               onTap: () => _openProducts(categoryId: c.id),
               child: Container(
                 width: (MediaQuery.of(context).size.width - 32 - 20) / 3,
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: HomeDesign.cardRadius,
                   border: Border.all(color: HomeDesign.line),
-                  boxShadow: HomeDesign.cardShadow,
+                  boxShadow: kShopsCardShadow,
                 ),
                 child: Column(
                   children: [
-                    ClipRRect(
-                      borderRadius: HomeDesign.tileRadius,
-                      child: ShopImage(
-                        url: c.imageUrl,
-                        width: 64,
-                        height: 64,
-                        fallback: Container(
-                          width: 64,
-                          height: 64,
-                          color: HomeDesign.tint(c.id),
-                          child: Icon(ShopCategoryTile.iconFor(c.name),
-                              size: 30, color: HomeDesign.brandGreen),
+                    Container(
+                      height: 72,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: HomeDesign.tint(c.id),
+                        borderRadius: HomeDesign.tileRadius,
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.all(6),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: ShopImage(
+                          url: c.imageUrl,
+                          width: 60,
+                          height: 60,
+                          fallback: SizedBox(
+                            width: 60,
+                            height: 60,
+                            child: Icon(ShopCategoryTile.iconFor(c.name),
+                                size: 30, color: HomeDesign.brandGreen),
+                          ),
                         ),
                       ),
                     ),
@@ -585,10 +603,23 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.tileLabel.copyWith(fontSize: 12)),
-                    const SizedBox(height: 2),
-                    Text('${c.count} items',
-                        style: HomeDesign.caption.copyWith(fontSize: 10.5)),
+                        style: HomeDesign.tileLabel.copyWith(
+                            fontSize: 12, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 4),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: HomeDesign.brandGreenSoft,
+                        borderRadius:
+                            BorderRadius.circular(HomeDesign.radiusPill),
+                      ),
+                      child: Text('${c.count} items',
+                          style: HomeDesign.caption.copyWith(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w800,
+                              color: HomeDesign.brandGreenDark)),
+                    ),
                   ],
                 ),
               ),
@@ -606,7 +637,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
                 Container(
@@ -626,8 +657,17 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                 ),
                 GestureDetector(
                   onTap: () => _openProducts(),
-                  child: Text('View All  →',
-                      style: HomeDesign.viewAll.copyWith(fontSize: 13)),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: HomeDesign.brandGreenSoft,
+                      borderRadius:
+                          BorderRadius.circular(HomeDesign.radiusPill),
+                    ),
+                    child: Text('View All  →',
+                        style: HomeDesign.viewAll.copyWith(fontSize: 12.5)),
+                  ),
                 ),
               ],
             ),
@@ -636,7 +676,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               mainAxisExtent: 214,

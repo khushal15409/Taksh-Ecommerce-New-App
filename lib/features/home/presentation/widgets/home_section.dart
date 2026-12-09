@@ -93,13 +93,14 @@ class HomeSection extends StatelessWidget {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        colorScheme.primary,
-                        colorScheme.primary.withAlpha(0.8.toAlpha()),
+                        colorScheme.primary.withAlpha(0.12.toAlpha()),
+                        colorScheme.primary.withAlpha(0.04.toAlpha()),
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
+                    border: Border.all(color: colorScheme.primary.withAlpha(0.2.toAlpha())),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.paddingLG),
@@ -110,7 +111,7 @@ class HomeSection extends StatelessWidget {
                         Text(
                           'Get 50% Off',
                           style: theme.textTheme.headlineSmall?.copyWith(
-                            color: colorScheme.onPrimary,
+                            color: colorScheme.onSurface,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -118,7 +119,7 @@ class HomeSection extends StatelessWidget {
                         Text(
                           'On your first order',
                           style: theme.textTheme.bodyLarge?.copyWith(
-                            color: colorScheme.onPrimary.withOpacity(0.9),
+                            color: colorScheme.onSurface.withOpacity(0.7),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -127,8 +128,8 @@ class HomeSection extends StatelessWidget {
                             // TODO: Navigate to offers
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: colorScheme.onPrimary,
-                            foregroundColor: colorScheme.primary,
+                            backgroundColor: colorScheme.primary,
+                            foregroundColor: colorScheme.onPrimary,
                           ),
                           child: const Text('Order Now'),
                         ),
@@ -244,38 +245,57 @@ class _CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    const radius = BorderRadius.all(Radius.circular(16));
     return Padding(
-      padding: const EdgeInsets.only(right: 12),
-      child: InkWell(
-        onTap: () {
-          // TODO: Navigate to category
-        },
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          width: 80,
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: color.withOpacity(0.3),
-              width: 1,
-            ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, color: color, size: 32),
-              const SizedBox(height: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: color,
-                ),
-                textAlign: TextAlign.center,
+      // Top / bottom room so the soft shadow is not clipped by the list.
+      padding: const EdgeInsets.only(right: 12, top: 2, bottom: 8),
+      child: Container(
+        width: 84,
+        decoration: const BoxDecoration(
+          borderRadius: radius,
+          boxShadow: [BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 5))],
+        ),
+        child: Material(
+          color: colorScheme.surface,
+          borderRadius: radius,
+          child: InkWell(
+            onTap: () {
+              // TODO: Navigate to category
+            },
+            borderRadius: radius,
+            child: Ink(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(color: colorScheme.outlineVariant.withOpacity(0.6)),
               ),
-            ],
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: color.withOpacity(0.12),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(icon, color: color, size: 22),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: colorScheme.onSurface,
+                      height: 1.15,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

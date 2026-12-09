@@ -35,6 +35,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       subtitleKey: _TitleKey.subtitle1,
       backgroundColor: Color(0xFFF1FAEC), // Soft mint white
       accent: Color(0xFF0E7A32),
+      aspectRatio: 1034 / 1521,
     ),
     _OnboardingStep(
       image: 'assets/images/onboarding/onboarding_shop_bg.jpg',
@@ -42,6 +43,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       subtitleKey: _TitleKey.subtitle2,
       backgroundColor: Color(0xFFFFF5EC), // Soft peach white
       accent: Color(0xFFE85F00),
+      aspectRatio: 743 / 1080,
     ),
     _OnboardingStep(
       image: 'assets/images/home/services_hero.png',
@@ -49,7 +51,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
       subtitleKey: _TitleKey.subtitle3,
       backgroundColor: Color(0xFFEEF8EA), // Soft green white
       accent: Color(0xFF075A22),
-      cover: false,
+      aspectRatio: 312 / 372,
+    ),
+    _OnboardingStep(
+      image: 'assets/images/onboarding/onboarding_payment_bg.jpg',
+      titleKey: _TitleKey.title4,
+      subtitleKey: _TitleKey.subtitle4,
+      backgroundColor: Color(0xFFEFF5FF), // Soft blue white
+      accent: Color(0xFF0E7A32),
+      aspectRatio: 1040 / 1512,
     ),
   ];
 
@@ -128,6 +138,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       _TitleKey.title1 => l10n.onboardingTitle1,
       _TitleKey.title2 => l10n.onboardingTitle2,
       _TitleKey.title3 => l10n.onboardingTitle3,
+      _TitleKey.title4 => l10n.onboardingTitle4,
       _ => '',
     };
   }
@@ -138,6 +149,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       _TitleKey.subtitle1 => l10n.onboardingSubtitle1,
       _TitleKey.subtitle2 => l10n.onboardingSubtitle2,
       _TitleKey.subtitle3 => l10n.onboardingSubtitle3,
+      _TitleKey.subtitle4 => l10n.onboardingSubtitle4,
       _ => '',
     };
   }
@@ -177,7 +189,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       ),
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
+                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
                           child: _StepArt(step: step),
                         ),
                       ),
@@ -347,8 +359,9 @@ class _OnboardingStep {
   final Color backgroundColor;
   final Color accent;
 
-  /// Fill the card with the picture (true) or show it whole (false).
-  final bool cover;
+  /// Width / height of the picture, so the card wraps it exactly and the
+  /// whole picture is shown (no cropping, no empty bands).
+  final double aspectRatio;
 
   const _OnboardingStep({
     required this.image,
@@ -356,11 +369,13 @@ class _OnboardingStep {
     required this.subtitleKey,
     required this.backgroundColor,
     required this.accent,
-    this.cover = true,
+    required this.aspectRatio,
   });
 }
 
-/// The step's illustration in a rounded shadow card.
+/// The step's illustration in a rounded shadow card. The card takes the
+/// picture's own shape (as large as the space allows), so the whole picture
+/// is always visible on every screen size.
 class _StepArt extends StatelessWidget {
   final _OnboardingStep step;
 
@@ -369,45 +384,72 @@ class _StepArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    // Decode at screen size: the source pictures are large.
-    final cacheWidth = (media.size.width * media.devicePixelRatio).round();
     final fallback = Center(
       child: Icon(Icons.image_outlined, size: 56, color: step.accent.withOpacity(0.4)),
     );
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: step.cover ? Colors.white : step.accent.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Colors.white, width: 3),
-        boxShadow: [
-          BoxShadow(
-            color: step.accent.withOpacity(0.18),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
+    return LayoutBuilder(
+      builder: (context, box) {
+        const border = 4.0;
+        var width = box.maxWidth;
+        var height = width / step.aspectRatio;
+        if (height > box.maxHeight) {
+          height = box.maxHeight;
+          width = height * step.aspectRatio;
+        }
+        if (width <= border * 2 || height <= border * 2) {
+          return const SizedBox.shrink();
+        }
+        // Decode at the size it is drawn: the source pictures are large.
+        final cacheWidth = (width * media.devicePixelRatio).round();
+        return Center(
+          child: Container(
+            width: width,
+            height: height,
+            padding: const EdgeInsets.all(border),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: [
+                BoxShadow(
+                  color: step.accent.withOpacity(0.20),
+                  blurRadius: 28,
+                  offset: const Offset(0, 12),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: step.image.endsWith('.svg')
+                  ? SvgPicture.asset(step.image, fit: BoxFit.contain)
+                  : Image.asset(
+                      step.image,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                      cacheWidth: cacheWidth,
+                      filterQuality: FilterQuality.medium,
+                      errorBuilder: (_, __, ___) => fallback,
+                    ),
+            ),
           ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(25),
-        child: step.image.endsWith('.svg')
-            ? SvgPicture.asset(step.image, fit: BoxFit.contain)
-            : Image.asset(
-                step.image,
-                fit: step.cover ? BoxFit.cover : BoxFit.contain,
-                alignment: step.cover ? Alignment.topCenter : Alignment.bottomCenter,
-                cacheWidth: cacheWidth,
-                filterQuality: FilterQuality.medium,
-                errorBuilder: (_, __, ___) => fallback,
-              ),
-      ),
+        );
+      },
     );
   }
 }
 
 /// Discriminates which title/subtitle string to read from [AppLocalizations].
 /// Keeping the key inside the step avoids two parallel lists.
-enum _TitleKey { title1, subtitle1, title2, subtitle2, title3, subtitle3 }
+enum _TitleKey {
+  title1,
+  subtitle1,
+  title2,
+  subtitle2,
+  title3,
+  subtitle3,
+  title4,
+  subtitle4,
+}
 
 class _PageIndicator extends StatelessWidget {
   final int count;

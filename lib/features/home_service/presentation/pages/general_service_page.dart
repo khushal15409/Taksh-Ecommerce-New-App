@@ -633,11 +633,14 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                 width: 72,
                 height: 72,
                 decoration: const BoxDecoration(
-                  color: HomeDesign.brandGreen,
+                  color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
+                  border: Border.fromBorderSide(
+                    BorderSide(color: Color(0x330E7A32), width: 1.5),
+                  ),
                   boxShadow: [
                     BoxShadow(
-                      color: Color(0x330E7A32),
+                      color: Color(0x1F0E7A32),
                       blurRadius: 16,
                       offset: Offset(0, 6),
                     ),
@@ -645,7 +648,7 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
                 ),
                 child: const Icon(
                   Icons.check_rounded,
-                  color: Colors.white,
+                  color: HomeDesign.brandGreen,
                   size: 36,
                 ),
               ),

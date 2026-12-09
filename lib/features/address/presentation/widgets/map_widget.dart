@@ -172,8 +172,11 @@ class _MapWidgetState extends State<MapWidget> {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: HomeDesign.brandGreenDark,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                  border: Border.all(
+                    color: HomeDesign.brandGreen.withOpacity(0.2),
+                  ),
                   boxShadow: HomeDesign.cardShadow,
                 ),
                 child: const Row(
@@ -184,13 +187,13 @@ class _MapWidgetState extends State<MapWidget> {
                       height: 16,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                        valueColor: AlwaysStoppedAnimation<Color>(HomeDesign.brandGreen),
                       ),
                     ),
                     SizedBox(width: 8),
                     Text(
                       'Updating location...',
-                      style: TextStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w700),
+                      style: TextStyle(color: HomeDesign.ink, fontSize: 12.5, fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),

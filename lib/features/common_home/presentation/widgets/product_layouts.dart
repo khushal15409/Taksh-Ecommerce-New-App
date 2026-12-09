@@ -23,10 +23,11 @@ class ProductRail extends StatelessWidget {
         const gap = 8.0;
         final width = ((constraints.maxWidth - HomeDesign.pagePadding * 2 - gap * 3) / 4).clamp(72.0, 170.0);
         return SizedBox(
-          height: CompactProductCard.heightFor(width),
+          // Extra room so the card shadow is not clipped by the list.
+          height: CompactProductCard.heightFor(width) + 12,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: HomeDesign.pagePadding),
+            padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, 2, HomeDesign.pagePadding, 10),
             itemCount: products.length,
             separatorBuilder: (_, __) => const SizedBox(width: gap),
             itemBuilder: (context, i) => SizedBox(

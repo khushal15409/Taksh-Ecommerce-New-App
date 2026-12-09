@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/widgets/product_add_to_cart_button.dart';
 import 'package:taksh_e_commerce/features/home/domain/entities/product_variant_info.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/wishlist_heart_button.dart';
@@ -96,15 +97,16 @@ class _CategoryProductCardState extends State<CategoryProductCard>
         builder: (context, child) =>
             Transform.scale(scale: _scaleAnimation.value, child: child),
         child: Container(
-          padding: const EdgeInsets.all(7),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: [
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: HomeDesign.line),
+            boxShadow: const [
               BoxShadow(
-                color: Colors.black.withOpacity(0.07),
-                blurRadius: 10,
-                offset: const Offset(0, 3),
+                color: Color(0x12000000),
+                blurRadius: 14,
+                offset: Offset(0, 5),
               ),
             ],
           ),
@@ -112,17 +114,17 @@ class _CategoryProductCardState extends State<CategoryProductCard>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildVisualCard(imageUrl, discount),
-              const SizedBox(height: 7),
+              const SizedBox(height: 8),
               if (widget.showDeliveryTime) ...[
                 _buildDeliveryChip(),
-                const SizedBox(height: 4),
+                const SizedBox(height: 5),
               ],
               _buildName(),
               if (hasRating) ...[
-                const SizedBox(height: 3),
+                const SizedBox(height: 4),
                 _buildRatingRow(),
               ],
-              const SizedBox(height: 3),
+              const SizedBox(height: 4),
               _buildPriceRow(displayPrice, discount),
             ],
           ),
@@ -141,8 +143,8 @@ class _CategoryProductCardState extends State<CategoryProductCard>
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                color: const Color(0xFFF5F9F5),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12),
@@ -150,7 +152,7 @@ class _CategoryProductCardState extends State<CategoryProductCard>
                   fit: StackFit.expand,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(4, 14, 4, 12),
+                      padding: const EdgeInsets.fromLTRB(10, 20, 10, 14),
                       child: hasImage
                           ? CachedNetworkImage(
                               imageUrl: imageUrl,
@@ -161,6 +163,7 @@ class _CategoryProductCardState extends State<CategoryProductCard>
                                   height: 18,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
+                                    color: HomeDesign.brandGreen,
                                   ),
                                 ),
                               ),
@@ -178,16 +181,17 @@ class _CategoryProductCardState extends State<CategoryProductCard>
                     ),
                     if (!product.canOrder)
                       Container(
-                        color: Colors.white.withOpacity(0.72),
+                        color: Colors.white.withOpacity(0.7),
                         alignment: Alignment.center,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
+                            horizontal: 10,
+                            vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.62),
-                            borderRadius: BorderRadius.circular(8),
+                            color: HomeDesign.ink.withOpacity(0.78),
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: HomeDesign.softShadow,
                           ),
                           child: Text(
                             product.availability?.status.isLocationLevel ==
@@ -196,10 +200,8 @@ class _CategoryProductCardState extends State<CategoryProductCard>
                                       .quickBadgeNotInArea
                                 : 'Out of\nStock',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 12,
+                            style: HomeDesign.badge.copyWith(
+                              fontSize: 11.5,
                               height: 1.2,
                               letterSpacing: 0.2,
                             ),
@@ -218,7 +220,7 @@ class _CategoryProductCardState extends State<CategoryProductCard>
             right: 2,
             child: WishlistHeartButton(productId: product.id, size: 16),
           ),
-          Positioned(right: 0, bottom: 0, child: _buildAddButton(imageUrl)),
+          Positioned(right: 5, bottom: 5, child: _buildAddButton(imageUrl)),
         ],
       ),
     );
@@ -240,40 +242,31 @@ class _CategoryProductCardState extends State<CategoryProductCard>
 
   Widget _buildDiscountBadge(int discount) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFE5242B),
-        borderRadius: BorderRadius.circular(8),
+        color: HomeDesign.discountRed,
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
       ),
       child: Text(
         '$discount% OFF',
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w800,
-          fontSize: 10,
-          letterSpacing: 0.2,
-          height: 1,
-        ),
+        style: HomeDesign.badge.copyWith(letterSpacing: 0.2),
       ),
     );
   }
 
   Widget _buildDeliveryChip() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: const Color(0xFFE6F6EC),
-        borderRadius: BorderRadius.circular(14),
+        color: HomeDesign.quickTagBg,
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
       ),
       child: Text(
         // No guaranteed delivery time exists: never promise "30 minutes".
         AppLocalizations.of(context)!.quickDelivery,
-        style: const TextStyle(
-          color: Color(0xFF0B6B38),
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          height: 1.1,
-        ),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: HomeDesign.tag,
       ),
     );
   }
@@ -283,12 +276,7 @@ class _CategoryProductCardState extends State<CategoryProductCard>
       product.name,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
-        fontSize: 11.5,
-        fontWeight: FontWeight.w600,
-        color: AppColors.grey900,
-        height: 1.2,
-      ),
+      style: HomeDesign.productName.copyWith(fontSize: 12.5),
     );
   }
 
@@ -300,20 +288,21 @@ class _CategoryProductCardState extends State<CategoryProductCard>
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF7B500)),
+          const Icon(Icons.star_rounded, size: 14, color: HomeDesign.starYellow),
           const SizedBox(width: 2),
           Text(
             summary.averageRating.toStringAsFixed(1),
-            style: const TextStyle(
+            style: HomeDesign.caption.copyWith(
               fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: AppColors.grey700,
+              fontWeight: FontWeight.w800,
+              color: HomeDesign.inkSoft,
+              height: 1.2,
             ),
           ),
           if (summary.totalReviews > 0)
             Text(
               ' (${summary.totalReviews})',
-              style: const TextStyle(fontSize: 11, color: AppColors.grey500),
+              style: HomeDesign.caption.copyWith(fontSize: 11, height: 1.2),
             ),
         ],
       ),
@@ -322,13 +311,9 @@ class _CategoryProductCardState extends State<CategoryProductCard>
 
   Widget _buildPriceRow(double? displayPrice, int? discount) {
     if (displayPrice == null) {
-      return const Text(
+      return Text(
         'View details',
-        style: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-          color: AppColors.grey900,
-        ),
+        style: HomeDesign.productName.copyWith(color: HomeDesign.brandGreen),
       );
     }
 
@@ -342,23 +327,13 @@ class _CategoryProductCardState extends State<CategoryProductCard>
         children: [
           Text(
             '₹${_formatPrice(displayPrice)}',
-            style: const TextStyle(
-              color: AppColors.grey900,
-              fontSize: 14,
-              fontWeight: FontWeight.w800,
-            ),
+            style: HomeDesign.price.copyWith(fontSize: 15, height: 1.2),
           ),
           if (discount != null && product.originalPrice != null) ...[
-            const SizedBox(width: 5),
+            const SizedBox(width: 6),
             Text(
               '₹${_formatPrice(product.originalPrice!)}',
-              style: const TextStyle(
-                fontSize: 10,
-                color: AppColors.grey500,
-                decoration: TextDecoration.lineThrough,
-                decorationColor: AppColors.grey500,
-                fontWeight: FontWeight.w500,
-              ),
+              style: HomeDesign.mrp.copyWith(fontSize: 11, height: 1.2),
             ),
           ],
         ],

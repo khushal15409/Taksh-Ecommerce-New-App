@@ -35,16 +35,19 @@ class WalletPage extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
+                  colors: [Color(0xFFF1FAF3), Color(0xFFEAF6EE)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 borderRadius: HomeDesign.cardRadius,
-                boxShadow: [
+                border: Border.all(
+                  color: HomeDesign.brandGreen.withOpacity(0.2),
+                ),
+                boxShadow: const [
                   BoxShadow(
-                    color: HomeDesign.brandGreen.withOpacity(0.28),
+                    color: Color(0x14000000),
                     blurRadius: 18,
-                    offset: const Offset(0, 8),
+                    offset: Offset(0, 6),
                   ),
                 ],
               ),
@@ -57,12 +60,12 @@ class WalletPage extends StatelessWidget {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.18),
+                          color: HomeDesign.brandGreen.withOpacity(0.12),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
                           Icons.account_balance_wallet_rounded,
-                          color: Colors.white,
+                          color: HomeDesign.brandGreen,
                           size: 22,
                         ),
                       ),
@@ -70,7 +73,7 @@ class WalletPage extends StatelessWidget {
                       Text(
                         'Available Points',
                         style: HomeDesign.body.copyWith(
-                          color: Colors.white,
+                          color: HomeDesign.ink,
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
                         ),
@@ -81,7 +84,7 @@ class WalletPage extends StatelessWidget {
                   Text(
                     '1000',
                     style: HomeDesign.price.copyWith(
-                      color: Colors.white,
+                      color: HomeDesign.brandGreen,
                       fontSize: 44,
                       height: 1.05,
                       letterSpacing: 1,
@@ -91,7 +94,7 @@ class WalletPage extends StatelessWidget {
                   Text(
                     'Points',
                     style: HomeDesign.body.copyWith(
-                      color: Colors.white70,
+                      color: HomeDesign.inkSoft,
                       fontSize: 14,
                     ),
                   ),

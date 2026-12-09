@@ -361,15 +361,11 @@ class _CourierHistoryBody extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: HomeDesign.brandGreen,
+              color: HomeDesign.brandGreenSoft,
               borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-              boxShadow: [
-                BoxShadow(
-                  color: HomeDesign.brandGreen.withValues(alpha: 0.25),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+              border: Border.all(
+                color: HomeDesign.brandGreen.withValues(alpha: 0.2),
+              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -377,7 +373,7 @@ class _CourierHistoryBody extends StatelessWidget {
                 Text(
                   '$count',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: HomeDesign.brandGreen,
                     fontWeight: FontWeight.w900,
                     fontSize: 14,
                   ),
@@ -386,7 +382,7 @@ class _CourierHistoryBody extends StatelessWidget {
                 Text(
                   count == 1 ? 'Booking' : 'Bookings',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: HomeDesign.ink,
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                   ),

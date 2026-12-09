@@ -433,16 +433,17 @@ class _BalanceCard extends StatelessWidget {
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
+          colors: [Color(0xFFF1FAF3), Color(0xFFEAF6EE)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(18),
-        boxShadow: [
+        border: Border.all(color: HomeDesign.brandGreen.withOpacity(0.2)),
+        boxShadow: const [
           BoxShadow(
-            color: HomeDesign.brandGreen.withOpacity(0.28),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
+            color: Color(0x14000000),
+            blurRadius: 18,
+            offset: Offset(0, 6),
           ),
         ],
       ),
@@ -455,12 +456,12 @@ class _BalanceCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.18),
+                  color: HomeDesign.brandGreen.withOpacity(0.12),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.account_balance_wallet_rounded,
-                  color: Colors.white,
+                  color: HomeDesign.brandGreen,
                   size: 22,
                 ),
               ),
@@ -469,7 +470,7 @@ class _BalanceCard extends StatelessWidget {
                 child: Text(
                   'Total Balance',
                   style: HomeDesign.body.copyWith(
-                    color: Colors.white.withOpacity(0.85),
+                    color: HomeDesign.inkSoft,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3,
@@ -483,23 +484,25 @@ class _BalanceCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.18),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-                  border: Border.all(color: Colors.white.withOpacity(0.25)),
+                  border: Border.all(
+                    color: HomeDesign.brandGreen.withOpacity(0.25),
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(
                       Icons.stars_rounded,
-                      color: Colors.white,
+                      color: HomeDesign.starYellow,
                       size: 14,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       '1 pt = ₹${summary.rupeesPerPoint}',
                       style: HomeDesign.caption.copyWith(
-                        color: Colors.white,
+                        color: HomeDesign.brandGreen,
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                       ),
@@ -517,7 +520,7 @@ class _BalanceCard extends StatelessWidget {
               Text(
                 '${summary.balancePoints}',
                 style: HomeDesign.price.copyWith(
-                  color: Colors.white,
+                  color: HomeDesign.brandGreen,
                   fontSize: 46,
                   fontWeight: FontWeight.w900,
                   height: 1.0,
@@ -530,7 +533,7 @@ class _BalanceCard extends StatelessWidget {
                 child: Text(
                   'points',
                   style: HomeDesign.body.copyWith(
-                    color: Colors.white.withOpacity(0.8),
+                    color: HomeDesign.inkSoft,
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                   ),
@@ -542,7 +545,7 @@ class _BalanceCard extends StatelessWidget {
           Text(
             '≈ ₹${summary.balanceRupeesEquivalent}',
             style: HomeDesign.body.copyWith(
-              color: Colors.white.withOpacity(0.9),
+              color: HomeDesign.ink,
               fontSize: 15.5,
               fontWeight: FontWeight.w800,
             ),

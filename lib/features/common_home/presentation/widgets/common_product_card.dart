@@ -19,6 +19,109 @@ int? discountPercentOf(ProductModel product) {
 
 String formatRupees(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2);
 
+/// Soft shadow of the product cards.
+const List<BoxShadow> _cardShadow = [
+  BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 5)),
+];
+
+/// Pale wash behind the product picture.
+const Color _imageWash = Color(0xFFF6F8F6);
+
+/// Greyscale filter for the picture of a product that cannot be ordered.
+const ColorFilter _greyscale = ColorFilter.matrix(<double>[
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0, 0, 0, 1, 0, //
+]);
+
+/// Picture of [image] (or the fallback icon), greyed out when [greyed].
+Widget _productImage(String? image, {required bool greyed}) {
+  final Widget picture = (image != null && image.isNotEmpty)
+      ? CachedNetworkImage(
+          imageUrl: image,
+          fit: BoxFit.contain,
+          placeholder: (_, __) => const SizedBox.shrink(),
+          errorWidget: (_, __, ___) => const _ImageFallback(),
+        )
+      : const _ImageFallback();
+  if (!greyed) return picture;
+  return Opacity(opacity: 0.55, child: ColorFiltered(colorFilter: _greyscale, child: picture));
+}
+
+/// "x% OFF" ribbon on the top-left corner of the picture box.
+class _DiscountRibbon extends StatelessWidget {
+  final String label;
+  final double fontSize;
+  final double cornerRadius;
+  final EdgeInsets padding;
+
+  const _DiscountRibbon({
+    required this.label,
+    required this.fontSize,
+    required this.cornerRadius,
+    required this.padding,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [HomeDesign.orange, HomeDesign.orangeDark],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(cornerRadius),
+          bottomRight: Radius.circular(cornerRadius),
+        ),
+      ),
+      child: Text(label, style: HomeDesign.badge.copyWith(fontSize: fontSize, letterSpacing: 0.2)),
+    );
+  }
+}
+
+/// Small pill shown over the picture of a product that cannot be ordered.
+class _OutOfStockPill extends StatelessWidget {
+  final String label;
+  final double fontSize;
+
+  const _OutOfStockPill({required this.label, required this.fontSize});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: fontSize * 0.8, vertical: fontSize * 0.35),
+      decoration: BoxDecoration(
+        color: HomeDesign.ink.withValues(alpha: 0.78),
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+      ),
+      child: Text(label, style: HomeDesign.badge.copyWith(fontSize: fontSize)),
+    );
+  }
+}
+
+/// Heart in a small white disc, so it reads on the tinted picture box.
+class _HeartDisc extends StatelessWidget {
+  final Widget child;
+
+  const _HeartDisc({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+        boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 4, offset: Offset(0, 1))],
+      ),
+      child: child,
+    );
+  }
+}
+
 /// Product card of the common home design: discount pill, wishlist heart,
 /// image, name, price + MRP and the orange add button. No Quick / Standard tag:
 /// the app has one dashboard (the cart still files the product by its version).
@@ -33,7 +136,11 @@ class CommonProductCard extends StatelessWidget {
     final discount = discountPercentOf(product);
     final l10n = AppLocalizations.of(context)!;
     final image = product.imageUrl?.trim();
+    const imageRadius = BorderRadius.all(Radius.circular(12));
 
+    // Height budget (parent gives commonCardHeight(w) = 0.86w + 94):
+    // padding 8 + 8, gap 6, name 32, gap 4, price/add row <= 34 => 92 fixed,
+    // the picture box takes the rest (0.86w + 2).
     return Material(
       color: Colors.white,
       borderRadius: HomeDesign.cardRadius,
@@ -42,11 +149,12 @@ class CommonProductCard extends StatelessWidget {
         borderRadius: HomeDesign.cardRadius,
         child: Ink(
           decoration: BoxDecoration(
+            color: Colors.white,
             borderRadius: HomeDesign.cardRadius,
             border: Border.all(color: HomeDesign.line),
-            boxShadow: HomeDesign.softShadow,
+            boxShadow: _cardShadow,
           ),
-          padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+          padding: const EdgeInsets.all(8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -54,30 +162,23 @@ class CommonProductCard extends StatelessWidget {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(4, 18, 4, 2),
-                        child: (image != null && image.isNotEmpty)
-                            ? CachedNetworkImage(
-                                imageUrl: image,
-                                fit: BoxFit.contain,
-                                placeholder: (_, __) => const SizedBox.shrink(),
-                                errorWidget: (_, __, ___) => const _ImageFallback(),
-                              )
-                            : const _ImageFallback(),
+                      child: DecoratedBox(
+                        decoration: const BoxDecoration(color: _imageWash, borderRadius: imageRadius),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 22, 10, 8),
+                          child: _productImage(image, greyed: !product.canOrder),
+                        ),
                       ),
                     ),
                     if (!product.canOrder)
                       Positioned.fill(
-                        child: Container(
-                          color: Colors.white.withValues(alpha: 0.7),
-                          alignment: Alignment.center,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.65),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(l10n.outOfStock, style: HomeDesign.badge.copyWith(fontSize: 11)),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.35),
+                            borderRadius: imageRadius,
+                          ),
+                          child: Center(
+                            child: _OutOfStockPill(label: l10n.outOfStock, fontSize: 10.5),
                           ),
                         ),
                       ),
@@ -85,19 +186,19 @@ class CommonProductCard extends StatelessWidget {
                       Positioned(
                         top: 0,
                         left: 0,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: HomeDesign.discountRed,
-                            borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-                          ),
-                          child: Text(l10n.homeDiscountOff(discount), style: HomeDesign.badge),
+                        child: _DiscountRibbon(
+                          label: l10n.homeDiscountOff(discount),
+                          fontSize: 10,
+                          cornerRadius: 12,
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         ),
                       ),
                     Positioned(
-                      top: -4,
-                      right: -6,
-                      child: WishlistHeartButton(productId: product.id, size: 18),
+                      top: 4,
+                      right: 4,
+                      child: _HeartDisc(
+                        child: WishlistHeartButton(productId: product.id, size: 16),
+                      ),
                     ),
                   ],
                 ),
@@ -112,7 +213,7 @@ class CommonProductCard extends StatelessWidget {
                   style: HomeDesign.productName,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -124,9 +225,9 @@ class CommonProductCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.baseline,
                         textBaseline: TextBaseline.alphabetic,
                         children: [
-                          Text('₹${formatRupees(product.salePrice)}', style: HomeDesign.price),
+                          Text('₹${formatRupees(product.salePrice)}', style: HomeDesign.price.copyWith(fontSize: 16)),
                           if (discount != null) ...[
-                            const SizedBox(width: 4),
+                            const SizedBox(width: 5),
                             Text('₹${formatRupees(product.originalPrice)}', style: HomeDesign.mrp),
                           ],
                         ],
@@ -178,6 +279,9 @@ class CompactProductCard extends StatelessWidget {
   const CompactProductCard({super.key, required this.product, this.onTap, this.quickFallback = false});
 
   /// Height of a card [width] wide.
+  ///
+  /// Fixed part 59 (padding 4 + 4, gap 5, name 26, gap 2, price 18) plus a
+  /// picture box of 0.92 * width + 3: never overflows at any width.
   static double heightFor(double width) => width * 0.92 + 62;
 
   @override
@@ -185,7 +289,8 @@ class CompactProductCard extends StatelessWidget {
     final discount = discountPercentOf(product);
     final l10n = AppLocalizations.of(context)!;
     final image = product.imageUrl?.trim();
-    const radius = BorderRadius.all(Radius.circular(12));
+    const radius = BorderRadius.all(Radius.circular(14));
+    const imageRadius = BorderRadius.all(Radius.circular(10));
 
     return Material(
       color: Colors.white,
@@ -195,11 +300,12 @@ class CompactProductCard extends StatelessWidget {
         borderRadius: radius,
         child: Ink(
           decoration: BoxDecoration(
+            color: Colors.white,
             borderRadius: radius,
             border: Border.all(color: HomeDesign.line),
-            boxShadow: HomeDesign.softShadow,
+            boxShadow: _cardShadow,
           ),
-          padding: const EdgeInsets.fromLTRB(5, 5, 5, 6),
+          padding: const EdgeInsets.all(4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -207,32 +313,28 @@ class CompactProductCard extends StatelessWidget {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(2, 14, 2, 4),
-                        child: (image != null && image.isNotEmpty)
-                            ? CachedNetworkImage(
-                                imageUrl: image,
-                                fit: BoxFit.contain,
-                                placeholder: (_, __) => const SizedBox.shrink(),
-                                errorWidget: (_, __, ___) => const _ImageFallback(),
-                              )
-                            : const _ImageFallback(),
+                      child: DecoratedBox(
+                        decoration: const BoxDecoration(color: _imageWash, borderRadius: imageRadius),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(5, 15, 5, 5),
+                          child: _productImage(image, greyed: !product.canOrder),
+                        ),
                       ),
                     ),
                     if (!product.canOrder)
                       Positioned.fill(
-                        child: Container(
-                          color: Colors.white.withValues(alpha: 0.7),
-                          alignment: Alignment.center,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                              decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.65),
-                                borderRadius: BorderRadius.circular(6),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.35),
+                            borderRadius: imageRadius,
+                          ),
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 3),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: _OutOfStockPill(label: l10n.outOfStock, fontSize: 8.5),
                               ),
-                              child: Text(l10n.outOfStock, style: HomeDesign.badge.copyWith(fontSize: 9)),
                             ),
                           ),
                         ),
@@ -241,28 +343,28 @@ class CompactProductCard extends StatelessWidget {
                       Positioned(
                         top: 0,
                         left: 0,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2.5),
-                          decoration: BoxDecoration(
-                            color: HomeDesign.discountRed,
-                            borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-                          ),
-                          child: Text(l10n.homeDiscountOff(discount), style: HomeDesign.badge.copyWith(fontSize: 8)),
+                        child: _DiscountRibbon(
+                          label: l10n.homeDiscountOff(discount),
+                          fontSize: 8,
+                          cornerRadius: 10,
+                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
                         ),
                       ),
                     Positioned(
-                      top: -8,
-                      right: -10,
+                      top: 2,
+                      right: 2,
                       child: Transform.scale(
                         scale: 0.8,
-                        child: WishlistHeartButton(productId: product.id, size: 16),
+                        child: _HeartDisc(
+                          child: WishlistHeartButton(productId: product.id, size: 14),
+                        ),
                       ),
                     ),
                     // "+" (or the quantity pill once added), scaled down to fit the card.
                     Positioned(
                       left: 0,
-                      right: 0,
-                      bottom: 0,
+                      right: 2,
+                      bottom: 2,
                       height: 28,
                       child: Align(
                         alignment: Alignment.bottomRight,
@@ -286,32 +388,38 @@ class CompactProductCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 3),
-              SizedBox(
-                height: 26,
-                child: Text(
-                  product.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: HomeDesign.productName.copyWith(fontSize: 10, height: 1.25),
+              const SizedBox(height: 5),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: SizedBox(
+                  height: 26,
+                  child: Text(
+                    product.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: HomeDesign.productName.copyWith(fontSize: 10, height: 1.25),
+                  ),
                 ),
               ),
               const SizedBox(height: 2),
-              SizedBox(
-                height: 18,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Text('₹${formatRupees(product.salePrice)}', style: HomeDesign.price.copyWith(fontSize: 13)),
-                      if (discount != null) ...[
-                        const SizedBox(width: 3),
-                        Text('₹${formatRupees(product.originalPrice)}', style: HomeDesign.mrp.copyWith(fontSize: 9.5)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: SizedBox(
+                  height: 18,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text('₹${formatRupees(product.salePrice)}', style: HomeDesign.price.copyWith(fontSize: 13)),
+                        if (discount != null) ...[
+                          const SizedBox(width: 3),
+                          Text('₹${formatRupees(product.originalPrice)}', style: HomeDesign.mrp.copyWith(fontSize: 9.5)),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),

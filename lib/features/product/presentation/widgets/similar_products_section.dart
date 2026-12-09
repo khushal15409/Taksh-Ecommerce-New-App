@@ -184,10 +184,11 @@ class SimilarProductsSection extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: cardHeight,
+          // Extra room so the card shadow is not clipped by the list.
+          height: cardHeight + 12,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
             itemCount: products.length,
             itemBuilder: (context, index) {
               final product = products[index];

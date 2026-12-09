@@ -287,11 +287,16 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(16, 16, 14, 16),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [HomeDesign.brandGreen, HomeDesign.brandGreenDark],
+                colors: [Color(0xFFEAF6EE), Color(0xFFF7FBF8)],
+              ),
+              border: Border(
+                bottom: BorderSide(
+                  color: HomeDesign.brandGreen.withOpacity(0.15),
+                ),
               ),
             ),
             child: Column(
@@ -303,13 +308,15 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: const Color(0x29FFFFFF),
+                        color: HomeDesign.brandGreen.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0x33FFFFFF)),
+                        border: Border.all(
+                          color: HomeDesign.brandGreen.withOpacity(0.18),
+                        ),
                       ),
                       child: const Icon(
                         Icons.receipt_long_rounded,
-                        color: Colors.white,
+                        color: HomeDesign.brandGreen,
                         size: 22,
                       ),
                     ),
@@ -324,14 +331,14 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                             overflow: TextOverflow.ellipsis,
                             style: HomeDesign.headerStrong.copyWith(
                               fontSize: 16,
-                              color: Colors.white,
+                              color: HomeDesign.ink,
                             ),
                           ),
                           const SizedBox(height: 3),
                           Text(
                             l10n.placedOn(_formatDateTimeAmPm(order.createdAt)),
                             style: HomeDesign.caption.copyWith(
-                              color: const Color(0xD9FFFFFF),
+                              color: HomeDesign.inkMuted,
                             ),
                           ),
                         ],
@@ -344,6 +351,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                         borderRadius: BorderRadius.circular(
                           HomeDesign.radiusPill,
                         ),
+                        border: Border.all(color: HomeDesign.line),
                       ),
                       child: _buildStatusChip(order.orderStatus),
                     ),
@@ -357,9 +365,11 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     vertical: 11,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0x1FFFFFFF),
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0x33FFFFFF)),
+                    border: Border.all(
+                      color: HomeDesign.brandGreen.withOpacity(0.18),
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -368,7 +378,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                           l10n.totalAmount,
                           style: HomeDesign.tileLabel.copyWith(
                             fontSize: 13,
-                            color: const Color(0xE6FFFFFF),
+                            color: HomeDesign.inkSoft,
                           ),
                         ),
                       ),
@@ -378,7 +388,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                             : '₹${order.totalAmount}',
                         style: HomeDesign.price.copyWith(
                           fontSize: 20,
-                          color: Colors.white,
+                          color: HomeDesign.brandGreenDark,
                         ),
                       ),
                     ],
