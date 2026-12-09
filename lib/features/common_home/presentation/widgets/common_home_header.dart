@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
@@ -246,11 +247,15 @@ class _CartButton extends StatelessWidget {
   }
 }
 
-/// White pill with a green border, search icon, hint and mic. Opens search.
+/// White pill with a green border, search icon, hint and mic. Opens search;
+/// the mic opens search with what the customer said.
 class HomeSearchBar extends StatelessWidget {
   final VoidCallback onTap;
 
-  const HomeSearchBar({super.key, required this.onTap});
+  /// Spoken text. Defaults to opening the search screen with it.
+  final ValueChanged<String>? onVoiceResult;
+
+  const HomeSearchBar({super.key, required this.onTap, this.onVoiceResult});
 
   @override
   Widget build(BuildContext context) {
@@ -261,7 +266,7 @@ class HomeSearchBar extends StatelessWidget {
         onTap: onTap,
         child: Container(
           height: 48,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: const EdgeInsets.only(left: 14, right: 4),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
@@ -280,7 +285,11 @@ class HomeSearchBar extends StatelessWidget {
                   style: HomeDesign.searchHint,
                 ),
               ),
-              const Icon(Icons.mic_none_rounded, color: HomeDesign.brandGreen, size: 24),
+              VoiceSearchButton(
+                iconSize: 24,
+                onResult: onVoiceResult ??
+                    (text) => context.push('${AppRoutes.search}?q=${Uri.encodeQueryComponent(text)}'),
+              ),
             ],
           ),
         ),

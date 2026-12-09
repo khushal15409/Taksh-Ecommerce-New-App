@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/home_mode_gate.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_home_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_categories_page.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_category_products_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_search_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
@@ -225,10 +226,18 @@ class AppRouter {
             return CustomTransitionPage(
               key: state.pageKey,
               child: HomeModeGate(
-                common: (_) => CommonCategoriesPage(
-                  initialCategoryId: int.tryParse(categoryId ?? ''),
-                  initialSubcategoryId: int.tryParse(subcategoryId ?? ''),
-                ),
+                // A link to one category opens its product listing; the tab
+                // itself lists the category cards.
+                common: (_) {
+                  final category = int.tryParse(categoryId ?? '');
+                  final sub = int.tryParse(subcategoryId ?? '');
+                  final target = category ?? sub;
+                  if (target == null) return const CommonCategoriesPage();
+                  return CommonCategoryProductsPage(
+                    categoryId: target,
+                    initialSubcategoryId: category == null ? null : sub,
+                  );
+                },
                 legacy: (_) => CategoriesPage(
                   initialCategoryId: categoryId != null
                       ? int.tryParse(categoryId)

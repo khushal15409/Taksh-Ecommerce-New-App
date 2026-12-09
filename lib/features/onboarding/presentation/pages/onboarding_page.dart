@@ -23,6 +23,9 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
+  /// Height of the top bar holding the logo and Skip.
+  static const double _topBarHeight = 72;
+
   static const List<_OnboardingStep> _steps = [
     _OnboardingStep(
       image: 'assets/images/illustrations/onboarding_delivery.svg',
@@ -164,35 +167,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   final step = _steps[index];
                   return Column(
                     children: [
-                      SafeArea(
+                      // Room for the fixed top bar (logo + Skip).
+                      const SafeArea(
                         bottom: false,
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 14),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(18),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.06),
-                                  blurRadius: 12,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: Image.asset(
-                              'assets/images/logo/taksh_logo_tight.png',
-                              height: 88,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) =>
-                                  const SizedBox(height: 88),
-                            ),
-                          ),
-                        ),
+                        child: SizedBox(height: _topBarHeight),
                       ),
                       Expanded(
                         child: Padding(
@@ -255,31 +233,57 @@ class _OnboardingPageState extends State<OnboardingPage> {
               ),
             ),
 
-            // Skip button anchored top-right.
+            // Top bar: logo on the left, Skip on the right (never overlapping).
+            // Skip fades out on the last page, where "Get Started" finishes.
             SafeArea(
-              child: Align(
-                alignment: Alignment.topRight,
+              bottom: false,
+              child: SizedBox(
+                height: _topBarHeight,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 8, 16, 0),
-                  child: TextButton(
-                  onPressed: _completeOnboarding,
-                  style: TextButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    shape: const StadiumBorder(),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 6,
-                    ),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.06),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: Image.asset(
+                            'assets/images/logo/taksh_logo_tight.png',
+                            height: 44,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, __, ___) =>
+                                const SizedBox(height: 44),
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      AnimatedOpacity(
+                        duration: const Duration(milliseconds: 200),
+                        opacity: isLastPage ? 0 : 1,
+                        child: IgnorePointer(
+                          ignoring: isLastPage,
+                          child: _SkipButton(
+                            label: l10n.skip,
+                            color: _steps[_currentPage].accent,
+                            onPressed: _completeOnboarding,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  child: Text(
-                    l10n.skip,
-                    style: const TextStyle(
-                      color: AppColors.grey600,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
                 ),
               ),
             ),
@@ -310,6 +314,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: _steps[_currentPage].accent,
                             foregroundColor: Colors.white,
+                            minimumSize: const Size.fromHeight(54),
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14),
@@ -401,3 +406,59 @@ class _PageIndicator extends StatelessWidget {
   }
 }
 
+/// "Skip" as a clear pill: white, with a border and an arrow, in the step's
+/// accent colour. At least 48dp tall to tap comfortably.
+class _SkipButton extends StatelessWidget {
+  final String label;
+  final Color color;
+  final VoidCallback onPressed;
+
+  const _SkipButton({
+    required this.label,
+    required this.color,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.white,
+        shape: StadiumBorder(
+          side: BorderSide(color: color.withOpacity(0.35), width: 1.2),
+        ),
+        elevation: 2,
+        shadowColor: Colors.black26,
+        child: InkWell(
+          onTap: onPressed,
+          customBorder: const StadiumBorder(),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 40, minWidth: 84),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 10, 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(Icons.chevron_right_rounded, size: 20, color: color),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

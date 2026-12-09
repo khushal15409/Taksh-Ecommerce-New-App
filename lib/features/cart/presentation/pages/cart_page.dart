@@ -8,12 +8,11 @@ import 'package:taksh_e_commerce/core/utils/money_format.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/widgets/coupon_section.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
-import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/guest_auth_wall.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
@@ -37,7 +36,10 @@ class _CartPageState extends State<CartPage>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
-  static const Color _accent = Color(0xFFF97316);
+  static const Color _accent = HomeDesign.orange;
+
+  /// Light page background behind the white dashboard cards.
+  static const Color _pageBg = Color(0xFFF4F7F4);
 
   // ---- Go Live: does every item of this cart deliver to the chosen address? -------------
   GoLiveLines? _availability;
@@ -233,15 +235,9 @@ class _CartPageState extends State<CartPage>
 
   Widget _buildCartContent(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: _pageBg,
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0x00FFFFFF), Color(0x00FFFFFF)],
-          ),
-        ),
+        decoration: const BoxDecoration(color: _pageBg),
         child: BlocConsumer<CartCubit, CartState>(
           listener: (context, state) {
             if (state is CartError) {
@@ -297,7 +293,11 @@ class _CartPageState extends State<CartPage>
                 children: [
                   _buildHeader(context, activeCart),
                   const Expanded(
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: HomeDesign.brandGreen,
+                      ),
+                    ),
                   ),
                 ],
               );
@@ -307,22 +307,14 @@ class _CartPageState extends State<CartPage>
               children: [
                 _buildHeader(context, activeCart),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(11, 0, 11, 9),
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 7.5,
-                      vertical: 6,
-                    ),
+                    padding: const EdgeInsets.all(5),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.06),
-                          blurRadius: 12,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
+                      borderRadius: HomeDesign.cardRadius,
+                      border: Border.all(color: HomeDesign.line),
+                      boxShadow: HomeDesign.softShadow,
                     ),
                     child: Row(
                       children: [
@@ -334,7 +326,7 @@ class _CartPageState extends State<CartPage>
                                 '${AppLocalizations.of(context)!.quickDelivery} (${quickCart.totalItems})',
                           ),
                         ),
-                        const SizedBox(width: 10.5),
+                        const SizedBox(width: 6),
                         Expanded(
                           child: _buildDeliveryChip(
                             index: 1,
@@ -348,7 +340,11 @@ class _CartPageState extends State<CartPage>
                   ),
                 ),
                 if (state is CartLoading)
-                  const LinearProgressIndicator(minHeight: 2),
+                  const LinearProgressIndicator(
+                    minHeight: 2,
+                    color: HomeDesign.brandGreen,
+                    backgroundColor: HomeDesign.brandGreenSoft,
+                  ),
                 Expanded(
                   child: activeCart.isEmpty
                       ? _buildEmptyCart(context)
@@ -374,57 +370,54 @@ class _CartPageState extends State<CartPage>
         ? '1 item'
         : '${activeCart.totalItems} items';
 
-    return AspectRatio(
-      aspectRatio: 841 / 274,
-      child: Stack(
-        fit: StackFit.expand,
+    // White app-bar style header (dashboard theme): title, totals, clear cart.
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: EdgeInsets.fromLTRB(16, topPadding + 10, 12, 12),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(bottom: BorderSide(color: HomeDesign.line)),
+      ),
+      child: Row(
         children: [
-          // Same app-wide background as the dashboard shows through (no own artwork).
-          Positioned(
-            left: 21,
-            top: topPadding + 30,
+          Expanded(
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'My Cart',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF1F2A44),
-                  ),
+                  style: HomeDesign.headerStrong.copyWith(fontSize: 17),
                 ),
+                const SizedBox(height: 2),
                 Text(
                   '$itemsLabel • ₹${formatRupees(total)}',
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Color(0xFF3D4A6B),
+                  style: HomeDesign.caption.copyWith(
+                    fontSize: 12.5,
+                    color: HomeDesign.inkSoft,
                   ),
                 ),
               ],
             ),
           ),
           if (!activeCart.isEmpty)
-            Positioned(
-              right: 12,
-              top: topPadding + 6,
-              child: Material(
-                color: Colors.white.withOpacity(0.92),
-                shape: const CircleBorder(),
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: () =>
-                      _showClearCartDialog(context, _selectedDeliveryType),
-                  child: Tooltip(
-                    message: AppLocalizations.of(context)!.clearCart,
-                    child: const SizedBox(
-                      width: 30,
-                      height: 30,
-                      child: Icon(
-                        Icons.delete_outline_rounded,
-                        size: 17,
-                        color: Color(0xFFE53935),
-                      ),
+            Material(
+              color: const Color(0xFFFDECEC),
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () =>
+                    _showClearCartDialog(context, _selectedDeliveryType),
+                child: Tooltip(
+                  message: AppLocalizations.of(context)!.clearCart,
+                  child: const SizedBox(
+                    width: 36,
+                    height: 36,
+                    child: Icon(
+                      Icons.delete_outline_rounded,
+                      size: 19,
+                      color: HomeDesign.discountRed,
                     ),
                   ),
                 ),
@@ -445,15 +438,11 @@ class _CartPageState extends State<CartPage>
       onTap: () => _tabController.animateTo(index),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        height: 37,
+        height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFFFFF4E6) : const Color(0xFFF1F2F6),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: selected ? _accent : Colors.transparent,
-            width: 1.2,
-          ),
+          color: selected ? HomeDesign.brandGreen : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -461,7 +450,7 @@ class _CartPageState extends State<CartPage>
             Icon(
               icon,
               size: 18,
-              color: selected ? _accent : AppColors.grey900,
+              color: selected ? Colors.white : HomeDesign.inkSoft,
             ),
             const SizedBox(width: 7),
             Flexible(
@@ -469,10 +458,10 @@ class _CartPageState extends State<CartPage>
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? _accent : AppColors.grey900,
+                style: HomeDesign.tileLabel.copyWith(
+                  fontSize: 12.5,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w700,
+                  color: selected ? Colors.white : HomeDesign.inkSoft,
                 ),
               ),
             ),
@@ -488,7 +477,7 @@ class _CartPageState extends State<CartPage>
       children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(11, 0, 11, 6),
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
             children: [
               for (final item in cart.items) ...[
                 _buildCartItem(context, item),
@@ -509,28 +498,44 @@ class _CartPageState extends State<CartPage>
     final answer = _availability?.forCartItem(item.id);
     if (answer == null || answer.available) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.error_outline_rounded, size: 16, color: AppColors.error),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              answer.message.isNotEmpty ? answer.message : 'Not available for your address.',
-              style: const TextStyle(fontSize: 12, color: AppColors.error, height: 1.25),
-            ),
-          ),
-          if (answer.isLocationProblem && answer.productId != null)
-            TextButton(
-              onPressed: () => _tryAnotherPincode(answer),
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                minimumSize: const Size(0, 28),
+      padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFDECEC),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFF8CACA)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(Icons.error_outline_rounded, size: 16, color: AppColors.error),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                answer.message.isNotEmpty ? answer.message : 'Not available for your address.',
+                style: HomeDesign.caption.copyWith(
+                  fontSize: 12,
+                  color: AppColors.error,
+                  height: 1.25,
+                ),
               ),
-              child: const Text('Try another pincode', style: TextStyle(fontSize: 12)),
             ),
-        ],
+            if (answer.isLocationProblem && answer.productId != null)
+              TextButton(
+                onPressed: () => _tryAnotherPincode(answer),
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  minimumSize: const Size(0, 28),
+                  foregroundColor: HomeDesign.brandGreen,
+                ),
+                child: Text(
+                  'Try another pincode',
+                  style: HomeDesign.viewAll.copyWith(fontSize: 12),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -540,15 +545,15 @@ class _CartPageState extends State<CartPage>
     Widget cell(IconData icon, String label) => Expanded(
       child: Column(
         children: [
-          Icon(icon, size: 24, color: const Color(0xFF2F7A4B)),
+          Icon(icon, size: 22, color: HomeDesign.brandGreen),
           const SizedBox(height: 5),
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: HomeDesign.tileLabel.copyWith(
               fontSize: 10.5,
-              height: 1.3,
-              color: AppColors.grey900,
+              height: 1.25,
+              color: HomeDesign.inkSoft,
             ),
           ),
         ],
@@ -556,18 +561,17 @@ class _CartPageState extends State<CartPage>
     );
     Widget divider() => Container(
       width: 1,
-      height: 44,
-      color: Colors.black.withOpacity(0.08),
+      height: 40,
+      color: HomeDesign.searchBorder,
     );
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 6),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFE6F5E8), Color(0xFFF1FAF2)],
-        ),
-        borderRadius: BorderRadius.circular(13),
+        color: HomeDesign.brandGreenSoft,
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.searchBorder),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -590,15 +594,23 @@ class _CartPageState extends State<CartPage>
     Widget perk(IconData icon, String label) => Expanded(
       child: Column(
         children: [
-          Icon(icon, size: 28, color: const Color(0xFF2F7A4B)),
-          const SizedBox(height: 5),
+          Container(
+            width: 40,
+            height: 40,
+            decoration: const BoxDecoration(
+              color: HomeDesign.brandGreenSoft,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 20, color: HomeDesign.brandGreen),
+          ),
+          const SizedBox(height: 6),
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 12.5,
+            style: HomeDesign.tileLabel.copyWith(
+              fontSize: 11.5,
               height: 1.25,
-              color: AppColors.grey900,
+              color: HomeDesign.inkSoft,
             ),
           ),
         ],
@@ -607,7 +619,7 @@ class _CartPageState extends State<CartPage>
     Widget divider() => Container(
       width: 1,
       height: 46,
-      color: Colors.black.withOpacity(0.08),
+      color: HomeDesign.line,
     );
 
     return LayoutBuilder(
@@ -617,91 +629,74 @@ class _CartPageState extends State<CartPage>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                child: SvgPicture.asset(
-                  'assets/images/illustrations/empty_cart.svg',
-                  height: 220,
-                  fit: BoxFit.contain,
+              const SizedBox(height: 8),
+              Container(
+                width: 120,
+                height: 120,
+                decoration: const BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.shopping_cart_outlined,
+                  size: 56,
+                  color: HomeDesign.brandGreen,
                 ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                l10n.cartEmptyTitle,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.grey900,
-                ),
-              ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 18),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Text(
+                  l10n.cartEmptyTitle,
+                  textAlign: TextAlign.center,
+                  style: HomeDesign.sectionTitle.copyWith(fontSize: 22),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: Text(
                   l10n.cartEmptyDescription,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    height: 1.35,
-                    color: AppColors.grey800,
-                  ),
+                  style: HomeDesign.body.copyWith(fontSize: 14),
                 ),
               ),
               const SizedBox(height: 22),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 30),
-                child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 40),
+                child: SizedBox(
                   width: double.infinity,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFFFFA43A), Color(0xFFF97316)],
-                    ),
-                    borderRadius: BorderRadius.circular(14),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primaryOrange.withOpacity(0.3),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
                   child: ElevatedButton.icon(
                     onPressed: () {
                       context.go(AppRoutes.home);
                     },
-                    icon: const Icon(Icons.shopping_bag_rounded, size: 22),
+                    icon: const Icon(Icons.shopping_bag_rounded, size: 20),
                     label: Text(l10n.startShopping),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      shadowColor: Colors.transparent,
+                      backgroundColor: HomeDesign.brandGreen,
                       foregroundColor: Colors.white,
-                      minimumSize: const Size(0, 52),
+                      elevation: 0,
+                      minimumSize: const Size(0, 48),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      textStyle: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                      textStyle: HomeDesign.headerStrong.copyWith(
+                        fontSize: 15,
+                        color: Colors.white,
                       ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               Container(
-                margin: const EdgeInsets.symmetric(horizontal: 14),
+                margin: const EdgeInsets.symmetric(horizontal: 12),
                 padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.06),
-                      blurRadius: 12,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
+                  borderRadius: HomeDesign.cardRadius,
+                  border: Border.all(color: HomeDesign.line),
+                  boxShadow: HomeDesign.softShadow,
                 ),
                 child: Row(
                   children: [
@@ -726,20 +721,31 @@ class _CartPageState extends State<CartPage>
   Widget _buildCartItem(BuildContext context, CartItem item) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: festiveCardDecoration(radius: 13),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: HomeDesign.softShadow,
+      ),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
+            Container(
+              width: 76,
+              height: 76,
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: HomeDesign.tint(item.id),
+                borderRadius: HomeDesign.tileRadius,
+              ),
               child: item.image != null
                   ? Image.network(
                       item.image!,
                       width: 64,
                       height: 64,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) {
                         return _buildPlaceholderImage();
                       },
@@ -757,10 +763,8 @@ class _CartPageState extends State<CartPage>
                       Expanded(
                         child: Text(
                           item.productName,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 13,
-                            color: AppColors.grey900,
+                          style: HomeDesign.productName.copyWith(
+                            fontSize: 13.5,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -769,18 +773,18 @@ class _CartPageState extends State<CartPage>
                       const SizedBox(width: 8),
                       InkWell(
                         onTap: () => _showRemoveItemDialog(context, item),
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(8),
                         child: Container(
-                          width: 22,
-                          height: 22,
+                          width: 28,
+                          height: 28,
                           decoration: BoxDecoration(
                             color: const Color(0xFFFDECEC),
-                            borderRadius: BorderRadius.circular(6),
+                            borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Icon(
                             Icons.delete_outline_rounded,
-                            size: 13,
-                            color: Color(0xFFE53935),
+                            size: 16,
+                            color: HomeDesign.discountRed,
                           ),
                         ),
                       ),
@@ -791,19 +795,12 @@ class _CartPageState extends State<CartPage>
                       item.variantName!.trim().isNotEmpty)
                     Text(
                       item.variantName!,
-                      style: const TextStyle(
-                        color: AppColors.grey600,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: HomeDesign.caption,
                     )
                   else
                     Text(
                       AppLocalizations.of(context)!.sku(item.sku),
-                      style: const TextStyle(
-                        color: AppColors.grey600,
-                        fontSize: 10.5,
-                      ),
+                      style: HomeDesign.caption,
                     ),
                   const SizedBox(height: 6),
                   Container(
@@ -812,25 +809,21 @@ class _CartPageState extends State<CartPage>
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE3F5E6),
-                      borderRadius: BorderRadius.circular(9),
+                      color: HomeDesign.quickTagBg,
+                      borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.check_circle_rounded,
                           size: 12,
-                          color: AppColors.secondaryGreen,
+                          color: HomeDesign.quickTagInk,
                         ),
-                        SizedBox(width: 4),
+                        const SizedBox(width: 4),
                         Text(
                           'In stock',
-                          style: TextStyle(
-                            color: AppColors.secondaryGreen,
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          style: HomeDesign.tag,
                         ),
                       ],
                     ),
@@ -846,21 +839,17 @@ class _CartPageState extends State<CartPage>
                           children: [
                             Text(
                               '₹${item.price}',
-                              style: const TextStyle(
-                                color: _accent,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 16,
-                              ),
+                              style: HomeDesign.price.copyWith(fontSize: 16),
                             ),
                             if (item.qty > 1)
                               Text(
                                 AppLocalizations.of(
                                   context,
                                 )!.total(formatRupees(item.total)),
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
+                                style: HomeDesign.caption.copyWith(
                                   fontSize: 12,
-                                  color: AppColors.grey600,
+                                  fontWeight: FontWeight.w700,
+                                  color: HomeDesign.inkSoft,
                                 ),
                               ),
                           ],
@@ -884,13 +873,13 @@ class _CartPageState extends State<CartPage>
       width: 64,
       height: 64,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(8),
+        color: Colors.white.withOpacity(0.6),
+        borderRadius: BorderRadius.circular(10),
       ),
-      child: Icon(
-        Icons.image_rounded,
-        size: 30,
-        color: Theme.of(context).disabledColor,
+      child: const Icon(
+        Icons.image_outlined,
+        size: 28,
+        color: HomeDesign.inkMuted,
       ),
     );
   }
@@ -898,40 +887,39 @@ class _CartPageState extends State<CartPage>
   Widget _buildQuantityControls(BuildContext context, CartItem item) {
     Widget segment(IconData icon, VoidCallback onTap) => InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        width: 29,
-        height: 29,
-        decoration: BoxDecoration(
-          color: const Color(0xFFFFEEDD),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: const Color(0xFFFFC27A), width: 1),
-        ),
-        child: Icon(icon, size: 15, color: _accent),
+      borderRadius: BorderRadius.circular(10),
+      child: SizedBox(
+        width: 32,
+        height: 32,
+        child: Icon(icon, size: 17, color: Colors.white),
       ),
     );
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        segment(
-          item.qty == 1 ? Icons.delete_outline_rounded : Icons.remove_rounded,
-          () => _decrementQuantity(context, item),
-        ),
-        Container(
-          constraints: const BoxConstraints(minWidth: 40),
-          alignment: Alignment.center,
-          child: Text(
-            '${item.qty}',
-            style: const TextStyle(
-              color: AppColors.grey900,
-              fontWeight: FontWeight.w700,
-              fontSize: 13,
+    // Green stepper pill (Material so the InkWell ripples show on the fill).
+    return Material(
+      color: HomeDesign.brandGreen,
+      borderRadius: BorderRadius.circular(10),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          segment(
+            item.qty == 1 ? Icons.delete_outline_rounded : Icons.remove_rounded,
+            () => _decrementQuantity(context, item),
+          ),
+          Container(
+            constraints: const BoxConstraints(minWidth: 26),
+            alignment: Alignment.center,
+            child: Text(
+              '${item.qty}',
+              style: HomeDesign.headerStrong.copyWith(
+                fontSize: 14,
+                color: Colors.white,
+              ),
             ),
           ),
-        ),
-        segment(Icons.add_rounded, () => _incrementQuantity(context, item)),
-      ],
+          segment(Icons.add_rounded, () => _incrementQuantity(context, item)),
+        ],
+      ),
     );
   }
 
@@ -959,14 +947,24 @@ class _CartPageState extends State<CartPage>
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.removeItemTitle),
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: const RoundedRectangleBorder(borderRadius: HomeDesign.cardRadius),
+        title: Text(
+          AppLocalizations.of(context)!.removeItemTitle,
+          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
+        ),
         content: Text(
           AppLocalizations.of(context)!.removeItemConfirm(item.productName),
+          style: HomeDesign.body,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(AppLocalizations.of(context)!.cancel),
+            child: Text(
+              AppLocalizations.of(context)!.cancel,
+              style: HomeDesign.viewAll.copyWith(color: HomeDesign.inkSoft),
+            ),
           ),
           TextButton(
             onPressed: () {
@@ -978,7 +976,7 @@ class _CartPageState extends State<CartPage>
             },
             child: Text(
               AppLocalizations.of(context)!.remove,
-              style: const TextStyle(color: Colors.red),
+              style: HomeDesign.viewAll.copyWith(color: HomeDesign.discountRed),
             ),
           ),
         ],
@@ -990,12 +988,24 @@ class _CartPageState extends State<CartPage>
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.clearCart),
-        content: Text(AppLocalizations.of(context)!.clearCartConfirm),
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: const RoundedRectangleBorder(borderRadius: HomeDesign.cardRadius),
+        title: Text(
+          AppLocalizations.of(context)!.clearCart,
+          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
+        ),
+        content: Text(
+          AppLocalizations.of(context)!.clearCartConfirm,
+          style: HomeDesign.body,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(AppLocalizations.of(context)!.cancel),
+            child: Text(
+              AppLocalizations.of(context)!.cancel,
+              style: HomeDesign.viewAll.copyWith(color: HomeDesign.inkSoft),
+            ),
           ),
           TextButton(
             onPressed: () {
@@ -1006,7 +1016,7 @@ class _CartPageState extends State<CartPage>
             },
             child: Text(
               AppLocalizations.of(context)!.clear,
-              style: const TextStyle(color: Colors.red),
+              style: HomeDesign.viewAll.copyWith(color: HomeDesign.discountRed),
             ),
           ),
         ],
@@ -1019,26 +1029,40 @@ class _CartPageState extends State<CartPage>
     final itemsText = cart.totalItems == 1 ? '1 item' : '${cart.totalItems} items';
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(13, 12, 13, 13),
-      decoration: festiveCardDecoration(radius: 13),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: HomeDesign.softShadow,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Row(
+          // Section header: green icon in a soft circle, then the title.
+          Row(
             children: [
-              Icon(
-                Icons.receipt_long_rounded,
-                size: 15,
-                color: Color(0xFF2F7A4B),
+              Container(
+                width: 30,
+                height: 30,
+                decoration: const BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.receipt_long_rounded,
+                  size: 16,
+                  color: HomeDesign.brandGreen,
+                ),
               ),
-              SizedBox(width: 9),
+              const SizedBox(width: 10),
               Text(
                 'Order Summary',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                style: HomeDesign.headerStrong.copyWith(fontSize: 15),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           // Coupon: the server validates it; the coupon line and total come back in the cart.
           CouponSection(cart: cart, deliveryType: _selectedDeliveryType),
           _buildSummaryRow(
@@ -1053,7 +1077,7 @@ class _CartPageState extends State<CartPage>
               context,
               AppLocalizations.of(context)!.deliveryCharges,
               AppLocalizations.of(context)!.free,
-              valueColor: AppColors.secondaryGreen,
+              valueColor: HomeDesign.brandGreen,
             ),
           for (final charge in cart.extraCharges)
             _buildSummaryRow(
@@ -1061,34 +1085,34 @@ class _CartPageState extends State<CartPage>
               charge.label,
               // a discount (coupon) arrives as a negative amount: show it as "- ₹50"
               '${charge.isDiscount ? '- ' : ''}₹${formatRupees(charge.amount.abs())}',
-              valueColor: charge.isDiscount ? AppColors.secondaryGreen : null,
+              valueColor: charge.isDiscount ? HomeDesign.brandGreen : null,
             ),
           if (cart.delivery?.enabled == true && cart.delivery?.estimated == true)
             const EstimatedDeliveryNote(),
           if (_selectedDeliveryType != CartCubit.deliveryTypeExpress)
             const DeliveryEstimateBanner(compact: true),
-          const SizedBox(height: 0),
-          Divider(height: 1, color: Colors.black.withOpacity(0.08)),
+          const SizedBox(height: 4),
+          const Divider(height: 1, color: HomeDesign.line),
           const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                AppLocalizations.of(context)!.totalAmount,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: HomeDesign.brandGreenSoft,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  AppLocalizations.of(context)!.totalAmount,
+                  style: HomeDesign.headerStrong.copyWith(fontSize: 15),
                 ),
-              ),
-              Text(
-                '₹${formatRupees(displayTotal)}',
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: _accent,
+                Text(
+                  '₹${formatRupees(displayTotal)}',
+                  style: HomeDesign.price.copyWith(fontSize: 18),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -1097,20 +1121,32 @@ class _CartPageState extends State<CartPage>
 
   Widget _buildCheckoutBar(BuildContext context, Cart cart) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(11, 4, 11, 10),
-      color: Colors.transparent,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        border: Border(top: BorderSide(color: HomeDesign.line)),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 12,
+            offset: Offset(0, -3),
+          ),
+        ],
+      ),
       child: SafeArea(
         top: false,
         child: Container(
-          height: 43,
+          height: 48,
           decoration: BoxDecoration(
             // Greyed out while the server says something in this cart cannot be delivered.
-            gradient: (_availability?.blocksCheckout ?? false) ? null : festiveOrangeGradient,
-            color: (_availability?.blocksCheckout ?? false) ? Colors.grey.shade400 : null,
+            color: (_availability?.blocksCheckout ?? false)
+                ? Colors.grey.shade400
+                : _accent,
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: _accent.withOpacity(0.3),
+                color: _accent.withOpacity(0.25),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -1124,16 +1160,15 @@ class _CartPageState extends State<CartPage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.lock_rounded, size: 17, color: Colors.white),
+                  const Icon(Icons.lock_rounded, size: 18, color: Colors.white),
                   const SizedBox(width: 10),
                   Flexible(
                     child: Text(
                       AppLocalizations.of(context)!.proceedToCheckout,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: HomeDesign.headerStrong.copyWith(
+                        fontSize: 15,
                         color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -1154,7 +1189,7 @@ class _CartPageState extends State<CartPage>
     bool info = false,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 7),
+      padding: const EdgeInsets.only(bottom: 9),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -1163,7 +1198,7 @@ class _CartPageState extends State<CartPage>
             children: [
               Text(
                 label,
-                style: const TextStyle(fontSize: 12, color: AppColors.grey700),
+                style: HomeDesign.body.copyWith(fontSize: 13),
               ),
               if (info) ...[
                 const SizedBox(width: 6),
@@ -1173,7 +1208,7 @@ class _CartPageState extends State<CartPage>
                   child: Icon(
                     Icons.info_outline_rounded,
                     size: 14,
-                    color: AppColors.grey700,
+                    color: HomeDesign.inkMuted,
                   ),
                 ),
               ],
@@ -1181,10 +1216,10 @@ class _CartPageState extends State<CartPage>
           ),
           Text(
             value,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: valueColor,
+            style: HomeDesign.body.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w800,
+              color: valueColor ?? HomeDesign.ink,
             ),
           ),
         ],

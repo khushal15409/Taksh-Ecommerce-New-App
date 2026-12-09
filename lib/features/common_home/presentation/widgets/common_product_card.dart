@@ -171,7 +171,11 @@ class CompactProductCard extends StatelessWidget {
   final ProductModel product;
   final VoidCallback? onTap;
 
-  const CompactProductCard({super.key, required this.product, this.onTap});
+  /// The list came from the Quick dashboard: a product whose payload does not
+  /// say goes in the Quick cart (its own flag always wins).
+  final bool quickFallback;
+
+  const CompactProductCard({super.key, required this.product, this.onTap, this.quickFallback = false});
 
   /// Height of a card [width] wide.
   static double heightFor(double width) => width * 0.92 + 62;
@@ -270,7 +274,7 @@ class CompactProductCard extends StatelessWidget {
                             productVariantId: product.productVariantId,
                             style: ProductAddToCartButtonStyle.outlinedGreen,
                             inStock: product.canOrder,
-                            isQuickDelivery: isQuickBucket(product),
+                            isQuickDelivery: quickFallback ? (product.isExpress30 ?? true) : isQuickBucket(product),
                             variants: product.variants,
                             productName: product.name,
                             productImageUrl: image,

@@ -182,19 +182,20 @@ class AddToCartButton extends StatelessWidget {
 
     // Large button for product details page
     if (outlined) {
-      const accent = Color(0xFFFF8A2B);
+      // Dashboard brand green (HomeDesign.brandGreen).
+      const accent = Color(0xFF0E7A32);
       return SizedBox(
         width: double.infinity,
         child: OutlinedButton(
           onPressed: isLoading ? null : () => _addToCart(context),
           style: OutlinedButton.styleFrom(
             foregroundColor: accent,
-            side: const BorderSide(color: accent, width: 1.2),
-            padding: const EdgeInsets.symmetric(vertical: 9),
-            minimumSize: const Size(0, 36),
+            side: const BorderSide(color: accent, width: 1.5),
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            minimumSize: const Size(0, 46),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(9),
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
           child: isLoading
@@ -211,13 +212,13 @@ class AddToCartButton extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.shopping_cart_rounded, size: 14),
+                      Icon(Icons.shopping_cart_outlined, size: 17),
                       SizedBox(width: 6),
                       Text(
                         'Add to Cart',
                         style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
                         ),
                       ),
                     ],

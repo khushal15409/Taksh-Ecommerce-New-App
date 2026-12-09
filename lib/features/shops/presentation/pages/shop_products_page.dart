@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:taksh_e_commerce/features/categories/presentation/widgets/category_product_card.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
@@ -130,6 +131,18 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
     }
   }
 
+  /// What the customer said: open the search box with it and search.
+  void _onVoice(String text) {
+    _debounce?.cancel();
+    _searchCtrl.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    setState(() => _searching = true);
+    _search = text.trim();
+    _load(reset: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -178,6 +191,7 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
                           fontSize: 19, fontWeight: FontWeight.w900),
                     ),
             ),
+            VoiceSearchButton(onResult: _onVoice, color: Colors.black87),
             IconButton(
               onPressed: () {
                 setState(() => _searching = !_searching);

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/location.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/place_suggestion.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
@@ -61,6 +63,19 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
     }
   }
 
+  /// What the customer said: search for that place; the box takes focus
+  /// again so the suggestions show when they arrive.
+  void _onVoice(String text) {
+    _debounce?.cancel();
+    _controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    setState(() {});
+    widget.onSearch(text);
+    _focusNode.requestFocus();
+  }
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -77,43 +92,46 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
         Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
+            borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+            border: Border.all(color: HomeDesign.searchBorder, width: 1.3),
+            boxShadow: HomeDesign.cardShadow,
           ),
           child: TextField(
             controller: _controller,
             focusNode: _focusNode,
+            style: HomeDesign.body.copyWith(color: HomeDesign.ink, fontSize: 15),
             decoration: InputDecoration(
               hintText: AppLocalizations.of(context)!.searchAreaStreetName,
-              prefixIcon: const Icon(Icons.search_rounded),
-              suffixIcon: widget.isLoading
-                  ? const Padding(
+              hintStyle: HomeDesign.searchHint,
+              prefixIcon: const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
+              suffixIcon: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (widget.isLoading)
+                    const Padding(
                       padding: EdgeInsets.all(12),
                       child: SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: HomeDesign.brandGreen),
                       ),
                     )
-                  : _controller.text.isNotEmpty
-                      ? IconButton(
-                          icon: const Icon(Icons.clear_rounded),
-                          onPressed: () {
-                            _controller.clear();
-                            setState(() {
-                              _showResults = false;
-                            });
-                          },
-                        )
-                      : null,
+                  else if (_controller.text.isNotEmpty)
+                    IconButton(
+                      icon: const Icon(Icons.clear_rounded, color: HomeDesign.inkMuted),
+                      onPressed: () {
+                        _controller.clear();
+                        setState(() {
+                          _showResults = false;
+                        });
+                      },
+                    ),
+                  VoiceSearchButton(onResult: _onVoice),
+                  const SizedBox(width: 4),
+                ],
+              ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
                 borderSide: BorderSide.none,
               ),
               filled: true,
@@ -146,14 +164,9 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
             margin: const EdgeInsets.only(top: 8),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+              borderRadius: HomeDesign.cardRadius,
+              border: Border.all(color: HomeDesign.line),
+              boxShadow: HomeDesign.cardShadow,
             ),
             constraints: const BoxConstraints(maxHeight: 340),
             child: ListView.builder(
@@ -164,21 +177,29 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
                 final s = widget.suggestions[index];
                 return ListTile(
                   dense: true,
-                  leading: const Icon(Icons.location_on_rounded),
+                  leading: Container(
+                    width: 34,
+                    height: 34,
+                    decoration: const BoxDecoration(
+                      color: HomeDesign.brandGreenSoft,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.location_on_rounded, size: 18, color: HomeDesign.brandGreen),
+                  ),
                   title: Text.rich(
                     TextSpan(
                       children: [
                         TextSpan(
                           text: s.mainText,
                           style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            fontWeight: FontWeight.w800,
+                            color: HomeDesign.ink,
                           ),
                         ),
                         if (s.secondaryText.isNotEmpty)
                           TextSpan(
                             text: '  ${s.secondaryText}',
-                            style: TextStyle(color: Colors.grey[600]),
+                            style: const TextStyle(color: HomeDesign.inkMuted),
                           ),
                       ],
                     ),
@@ -202,27 +223,31 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
         if (_showResults && widget.searchResults.isNotEmpty)
           Container(
             margin: const EdgeInsets.only(top: 8),
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+              borderRadius: HomeDesign.cardRadius,
+              border: Border.all(color: HomeDesign.line),
+              boxShadow: HomeDesign.cardShadow,
             ),
             constraints: const BoxConstraints(maxHeight: 300),
             child: ListView.separated(
               shrinkWrap: true,
               padding: const EdgeInsets.symmetric(vertical: 8),
               itemCount: widget.searchResults.length,
-              separatorBuilder: (context, index) => const Divider(height: 1),
+              separatorBuilder: (context, index) => const Divider(height: 1, color: HomeDesign.line),
               itemBuilder: (context, index) {
                 final location = widget.searchResults[index];
                 return ListTile(
-                  leading: const Icon(Icons.location_on_rounded),
+                  leading: Container(
+                    width: 34,
+                    height: 34,
+                    decoration: const BoxDecoration(
+                      color: HomeDesign.brandGreenSoft,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.location_on_rounded, size: 18, color: HomeDesign.brandGreen),
+                  ),
                   title: Text(
                     location.formattedAddress ?? 'Unknown location',
                     maxLines: 1,
@@ -231,7 +256,7 @@ class _LocationSearchBarState extends State<LocationSearchBar> {
                   subtitle: Text(
                     '${location.latitude.toStringAsFixed(4)}, ${location.longitude.toStringAsFixed(4)}',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.grey[600],
+                          color: HomeDesign.inkMuted,
                         ),
                   ),
                   onTap: () {

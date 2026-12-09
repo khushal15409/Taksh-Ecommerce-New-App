@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/cubit/common_search_cubit.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/home_navigation.dart';
@@ -72,6 +73,17 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
     setState(() {}); // clear button
   }
 
+  /// What the customer said: put it in the box and search right away.
+  void _onVoice(String text) {
+    _debounce?.cancel();
+    _text.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    setState(() {});
+    _run(text);
+  }
+
   void _run(String value) {
     if (!mounted) return;
     final snapshot = readCatalogLocation(context);
@@ -110,15 +122,21 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
               filled: true,
               fillColor: Colors.white,
               prefixIcon: const Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
-              suffixIcon: _text.text.isEmpty
-                  ? null
-                  : IconButton(
+              suffixIcon: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_text.text.isNotEmpty)
+                    IconButton(
                       icon: const Icon(Icons.close_rounded, color: HomeDesign.inkMuted),
                       onPressed: () {
                         _text.clear();
                         _onChanged('');
                       },
                     ),
+                  VoiceSearchButton(onResult: _onVoice),
+                  const SizedBox(width: 4),
+                ],
+              ),
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
@@ -169,12 +187,13 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
               if (state.loading) const LinearProgressIndicator(minHeight: 2, color: HomeDesign.brandGreen),
               Expanded(
                 child: LayoutBuilder(
+                  // 4 products in every row, like the dashboard's product rows.
                   builder: (context, c) => GridView.builder(
-                    padding: const EdgeInsets.all(HomeDesign.pagePadding),
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 20),
                     keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                    gridDelegate: commonProductGridDelegate(c.maxWidth - HomeDesign.pagePadding * 2),
+                    gridDelegate: compactProductGridDelegate(c.maxWidth - 24),
                     itemCount: state.results.length,
-                    itemBuilder: (context, i) => CommonProductCard(
+                    itemBuilder: (context, i) => CompactProductCard(
                       product: state.results[i],
                       onTap: () => openCommonProduct(context, state.results[i]),
                     ),

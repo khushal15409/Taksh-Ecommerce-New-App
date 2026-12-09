@@ -90,3 +90,15 @@ SliverGridDelegate commonProductGridDelegate(double viewportWidth) {
     childAspectRatio: itemWidth / commonCardHeight(itemWidth),
   );
 }
+
+/// Grid of [CompactProductCard]s, [perRow] (4) in every row of a [width]-wide
+/// grid (its padding already taken off).
+SliverGridDelegate compactProductGridDelegate(double width, {int perRow = 4, double gap = 8}) {
+  final cardWidth = ((width - gap * (perRow - 1)) / perRow).clamp(60.0, 400.0);
+  return SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: perRow,
+    crossAxisSpacing: gap,
+    mainAxisSpacing: gap + 2,
+    mainAxisExtent: CompactProductCard.heightFor(cardWidth),
+  );
+}

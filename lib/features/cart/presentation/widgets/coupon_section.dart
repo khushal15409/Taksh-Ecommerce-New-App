@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/money_format.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/cart.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/extra_charge.dart';
@@ -91,32 +92,48 @@ class _CouponSectionState extends State<CouponSection> {
 
     if (applied != null) {
       return Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Row(
-          children: [
-            const Icon(Icons.local_offer_rounded, size: 16, color: Color(0xFF2F7A4B)),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                '${applied.label} - you save ₹${formatRupees(applied.amount.abs())}',
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF2F7A4B),
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+          decoration: BoxDecoration(
+            color: HomeDesign.brandGreenSoft,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: HomeDesign.searchBorder),
+          ),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.local_offer_rounded,
+                size: 16,
+                color: HomeDesign.brandGreen,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${applied.label} - you save ₹${formatRupees(applied.amount.abs())}',
+                  style: HomeDesign.body.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: HomeDesign.brandGreenDark,
+                  ),
                 ),
               ),
-            ),
-            TextButton(
-              onPressed: _busy ? null : _remove,
-              child: Text(_busy ? '...' : 'Remove'),
-            ),
-          ],
+              TextButton(
+                onPressed: _busy ? null : _remove,
+                style: TextButton.styleFrom(
+                  foregroundColor: HomeDesign.discountRed,
+                  textStyle: HomeDesign.viewAll.copyWith(fontSize: 13),
+                ),
+                child: Text(_busy ? '...' : 'Remove'),
+              ),
+            ],
+          ),
         ),
       );
     }
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -129,22 +146,66 @@ class _CouponSectionState extends State<CouponSection> {
                   textCapitalization: TextCapitalization.characters,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _apply(),
-                  decoration: const InputDecoration(
+                  cursorColor: HomeDesign.brandGreen,
+                  style: HomeDesign.productName.copyWith(fontSize: 14),
+                  decoration: InputDecoration(
                     isDense: true,
+                    filled: true,
+                    fillColor: const Color(0xFFF7FAF7),
                     hintText: 'Have a coupon code?',
-                    prefixIcon: Icon(Icons.local_offer_rounded, size: 18),
-                    border: OutlineInputBorder(),
+                    hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13),
+                    prefixIcon: const Icon(
+                      Icons.local_offer_rounded,
+                      size: 18,
+                      color: HomeDesign.brandGreen,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 12,
+                    ),
+                    border: const OutlineInputBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
+                      borderSide: BorderSide(color: HomeDesign.line),
+                    ),
+                    enabledBorder: const OutlineInputBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
+                      borderSide: BorderSide(color: HomeDesign.line),
+                    ),
+                    focusedBorder: const OutlineInputBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
+                      borderSide: BorderSide(
+                        color: HomeDesign.brandGreen,
+                        width: 1.4,
+                      ),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 8),
               ElevatedButton(
                 onPressed: _busy ? null : _apply,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: HomeDesign.brandGreen,
+                  foregroundColor: Colors.white,
+                  disabledBackgroundColor: HomeDesign.brandGreenSoft,
+                  elevation: 0,
+                  minimumSize: const Size(76, 46),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  textStyle: HomeDesign.headerStrong.copyWith(
+                    fontSize: 14,
+                    color: Colors.white,
+                  ),
+                ),
                 child: _busy
                     ? const SizedBox(
                         width: 16,
                         height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: HomeDesign.brandGreen,
+                        ),
                       )
                     : const Text('Apply'),
               ),
@@ -155,7 +216,10 @@ class _CouponSectionState extends State<CouponSection> {
               padding: const EdgeInsets.only(top: 6),
               child: Text(
                 _error!,
-                style: const TextStyle(fontSize: 12, color: Colors.red),
+                style: HomeDesign.caption.copyWith(
+                  fontSize: 12,
+                  color: HomeDesign.discountRed,
+                ),
               ),
             ),
         ],

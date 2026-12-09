@@ -9,6 +9,7 @@ import 'package:taksh_e_commerce/core/constants/app_constants.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/recent_search.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/search_product.dart';
 import 'package:taksh_e_commerce/features/search/presentation/cubit/search_cubit.dart';
@@ -50,6 +51,17 @@ class _SearchPageState extends State<SearchPage> {
     _debounce = Timer(AppConstants.searchDebounceTime, () {
       context.read<SearchCubit>().search(query);
     });
+  }
+
+  /// What the customer said: put it in the box and search right away.
+  void _onVoice(String text) {
+    _debounce?.cancel();
+    _controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    setState(() {});
+    context.read<SearchCubit>().search(text);
   }
 
   void _onClear() {
@@ -176,12 +188,18 @@ class _SearchPageState extends State<SearchPage> {
             ),
             child: Icon(Icons.search_rounded, color: Theme.of(context).colorScheme.onPrimary, size: 18),
           ),
-          suffixIcon: _controller.text.isEmpty
-              ? null
-              : IconButton(
+          suffixIcon: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_controller.text.isNotEmpty)
+                IconButton(
                   icon: const Icon(Icons.close_rounded, size: 18),
                   onPressed: _onClear,
                 ),
+              VoiceSearchButton(onResult: _onVoice),
+              const SizedBox(width: 4),
+            ],
+          ),
           filled: true,
           fillColor: Colors.transparent,
           contentPadding:

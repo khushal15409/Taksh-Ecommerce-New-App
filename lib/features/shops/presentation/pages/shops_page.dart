@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart';
@@ -128,6 +129,17 @@ class _ShopsPageState extends State<ShopsPage> {
     });
   }
 
+  /// What the customer said: put it in the box and search right away.
+  void _onVoice(String text) {
+    _debounce?.cancel();
+    _searchCtrl.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    _search = text.trim();
+    _load(reset: true);
+  }
+
   void _pickCategory(int? id) {
     if (_categoryId == id) return;
     _categoryId = id;
@@ -253,12 +265,13 @@ class _ShopsPageState extends State<ShopsPage> {
                   controller: _searchCtrl,
                   onChanged: _onSearchChanged,
                   textInputAction: TextInputAction.search,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     hintText: 'Search shops, brands or categories...',
-                    hintStyle: TextStyle(fontSize: 13.5, color: Colors.black45),
-                    prefixIcon: Icon(Icons.search_rounded, color: kShopAccent),
+                    hintStyle: const TextStyle(fontSize: 13.5, color: Colors.black45),
+                    prefixIcon: const Icon(Icons.search_rounded, color: kShopAccent),
+                    suffixIcon: VoiceSearchButton(onResult: _onVoice),
                     border: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(vertical: 14),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                 ),
               ),

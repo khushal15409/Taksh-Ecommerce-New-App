@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 import 'package:taksh_e_commerce/features/product/presentation/cubit/similar_products_cubit.dart';
 import 'package:taksh_e_commerce/features/product/presentation/cubit/similar_products_state.dart';
@@ -59,10 +60,7 @@ class SimilarProductsSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Text(
             title,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: HomeDesign.sectionTitle,
           ),
         ),
         SizedBox(
@@ -153,16 +151,13 @@ class SimilarProductsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.fromLTRB(16, 4, 8, 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: HomeDesign.sectionTitle,
               ),
               if (products.length > 4)
                 TextButton(
@@ -183,10 +178,7 @@ class SimilarProductsSection extends StatelessWidget {
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: const Text(
-                    'View All',
-                    style: TextStyle(fontSize: 13),
-                  ),
+                  child: Text('View All', style: HomeDesign.viewAll),
                 ),
             ],
           ),
@@ -201,7 +193,7 @@ class SimilarProductsSection extends StatelessWidget {
               final product = products[index];
               return Padding(
                 padding: EdgeInsets.only(
-                  right: index < products.length - 1 ? 12 : 0,
+                  right: index < products.length - 1 ? 10 : 0,
                 ),
                 child: SimilarProductCard(
                   product: product,

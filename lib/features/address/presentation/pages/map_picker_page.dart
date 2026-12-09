@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/location.dart';
 import 'package:taksh_e_commerce/features/address/presentation/cubit/map_cubit.dart';
@@ -82,6 +83,9 @@ class _MapPickerViewState extends State<_MapPickerView> {
                     location.longitude,
                   );
                 },
+                // Shown above the address card instead (the card covers the
+                // map's bottom corner).
+                showCurrentLocationButton: false,
                 onCurrentLocationPressed: () {
                   context.read<MapCubit>().getCurrentLocation();
                 },
@@ -96,22 +100,9 @@ class _MapPickerViewState extends State<_MapPickerView> {
                       child: Row(
                         children: [
                           // Back button
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: IconButton(
-                              icon: const Icon(Icons.arrow_back_rounded),
-                              onPressed: () => Navigator.of(context).pop(),
-                            ),
+                          MapRoundButton(
+                            icon: Icons.arrow_back_rounded,
+                            onPressed: () => Navigator.of(context).pop(),
                           ),
                           const SizedBox(width: 12),
 
@@ -145,29 +136,44 @@ class _MapPickerViewState extends State<_MapPickerView> {
                 ),
               ),
 
-              // Bottom sheet with address details
+              // "My location" button, then the card with the address.
               Positioned(
                 left: 0,
                 right: 0,
                 bottom: 0,
-                child: Container(
-                  decoration: BoxDecoration(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                      child: MapRoundButton(
+                        icon: Icons.my_location_rounded,
+                        onPressed: () {
+                          context.read<MapCubit>().getCurrentLocation();
+                        },
+                      ),
+                    ),
+                    Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
                     color: Colors.white,
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(24),
-                      topRight: Radius.circular(24),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(26),
+                      topRight: Radius.circular(26),
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
-                        blurRadius: 16,
-                        offset: const Offset(0, -4),
+                        color: Color(0x1F000000),
+                        blurRadius: 24,
+                        offset: Offset(0, -6),
                       ),
                     ],
                   ),
                   child: SafeArea(
+                    top: false,
                     child: Padding(
-                      padding: const EdgeInsets.all(24),
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,59 +181,75 @@ class _MapPickerViewState extends State<_MapPickerView> {
                           // Drag handle
                           Center(
                             child: Container(
-                              width: 40,
-                              height: 4,
+                              width: 44,
+                              height: 5,
                               decoration: BoxDecoration(
-                                color: Colors.grey[300],
-                                borderRadius: BorderRadius.circular(2),
+                                color: HomeDesign.line,
+                                borderRadius: BorderRadius.circular(3),
                               ),
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 16),
 
                           // Address info
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.location_on_rounded,
-                                color: Theme.of(context).primaryColor,
-                                size: 24,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Selected Location',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium
-                                          ?.copyWith(color: Colors.grey[600]),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      _selectedAddress ?? 'Loading address...',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyLarge
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ],
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF6FBF4),
+                              borderRadius: BorderRadius.circular(HomeDesign.radiusTile),
+                              border: Border.all(color: HomeDesign.searchBorder),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: const BoxDecoration(
+                                    color: HomeDesign.brandGreenSoft,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.location_on_rounded,
+                                    color: HomeDesign.brandGreen,
+                                    size: 22,
+                                  ),
                                 ),
-                              ),
-                            ],
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Selected Location',
+                                        style: HomeDesign.caption.copyWith(
+                                          color: HomeDesign.brandGreenDark,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        _selectedAddress ?? 'Loading address...',
+                                        style: HomeDesign.productName.copyWith(
+                                          fontSize: 14.5,
+                                          height: 1.3,
+                                        ),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 16),
 
                           // Confirm button
                           SizedBox(
                             width: double.infinity,
-                            child: ElevatedButton(
+                            height: 52,
+                            child: ElevatedButton.icon(
                               onPressed: _selectedLocation != null
                                   ? () {
                                       Navigator.of(context).pop({
@@ -237,18 +259,21 @@ class _MapPickerViewState extends State<_MapPickerView> {
                                     }
                                   : null,
                               style: ElevatedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 16,
-                                ),
+                                backgroundColor: HomeDesign.brandGreen,
+                                foregroundColor: Colors.white,
+                                disabledBackgroundColor: HomeDesign.line,
+                                disabledForegroundColor: HomeDesign.inkMuted,
+                                elevation: 0,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                               ),
-                              child: const Text(
+                              icon: const Icon(Icons.check_circle_rounded, size: 20),
+                              label: const Text(
                                 'Confirm Location',
                                 style: TextStyle(
                                   fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w800,
                                 ),
                               ),
                             ),
@@ -258,13 +283,25 @@ class _MapPickerViewState extends State<_MapPickerView> {
                     ),
                   ),
                 ),
+                  ],
+                ),
               ),
 
               // Loading overlay
               if (state is MapLoading && state.message != 'Searching...')
                 Container(
-                  color: Colors.black.withOpacity(0.3),
-                  child: const Center(child: CircularProgressIndicator()),
+                  color: Colors.black.withOpacity(0.25),
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: HomeDesign.cardRadius,
+                        boxShadow: HomeDesign.cardShadow,
+                      ),
+                      child: const CircularProgressIndicator(color: HomeDesign.brandGreen),
+                    ),
+                  ),
                 ),
             ],
           );
@@ -277,6 +314,15 @@ class _MapPickerViewState extends State<_MapPickerView> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        icon: Container(
+          width: 56,
+          height: 56,
+          decoration: const BoxDecoration(color: HomeDesign.brandGreenSoft, shape: BoxShape.circle),
+          child: const Icon(Icons.location_on_rounded, color: HomeDesign.brandGreen, size: 28),
+        ),
         title: const Text('Location Permission Required'),
         content: const Text(
           'This app needs location permission to show your current location on the map. Please enable location permission in your device settings.',
@@ -284,9 +330,11 @@ class _MapPickerViewState extends State<_MapPickerView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
+            style: TextButton.styleFrom(foregroundColor: HomeDesign.inkSoft),
             child: const Text('Cancel'),
           ),
           TextButton(
+            style: TextButton.styleFrom(foregroundColor: HomeDesign.brandGreen),
             onPressed: () {
               Navigator.of(context).pop();
               Geolocator.openAppSettings();

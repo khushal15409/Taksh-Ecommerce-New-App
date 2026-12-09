@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/location.dart';
 
 /// A widget to display Google Maps with a draggable pin
@@ -119,55 +120,42 @@ class _MapWidgetState extends State<MapWidget> {
           compassEnabled: false,
         ),
 
-        // Center pin
-        Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.location_on_rounded,
-                size: 48,
-                color: _isMapMoving
-                    ? Theme.of(context).primaryColor.withOpacity(0.7)
-                    : Theme.of(context).primaryColor,
-              ),
-              const SizedBox(height: 48), // Offset for pin point
-            ],
-          ),
-        ),
-
-        // Pin shadow
-        if (_isMapMoving)
-          Center(
+        // Center pin: lifts while the map moves, its shadow stays on the spot.
+        IgnorePointer(
+          child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox(height: 48),
-                Container(
-                  width: 20,
-                  height: 4,
+                AnimatedSlide(
+                  duration: const Duration(milliseconds: 180),
+                  curve: Curves.easeOut,
+                  offset: Offset(0, _isMapMoving ? -0.18 : 0),
+                  child: const MapPin(),
+                ),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  width: _isMapMoving ? 12 : 20,
+                  height: 6,
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(2),
+                    color: Colors.black.withOpacity(_isMapMoving ? 0.12 : 0.22),
+                    borderRadius: const BorderRadius.all(Radius.elliptical(10, 3)),
                   ),
                 ),
+                // The pin's point sits on the map's centre.
+                const SizedBox(height: MapPin.height + 6),
               ],
             ),
           ),
+        ),
 
         // Current location button
         if (widget.showCurrentLocationButton)
           Positioned(
             right: 16,
             bottom: 16,
-            child: FloatingActionButton(
-              mini: true,
-              backgroundColor: Colors.white,
+            child: MapRoundButton(
+              icon: Icons.my_location_rounded,
               onPressed: widget.onCurrentLocationPressed,
-              child: Icon(
-                Icons.my_location_rounded,
-                color: Theme.of(context).primaryColor,
-              ),
             ),
           ),
 
@@ -184,8 +172,9 @@ class _MapWidgetState extends State<MapWidget> {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.7),
-                  borderRadius: BorderRadius.circular(20),
+                  color: HomeDesign.brandGreenDark,
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                  boxShadow: HomeDesign.cardShadow,
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
@@ -201,7 +190,7 @@ class _MapWidgetState extends State<MapWidget> {
                     SizedBox(width: 8),
                     Text(
                       'Updating location...',
-                      style: TextStyle(color: Colors.white, fontSize: 12),
+                      style: TextStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
@@ -216,5 +205,74 @@ class _MapWidgetState extends State<MapWidget> {
   void dispose() {
     _mapController?.dispose();
     super.dispose();
+  }
+}
+
+
+/// The location pin of the map screens: a green drop with a white centre.
+class MapPin extends StatelessWidget {
+  static const double height = 52;
+
+  const MapPin({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 44,
+      height: height,
+      child: Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          // Point of the drop.
+          Positioned(
+            bottom: 0,
+            child: Transform.rotate(
+              angle: 0.785398,
+              child: Container(width: 16, height: 16, color: HomeDesign.brandGreenDark),
+            ),
+          ),
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: HomeDesign.brandGreen,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 3),
+              boxShadow: const [
+                BoxShadow(color: Color(0x400E7A32), blurRadius: 12, offset: Offset(0, 5)),
+              ],
+            ),
+            child: const Icon(Icons.home_rounded, color: Colors.white, size: 20),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Round white map control (e.g. "my location") with a green icon.
+class MapRoundButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback? onPressed;
+
+  const MapRoundButton({super.key, required this.icon, this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      shape: const CircleBorder(side: BorderSide(color: HomeDesign.line)),
+      elevation: 4,
+      shadowColor: Colors.black26,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onPressed,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Icon(icon, color: HomeDesign.brandGreen, size: 22),
+        ),
+      ),
+    );
   }
 }

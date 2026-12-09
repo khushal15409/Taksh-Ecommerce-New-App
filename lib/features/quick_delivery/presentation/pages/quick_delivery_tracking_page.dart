@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/quick_delivery/domain/entities/quick_delivery_tracking.dart';
 import 'package:taksh_e_commerce/features/quick_delivery/presentation/cubit/quick_delivery_tracking_cubit.dart';
 import 'package:taksh_e_commerce/features/quick_delivery/presentation/cubit/quick_delivery_tracking_state.dart';
@@ -82,28 +82,27 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
         }
       },
       child: Scaffold(
+        backgroundColor: _pageBg,
         appBar: AppBar(
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back_rounded),
+            icon: const Icon(Icons.arrow_back_rounded, color: HomeDesign.ink),
             onPressed: () => context.go(AppRoutes.home),
           ),
-          title: const Text('Quick Delivery Tracking'),
-          backgroundColor: Theme.of(context).brightness == Brightness.light
-              ? AppColors.primaryOrange
-              : Theme.of(context).appBarTheme.backgroundColor,
-          foregroundColor: Theme.of(context).brightness == Brightness.light
-              ? Colors.white
-              : Theme.of(context).appBarTheme.foregroundColor,
+          title: Text(
+            'Quick Delivery Tracking',
+            style: HomeDesign.headerStrong.copyWith(fontSize: 17),
+          ),
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.white,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          bottom: const PreferredSize(
+            preferredSize: Size.fromHeight(1),
+            child: Divider(height: 1, color: HomeDesign.line),
+          ),
         ),
         body: Container(
-          decoration: BoxDecoration(
-            gradient: Theme.of(context).brightness == Brightness.light
-                ? IndiaGradients.subtleTricolor
-                : null,
-            color: Theme.of(context).brightness == Brightness.dark
-                ? Theme.of(context).scaffoldBackgroundColor
-                : null,
-          ),
+          color: _pageBg,
           child:
               BlocConsumer<
                 QuickDeliveryTrackingCubit,
@@ -117,7 +116,7 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
                       state.status == QuickDeliveryTrackingStatus.loading;
 
                   return SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -127,9 +126,9 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
                           orderStatus: state.orderStatus,
                           updatedAt: state.lastUpdatedAt,
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 12),
                         _buildMapSection(state, isLoading),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 12),
                         _StatusCard(
                           message: _statusMessage(state),
                           isError:
@@ -179,7 +178,12 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
         ),
     };
 
-    return ClipRRect(
+    return Container(
+      decoration: _cardDecoration,
+      padding: const EdgeInsets.all(6),
+      child: Column(
+        children: [
+          ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: SizedBox(
         height: 320,
@@ -206,27 +210,31 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
                 left: 12,
                 right: 12,
                 bottom: 12,
-                child: Card(
-                  margin: EdgeInsets.zero,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(HomeDesign.radiusTile),
+                    boxShadow: HomeDesign.cardShadow,
+                  ),
                   child: Padding(
-                    padding: const EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(12),
                     child: Row(
                       children: [
                         if (isLoading)
                           const SizedBox(
                             width: 16,
                             height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: CircularProgressIndicator(strokeWidth: 2, color: HomeDesign.brandGreen),
                           )
                         else
-                          const Icon(Icons.location_searching_rounded, size: 16),
+                          const Icon(Icons.location_searching_rounded, size: 16, color: HomeDesign.brandGreen),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             isLoading
                                 ? 'Loading map and your location...'
                                 : 'Delivery location will appear here shortly.',
-                            style: Theme.of(context).textTheme.bodySmall,
+                            style: HomeDesign.caption.copyWith(color: HomeDesign.inkSoft),
                           ),
                         ),
                       ],
@@ -236,6 +244,22 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
               ),
           ],
         ),
+      ),
+          ),
+          // What the map's pins mean.
+          const Padding(
+            padding: EdgeInsets.fromLTRB(6, 10, 6, 6),
+            child: Wrap(
+              spacing: 14,
+              runSpacing: 6,
+              children: [
+                _Legend(color: Color(0xFFE53935), label: 'Delivery address'),
+                _Legend(color: Color(0xFF2E9E48), label: 'Store'),
+                _Legend(color: Color(0xFF2196F3), label: 'Delivery partner'),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -318,29 +342,54 @@ class _OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return Container(
+      decoration: _cardDecoration,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              orderNumber?.isNotEmpty == true
-                  ? 'Order #$orderNumber'
-                  : 'Order ID: $orderId',
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
             Row(
               children: [
-                const Icon(Icons.local_shipping_rounded, size: 18),
-                const SizedBox(width: 8),
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: const BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.delivery_dining_rounded, color: HomeDesign.brandGreen, size: 22),
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    orderStatus.isEmpty ? 'Pending' : orderStatus.toUpperCase(),
-                    style: Theme.of(context).textTheme.bodyMedium,
+                    orderNumber?.isNotEmpty == true
+                        ? 'Order #$orderNumber'
+                        : 'Order ID: $orderId',
+                    style: HomeDesign.headerStrong,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.local_shipping_rounded, size: 15, color: HomeDesign.brandGreenDark),
+                      const SizedBox(width: 6),
+                      Text(
+                        orderStatus.isEmpty ? 'Pending' : orderStatus.toUpperCase(),
+                        style: HomeDesign.badge.copyWith(color: HomeDesign.brandGreenDark, fontSize: 11.5),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -349,11 +398,11 @@ class _OrderCard extends StatelessWidget {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  const Icon(Icons.schedule_rounded, size: 18),
-                  const SizedBox(width: 8),
+                  const Icon(Icons.schedule_rounded, size: 16, color: HomeDesign.inkMuted),
+                  const SizedBox(width: 6),
                   Text(
                     'Updated: ${_formatTime(updatedAt!)}',
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: HomeDesign.caption,
                   ),
                 ],
               ),
@@ -379,26 +428,72 @@ class _StatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    final tone = isError ? HomeDesign.discountRed : HomeDesign.brandGreen;
+    return Container(
+      decoration: BoxDecoration(
+        color: isError ? const Color(0xFFFFEFEF) : const Color(0xFFF1FAEE),
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: tone.withOpacity(0.3)),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              isError ? Icons.error_outline_rounded : Icons.info_outline_rounded,
-              color: isError ? Colors.red : Theme.of(context).primaryColor,
+            Container(
+              width: 34,
+              height: 34,
+              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+              child: Icon(
+                isError ? Icons.error_outline_rounded : Icons.info_outline_rounded,
+                color: tone,
+                size: 20,
+              ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 12),
             Expanded(
               child: Text(
                 message,
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: HomeDesign.body.copyWith(color: HomeDesign.ink),
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+
+const Color _pageBg = Color(0xFFF4F7F4);
+
+const BoxDecoration _cardDecoration = BoxDecoration(
+  color: Colors.white,
+  borderRadius: HomeDesign.cardRadius,
+  border: Border.fromBorderSide(BorderSide(color: HomeDesign.line)),
+  boxShadow: HomeDesign.softShadow,
+);
+
+/// A coloured dot and what it marks on the map.
+class _Legend extends StatelessWidget {
+  final Color color;
+  final String label;
+
+  const _Legend({required this.color, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(label, style: HomeDesign.caption.copyWith(color: HomeDesign.inkSoft)),
+      ],
     );
   }
 }
