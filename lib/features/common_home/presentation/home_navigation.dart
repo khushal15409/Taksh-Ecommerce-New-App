@@ -24,17 +24,8 @@ void openCommonViewAll(BuildContext context, String title, List<ProductModel> pr
   );
 }
 
-/// Where a banner leads. The server already swapped a product banner's id for
-/// the version available at the customer's location.
+/// Every banner opens the full product listing (all products, nearest seller
+/// first, each in the version the customer can get here).
 void openCommonBanner(BuildContext context, BannerModel banner) {
-  final id = banner.redirectId;
-  switch (banner.redirectType) {
-    case 'product':
-      if (id != null) context.push(AppRoutes.productDetails(id));
-    case 'category':
-      if (id != null) context.push(AppRoutes.categoriesToCategory(id));
-    default:
-      // "external" banners carry no link in the banner API, and "none" opens nothing.
-      break;
-  }
+  context.push(AppRoutes.allProducts);
 }

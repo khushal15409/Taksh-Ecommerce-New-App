@@ -9,6 +9,7 @@ import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/category_tile_card.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_bloc.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_state.dart';
 import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart';
@@ -192,6 +193,7 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
                     },
                   ),
                 VoiceSearchButton(onResult: _onVoice),
+                const ImageSearchButton(),
                 const SizedBox(width: 4),
               ],
             ),

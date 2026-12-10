@@ -26,6 +26,13 @@ abstract class CommonCatalogRepository {
     int limit = 30,
   });
 
+  /// Products that look like the photo at [imagePath].
+  ResultFuture<ImageSearchResult> searchByImage(
+    CatalogLocation location,
+    String imagePath, {
+    int limit = 30,
+  });
+
   /// Id of the version of [productId] to open at this location; null = none.
   ResultFuture<int?> resolveProduct(CatalogLocation location, int productId);
 }

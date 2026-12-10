@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
@@ -277,7 +278,14 @@ class _ShopsPageState extends State<ShopsPage> {
                     hintText: 'Search shops, brands or categories...',
                     hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13.5),
                     prefixIcon: Icon(Icons.search_rounded, color: HomeDesign.brandGreen),
-                    suffixIcon: VoiceSearchButton(onResult: _onVoice),
+                    suffixIcon: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        VoiceSearchButton(onResult: _onVoice),
+                        const ImageSearchButton(),
+                        const SizedBox(width: 4),
+                      ],
+                    ),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(vertical: 14),
                   ),

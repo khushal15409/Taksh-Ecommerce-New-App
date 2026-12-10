@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/error/exceptions.dart';
 import 'package:taksh_e_commerce/core/network/api_client.dart';
@@ -23,6 +24,7 @@ abstract class CommonCatalogRemoteDataSource {
     int limit,
   });
   Future<List<ProductModel>> search(CatalogLocation location, String keyword, {int limit});
+  Future<ImageSearchResult> searchByImage(CatalogLocation location, String imagePath, {int limit});
   Future<int?> resolveProduct(CatalogLocation location, int productId);
 }
 
@@ -118,6 +120,41 @@ class CommonCatalogRemoteDataSourceImpl implements CommonCatalogRemoteDataSource
       'limit': limit,
     });
     return _products(data['data']);
+  }
+
+  /// Uploads the photo (already resized by the picker). The server reads it with
+  /// an AI service, so this one request may take longer than the usual 30 s.
+  @override
+  Future<ImageSearchResult> searchByImage(CatalogLocation location, String imagePath, {int limit = 30}) async {
+    const path = ApiConstants.commonImageSearch;
+    try {
+      final form = FormData.fromMap({
+        ...location.toQuery().map((k, v) => MapEntry(k, v.toString())),
+        'limit': limit.toString(),
+        'image': await MultipartFile.fromFile(imagePath, filename: 'search.jpg'),
+      });
+      final response = await _apiClient.post(
+        path,
+        data: form,
+        options: Options(receiveTimeout: const Duration(seconds: 45), sendTimeout: const Duration(seconds: 45)),
+      );
+      final body = response.data;
+      if (body is! Map) throw const ServerException('Unexpected response');
+      if (body['success'] != true) {
+        throw ServerException(body['message']?.toString() ?? 'Something went wrong');
+      }
+      final data = body['data'] is Map ? Map<String, dynamic>.from(body['data'] as Map) : <String, dynamic>{};
+      final detected = data['detected']?.toString().trim();
+      return ImageSearchResult(
+        keyword: data['keyword']?.toString().trim() ?? '',
+        detected: (detected == null || detected.isEmpty) ? null : detected,
+        products: _products(data['data']),
+      );
+    } catch (e, st) {
+      _log.errorWithContext('Request failed', {'endpoint': path, 'error_type': e.runtimeType.toString()}, e, st);
+      if (e is AppException) rethrow;
+      throw ServerException(e.toString());
+    }
   }
 
   @override

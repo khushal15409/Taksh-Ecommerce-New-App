@@ -69,6 +69,10 @@ class _FakeRepo implements CommonCatalogRepository {
       const Right([]);
 
   @override
+  ResultFuture<ImageSearchResult> searchByImage(CatalogLocation location, String imagePath, {int limit = 30}) async =>
+      const Right(ImageSearchResult(keyword: ''));
+
+  @override
   ResultFuture<int?> resolveProduct(CatalogLocation location, int productId) async => const Right(null);
 }
 

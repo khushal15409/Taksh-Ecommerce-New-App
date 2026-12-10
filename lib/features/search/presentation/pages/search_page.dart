@@ -10,6 +10,7 @@ import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/recent_search.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/search_product.dart';
 import 'package:taksh_e_commerce/features/search/presentation/cubit/search_cubit.dart';
@@ -197,6 +198,7 @@ class _SearchPageState extends State<SearchPage> {
                   onPressed: _onClear,
                 ),
               VoiceSearchButton(onResult: _onVoice),
+              const ImageSearchButton(),
               const SizedBox(width: 4),
             ],
           ),

@@ -207,10 +207,8 @@ class TakshECommerceApp extends material.StatelessWidget {
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
               ],
-              supportedLocales: const [
-                material.Locale('en'),
-                material.Locale('hi'),
-              ],
+              // English, Hindi, Gujarati, Marathi (one app_<code>.arb each).
+              supportedLocales: AppLocalizations.supportedLocales,
               debugShowCheckedModeBanner: false,
               theme: AppTheme.lightTheme(),
               darkTheme: AppTheme.darkTheme(),

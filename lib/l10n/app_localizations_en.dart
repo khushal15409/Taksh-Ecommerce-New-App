@@ -121,6 +121,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hindi => 'Hindi';
 
   @override
+  String get gujarati => 'Gujarati';
+
+  @override
+  String get marathi => 'Marathi';
+
+  @override
   String languageChanged(String language) {
     return 'Language changed to $language';
   }
@@ -2556,6 +2562,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeAllInCategory => 'All';
+
+  @override
+  String get homeAllProducts => 'All products';
+
+  @override
+  String get productShare => 'Share';
+
+  @override
+  String productShareText(String name, String url) {
+    return 'Check out $name on Taksh All In One:\n$url';
+  }
+
+  @override
+  String get imageSearch => 'Search by photo';
+
+  @override
+  String get imageSearchTakePhoto => 'Take photo';
+
+  @override
+  String get imageSearchFromGallery => 'Choose from gallery';
+
+  @override
+  String get imageSearchLooking => 'Finding products in your photo…';
+
+  @override
+  String imageSearchResultsFor(String keyword) {
+    return 'Results for \"$keyword\"';
+  }
+
+  @override
+  String get imageSearchNoProduct =>
+      'We could not find a product in this photo. Try a clearer photo of the product.';
+
+  @override
+  String get imageSearchPickFailed => 'Could not open the camera or gallery.';
 
   @override
   String get homeProductNotHere =>

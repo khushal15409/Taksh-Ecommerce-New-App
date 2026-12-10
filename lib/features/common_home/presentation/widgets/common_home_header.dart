@@ -5,6 +5,7 @@ import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
@@ -318,6 +319,8 @@ class HomeSearchBar extends StatelessWidget {
                 onResult: onVoiceResult ??
                     (text) => context.push('${AppRoutes.search}?q=${Uri.encodeQueryComponent(text)}'),
               ),
+              // Photo search: opens the search screen with the picked photo.
+              const ImageSearchButton(iconSize: 24),
             ],
           ),
         ),

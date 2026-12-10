@@ -122,6 +122,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get hindi => 'हिंदी';
 
   @override
+  String get gujarati => 'गुजराती';
+
+  @override
+  String get marathi => 'मराठी';
+
+  @override
   String languageChanged(String language) {
     return 'भाषा बदलकर $language कर दी गई';
   }
@@ -2101,53 +2107,53 @@ class AppLocalizationsHi extends AppLocalizations {
       'डिलीवरी उपलब्धता जांचने में असमर्थ। कृपया पुनः प्रयास करें।';
 
   @override
-  String get homeServices => 'Home Services';
+  String get homeServices => 'होम सर्विसेज़';
 
   @override
   String get homeServicesSubtitle =>
-      'Book professional services at your doorstep';
+      'अपने दरवाज़े पर प्रोफेशनल सर्विस बुक करें';
 
   @override
-  String get couldNotLoadServices => 'Could not load services';
+  String get couldNotLoadServices => 'सर्विसेज़ लोड नहीं हो सकीं';
 
   @override
-  String get courierBooking => 'Courier Booking';
+  String get courierBooking => 'कूरियर बुकिंग';
 
   @override
   String get customerAndPickupDetails => 'ग्राहक और पिकअप विवरण';
 
   @override
-  String get electrician => 'Electrician';
+  String get electrician => 'इलेक्ट्रीशियन';
 
   @override
-  String get plumber => 'Plumber';
+  String get plumber => 'प्लंबर';
 
   @override
-  String get salonParlor => 'Salon / Parlor';
+  String get salonParlor => 'सैलून / पार्लर';
 
   @override
-  String get pickupDetails => 'Pickup Details';
+  String get pickupDetails => 'पिकअप विवरण';
 
   @override
-  String get pickupAddress => 'Pickup Address';
+  String get pickupAddress => 'पिकअप पता';
 
   @override
-  String get enterPickupAddress => 'Enter full pickup address';
+  String get enterPickupAddress => 'पिकअप का पूरा पता दर्ज करें';
 
   @override
-  String get pickupPincode => 'Pickup Pincode';
+  String get pickupPincode => 'पिकअप पिनकोड';
 
   @override
-  String get deliveryDetails => 'Delivery Details';
+  String get deliveryDetails => 'डिलीवरी विवरण';
 
   @override
-  String get enterDeliveryAddress => 'Enter full delivery address';
+  String get enterDeliveryAddress => 'डिलीवरी का पूरा पता दर्ज करें';
 
   @override
-  String get deliveryPincode => 'Delivery Pincode';
+  String get deliveryPincode => 'डिलीवरी पिनकोड';
 
   @override
-  String get parcelDetails => 'Parcel Details';
+  String get parcelDetails => 'पार्सल विवरण';
 
   @override
   String get packagingDetails => 'पैकेजिंग विवरण';
@@ -2159,74 +2165,73 @@ class AppLocalizationsHi extends AppLocalizations {
   String get enterPackagingDetails => 'लिफाफा, बॉक्स आदि दर्ज करें';
 
   @override
-  String get weightKg => 'Weight (kg)';
+  String get weightKg => 'वज़न (kg)';
 
   @override
-  String get dimensionUnit => 'Dimension Unit';
+  String get dimensionUnit => 'माप की इकाई';
 
   @override
-  String get additionalInfo => 'Additional Info';
+  String get additionalInfo => 'अतिरिक्त जानकारी';
 
   @override
-  String get customerNotes => 'Customer Notes (optional)';
+  String get customerNotes => 'ग्राहक नोट्स (वैकल्पिक)';
 
   @override
-  String get addProductImage => 'Add Product Image (optional)';
+  String get addProductImage => 'प्रोडक्ट की फोटो जोड़ें (वैकल्पिक)';
 
   @override
-  String get checkPrice => 'Check Price';
+  String get checkPrice => 'कीमत जांचें';
 
   @override
-  String get bookService => 'Book Service';
+  String get bookService => 'सर्विस बुक करें';
 
   @override
-  String get priceCheckComplete => 'Price Check Complete';
+  String get priceCheckComplete => 'कीमत जांच पूरी';
 
   @override
-  String get bookingSubmitted => 'Booking Submitted';
+  String get bookingSubmitted => 'बुकिंग सबमिट हो गई';
 
   @override
-  String get tokenAmount => 'Token Amount';
+  String get tokenAmount => 'टोकन राशि';
 
   @override
-  String get serviceHistory => 'Service History';
+  String get serviceHistory => 'सर्विस हिस्ट्री';
 
   @override
-  String get history => 'History';
+  String get history => 'हिस्ट्री';
 
   @override
-  String get noPreviousOrders => 'No previous orders';
+  String get noPreviousOrders => 'कोई पिछला ऑर्डर नहीं';
 
   @override
-  String get serviceHistoryEmpty =>
-      'Your service booking history will appear here';
+  String get serviceHistoryEmpty => 'आपकी सर्विस बुकिंग हिस्ट्री यहाँ दिखेगी';
 
   @override
-  String get couldNotLoadHistory => 'Could not load history';
+  String get couldNotLoadHistory => 'हिस्ट्री लोड नहीं हो सकी';
 
   @override
-  String get inquiryId => 'Inquiry ID';
+  String get inquiryId => 'पूछताछ आईडी';
 
   @override
-  String get yourAddress => 'Your Address';
+  String get yourAddress => 'आपका पता';
 
   @override
-  String get fullAddress => 'Full Address';
+  String get fullAddress => 'पूरा पता';
 
   @override
-  String get enterCompleteAddress => 'Enter your complete address';
+  String get enterCompleteAddress => 'अपना पूरा पता दर्ज करें';
 
   @override
-  String get serviceDescription => 'Service Description';
+  String get serviceDescription => 'सर्विस का विवरण';
 
   @override
-  String get describeServiceNeeded => 'Describe the service you need';
+  String get describeServiceNeeded => 'बताएं आपको कौन-सी सर्विस चाहिए';
 
   @override
-  String get sixDigitPincode => '6-digit pincode';
+  String get sixDigitPincode => '6-अंकों का पिनकोड';
 
   @override
-  String get enterValidPincode => 'Enter a valid 6-digit pincode';
+  String get enterValidPincode => 'मान्य 6-अंकों का पिनकोड दर्ज करें';
 
   @override
   String guestWallTitle(String contentLabel) {
@@ -2554,6 +2559,41 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeAllInCategory => 'सभी';
+
+  @override
+  String get homeAllProducts => 'सभी प्रोडक्ट';
+
+  @override
+  String get productShare => 'शेयर करें';
+
+  @override
+  String productShareText(String name, String url) {
+    return 'Taksh All In One पर $name देखें:\n$url';
+  }
+
+  @override
+  String get imageSearch => 'फ़ोटो से सर्च करें';
+
+  @override
+  String get imageSearchTakePhoto => 'फ़ोटो लें';
+
+  @override
+  String get imageSearchFromGallery => 'गैलरी से चुनें';
+
+  @override
+  String get imageSearchLooking => 'आपकी फ़ोटो में प्रोडक्ट ढूँढ रहे हैं…';
+
+  @override
+  String imageSearchResultsFor(String keyword) {
+    return '\"$keyword\" के नतीजे';
+  }
+
+  @override
+  String get imageSearchNoProduct =>
+      'इस फ़ोटो में हमें कोई प्रोडक्ट नहीं मिला। प्रोडक्ट की साफ़ फ़ोटो लेकर देखें।';
+
+  @override
+  String get imageSearchPickFailed => 'कैमरा या गैलरी नहीं खुल पाई।';
 
   @override
   String get homeProductNotHere => 'यह प्रोडक्ट आपकी लोकेशन पर उपलब्ध नहीं है।';

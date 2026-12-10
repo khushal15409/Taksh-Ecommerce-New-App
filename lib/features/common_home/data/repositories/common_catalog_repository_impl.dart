@@ -69,6 +69,10 @@ class CommonCatalogRepositoryImpl implements CommonCatalogRepository {
       _guard(() => _remote.search(location, keyword, limit: limit));
 
   @override
+  ResultFuture<ImageSearchResult> searchByImage(CatalogLocation location, String imagePath, {int limit = 30}) =>
+      _guard(() => _remote.searchByImage(location, imagePath, limit: limit));
+
+  @override
   ResultFuture<int?> resolveProduct(CatalogLocation location, int productId) =>
       _guard(() => _remote.resolveProduct(location, productId));
 }

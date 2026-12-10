@@ -93,3 +93,17 @@ class CatalogLocation extends Equatable {
   @override
   List<Object?> get props => [latitude, longitude, pincode];
 }
+
+/// Result of an image search: the products found, the search words the server
+/// read from the photo ([keyword], empty when it saw no product) and what the
+/// photo shows ([detected]).
+class ImageSearchResult extends Equatable {
+  final String keyword;
+  final String? detected;
+  final List<ProductModel> products;
+
+  const ImageSearchResult({required this.keyword, this.detected, this.products = const []});
+
+  @override
+  List<Object?> get props => [keyword, detected, products];
+}

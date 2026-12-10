@@ -278,7 +278,7 @@ void _registerAppUpdateDependencies({required String baseUrl}) {
 /// Register splash feature dependencies
 void _registerSplashDependencies() {
   // SplashCubit - singleton (stays active for entire app lifecycle)
-  getIt.registerLazySingleton<SplashCubit>(() => SplashCubit());
+  getIt.registerLazySingleton<SplashCubit>(() => SplashCubit(prefs: getIt<SharedPreferences>()));
 }
 
 /// Register authentication feature dependencies

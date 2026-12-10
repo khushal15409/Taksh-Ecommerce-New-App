@@ -25,12 +25,18 @@ import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 /// home's category strip, a category banner or "View All" of similar products.
 ///
 /// [categoryId] may be a parent or a sub-category: a sub-category opens its
-/// parent with that chip selected.
+/// parent with that chip selected. Null lists every product ("All products",
+/// opened by a banner); a category tapped in the carousel then narrows it.
 class CommonCategoryProductsPage extends StatefulWidget {
-  final int categoryId;
+  final int? categoryId;
   final int? initialSubcategoryId;
 
   const CommonCategoryProductsPage({super.key, required this.categoryId, this.initialSubcategoryId});
+
+  /// Every product, nearest seller first (no category).
+  const CommonCategoryProductsPage.all({super.key})
+      : categoryId = null,
+        initialSubcategoryId = null;
 
   @override
   State<CommonCategoryProductsPage> createState() => _CommonCategoryProductsPageState();
@@ -94,9 +100,9 @@ class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage>
       if (!mounted || request != _request) return;
       final list = result.fold((_) => const <CommonCategory>[], (l) => l);
       final wanted = widget.categoryId;
-      CommonCategory? parent = list.where((c) => c.id == wanted).firstOrNull;
+      CommonCategory? parent = wanted == null ? null : list.where((c) => c.id == wanted).firstOrNull;
       int? sub = widget.initialSubcategoryId;
-      if (parent == null) {
+      if (parent == null && wanted != null) {
         parent = list.where((c) => c.children.any((s) => s.id == wanted)).firstOrNull;
         if (parent != null) sub = wanted;
       }
@@ -149,7 +155,7 @@ class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final title = _parent?.name ?? l10n.categoriesTab;
+    final title = _parent?.name ?? (widget.categoryId == null ? l10n.homeAllProducts : l10n.categoriesTab);
     return BlocListener<AddressBloc, AddressState>(
       listener: (_, __) => _onLocation(),
       child: Scaffold(

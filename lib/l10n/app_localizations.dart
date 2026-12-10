@@ -6,7 +6,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_gu.dart';
 import 'app_localizations_hi.dart';
+import 'app_localizations_mr.dart';
 
 // ignore_for_file: type=lint
 
@@ -95,7 +97,9 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('gu'),
     Locale('hi'),
+    Locale('mr'),
   ];
 
   /// No description provided for @appTitle.
@@ -307,6 +311,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hindi'**
   String get hindi;
+
+  /// No description provided for @gujarati.
+  ///
+  /// In en, this message translates to:
+  /// **'Gujarati'**
+  String get gujarati;
+
+  /// No description provided for @marathi.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathi'**
+  String get marathi;
 
   /// No description provided for @languageChanged.
   ///
@@ -4736,6 +4752,66 @@ abstract class AppLocalizations {
   /// **'All'**
   String get homeAllInCategory;
 
+  /// No description provided for @homeAllProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'All products'**
+  String get homeAllProducts;
+
+  /// No description provided for @productShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get productShare;
+
+  /// No description provided for @productShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out {name} on Taksh All In One:\n{url}'**
+  String productShareText(String name, String url);
+
+  /// No description provided for @imageSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by photo'**
+  String get imageSearch;
+
+  /// No description provided for @imageSearchTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get imageSearchTakePhoto;
+
+  /// No description provided for @imageSearchFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get imageSearchFromGallery;
+
+  /// No description provided for @imageSearchLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding products in your photo…'**
+  String get imageSearchLooking;
+
+  /// No description provided for @imageSearchResultsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Results for "{keyword}"'**
+  String imageSearchResultsFor(String keyword);
+
+  /// No description provided for @imageSearchNoProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find a product in this photo. Try a clearer photo of the product.'**
+  String get imageSearchNoProduct;
+
+  /// No description provided for @imageSearchPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the camera or gallery.'**
+  String get imageSearchPickFailed;
+
   /// No description provided for @homeProductNotHere.
   ///
   /// In en, this message translates to:
@@ -4790,7 +4866,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'hi'].contains(locale.languageCode);
+      <String>['en', 'gu', 'hi', 'mr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -4801,8 +4877,12 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'gu':
+      return AppLocalizationsGu();
     case 'hi':
       return AppLocalizationsHi();
+    case 'mr':
+      return AppLocalizationsMr();
   }
 
   throw FlutterError(

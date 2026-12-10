@@ -10,6 +10,7 @@ import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_categories_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_category_products_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_search_page.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/features/notifications/domain/entities/app_notification.dart';
@@ -294,8 +295,11 @@ class AppRouter {
       pageBuilder: (context, state) => CustomTransitionPage(
         key: state.pageKey,
         child: HomeModeGate(
-          common: (_) =>
-              CommonSearchPage(initialQuery: state.uri.queryParameters['q']),
+          common: (_) => CommonSearchPage(
+            initialQuery: state.uri.queryParameters['q'],
+            // Opened from a camera button: search with that photo.
+            initialImagePath: state.extra is ImageSearchArgs ? (state.extra as ImageSearchArgs).imagePath : null,
+          ),
           legacy: (_) => BlocProvider<SearchCubit>(
             create: (context) => getIt<SearchCubit>()
               ..deliveryType = state.uri.queryParameters['delivery_type'],
@@ -523,6 +527,17 @@ class AppRouter {
           transitionsBuilder: _slideTransition,
         );
       },
+    ),
+
+    // Every product, nearest seller first: where a home banner leads.
+    GoRoute(
+      path: AppRoutes.allProducts,
+      name: 'all-products',
+      pageBuilder: (context, state) => CustomTransitionPage(
+        key: state.pageKey,
+        child: const CommonCategoryProductsPage.all(),
+        transitionsBuilder: _slideTransition,
+      ),
     ),
 
     GoRoute(

@@ -22,11 +22,12 @@ void registerCommonHomeDependencies(GetIt getIt) {
   getIt.registerLazySingleton(() => GetCommonCategories(getIt()));
   getIt.registerLazySingleton(() => GetCommonProducts(getIt()));
   getIt.registerLazySingleton(() => SearchCommonProducts(getIt()));
+  getIt.registerLazySingleton(() => SearchCommonProductsByImage(getIt()));
   getIt.registerLazySingleton(() => ResolveCommonProduct(getIt()));
 
   // One switch for the whole app; screens get a fresh bloc each time.
   getIt.registerLazySingleton(() => HomeModeCubit(getHomeConfig: getIt()));
   getIt.registerFactory(() => HomeBloc(getCommonDashboard: getIt()));
   getIt.registerFactory(() => CommonListingCubit(getCommonProducts: getIt()));
-  getIt.registerFactory(() => CommonSearchCubit(searchCommonProducts: getIt()));
+  getIt.registerFactory(() => CommonSearchCubit(searchCommonProducts: getIt(), searchByImage: getIt()));
 }

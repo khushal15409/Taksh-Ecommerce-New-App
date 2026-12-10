@@ -50,6 +50,14 @@ class SearchCommonProducts {
       _repository.search(location, keyword, limit: limit);
 }
 
+class SearchCommonProductsByImage {
+  final CommonCatalogRepository _repository;
+  const SearchCommonProductsByImage(this._repository);
+
+  ResultFuture<ImageSearchResult> call(CatalogLocation location, String imagePath, {int limit = 30}) =>
+      _repository.searchByImage(location, imagePath, limit: limit);
+}
+
 class ResolveCommonProduct {
   final CommonCatalogRepository _repository;
   const ResolveCommonProduct(this._repository);

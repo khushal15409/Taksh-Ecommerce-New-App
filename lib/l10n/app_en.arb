@@ -56,6 +56,8 @@
   "language": "Language",
   "english": "English",
   "hindi": "Hindi",
+  "gujarati": "Gujarati",
+  "marathi": "Marathi",
   "languageChanged": "Language changed to {language}",
   "@languageChanged": {
     "placeholders": {
@@ -250,8 +252,8 @@
   "orders": "Orders",
   "wishlist": "Wishlist",
   "reviews": "Reviews",
-  "whatsappError": "Could not launch WhatsApp",
-  "lastUpdated": "Last Update: {date}",
+  "whatsappError": "Could not open WhatsApp. Please make sure WhatsApp is installed.",
+  "lastUpdated": "Last Updated: {date}",
   "@lastUpdated": {
     "placeholders": {
       "date": {
@@ -529,7 +531,6 @@
   "addFirstAddress": "Add your first address to get started",
   "deleteAddress": "Delete Address",
   "deleteAddressConfirm": "Are you sure you want to delete this address? This action cannot be undone.",
-  "cancel": "Cancel",
   "setDefault": "Set Default",
   "addNewAddress": "Add New Address",
   "editAddress": "Edit Address",
@@ -550,7 +551,7 @@
   "state": "State",
   "enterState": "Enter state",
   "pincode": "Pincode",
-  "enterPincode": "Enter pincode",
+  "enterPincode": "Enter Pincode",
   "pincodeLengthError": "Pincode must be 6 digits",
   "setAsDefaultAddress": "Set as default address",
   "setAsDefaultSubtitle": "This address will be used by default for deliveries",
@@ -560,7 +561,6 @@
   "pleaseEnterHouseNo": "Please enter house/flat number",
   "required": "Required",
   "pleaseSelectLocation": "Please select a location on the map",
-  "aboutUs": "About Us",
   "ourStory": "Our Story",
   "ourMission": "Our Mission",
   "ourVision": "Our Vision",
@@ -584,18 +584,6 @@
   "cities": "Cities",
   "rating": "Rating",
   "getInTouch": "Get in Touch",
-  "orders": "Orders",
-  "wishlist": "Wishlist",
-  "reviews": "Reviews",
-  "whatsappError": "Could not open WhatsApp. Please make sure WhatsApp is installed.",
-  "lastUpdated": "Last Updated: {date}",
-  "@lastUpdated": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "redirectingToCart": "Redirecting to cart in {seconds} seconds",
   "@redirectingToCart": {
     "placeholders": {
@@ -641,7 +629,6 @@
   "findNearbyStores": "Find Nearby Stores",
   "loadingNearbyStores": "Loading nearby stores...",
   "skipForNow": "Skip for now",
-  "deliveryAddress": "Delivery Address",
   "useCurrentLocation": "Use Current Location",
   "autoDetectLocation": "Auto-detect your delivery address",
   "yourAppContent": "Your App Content",
@@ -672,7 +659,6 @@
   "searchCategories": "Search categories...",
   "searchRestaurantsDishes": "Search for products, brands and services...",
   "searchAreaStreetName": "Search for area, street name...",
-
   "joinAsVendorTitle": "Join as Vendor",
   "vendorFillDetails": "Fill in your vendor shop details. Required fields are marked with *",
   "vendorShopDetails": "Shop Details",
@@ -805,7 +791,6 @@
   "noVariantsAvailable": "This product is currently unavailable.",
   "cartUnexpectedError": "Something went wrong. Please try again.",
   "checkDeliveryAvailability": "Check Delivery Availability",
-  "enterPincode": "Enter Pincode",
   "invalidPincode": "Please enter a valid 6-digit pincode",
   "check": "Check",
   "fulfilledBy": "Fulfilled by {shopName}",
@@ -817,7 +802,6 @@
     }
   },
   "couldNotCheckDelivery": "Could not check delivery availability. Please try again.",
-
   "homeServices": "Home Services",
   "homeServicesSubtitle": "Book professional services at your doorstep",
   "couldNotLoadServices": "Could not load services",
@@ -831,7 +815,6 @@
   "enterPickupAddress": "Enter full pickup address",
   "pickupPincode": "Pickup Pincode",
   "deliveryDetails": "Delivery Details",
-  "deliveryAddress": "Delivery Address",
   "enterDeliveryAddress": "Enter full delivery address",
   "deliveryPincode": "Delivery Pincode",
   "parcelDetails": "Parcel Details",
@@ -848,20 +831,17 @@
   "priceCheckComplete": "Price Check Complete",
   "bookingSubmitted": "Booking Submitted",
   "tokenAmount": "Token Amount",
-  "proceedToPay": "Proceed to Pay",
   "serviceHistory": "Service History",
   "history": "History",
   "noPreviousOrders": "No previous orders",
   "serviceHistoryEmpty": "Your service booking history will appear here",
   "couldNotLoadHistory": "Could not load history",
   "inquiryId": "Inquiry ID",
-  "paymentStatus": "Payment Status",
   "yourAddress": "Your Address",
   "fullAddress": "Full Address",
   "enterCompleteAddress": "Enter your complete address",
   "serviceDescription": "Service Description",
   "describeServiceNeeded": "Describe the service you need",
-  "required": "Required",
   "sixDigitPincode": "6-digit pincode",
   "enterValidPincode": "Enter a valid 6-digit pincode",
   "guestWallTitle": "Login to view {contentLabel}",
@@ -883,7 +863,6 @@
   "guestWallLoginButton": "Login to Continue",
   "guestWallContinueBrowsing": "Continue browsing as guest",
   "loginCancelButton": "Cancel",
-
   "orderReview": "Review Order",
   "reviewYourOrder": "Review your order before confirming",
   "reviewOrderDescription": "Please verify the details below and tap \"Confirm Order\" to place your order.",
@@ -986,7 +965,13 @@
   "homePopularServices": "Popular Services",
   "homeRecommendedShops": "Recommended Shops",
   "homeShopDistance": "{km} km away",
-  "@homeShopDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@homeShopDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "homeQuickAvailable": "Quick delivery available at your location",
   "homeQuickUnavailable": "Quick delivery isn't available here yet. Showing standard delivery products.",
   "homeSetLocationTitle": "Set your delivery location",
@@ -997,9 +982,42 @@
   "homeErrorTitle": "Couldn't load the home",
   "homeOfflineBody": "You're offline. Check your connection and try again.",
   "homeDiscountOff": "{percent}% OFF",
-  "@homeDiscountOff": {"placeholders": {"percent": {"type": "int"}}},
+  "@homeDiscountOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "homeSearchPrompt": "Search for products and brands",
   "homeAllInCategory": "All",
+  "homeAllProducts": "All products",
+  "productShare": "Share",
+  "productShareText": "Check out {name} on Taksh All In One:\n{url}",
+  "@productShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSearch": "Search by photo",
+  "imageSearchTakePhoto": "Take photo",
+  "imageSearchFromGallery": "Choose from gallery",
+  "imageSearchLooking": "Finding products in your photo…",
+  "imageSearchResultsFor": "Results for \"{keyword}\"",
+  "@imageSearchResultsFor": {
+    "placeholders": {
+      "keyword": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSearchNoProduct": "We could not find a product in this photo. Try a clearer photo of the product.",
+  "imageSearchPickFailed": "Could not open the camera or gallery.",
   "homeProductNotHere": "This product isn't available at your location.",
   "homeServicesPageTitle": "Services",
   "homePromoTitleLine1": "Daily Essentials",

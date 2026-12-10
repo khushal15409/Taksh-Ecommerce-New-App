@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/cubit/common_search_cubit.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/home_navigation.dart';
@@ -20,21 +21,25 @@ import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 class CommonSearchPage extends StatelessWidget {
   final String? initialQuery;
 
-  const CommonSearchPage({super.key, this.initialQuery});
+  /// A photo to search with right away (camera button elsewhere in the app).
+  final String? initialImagePath;
+
+  const CommonSearchPage({super.key, this.initialQuery, this.initialImagePath});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<CommonSearchCubit>(),
-      child: _CommonSearchView(initialQuery: initialQuery),
+      child: _CommonSearchView(initialQuery: initialQuery, initialImagePath: initialImagePath),
     );
   }
 }
 
 class _CommonSearchView extends StatefulWidget {
   final String? initialQuery;
+  final String? initialImagePath;
 
-  const _CommonSearchView({this.initialQuery});
+  const _CommonSearchView({this.initialQuery, this.initialImagePath});
 
   @override
   State<_CommonSearchView> createState() => _CommonSearchViewState();
@@ -52,7 +57,10 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      if (_text.text.trim().isNotEmpty) {
+      final image = widget.initialImagePath;
+      if (image != null && image.isNotEmpty) {
+        _onImage(image);
+      } else if (_text.text.trim().isNotEmpty) {
         _run(_text.text);
       } else {
         _focus.requestFocus();
@@ -67,6 +75,9 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
     _focus.dispose();
     super.dispose();
   }
+
+  /// The last photo searched with, so "retry" can send it again.
+  String? _lastImage;
 
   void _onChanged(String value) {
     _debounce?.cancel();
@@ -83,6 +94,24 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
     );
     setState(() {});
     _run(text);
+  }
+
+  /// A photo picked here or on another screen: search with it. The words the
+  /// server read from the photo go in the box, so the customer can adjust them.
+  Future<void> _onImage(String imagePath) async {
+    _lastImage = imagePath;
+    _debounce?.cancel();
+    _focus.unfocus();
+    _text.clear();
+    setState(() {});
+    final cubit = context.read<CommonSearchCubit>();
+    await cubit.searchImage(readCatalogLocation(context).location, imagePath);
+    if (!mounted) return;
+    final keyword = cubit.state.byImage ? cubit.state.keyword : '';
+    if (keyword.isNotEmpty && _text.text.isEmpty) {
+      _text.value = TextEditingValue(text: keyword, selection: TextSelection.collapsed(offset: keyword.length));
+      setState(() {});
+    }
   }
 
   void _run(String value) {
@@ -135,6 +164,7 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
                       },
                     ),
                   VoiceSearchButton(onResult: _onVoice),
+                  ImageSearchButton(onPicked: _onImage),
                   const SizedBox(width: 4),
                 ],
               ),
@@ -157,12 +187,24 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
       ),
       body: BlocBuilder<CommonSearchCubit, CommonSearchState>(
         builder: (context, state) {
-          if (state.keyword.isEmpty) {
+          if (!state.active) {
             return SingleChildScrollView(
               child: HomeMessageView(icon: Icons.search_rounded, title: l10n.homeSearchPrompt, body: ''),
             );
           }
           if (state.loading && state.results.isEmpty) {
+            if (state.byImage) {
+              return Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircularProgressIndicator(color: HomeDesign.brandGreen),
+                    const SizedBox(height: 16),
+                    Text(l10n.imageSearchLooking, style: HomeDesign.caption, textAlign: TextAlign.center),
+                  ],
+                ),
+              );
+            }
             return Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
           }
           if (state.error != null) {
@@ -170,22 +212,41 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
               child: HomeErrorView(
                 offline: state.offline,
                 message: state.error!,
-                onRetry: () => _run(_text.text),
+                onRetry: () => state.byImage && _lastImage != null ? _onImage(_lastImage!) : _run(_text.text),
               ),
             );
           }
           if (state.results.isEmpty) {
             return SingleChildScrollView(
               child: HomeMessageView(
-                icon: Icons.search_off_rounded,
+                icon: state.noProductInImage ? Icons.image_not_supported_outlined : Icons.search_off_rounded,
                 title: l10n.noProductsFound,
-                body: l10n.homeProductNotHere,
+                body: state.noProductInImage ? l10n.imageSearchNoProduct : l10n.homeProductNotHere,
               ),
             );
           }
           return Column(
             children: [
               if (state.loading) LinearProgressIndicator(minHeight: 2, color: HomeDesign.brandGreen),
+              // Photo search: say what was searched for.
+              if (state.byImage && state.keyword.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                  child: Row(
+                    children: [
+                      Icon(Icons.photo_camera_outlined, size: 16, color: HomeDesign.brandGreen),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          l10n.imageSearchResultsFor(state.detected ?? state.keyword),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: HomeDesign.caption,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               Expanded(
                 child: LayoutBuilder(
                   // 4 products in every row, like the dashboard's product rows.

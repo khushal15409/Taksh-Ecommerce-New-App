@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/categories/presentation/widgets/category_product_card.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
@@ -222,6 +223,7 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
                     ),
             ),
             VoiceSearchButton(onResult: _onVoice, color: Colors.black87),
+            const ImageSearchButton(color: Colors.black87),
             IconButton(
               onPressed: () {
                 setState(() => _searching = !_searching);

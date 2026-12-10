@@ -95,11 +95,17 @@ class AppConstants {
   static const String primaryColorHex = '#FF5722';
   static const String accentColorHex = '#FFC107';
 
-  /// Supported languages
+  /// Supported languages: English, Hindi, Gujarati, Marathi.
   static const List<Locale> supportedLocales = [
     Locale('en', 'US'),
     Locale('hi', 'IN'),
+    Locale('gu', 'IN'),
+    Locale('mr', 'IN'),
   ];
+
+  /// Language codes the app is translated into (lib/l10n/app_<code>.arb), in
+  /// the order the language picker lists them.
+  static const List<String> supportedLanguageCodes = ['en', 'hi', 'gu', 'mr'];
 
   /// Default language
   static const Locale defaultLocale = Locale('en', 'US');

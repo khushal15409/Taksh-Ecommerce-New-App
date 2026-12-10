@@ -45,6 +45,10 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>We use the camera so you can search for a product by taking its photo</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We use your photos so you can search for a product with a picture</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need your location to show nearby stores and provide accurate delivery services</string>
 	<key>NSLocationAlwaysUsageDescription</key>

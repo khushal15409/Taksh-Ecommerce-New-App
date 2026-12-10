@@ -49,6 +49,8 @@ class ApiConstants {
   static const String commonCategories = '/common/categories';
   static const String commonProducts = '/common/products';
   static const String commonSearch = '/common/search';
+  /// POST, multipart `image`: products that look like the photo.
+  static const String commonImageSearch = '/common/image-search';
   static String commonResolveProduct(int id) => '/common/products/$id/resolve';
 
   /// User endpoints
@@ -107,6 +109,12 @@ class ApiConstants {
     }
     return trimmed;
   }
+
+  /// Public page of a product, for sharing (WhatsApp etc.): `<server>/p/<id>`.
+  /// Opens in any browser with the picture, name, price and "Get the app"
+  /// (served by the admin server, ProductSharePageController).
+  static String productShareUrl(int productId, {String? baseUrl}) =>
+      '${serverOriginFromBaseUrl(baseUrl ?? activeBaseUrl)}/p/$productId';
 
   /// Absolute URL for the invoice PDF download.
   ///

@@ -20,6 +20,8 @@ import 'package:taksh_e_commerce/features/address/presentation/widgets/address_s
 import 'package:taksh_e_commerce/features/quick_delivery/presentation/cubit/quick_product_availability_cubit.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
@@ -128,6 +130,25 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
   );
 
+  /// Opens the phone's share sheet (WhatsApp, Telegram, SMS, ...) with the
+  /// product's name and its public link (`<server>/p/<id>`), which opens in
+  /// any browser with a preview of the product.
+  Future<void> _shareProduct(BuildContext buttonContext, int productId, String name) async {
+    final l10n = AppLocalizations.of(context)!;
+    // iPad shows the share sheet as a popover next to the button.
+    final box = buttonContext.findRenderObject() as RenderBox?;
+    final origin = box != null && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null;
+    try {
+      await Share.share(
+        l10n.productShareText(name, ApiConstants.productShareUrl(productId)),
+        subject: name,
+        sharePositionOrigin: origin,
+      );
+    } catch (_) {
+      if (mounted) AppToast.error(context, l10n.somethingWentWrong);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider<SimilarProductsCubit>.value(
@@ -160,6 +181,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             leadingWidth: 56,
             title: Text(
               AppLocalizations.of(context)!.productDetails,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: HomeDesign.headerStrong.copyWith(fontSize: 17),
             ),
             leading: Padding(
@@ -172,6 +195,26 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
               ),
             ),
             actions: [
+              // Share the product link (enabled once the product has loaded).
+              BlocBuilder<ProductCubit, ProductState>(
+                builder: (context, productState) {
+                  final product = productState is ProductDetailsLoaded ? productState.product : null;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Builder(
+                      builder: (buttonContext) => IconButton(
+                        tooltip: AppLocalizations.of(context)!.productShare,
+                        onPressed: product == null
+                            ? null
+                            : () => _shareProduct(buttonContext, product.id, product.name),
+                        style: _appBarButtonStyle,
+                        color: HomeDesign.ink,
+                        icon: const Icon(Icons.share_outlined, size: 20),
+                      ),
+                    ),
+                  );
+                },
+              ),
               BlocBuilder<WishlistCubit, WishlistState>(
                 builder: (context, wishlistState) {
                   // Extract current product ID from ProductCubit state

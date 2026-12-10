@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/common_product_card.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/product_layouts.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
@@ -157,6 +158,7 @@ class _ViewAllProductsPageState extends State<ViewAllProductsPage> {
                   selection: TextSelection.collapsed(offset: text.length),
                 ),
               ),
+              const ImageSearchButton(),
               const SizedBox(width: 4),
             ],
           ),
