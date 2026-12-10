@@ -7,10 +7,11 @@ import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 ///
 /// - The selected tab sits in a gradient bubble that slides from tab to tab,
 ///   with a small glowing bar above it.
-/// - Cart is a raised round button in the middle with the item count badge.
-/// - Same inputs as before ([currentIndex], [onTap], [cartItemCount]), so the
-///   shell and the routes are unchanged. The whole bar height (raised button
-///   included) is inside the widget, so every part of it takes taps.
+/// - Tabs: Home, Categories, Orders, Shops, Services, Profile. Cart is not a
+///   tab any more (it opens from the home header's cart icon); its raised
+///   middle button is kept below, unused, to bring back easily.
+/// - Same inputs as before ([currentIndex], [onTap], [cartItemCount]). The
+///   order of the tabs must match MainShell's _navItems.
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -25,7 +26,8 @@ class CustomBottomNavBar extends StatelessWidget {
 
   static const double _barHeight = 66;
   static const double _lift = 16;
-  static const int _cartIndex = 2;
+  /// The raised cart button's slot; -1 as Cart is not in the menu.
+  static const int _cartIndex = -1;
 
   @override
   Widget build(BuildContext context) {
@@ -37,8 +39,10 @@ class CustomBottomNavBar extends StatelessWidget {
     final items = <_NavSpec>[
       _NavSpec(Icons.home_outlined, Icons.home_rounded, l10n.homeTab),
       _NavSpec(Icons.grid_view_outlined, Icons.grid_view_rounded, l10n.categoriesTab),
-      _NavSpec(Icons.shopping_bag_outlined, Icons.shopping_bag_rounded, l10n.cartTab),
+      // _NavSpec(Icons.shopping_bag_outlined, Icons.shopping_bag_rounded, l10n.cartTab),
       _NavSpec(Icons.receipt_long_outlined, Icons.receipt_long_rounded, l10n.ordersTab),
+      _NavSpec(Icons.storefront_outlined, Icons.storefront_rounded, l10n.homeShopTitle),
+      _NavSpec(Icons.home_repair_service_outlined, Icons.home_repair_service_rounded, l10n.homeServicesTitle),
       _NavSpec(Icons.person_outline_rounded, Icons.person_rounded, l10n.profileTab),
     ];
 
@@ -49,8 +53,9 @@ class CustomBottomNavBar extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final slot = constraints.maxWidth / items.length;
-            final selected = currentIndex.clamp(0, items.length - 1);
-            final showBubble = selected != _cartIndex;
+            // -1: the screen shown is not a tab (e.g. Cart): no tab is lit.
+            final selected = currentIndex.clamp(-1, items.length - 1);
+            final showBubble = selected >= 0 && selected != _cartIndex;
 
             return Stack(
               clipBehavior: Clip.none,
@@ -85,7 +90,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 AnimatedPositioned(
                   duration: const Duration(milliseconds: 380),
                   curve: Curves.easeOutBack,
-                  left: slot * selected + (slot - 26) / 2,
+                  left: slot * (selected < 0 ? 0 : selected) + (slot - 26) / 2,
                   bottom: _barHeight - 4,
                   width: 26,
                   height: 4,
@@ -106,7 +111,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 AnimatedPositioned(
                   duration: const Duration(milliseconds: 380),
                   curve: Curves.easeOutBack,
-                  left: slot * selected + (slot - 42) / 2,
+                  left: slot * (selected < 0 ? 0 : selected) + (slot - 42) / 2,
                   bottom: _barHeight - 42,
                   width: 42,
                   height: 34,
@@ -227,14 +232,21 @@ class _NavTab extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 3),
-                  AnimatedDefaultTextStyle(
-                    duration: const Duration(milliseconds: 200),
-                    style: HomeDesign.navLabel.copyWith(
-                      fontSize: 11,
-                      color: selected ? active : idle,
-                      fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: FittedBox(
+                      // Six tabs: a long label (e.g. Categories) shrinks to fit.
+                      fit: BoxFit.scaleDown,
+                      child: AnimatedDefaultTextStyle(
+                        duration: const Duration(milliseconds: 200),
+                        style: HomeDesign.navLabel.copyWith(
+                          fontSize: 10.5,
+                          color: selected ? active : idle,
+                          fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                        ),
+                        child: Text(spec.label, maxLines: 1),
+                      ),
                     ),
-                    child: Text(spec.label, maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ],
               ),
@@ -246,7 +258,9 @@ class _NavTab extends StatelessWidget {
   }
 }
 
-/// The raised round cart button in the middle of the dock.
+/// The raised round cart button in the middle of the dock (not used while
+/// Cart is out of the menu; kept to bring it back).
+// ignore: unused_element
 class _CartButton extends StatelessWidget {
   final _NavSpec spec;
   final bool selected;

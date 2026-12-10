@@ -31,6 +31,8 @@ class _HomeServiceContentBody extends StatelessWidget {
   const _HomeServiceContentBody();
 
   void _openService(BuildContext context, HomeService service) {
+    // A service the admin switched off does not open.
+    if (!service.isActive) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => service.isCourier

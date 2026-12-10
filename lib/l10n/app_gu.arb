@@ -823,5 +823,9 @@
   "appReviewThanksBody": "તમે Taksh ને પહેલેથી રેટિંગ આપ્યું છે. તમે અમને આ જણાવ્યું હતું.",
   "myWalletBannerTitle": "મારું વૉલેટ",
   "myWalletBannerSubtitle": "ગિફ્ટ કાર્ડ, કેશબેક અને વૉલેટ બેલેન્સ",
-  "myWalletBannerCta": "વૉલેટ ખોલો"
+  "myWalletBannerCta": "વૉલેટ ખોલો",
+  "shopShareText": "Taksh All In One પર {name} દુકાન જુઓ:\n{url}",
+  "deliveryBadgeQuick": "30 મિનિટ",
+  "deliveryBadgeStandard": "1-2 દિવસ",
+  "serviceUnavailable": "હાલ ઉપલબ્ધ નથી"
 }

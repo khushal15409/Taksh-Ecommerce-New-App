@@ -116,6 +116,12 @@ class ApiConstants {
   static String productShareUrl(int productId, {String? baseUrl}) =>
       '${serverOriginFromBaseUrl(baseUrl ?? activeBaseUrl)}/p/$productId';
 
+  /// Public page of a shop, for sharing: `<server>/s/<id>`. Opens in any
+  /// browser with the shop's picture, name, rating, a few products and
+  /// "Get the app" (served by the admin server, ShopSharePageController).
+  static String shopShareUrl(int shopId, {String? baseUrl}) =>
+      '${serverOriginFromBaseUrl(baseUrl ?? activeBaseUrl)}/s/$shopId';
+
   /// Absolute URL for the invoice PDF download.
   ///
   /// Uses the API route (`/api/orders/{order_number}/invoice`), which streams

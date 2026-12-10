@@ -1056,5 +1056,28 @@
   "appReviewThanksBody": "You have already rated Taksh. Here is what you shared with us.",
   "myWalletBannerTitle": "My Wallet",
   "myWalletBannerSubtitle": "Gift cards, cashback & wallet balance",
-  "myWalletBannerCta": "Open Wallet"
+  "myWalletBannerCta": "Open Wallet",
+  "shopShareText": "Check out the shop {name} on Taksh All In One:\n{url}",
+  "@shopShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryBadgeQuick": "30 min",
+  "deliveryBadgeStandard": "1-2 days",
+  "@deliveryBadgeQuick": {
+    "description": "Quick delivery time shown on product card badge (no word \"delivery\")"
+  },
+  "@deliveryBadgeStandard": {
+    "description": "Standard delivery time shown on product card badge"
+  },
+  "serviceUnavailable": "Currently unavailable",
+  "@serviceUnavailable": {
+    "description": "Badge on a service the admin switched off (greyed out, not tappable)"
+  }
 }

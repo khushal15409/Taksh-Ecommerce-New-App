@@ -2700,4 +2700,18 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get myWalletBannerCta => 'વૉલેટ ખોલો';
+
+  @override
+  String shopShareText(String name, String url) {
+    return 'Taksh All In One પર $name દુકાન જુઓ:\n$url';
+  }
+
+  @override
+  String get deliveryBadgeQuick => '30 મિનિટ';
+
+  @override
+  String get deliveryBadgeStandard => '1-2 દિવસ';
+
+  @override
+  String get serviceUnavailable => 'હાલ ઉપલબ્ધ નથી';
 }

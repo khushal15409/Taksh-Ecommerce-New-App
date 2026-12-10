@@ -69,7 +69,12 @@ class RecentViewsSection extends StatelessWidget {
               separatorBuilder: (context, index) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final product = recentViews[index];
+                // 3 cards across the screen (padding 16 + 16, gap 10).
+                final cardWidth =
+                    ((MediaQuery.sizeOf(context).width - 32 - 10 * 2) / 3)
+                        .clamp(90.0, 400.0);
                 return _RecentViewCard(
+                  width: cardWidth,
                   product: product,
                   onTap: () => onProductTap(product.id),
                 );
@@ -86,8 +91,10 @@ class RecentViewsSection extends StatelessWidget {
 class _RecentViewCard extends StatelessWidget {
   final RecentView product;
   final VoidCallback onTap;
+  final double width;
 
   const _RecentViewCard({
+    this.width = 120,
     required this.product,
     required this.onTap,
   });
@@ -99,7 +106,7 @@ class _RecentViewCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Container(
-        width: 120,
+        width: width,
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(14),

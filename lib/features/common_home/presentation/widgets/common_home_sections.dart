@@ -143,7 +143,7 @@ class CommonHomeSections extends StatelessWidget {
             onViewAllTap: () => openCommonViewAll(context, section.key, section.products),
           )));
         case HomeSectionKind.productGrid:
-          final perRow = (section.itemsPerRow ?? 2).clamp(2, 3);
+          const perRow = HomeDesign.productsPerRow;
           final shown = section.products.take(math.max(perRow, (section.rows ?? 2) * perRow)).toList();
           children.add(gap(Column(
             crossAxisAlignment: CrossAxisAlignment.start,

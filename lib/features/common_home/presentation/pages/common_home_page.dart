@@ -20,10 +20,10 @@ import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart
 import 'package:taksh_e_commerce/features/common_home/presentation/bloc/home_bloc.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/cubit/home_mode_cubit.dart';
-import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
+// import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/common_home_header.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/common_home_sections.dart';
-import 'package:taksh_e_commerce/features/common_home/presentation/widgets/hero_tiles.dart';
+// import 'package:taksh_e_commerce/features/common_home/presentation/widgets/hero_tiles.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/home_states.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_state.dart';
@@ -188,15 +188,18 @@ class _CommonHomeViewState extends State<_CommonHomeView> {
                     slivers: [
                       // The admin's festival greeting (takes no space without one).
                       const SliverToBoxAdapter(child: FestivalHomeBanner()),
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 4, bottom: 16),
-                          child: HeroTiles(
-                            onServices: () => context.push(ServicesPage.route),
-                            onShop: () => context.push(AppRoutes.shops),
-                          ),
-                        ),
-                      ),
+                      // TEMPORARILY HIDDEN: the Services / Shop tiles. Services and Shops are
+                      // tabs of the bottom menu now. Uncomment (and the two imports) to bring them back.
+                      // SliverToBoxAdapter(
+                      //   child: Padding(
+                      //     padding: const EdgeInsets.only(top: 4, bottom: 16),
+                      //     child: HeroTiles(
+                      //       onServices: () => context.push(ServicesPage.route),
+                      //       onShop: () => context.push(AppRoutes.shops),
+                      //     ),
+                      //   ),
+                      // ),
+                      const SliverToBoxAdapter(child: SizedBox(height: 8)),
                       SliverToBoxAdapter(child: _content()),
                       const SliverToBoxAdapter(child: SizedBox(height: 24)),
                     ],

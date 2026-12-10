@@ -13,6 +13,7 @@ import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_
 import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/core/routing/deep_links.dart';
 import 'package:taksh_e_commerce/features/notifications/domain/entities/app_notification.dart';
 import 'package:taksh_e_commerce/features/notifications/presentation/pages/notification_detail_page.dart';
 import 'package:taksh_e_commerce/features/notifications/presentation/pages/notifications_page.dart';
@@ -85,13 +86,20 @@ import '../di/injector.dart';
 class AppRouter {
   AppRouter();
 
-  late final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.splash,
-    debugLogDiagnostics: true,
-    routes: _routes,
-    errorBuilder: _errorBuilder,
-    redirect: _redirect,
-  );
+  late final GoRouter router = _buildRouter();
+
+  GoRouter _buildRouter() {
+    final router = GoRouter(
+      initialLocation: AppRoutes.splash,
+      debugLogDiagnostics: true,
+      routes: _routes,
+      errorBuilder: _errorBuilder,
+      redirect: _redirect,
+    );
+    // Shared product / shop links (/p/<id>, /s/<id>) open through this router.
+    DeepLinks.attach(router);
+    return router;
+  }
 
   /// Shell tab locations (bottom nav). These are established via [GoRouter.go]
   /// so [MainShell] stays in the tree.
@@ -100,6 +108,8 @@ class AppRouter {
     AppRoutes.categories,
     AppRoutes.cart,
     AppRoutes.orders,
+    AppRoutes.shops,
+    ServicesPage.route,
     AppRoutes.profile,
   };
 
@@ -274,6 +284,26 @@ class AppRouter {
               create: (context) => getIt<OrdersCubit>(),
               child: const OrdersPage(),
             ),
+            transitionsBuilder: _fadeTransition,
+          ),
+        ),
+        // Shops and Services tabs of the bottom menu. Opening them with push (the
+        // "View all" links) still works and shows a back arrow.
+        GoRoute(
+          path: AppRoutes.shops,
+          name: 'shops',
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const ShopsPage(),
+            transitionsBuilder: _fadeTransition,
+          ),
+        ),
+        GoRoute(
+          path: ServicesPage.route,
+          name: 'services',
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const ServicesPage(),
             transitionsBuilder: _fadeTransition,
           ),
         ),
@@ -461,24 +491,8 @@ class AppRouter {
       },
     ),
 
-    GoRoute(
-      path: ServicesPage.route,
-      name: 'services',
-      pageBuilder: (context, state) => CustomTransitionPage(
-        key: state.pageKey,
-        child: const ServicesPage(),
-        transitionsBuilder: _slideTransition,
-      ),
-    ),
-    GoRoute(
-      path: AppRoutes.shops,
-      name: 'shops',
-      pageBuilder: (context, state) => CustomTransitionPage(
-        key: state.pageKey,
-        child: const ShopsPage(),
-        transitionsBuilder: _slideTransition,
-      ),
-    ),
+    // Services (/services) and Shops (/shops) are bottom-menu tabs now: their routes are
+    // inside the ShellRoute above, so the menu stays on screen.
     GoRoute(
       path: AppRoutes.shopDetailsPath,
       name: 'shop-details',
@@ -894,6 +908,12 @@ class AppRouter {
   /// Handles authentication checks and redirects based on AuthBloc state
   static String? _redirect(BuildContext context, GoRouterState state) {
     // Get the current auth state from the global BLoC
+    // A shared product / shop link opened from WhatsApp etc. (/p/<id>, /s/<id>).
+    final sharedLink = DeepLinks.redirect(state.uri);
+    if (sharedLink != null) {
+      return sharedLink;
+    }
+
     final authBloc = context.read<AuthBloc>();
     final authState = authBloc.state;
 

@@ -1,4 +1,4 @@
-import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/delivery_tag.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +24,15 @@ class CategoryProductCard extends StatefulWidget {
     required this.product,
     this.showDeliveryTime = true,
   });
+
+  /// Grid cell height for a card [cellWidth] wide.
+  ///
+  /// Fixed part: padding 16, gap 8, 2-line name ~33, rating ~19, gap 4,
+  /// price ~18 (= ~98), plus the delivery chip ~25 when shown. The picture
+  /// box (Expanded) gets 0.9 x the inner width, so 3 cards per row on a
+  /// phone (~80-110 wide) still have a readable picture and never overflow.
+  static double gridExtent(double cellWidth, {required bool showDeliveryTime}) =>
+      (cellWidth - 16).clamp(40.0, 600.0) * 0.9 + (showDeliveryTime ? 128.0 : 104.0);
 
   @override
   State<CategoryProductCard> createState() => _CategoryProductCardState();
@@ -254,21 +263,9 @@ class _CategoryProductCardState extends State<CategoryProductCard>
     );
   }
 
+  /// Quick delivery time badge (bolt icon + "30 min"), same as every card.
   Widget _buildDeliveryChip() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: HomeDesign.quickTagBg,
-        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-      ),
-      child: Text(
-        // No guaranteed delivery time exists: never promise "30 minutes".
-        AppLocalizations.of(context)!.quickDelivery,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: HomeDesign.tag,
-      ),
-    );
+    return const DeliveryBadge(quick: true, compact: true);
   }
 
   Widget _buildName() {

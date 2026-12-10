@@ -2705,4 +2705,18 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get myWalletBannerCta => 'वॉलेट उघडा';
+
+  @override
+  String shopShareText(String name, String url) {
+    return 'Taksh All In One वर $name दुकान पहा:\n$url';
+  }
+
+  @override
+  String get deliveryBadgeQuick => '30 मिनिटे';
+
+  @override
+  String get deliveryBadgeStandard => '1-2 दिवस';
+
+  @override
+  String get serviceUnavailable => 'सध्या उपलब्ध नाही';
 }

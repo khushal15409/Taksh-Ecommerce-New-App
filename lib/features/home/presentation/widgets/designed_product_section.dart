@@ -63,9 +63,10 @@ class DesignedProductSection extends StatelessWidget {
 
   bool get _hasDesign => SectionDesign.isKnown(section.design);
 
-  // No layout saved: a designed section is 2 x 2, a normal one 1 row x 3
-  // (what the plain section always showed).
-  int get _perRow => (section.itemsPerRow ?? (_hasDesign ? 2 : 3)).clamp(1, 10);
+  // Every product row shows 3 cards side by side. An admin "items per row"
+  // below 3 is treated as 3; above 3 the row scrolls sideways (3 visible).
+  int get _perRow => (section.itemsPerRow ?? HomeDesign.productsPerRow)
+      .clamp(HomeDesign.productsPerRow, 10);
   int get _rows => (section.rows ?? (_hasDesign ? 2 : 1)).clamp(1, 10);
 
   /// [c] mixed with white: 0 = [c], 1 = white.
@@ -620,9 +621,9 @@ class DesignedProductSection extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 10.0;
-        // At most 3 cards are visible at once; a longer row scrolls sideways
+        // 3 cards are visible at once; a longer row scrolls sideways
         // (with a peek of the next card) so 10 per row stays readable.
-        final visible = perRow.clamp(1, 3);
+        const visible = HomeDesign.productsPerRow;
         final scrolls = perRow > visible;
         final itemWidth =
             (constraints.maxWidth - spacing * (visible - 1)) /

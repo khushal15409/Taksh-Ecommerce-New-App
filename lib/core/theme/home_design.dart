@@ -67,6 +67,9 @@ class HomeDesign {
 
   // ---------------------------------------------------------------- spacing
   static const double pagePadding = 16;
+
+  /// Products shown side by side in every product row / grid of the app.
+  static const int productsPerRow = 3;
   static const double sectionGap = 22;
   static const double itemGap = 10;
 

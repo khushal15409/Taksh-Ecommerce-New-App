@@ -273,32 +273,33 @@ class _ProfilePageState extends State<ProfilePage> {
                         _showSupportOptionsDialog(context);
                       },
                     ),
-                    _MenuItemData(
-                      icon: Icons.chat_rounded,
-                      title: AppLocalizations.of(context)!.liveChat,
-                      iconColor: AppColors.black,
-                      onTap: () async {
-                        // Live-chat number comes from the admin panel.
-                        final whatsappUrl = SupportContacts.whatsappUri();
+                    // TEMPORARILY HIDDEN: Live Chat (WhatsApp). Uncomment to re-enable.
+                    // _MenuItemData(
+                    //   icon: Icons.chat_rounded,
+                    //   title: AppLocalizations.of(context)!.liveChat,
+                    //   iconColor: AppColors.black,
+                    //   onTap: () async {
+                    //     // Live-chat number comes from the admin panel.
+                    //     final whatsappUrl = SupportContacts.whatsappUri();
 
-                        if (await canLaunchUrl(whatsappUrl)) {
-                          await launchUrl(
-                            whatsappUrl,
-                            mode: LaunchMode.externalApplication,
-                          );
-                        } else {
-                          if (context.mounted) {
-                            AppToastMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  AppLocalizations.of(context)!.whatsappError,
-                                ),
-                              ),
-                            );
-                          }
-                        }
-                      },
-                    ),
+                    //     if (await canLaunchUrl(whatsappUrl)) {
+                    //       await launchUrl(
+                    //         whatsappUrl,
+                    //         mode: LaunchMode.externalApplication,
+                    //       );
+                    //     } else {
+                    //       if (context.mounted) {
+                    //         AppToastMessenger.of(context).showSnackBar(
+                    //           SnackBar(
+                    //             content: Text(
+                    //               AppLocalizations.of(context)!.whatsappError,
+                    //             ),
+                    //           ),
+                    //         );
+                    //       }
+                    //     }
+                    //   },
+                    // ),
                     _MenuItemData(
                       icon: Icons.business_rounded,
                       title: AppLocalizations.of(context)!.aboutUs,

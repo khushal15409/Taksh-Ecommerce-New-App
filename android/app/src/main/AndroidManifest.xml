@@ -61,6 +61,36 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Shared product / shop links open in the app: the router gets the path
+                 (/p/<id>, /s/<id>), see lib/core/routing/deep_links.dart. -->
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="true" />
+            <!-- App Links: https://taksh-admin.takshallinone.in/p/<id> and /s/<id> open straight
+                 in the app once the server's /.well-known/assetlinks.json lists the app's
+                 signing key (ANDROID_APP_SHA256 in the admin .env). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="taksh-admin.takshallinone.in"
+                    android:pathPrefix="/p/" />
+                <data
+                    android:scheme="https"
+                    android:host="taksh-admin.takshallinone.in"
+                    android:pathPrefix="/s/" />
+            </intent-filter>
+            <!-- "Open in Taksh app" button of the share page: takshapp://open/p/<id> -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="takshapp"
+                    android:host="open" />
+            </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

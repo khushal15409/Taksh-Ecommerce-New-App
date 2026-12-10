@@ -14,6 +14,8 @@ import 'package:taksh_e_commerce/features/home/presentation/bloc/express_dashboa
 import 'package:taksh_e_commerce/features/product/presentation/cubit/product_cubit.dart';
 
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/core/routing/deep_links.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/bottom_nav_bar.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
@@ -50,17 +52,30 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
       labelKey: (context) => AppLocalizations.of(context)!.categoriesTab,
       route: AppRoutes.categories,
     ),
-    _NavItem(
-      icon: Icons.shopping_cart_rounded,
-      activeIcon: Icons.shopping_cart_rounded,
-      labelKey: (context) => AppLocalizations.of(context)!.cartTab,
-      route: AppRoutes.cart,
-    ),
+    // Cart is not in the bottom menu any more (cart icon in the home header).
+    // _NavItem(
+    //   icon: Icons.shopping_cart_rounded,
+    //   activeIcon: Icons.shopping_cart_rounded,
+    //   labelKey: (context) => AppLocalizations.of(context)!.cartTab,
+    //   route: AppRoutes.cart,
+    // ),
     _NavItem(
       icon: Icons.receipt_long_rounded,
       activeIcon: Icons.receipt_long_rounded,
       labelKey: (context) => AppLocalizations.of(context)!.ordersTab,
       route: AppRoutes.orders,
+    ),
+    _NavItem(
+      icon: Icons.storefront_rounded,
+      activeIcon: Icons.storefront_rounded,
+      labelKey: (context) => AppLocalizations.of(context)!.homeShopTitle,
+      route: AppRoutes.shops,
+    ),
+    _NavItem(
+      icon: Icons.home_repair_service_rounded,
+      activeIcon: Icons.home_repair_service_rounded,
+      labelKey: (context) => AppLocalizations.of(context)!.homeServicesTitle,
+      route: ServicesPage.route,
     ),
     _NavItem(
       icon: Icons.person_outline_rounded,
@@ -73,6 +88,8 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    // The app has started: open a shared product / shop link that is waiting, if any.
+    DeepLinks.onHomeShown();
     _cartCubit = getIt<CartCubit>();
     _wishlistCubit = getIt<WishlistCubit>();
     _cartCubit.fetchAllCarts();
@@ -111,8 +128,13 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
   void _updateCurrentIndex() {
     final location = GoRouterState.of(context).matchedLocation;
     final index = _navItems.indexWhere(
-      (item) => location.startsWith(item.route),
+      (item) => location == item.route || location.startsWith('${item.route}/'),
     );
+    // Cart (not a tab): no tab is lit.
+    if (index == -1 && location == AppRoutes.cart && _currentIndex != -1) {
+      setState(() => _currentIndex = -1);
+      return;
+    }
     if (index != -1 && index != _currentIndex) {
       setState(() {
         _currentIndex = index;

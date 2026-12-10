@@ -11,6 +11,7 @@ import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_s
 import 'package:taksh_e_commerce/features/home_service/presentation/cubit/home_service_state.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/pages/courier_booking_page.dart';
 import 'package:taksh_e_commerce/features/home_service/presentation/pages/general_service_page.dart';
+import 'package:taksh_e_commerce/features/home_service/presentation/widgets/service_card.dart' show ServiceDisabledLook;
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
 /// Icon of a service the API sent without a picture, by its slug.
@@ -29,7 +30,9 @@ IconData serviceIconFor(String slug) {
 }
 
 /// Opens a service the way the Services tab does (courier has its own flow).
+/// A service the admin switched off does not open.
 void openHomeService(BuildContext context, HomeService service) {
+  if (!service.isActive) return;
   Navigator.of(context).push(
     MaterialPageRoute(
       builder: (_) => service.isCourier
@@ -95,13 +98,15 @@ class _ServiceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final image = service.primaryImageUrl;
     final icon = Icon(serviceIconFor(service.slug), size: 36, color: HomeDesign.brandGreenDark);
-    return Container(
+    return ServiceDisabledLook(
+      disabled: !service.isActive,
+      child: Container(
       decoration: const BoxDecoration(borderRadius: HomeDesign.tileRadius, boxShadow: HomeDesign.softShadow),
       child: Material(
         color: tint,
         borderRadius: HomeDesign.tileRadius,
         child: InkWell(
-          onTap: onTap,
+          onTap: service.isActive ? onTap : null,
           borderRadius: HomeDesign.tileRadius,
           child: SizedBox(
             width: 96,
@@ -132,6 +137,7 @@ class _ServiceTile extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

@@ -2711,4 +2711,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get myWalletBannerCta => 'वॉलेट खोलें';
+
+  @override
+  String shopShareText(String name, String url) {
+    return 'Taksh All In One पर $name दुकान देखें:\n$url';
+  }
+
+  @override
+  String get deliveryBadgeQuick => '30 मिनट';
+
+  @override
+  String get deliveryBadgeStandard => '1-2 दिन';
+
+  @override
+  String get serviceUnavailable => 'अभी उपलब्ध नहीं';
 }

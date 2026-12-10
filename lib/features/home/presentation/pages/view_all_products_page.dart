@@ -207,7 +207,7 @@ class _ViewAllProductsPageState extends State<ViewAllProductsPage> {
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        // 4 products in every row, like the dashboard's product rows.
+        // 3 products in every row, like the dashboard's product rows.
         gridDelegate: compactProductGridDelegate(constraints.maxWidth - 24),
         itemCount: _filteredProducts.length,
         itemBuilder: (context, index) {

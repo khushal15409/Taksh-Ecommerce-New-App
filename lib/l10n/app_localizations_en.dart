@@ -2715,4 +2715,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myWalletBannerCta => 'Open Wallet';
+
+  @override
+  String shopShareText(String name, String url) {
+    return 'Check out the shop $name on Taksh All In One:\n$url';
+  }
+
+  @override
+  String get deliveryBadgeQuick => '30 min';
+
+  @override
+  String get deliveryBadgeStandard => '1-2 days';
+
+  @override
+  String get serviceUnavailable => 'Currently unavailable';
 }

@@ -2,6 +2,69 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/home_service/domain/entities/home_service.dart';
+import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+
+/// How a service the admin switched off looks everywhere: grey, faded, a
+/// "Currently unavailable" badge on top, and it takes no taps.
+class ServiceDisabledLook extends StatelessWidget {
+  final bool disabled;
+  final Widget child;
+
+  const ServiceDisabledLook({super.key, required this.disabled, required this.child});
+
+  static const ColorFilter _grey = ColorFilter.matrix(<double>[
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0.2126, 0.7152, 0.0722, 0, 0,
+    0, 0, 0, 1, 0,
+  ]);
+
+  @override
+  Widget build(BuildContext context) {
+    if (!disabled) return child;
+    final label = AppLocalizations.of(context)?.serviceUnavailable ?? 'Currently unavailable';
+    return Semantics(
+      enabled: false,
+      label: label,
+      child: Stack(
+        children: [
+          IgnorePointer(
+            child: Opacity(
+              opacity: 0.55,
+              child: ColorFiltered(colorFilter: _grey, child: child),
+            ),
+          ),
+          Positioned(
+            top: 6,
+            left: 6,
+            right: 6,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                  color: const Color(0xE6333333),
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                ),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// Colours and icon of one service card, picked by the service's slug.
 class ServiceCardStyle {
@@ -108,7 +171,9 @@ class _ServiceCardState extends State<ServiceCard> {
     final description = service.displayDescription;
     const radius = BorderRadius.all(Radius.circular(22));
 
-    return AnimatedScale(
+    return ServiceDisabledLook(
+      disabled: !service.isActive,
+      child: AnimatedScale(
       scale: _pressed ? 0.97 : 1,
       duration: const Duration(milliseconds: 120),
       child: DecoratedBox(
@@ -127,7 +192,8 @@ class _ServiceCardState extends State<ServiceCard> {
           borderRadius: radius,
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: widget.onTap,
+            // A switched-off service takes no taps.
+            onTap: service.isActive ? widget.onTap : null,
             onHighlightChanged: (v) => setState(() => _pressed = v),
             child: Ink(
               decoration: BoxDecoration(
@@ -180,6 +246,7 @@ class _ServiceCardState extends State<ServiceCard> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

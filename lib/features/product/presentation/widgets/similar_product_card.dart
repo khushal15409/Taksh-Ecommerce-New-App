@@ -161,27 +161,29 @@ class SimilarProductCard extends StatelessWidget {
     final salePrice = product.salePrice;
     final originalPrice = product.originalPrice;
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.baseline,
-      textBaseline: TextBaseline.alphabetic,
-      children: [
-        // Sale price (or original if no sale)
-        Text(
-          '₹${formatRupees(salePrice ?? originalPrice ?? 0)}',
-          style: HomeDesign.price.copyWith(fontSize: 14.5),
-        ),
-        // Original price (crossed out)
-        if (hasDiscount && originalPrice != null) ...[
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
+    // Scales down on narrow (3-per-row) cards instead of overflowing.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerLeft,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          // Sale price (or original if no sale)
+          Text(
+            '₹${formatRupees(salePrice ?? originalPrice ?? 0)}',
+            style: HomeDesign.price.copyWith(fontSize: 14.5),
+          ),
+          // Original price (crossed out)
+          if (hasDiscount && originalPrice != null) ...[
+            const SizedBox(width: 4),
+            Text(
               '₹${formatRupees(originalPrice)}',
               style: HomeDesign.mrp.copyWith(fontSize: 10.5),
-              overflow: TextOverflow.ellipsis,
             ),
-          ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

@@ -44,7 +44,7 @@ class CommonCategoryProductsPage extends StatefulWidget {
 
 class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage> {
   static const double _gap = 8;
-  static const int _perRow = 4;
+  static const int _perRow = HomeDesign.productsPerRow;
 
   final GetCommonCategories _getCategories = getIt<GetCommonCategories>();
   final CommonListingCubit _listing = getIt<CommonListingCubit>();

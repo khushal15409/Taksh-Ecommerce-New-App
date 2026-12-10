@@ -338,13 +338,15 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
       );
     }
     return LayoutBuilder(builder: (context, c) {
-      final cols = c.maxWidth >= 760 ? 3 : 2;
+      const cols = HomeDesign.productsPerRow;
+      final cellWidth = (c.maxWidth - 14 * 2 - 12 * (cols - 1)) / cols;
       return GridView.builder(
         controller: _scroll,
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: cols,
-          mainAxisExtent: 214,
+          mainAxisExtent:
+              CategoryProductCard.gridExtent(cellWidth, showDeliveryTime: false),
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
         ),

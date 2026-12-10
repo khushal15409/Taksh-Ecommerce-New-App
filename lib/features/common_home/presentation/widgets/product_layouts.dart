@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
@@ -19,9 +18,11 @@ class ProductRail extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Four whole cards on the screen, as in the home design (the rest scroll in).
+        // Three whole cards on the screen (the rest scroll in).
         const gap = 8.0;
-        final width = ((constraints.maxWidth - HomeDesign.pagePadding * 2 - gap * 3) / 4).clamp(72.0, 170.0);
+        const perRow = HomeDesign.productsPerRow;
+        final width = ((constraints.maxWidth - HomeDesign.pagePadding * 2 - gap * (perRow - 1)) / perRow)
+            .clamp(72.0, 220.0);
         return SizedBox(
           // Extra room so the card shadow is not clipped by the list.
           height: CompactProductCard.heightFor(width) + 12,
@@ -41,8 +42,9 @@ class ProductRail extends StatelessWidget {
   }
 }
 
-/// Grid of product cards: [columns] per row (2 on narrow phones at most 3).
+/// Grid of product cards, [HomeDesign.productsPerRow] (3) in every row.
 /// Used for sections with more than one row, and for listings.
+/// ([columns] is kept for older callers; every grid now shows 3 per row.)
 class ProductGrid extends StatelessWidget {
   final List<ProductModel> products;
   final ValueChanged<ProductModel> onProductTap;
@@ -50,9 +52,9 @@ class ProductGrid extends StatelessWidget {
 
   const ProductGrid({super.key, required this.products, required this.onProductTap, this.columns = 2});
 
-  /// Columns that fit [width] (cards stay at least 150 wide).
-  static int columnsFor(double width, {int wanted = 2}) =>
-      math.max(2, math.min(wanted, (width / 150).floor()));
+  /// Columns of a product grid: always [HomeDesign.productsPerRow].
+  static int columnsFor(double width, {int wanted = HomeDesign.productsPerRow}) =>
+      HomeDesign.productsPerRow;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +63,7 @@ class ProductGrid extends StatelessWidget {
         final cols = columnsFor(constraints.maxWidth - HomeDesign.pagePadding * 2, wanted: columns);
         final itemWidth =
             (constraints.maxWidth - HomeDesign.pagePadding * 2 - HomeDesign.itemGap * (cols - 1)) / cols;
+        // CompactProductCard is built for narrow cards (3 per row) and never overflows.
         return GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -70,31 +73,32 @@ class ProductGrid extends StatelessWidget {
             crossAxisCount: cols,
             crossAxisSpacing: HomeDesign.itemGap,
             mainAxisSpacing: HomeDesign.itemGap,
-            childAspectRatio: itemWidth / commonCardHeight(itemWidth),
+            mainAxisExtent: CompactProductCard.heightFor(itemWidth),
           ),
           itemBuilder: (context, i) =>
-              CommonProductCard(product: products[i], onTap: () => onProductTap(products[i])),
+              CompactProductCard(product: products[i], onTap: () => onProductTap(products[i])),
         );
       },
     );
   }
 }
 
-/// Grid delegate for scrolling listings (categories, search, shop products).
+/// Grid delegate for scrolling listings, sized for [CompactProductCard]s,
+/// [HomeDesign.productsPerRow] (3) per row.
 SliverGridDelegate commonProductGridDelegate(double viewportWidth) {
-  final cols = ProductGrid.columnsFor(viewportWidth - HomeDesign.pagePadding * 2, wanted: 3);
+  const cols = HomeDesign.productsPerRow;
   final itemWidth = (viewportWidth - HomeDesign.pagePadding * 2 - HomeDesign.itemGap * (cols - 1)) / cols;
   return SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: cols,
     crossAxisSpacing: HomeDesign.itemGap,
     mainAxisSpacing: HomeDesign.itemGap,
-    childAspectRatio: itemWidth / commonCardHeight(itemWidth),
+    mainAxisExtent: CompactProductCard.heightFor(itemWidth),
   );
 }
 
-/// Grid of [CompactProductCard]s, [perRow] (4) in every row of a [width]-wide
+/// Grid of [CompactProductCard]s, [perRow] (3) in every row of a [width]-wide
 /// grid (its padding already taken off).
-SliverGridDelegate compactProductGridDelegate(double width, {int perRow = 4, double gap = 8}) {
+SliverGridDelegate compactProductGridDelegate(double width, {int perRow = HomeDesign.productsPerRow, double gap = 8}) {
   final cardWidth = ((width - gap * (perRow - 1)) / perRow).clamp(60.0, 400.0);
   return SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: perRow,

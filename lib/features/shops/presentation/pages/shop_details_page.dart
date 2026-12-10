@@ -4,6 +4,10 @@ import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
 import 'package:taksh_e_commerce/features/go_live/domain/go_live_models.dart';
 import 'package:taksh_e_commerce/features/go_live/presentation/try_another_pincode_sheet.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:taksh_e_commerce/core/constants/api_constants.dart';
+import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
+import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
@@ -284,6 +288,14 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
                 _roundBtn(Icons.arrow_back_rounded,
                     () => context.canPop() ? context.pop() : context.go(AppRoutes.home)),
                 const Spacer(),
+                // Share this shop's link (same flow as sharing a product).
+                Builder(
+                  builder: (buttonContext) => _roundBtn(
+                    Icons.share_outlined,
+                    () => _shareShop(buttonContext, shop),
+                  ),
+                ),
+                const SizedBox(width: 10),
                 _roundBtn(Icons.favorite_border_rounded,
                     () => context.push(AppRoutes.wishlist)),
               ],
@@ -297,6 +309,27 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
         ],
       ),
     );
+  }
+
+  /// Opens the phone's share sheet (WhatsApp, Telegram, SMS, ...) with the
+  /// shop's name and its public link (`<server>/s/<id>`), which opens in any
+  /// browser with a preview of the shop.
+  Future<void> _shareShop(BuildContext buttonContext, Shop shop) async {
+    final l10n = AppLocalizations.of(context)!;
+    // iPad shows the share sheet as a popover next to the button.
+    final box = buttonContext.findRenderObject() as RenderBox?;
+    final origin = box != null && box.hasSize
+        ? box.localToGlobal(Offset.zero) & box.size
+        : null;
+    try {
+      await Share.share(
+        l10n.shopShareText(shop.name, ApiConstants.shopShareUrl(shop.id)),
+        subject: shop.name,
+        sharePositionOrigin: origin,
+      );
+    } catch (_) {
+      if (mounted) AppToast.error(context, l10n.somethingWentWrong);
+    }
   }
 
   Widget _roundBtn(IconData icon, VoidCallback onTap) => GestureDetector(
@@ -674,21 +707,31 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
             ),
           ),
           const SizedBox(height: 12),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisExtent: 214,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-            ),
-            itemCount: _products.length,
-            itemBuilder: (_, i) => CategoryProductCard(
-              product: _products[i],
-              showDeliveryTime: false,
-            ),
+          LayoutBuilder(
+            builder: (context, c) {
+              // 3 products in every row; the cell height follows its width.
+              const cols = HomeDesign.productsPerRow;
+              final cellWidth = (c.maxWidth - 14 * 2 - 12 * (cols - 1)) / cols;
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: cols,
+                  mainAxisExtent: CategoryProductCard.gridExtent(
+                    cellWidth,
+                    showDeliveryTime: false,
+                  ),
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                ),
+                itemCount: _products.length,
+                itemBuilder: (_, i) => CategoryProductCard(
+                  product: _products[i],
+                  showDeliveryTime: false,
+                ),
+              );
+            },
           ),
         ],
       ),

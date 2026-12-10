@@ -5045,6 +5045,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Wallet'**
   String get myWalletBannerCta;
+
+  /// No description provided for @shopShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out the shop {name} on Taksh All In One:\n{url}'**
+  String shopShareText(String name, String url);
+
+  /// Quick delivery time shown on product card badge (no word "delivery")
+  ///
+  /// In en, this message translates to:
+  /// **'30 min'**
+  String get deliveryBadgeQuick;
+
+  /// Standard delivery time shown on product card badge
+  ///
+  /// In en, this message translates to:
+  /// **'1-2 days'**
+  String get deliveryBadgeStandard;
+
+  /// Badge on a service the admin switched off (greyed out, not tappable)
+  ///
+  /// In en, this message translates to:
+  /// **'Currently unavailable'**
+  String get serviceUnavailable;
 }
 
 class _AppLocalizationsDelegate

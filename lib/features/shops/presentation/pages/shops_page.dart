@@ -237,7 +237,8 @@ class _ShopsPageState extends State<ShopsPage> {
         elevation: 0,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
-        leading: const Center(child: ShopBackButton()),
+        // Opened as a bottom-menu tab there is nothing to go back to: no arrow.
+        leading: context.canPop() ? const Center(child: ShopBackButton()) : null,
         centerTitle: true,
         title: Text('Shops',
             style: HomeDesign.headerStrong.copyWith(fontSize: 17)),

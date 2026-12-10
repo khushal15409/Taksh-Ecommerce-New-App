@@ -1,4 +1,3 @@
-import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
@@ -360,26 +359,11 @@ class _ProductCardState extends State<ProductCard>
     );
   }
 
+  /// Quick delivery time badge (bolt icon + "30 min"), same as every card.
   Widget _buildDeliveryChip(bool isCompact) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: isCompact ? 8 : 10,
-        vertical: isCompact ? 1.5 : 2,
-      ),
-      decoration: BoxDecoration(
-        color: HomeDesign.quickTagBg,
-        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
-      ),
-      child: Text(
-        // No guaranteed delivery time exists: never promise "30 minutes".
-        AppLocalizations.of(context)!.quickDelivery,
-        style: TextStyle(
-          color: HomeDesign.quickTagInk,
-          fontSize: isCompact ? 11 : 12,
-          fontWeight: FontWeight.w800,
-          height: 1.1,
-        ),
-      ),
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: DeliveryBadge(quick: true, compact: isCompact),
     );
   }
 

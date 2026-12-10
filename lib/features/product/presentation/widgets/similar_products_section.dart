@@ -24,6 +24,14 @@ class SimilarProductsSection extends StatelessWidget {
     this.cardHeight = 200,
   });
 
+  /// Card width so exactly 3 cards fit across the screen
+  /// (list padding 16 + 16, gap 10 between cards).
+  static double _threeUpWidth(BuildContext context) {
+    const perRow = HomeDesign.productsPerRow;
+    final screen = MediaQuery.sizeOf(context).width;
+    return ((screen - 32 - 10 * (perRow - 1)) / perRow).clamp(90.0, 400.0);
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SimilarProductsCubit, SimilarProductsState>(
@@ -74,7 +82,7 @@ class SimilarProductsSection extends StatelessWidget {
                 padding: EdgeInsets.only(
                   right: index < 3 ? 12 : 0,
                 ),
-                child: _buildShimmerCard(),
+                child: _buildShimmerCard(_threeUpWidth(context)),
               );
             },
           ),
@@ -83,9 +91,9 @@ class SimilarProductsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildShimmerCard() {
+  Widget _buildShimmerCard(double width) {
     return Container(
-      width: cardWidth,
+      width: width,
       height: cardHeight,
       decoration: BoxDecoration(
         color: Colors.grey[200],
@@ -198,7 +206,7 @@ class SimilarProductsSection extends StatelessWidget {
                 ),
                 child: SimilarProductCard(
                   product: product,
-                  width: cardWidth,
+                  width: _threeUpWidth(context),
                   height: cardHeight,
                   onTap: () => _onProductTap(context, product),
                 ),

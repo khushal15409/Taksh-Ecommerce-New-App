@@ -383,6 +383,22 @@ class _CartPageState extends State<CartPage>
       ),
       child: Row(
         children: [
+          // Cart is opened from the header's cart icon now (not a bottom tab):
+          // back goes to the previous screen, or home.
+          InkWell(
+            onTap: () => context.canPop()
+                ? context.pop()
+                : context.go(AppRoutes.home),
+            borderRadius: BorderRadius.circular(12),
+            child: const Padding(
+              padding: EdgeInsets.fromLTRB(0, 6, 10, 6),
+              child: Icon(
+                Icons.arrow_back_rounded,
+                size: 24,
+                color: HomeDesign.ink,
+              ),
+            ),
+          ),
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,

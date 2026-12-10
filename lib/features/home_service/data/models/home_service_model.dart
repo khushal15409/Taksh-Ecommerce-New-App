@@ -19,6 +19,15 @@ double _asDouble(dynamic value) {
   return double.tryParse(value?.toString() ?? '') ?? 0;
 }
 
+bool _asBool(dynamic value, {required bool fallback}) {
+  if (value is bool) return value;
+  if (value is num) return value != 0;
+  final s = value?.toString().trim().toLowerCase();
+  if (s == 'true' || s == '1') return true;
+  if (s == 'false' || s == '0') return false;
+  return fallback;
+}
+
 String _asString(dynamic value) {
   if (value == null) {
     return '';
@@ -91,6 +100,7 @@ class HomeServiceModel extends HomeService {
     super.image,
     super.images,
     required super.category,
+    super.isActive,
   });
 
   factory HomeServiceModel.fromJson(Map<String, dynamic> json) {
@@ -110,6 +120,8 @@ class HomeServiceModel extends HomeService {
       duration: _asString(json['duration']),
       image: _asNullableString(json['image']),
       images: _asStringList(json['images']),
+      // Missing (older server) means active, as before.
+      isActive: _asBool(json['is_active'], fallback: true),
       category: categoryJson is Map
           ? HomeServiceCategoryModel.fromJson(
               Map<String, dynamic>.from(categoryJson),
@@ -137,6 +149,7 @@ class HomeServiceModel extends HomeService {
       'duration': duration,
       'image': image,
       'images': images,
+      'is_active': isActive,
       'category': categoryJson,
     };
   }

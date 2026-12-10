@@ -8,10 +8,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/address.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/utils/cart_item_count.dart';
 import 'package:taksh_e_commerce/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/address_header_widget.dart';
@@ -197,6 +201,9 @@ class _HomeHeaderState extends State<HomeHeader>
                     ),
                     const SizedBox(width: 8),
                     _buildNotificationButton(),
+                    // Cart is not in the bottom menu any more: it opens from here.
+                    const SizedBox(width: 8),
+                    _buildCartButton(),
                   ],
                 ),
               ),
@@ -272,6 +279,68 @@ class _HomeHeaderState extends State<HomeHeader>
   }
 
   bool _badgeRequested = false;
+
+  /// Cart icon with the item count (the cart left the bottom menu).
+  Widget _buildCartButton() {
+    return BlocBuilder<CartCubit, CartState>(
+      bloc: getIt<CartCubit>(),
+      buildWhen: (a, b) => cartItemCountOf(a) != cartItemCountOf(b),
+      builder: (context, state) {
+        final count = cartItemCountOf(state);
+        return Semantics(
+          button: true,
+          label: count > 0 ? 'Cart, $count' : 'Cart',
+          excludeSemantics: true,
+          child: GestureDetector(
+            onTap: () => context.go(AppRoutes.cart),
+            child: Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Stack(
+                alignment: Alignment.center,
+                clipBehavior: Clip.none,
+                children: [
+                  const Icon(
+                    Icons.shopping_cart_outlined,
+                    color: Colors.black87,
+                    size: 21,
+                  ),
+                  if (count > 0)
+                    Positioned(
+                      top: -4,
+                      right: -4,
+                      child: Container(
+                        constraints: const BoxConstraints(minWidth: 18),
+                        height: 18,
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: HomeDesign.orange,
+                          borderRadius: BorderRadius.circular(9),
+                          border: Border.all(color: Colors.white, width: 1),
+                        ),
+                        child: Text(
+                          count > 99 ? '99+' : '$count',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   Widget _buildNotificationButton() {
     final notifications = getIt<NotificationsCubit>();
