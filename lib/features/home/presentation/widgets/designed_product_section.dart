@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/home/data/models/dashboard_section_model.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/product_card.dart';
@@ -39,6 +40,10 @@ class SectionDesign {
 /// * `design` picks the frame (premium, hot deals, ...). With no design the
 ///   section looks like the normal one (plain header, no frame) but still
 ///   follows rows / products per row.
+///
+/// Every frame is a light wash made from the active App Theme (brand colour
+/// and accent mixed with white), so the templates follow the theme the admin
+/// picks and always stay soft and readable.
 class DesignedProductSection extends StatelessWidget {
   final DashboardSectionModel section;
   final Function(ProductModel)? onProductTap;
@@ -53,8 +58,8 @@ class DesignedProductSection extends StatelessWidget {
     this.showDeliveryTime = false,
   });
 
-  static const _gold = Color(0xFFFFC857);
-  static const _goldDeep = Color(0xFF8A5A00);
+  /// Warm gold used (lightly) by the premium frame on every theme.
+  static const _gold = Color(0xFFF2B33D);
 
   bool get _hasDesign => SectionDesign.isKnown(section.design);
 
@@ -62,6 +67,9 @@ class DesignedProductSection extends StatelessWidget {
   // (what the plain section always showed).
   int get _perRow => (section.itemsPerRow ?? (_hasDesign ? 2 : 3)).clamp(1, 10);
   int get _rows => (section.rows ?? (_hasDesign ? 2 : 1)).clamp(1, 10);
+
+  /// [c] mixed with white: 0 = [c], 1 = white.
+  static Color _tint(Color c, double t) => Color.lerp(c, Colors.white, t)!;
 
   @override
   Widget build(BuildContext context) {
@@ -81,9 +89,9 @@ class DesignedProductSection extends StatelessWidget {
       case SectionDesign.spotlight:
         body = _spotlight(shown);
       case SectionDesign.minimal:
-        body = _minimal(shown, accentBar: true);
+        body = _minimal(shown);
       default:
-        body = _minimal(shown, accentBar: false);
+        body = _plain(shown);
     }
 
     return Padding(
@@ -94,261 +102,242 @@ class DesignedProductSection extends StatelessWidget {
 
   // ── Templates ──────────────────────────────────────────────────────────
 
+  /// Premium: pearl-white card with a soft brand + gold glow and a crown.
   Widget _premium(List<ProductModel> items) {
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFFFF8E6), Color(0xFFFFF1D4), Color(0xFFFFFAF0)],
+    final brand = HomeDesign.brandGreen;
+    final deep = HomeDesign.brandGreenDark;
+    return _frame(
+      wash: [_tint(brand, 0.9), Colors.white, _tint(_gold, 0.86)],
+      border: _tint(_gold, 0.45),
+      glow: _gold,
+      decor: [
+        _blob(top: -50, right: -40, size: 170, color: _gold, opacity: 0.22),
+        _blob(bottom: -60, left: -50, size: 160, color: brand, opacity: 0.12),
+        Positioned(
+          right: 12,
+          top: 6,
+          child: Icon(
+            Icons.workspace_premium_rounded,
+            size: 70,
+            color: _gold.withOpacity(0.14),
+          ),
         ),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: _gold.withOpacity(0.55), width: 1.2),
-        boxShadow: [
-          BoxShadow(
-            color: _gold.withOpacity(0.18),
-            blurRadius: 18,
-            offset: const Offset(0, 6),
-          ),
-        ],
+      ],
+      header: _header(
+        icon: Icons.workspace_premium_rounded,
+        badge: [_tint(_gold, 0.1), _gold, deep],
+        titleColor: deep,
+        accent: deep,
+        subtitle: 'Handpicked premium picks',
+        tag: 'PREMIUM',
+        tagColors: [_tint(_gold, 0.15), _tint(_gold, 0.35)],
+        tagInk: const Color(0xFF6B4500),
       ),
-      child: Stack(
-        children: [
-          // Soft gold glow + faint crown watermark.
-          Positioned(
-            top: -40,
-            right: -30,
-            child: Container(
-              width: 150,
-              height: 150,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [_gold.withOpacity(0.28), Colors.transparent],
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            right: 14,
-            top: 8,
-            child: Icon(
-              Icons.workspace_premium_rounded,
-              size: 64,
-              color: _gold.withOpacity(0.18),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _header(
-                  icon: Icons.workspace_premium_rounded,
-                  iconColor: const Color(0xFFC98A00),
-                  titleColor: _goldDeep,
-                  viewAllColor: _goldDeep,
-                  subtitle: 'Handpicked premium picks',
-                  subtitleColor: const Color(0xFF4A4F55),
-                ),
-                const SizedBox(height: 12),
-                _rowsOf(items),
-              ],
-            ),
-          ),
-        ],
-      ),
+      items: items,
     );
   }
 
+  /// Hot deals: a soft peach wash from the theme accent with a fire badge.
   Widget _hotDeals(List<ProductModel> items) {
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFE5242B).withOpacity(0.18),
-            blurRadius: 14,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFE0CC), Color(0xFFFFF4EC)],
+    final accent = HomeDesign.orange;
+    final accentDark = HomeDesign.orangeDark;
+    return _frame(
+      wash: [_tint(accent, 0.84), _tint(accent, 0.93), Colors.white],
+      border: _tint(accent, 0.6),
+      glow: accent,
+      decor: [
+        _blob(top: -46, right: -36, size: 160, color: accent, opacity: 0.2),
+        _blob(
+          bottom: -50,
+          left: -40,
+          size: 130,
+          color: HomeDesign.discountRed,
+          opacity: 0.07,
+        ),
+        Positioned(
+          right: 10,
+          top: 4,
+          child: Icon(
+            Icons.local_fire_department_rounded,
+            size: 66,
+            color: accent.withOpacity(0.12),
           ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFFFFE6E0), Color(0xFFFFEFE2)],
-                ),
+      ],
+      header: _header(
+        icon: Icons.local_fire_department_rounded,
+        badge: [_tint(accent, 0.2), accent, accentDark],
+        titleColor: accentDark,
+        accent: accentDark,
+        subtitle: 'Grab them before they are gone',
+        tag: 'HOT',
+        tagColors: [accent, HomeDesign.discountRed],
+        tagInk: Colors.white,
+      ),
+      items: items,
+    );
+  }
+
+  /// Fresh picks: airy brand-tinted wash with floating leaves.
+  Widget _freshPicks(List<ProductModel> items) {
+    final brand = HomeDesign.brandGreen;
+    final deep = HomeDesign.brandGreenDark;
+    return _frame(
+      wash: [_tint(brand, 0.82), _tint(brand, 0.92), Colors.white],
+      border: _tint(brand, 0.65),
+      glow: brand,
+      decor: [
+        Positioned(
+          right: -10,
+          top: -8,
+          child: Icon(
+            Icons.eco_rounded,
+            size: 110,
+            color: brand.withOpacity(0.1),
+          ),
+        ),
+        Positioned(
+          left: -14,
+          bottom: -12,
+          child: Icon(
+            Icons.eco_rounded,
+            size: 80,
+            color: brand.withOpacity(0.07),
+          ),
+        ),
+      ],
+      header: _header(
+        icon: Icons.eco_rounded,
+        badge: [_tint(brand, 0.25), brand, deep],
+        titleColor: deep,
+        accent: deep,
+        subtitle: 'Fresh, handpicked for you',
+      ),
+      items: items,
+    );
+  }
+
+  /// Spotlight: the first product big on a light brand-to-accent wash.
+  Widget _spotlight(List<ProductModel> items) {
+    final brand = HomeDesign.brandGreen;
+    final accent = HomeDesign.orange;
+    final first = items.first;
+    final rest = items.skip(1).toList();
+    return _frame(
+      wash: [_tint(brand, 0.9), Colors.white, _tint(accent, 0.9)],
+      border: _tint(brand, 0.7),
+      glow: brand,
+      decor: [
+        _blob(top: -40, left: -40, size: 150, color: brand, opacity: 0.14),
+        _blob(top: 120, right: -50, size: 170, color: accent, opacity: 0.14),
+      ],
+      header: _header(
+        icon: Icons.auto_awesome_rounded,
+        badge: [accent, brand],
+        titleColor: HomeDesign.ink,
+        accent: HomeDesign.brandGreenDark,
+      ),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // The first product gets a full-width, taller card with a glow.
+          Container(
+            height: 260,
+            padding: const EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(18),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [_tint(brand, 0.35), _tint(accent, 0.35)],
               ),
-              child: Row(
+              boxShadow: [
+                BoxShadow(
+                  color: brand.withOpacity(0.16),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                color: Colors.white,
+              ),
+              child: Stack(
                 children: [
-                  Expanded(
-                    child: _header(
-                      icon: Icons.local_fire_department_rounded,
-                      iconColor: const Color(0xFFE5242B),
-                      titleColor: const Color(0xFFB3261E),
-                      viewAllColor: const Color(0xFFB3261E),
+                  Positioned.fill(child: _card(first)),
+                  Positioned(
+                    left: 0,
+                    top: 14,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(10, 4, 12, 4),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: [brand, accent]),
+                        borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(10),
+                          bottomRight: Radius.circular(10),
+                        ),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.star_rounded, size: 12, color: Colors.white),
+                          SizedBox(width: 3),
+                          Text(
+                            'FEATURED',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
-              child: _rowsOf(items),
-            ),
+          ),
+          if (rest.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _rowsOf(rest),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _freshPicks(List<ProductModel> items) {
-    const green = Color(0xFF1F7A3E);
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFD5EFDA), Color(0xFFF3FBF4)],
-        ),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFA9DDB5)),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            right: -10,
-            top: -6,
-            child: Icon(
-              Icons.eco_rounded,
-              size: 110,
-              color: green.withOpacity(0.1),
-            ),
-          ),
-          Positioned(
-            left: -14,
-            bottom: -10,
-            child: Icon(
-              Icons.eco_rounded,
-              size: 80,
-              color: green.withOpacity(0.07),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _header(
-                  icon: Icons.eco_rounded,
-                  iconColor: green,
-                  titleColor: const Color(0xFF14532D),
-                  viewAllColor: green,
-                  subtitle: 'Fresh, handpicked for you',
-                  subtitleColor: green,
-                ),
-                const SizedBox(height: 12),
-                _rowsOf(items),
-              ],
-            ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _spotlight(List<ProductModel> items) {
-    final first = items.first;
-    final rest = items.skip(1).toList();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _header(
-          icon: Icons.auto_awesome_rounded,
-          iconColor: AppColors.primaryOrange,
-          titleColor: AppColors.black,
-          viewAllColor: AppColors.black,
-        ),
-        const SizedBox(height: 10),
-        // The first product gets a full-width, taller card with a glow.
-        Container(
-          height: 260,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFFFFE3C2), Color(0xFFFFF7EC)],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primaryOrange.withOpacity(0.25),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.all(6),
-          child: Stack(
-            children: [
-              Positioned.fill(child: _card(first)),
-              Positioned(
-                left: 0,
-                top: 14,
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(10, 4, 12, 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryOrange,
-                    borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(10),
-                      bottomRight: Radius.circular(10),
-                    ),
-                  ),
-                  child: const Text(
-                    'FEATURED',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (rest.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          _rowsOf(rest),
-        ],
-      ],
+  /// Minimal: a clean white card with a theme-coloured accent bar.
+  Widget _minimal(List<ProductModel> items) {
+    final brand = HomeDesign.brandGreen;
+    return _frame(
+      wash: [Colors.white.withOpacity(0.96), _tint(brand, 0.96)],
+      border: HomeDesign.line,
+      glow: brand,
+      glowStrength: 0.08,
+      radius: 20,
+      header: _header(
+        titleColor: HomeDesign.ink,
+        accent: HomeDesign.brandGreenDark,
+        accentBar: true,
+      ),
+      items: items,
     );
   }
 
-  Widget _minimal(List<ProductModel> items, {required bool accentBar}) {
+  /// No design picked: the normal section look (plain header, no frame).
+  Widget _plain(List<ProductModel> items) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _header(
           titleColor: AppColors.black,
-          viewAllColor: AppColors.black,
-          accentBar: accentBar,
+          accent: AppColors.black,
+          plainViewAll: true,
         ),
         const SizedBox(height: 10),
         _rowsOf(items),
@@ -358,14 +347,97 @@ class DesignedProductSection extends StatelessWidget {
 
   // ── Building blocks ────────────────────────────────────────────────────
 
+  /// The light card every template sits in: [wash] gradient, thin [border],
+  /// a soft [glow] shadow and optional background [decor] behind the content.
+  Widget _frame({
+    required List<Color> wash,
+    required Color border,
+    required Color glow,
+    required Widget header,
+    List<ProductModel>? items,
+    Widget? content,
+    List<Widget> decor = const [],
+    double glowStrength = 0.14,
+    double radius = 22,
+  }) {
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: wash,
+        ),
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: border, width: 1.1),
+        boxShadow: [
+          BoxShadow(
+            color: glow.withOpacity(glowStrength),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          ...decor,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                header,
+                const SizedBox(height: 12),
+                content ?? _rowsOf(items ?? const []),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// A soft round glow placed in a frame's background.
+  Widget _blob({
+    double? top,
+    double? left,
+    double? right,
+    double? bottom,
+    required double size,
+    required Color color,
+    required double opacity,
+  }) {
+    return Positioned(
+      top: top,
+      left: left,
+      right: right,
+      bottom: bottom,
+      child: IgnorePointer(
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              colors: [color.withOpacity(opacity), color.withOpacity(0)],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _header({
     IconData? icon,
-    Color? iconColor,
+    List<Color>? badge,
     required Color titleColor,
-    required Color viewAllColor,
+    required Color accent,
     String? subtitle,
-    Color? subtitleColor,
+    String? tag,
+    List<Color>? tagColors,
+    Color? tagInk,
     bool accentBar = false,
+    bool plainViewAll = false,
   }) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -373,31 +445,85 @@ class DesignedProductSection extends StatelessWidget {
         if (accentBar)
           Container(
             width: 4,
-            height: 20,
-            margin: const EdgeInsets.only(right: 8),
+            height: 22,
+            margin: const EdgeInsets.only(right: 10),
             decoration: BoxDecoration(
-              color: AppColors.primaryOrange,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [HomeDesign.brandGreen, HomeDesign.orange],
+              ),
               borderRadius: BorderRadius.circular(2),
             ),
           )
         else if (icon != null) ...[
-          Icon(icon, size: 26, color: iconColor),
-          const SizedBox(width: 8),
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: badge ?? [accent, accent],
+              ),
+              border: Border.all(color: Colors.white, width: 2),
+              boxShadow: [
+                BoxShadow(
+                  color: (badge?.last ?? accent).withOpacity(0.25),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Icon(icon, size: 20, color: Colors.white),
+          ),
+          const SizedBox(width: 10),
         ],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                section.key,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: titleColor,
-                  letterSpacing: -0.3,
-                ),
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      section.key,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: titleColor,
+                        letterSpacing: -0.3,
+                      ),
+                    ),
+                  ),
+                  if (tag != null) ...[
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: tagColors ?? [accent, accent],
+                        ),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        tag,
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.6,
+                          color: tagInk ?? Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ),
               if (subtitle != null)
                 Text(
@@ -406,40 +532,72 @@ class DesignedProductSection extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 11.5,
-                    color: subtitleColor ?? titleColor,
+                    fontWeight: FontWeight.w500,
+                    color: accent.withOpacity(0.8),
                   ),
                 ),
             ],
           ),
         ),
         if (onViewAllTap != null)
-          InkWell(
-            onTap: onViewAllTap,
-            borderRadius: BorderRadius.circular(8),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'View All',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: viewAllColor,
-                    ),
-                  ),
-                  const SizedBox(width: 2),
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 12,
-                    color: viewAllColor,
-                  ),
-                ],
+          plainViewAll ? _plainViewAll(accent) : _viewAllPill(accent),
+      ],
+    );
+  }
+
+  /// The normal "View All >" text link.
+  Widget _plainViewAll(Color color) {
+    return InkWell(
+      onTap: onViewAllTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'View All',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: color,
               ),
             ),
+            const SizedBox(width: 2),
+            Icon(Icons.arrow_forward_ios_rounded, size: 12, color: color),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// A white pill "View All" used on the designed frames.
+  Widget _viewAllPill(Color color) {
+    return Material(
+      color: Colors.white.withOpacity(0.9),
+      shape: StadiumBorder(side: BorderSide(color: color.withOpacity(0.22))),
+      child: InkWell(
+        onTap: onViewAllTap,
+        customBorder: const StadiumBorder(),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(11, 6, 8, 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'View All',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+              const SizedBox(width: 3),
+              Icon(Icons.arrow_forward_ios_rounded, size: 10, color: color),
+            ],
           ),
-      ],
+        ),
+      ),
     );
   }
 
@@ -494,6 +652,7 @@ class DesignedProductSection extends StatelessWidget {
     );
   }
 }
+
 
 /// One row of product cards. When [scrolls] it is a horizontal carousel with a
 /// thin progress bar (and optional auto-advance); otherwise a plain row.
@@ -618,7 +777,7 @@ class _CarouselRowState extends State<_CarouselRow> {
                   alignment: Alignment(_progress * 2 - 1, 0),
                   child: Container(
                     width: 22,
-                    color: AppColors.primaryOrange,
+                    color: HomeDesign.brandGreen,
                   ),
                 ),
               ],

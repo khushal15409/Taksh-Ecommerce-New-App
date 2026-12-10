@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/widgets/delivery_charge_by_shop.dart';
 import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
@@ -314,9 +315,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kCheckoutPageBg,
+      backgroundColor: AppBackground.scaffold(context, kCheckoutPageBg),
       body: Container(
-        decoration: const BoxDecoration(color: kCheckoutPageBg),
+        decoration: BoxDecoration(color: AppBackground.scaffold(context, kCheckoutPageBg)),
         child: MultiBlocListener(
         listeners: [
           BlocListener<CheckoutBloc, CheckoutState>(

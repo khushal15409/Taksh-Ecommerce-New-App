@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +34,6 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
 
   bool _isSubmitting = false;
 
-  static const Color _pageBackground = Color(0xFFF4F7F4);
   static const List<BoxShadow> _cardShadow = [
     BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
   ];
@@ -81,9 +81,7 @@ class _DevelopmentRequestPageState extends State<DevelopmentRequestPage> {
     return BlocProvider(
       create: (context) => getIt<DevelopmentBloc>(),
       child: Scaffold(
-        backgroundColor: Theme.of(context).brightness == Brightness.light
-            ? _pageBackground
-            : null,
+        backgroundColor: AppBackground.scaffold(context),
         appBar: AppBar(
           title: Text(
             widget.requestType.getDisplayName(context),

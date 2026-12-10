@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -147,7 +148,7 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
         },
         builder: (context, state) {
           return Scaffold(
-            backgroundColor: _isLight(theme) ? _pageBackground : null,
+            backgroundColor: AppBackground.scaffold(context),
             appBar: AppBar(
               title: Text(
                 'Your Account',
@@ -198,7 +199,6 @@ class _YourAccountsPageState extends State<YourAccountsPage> {
     );
   }
 
-  static const Color _pageBackground = Color(0xFFF4F7F4);
 
   bool _isLight(ThemeData theme) => theme.brightness == Brightness.light;
 

@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/utils/guest_cart_guard.dart';
@@ -149,7 +150,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             }
           },
           child: Scaffold(
-          backgroundColor: _pageTint,
+          backgroundColor: AppBackground.scaffold(context, _pageTint),
           appBar: AppBar(
             backgroundColor: Colors.white,
             surfaceTintColor: Colors.white,

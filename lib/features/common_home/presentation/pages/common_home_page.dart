@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/festival/festival_widgets.dart';
 import 'dart:async';
 
@@ -155,7 +156,7 @@ class _CommonHomeViewState extends State<_CommonHomeView> {
         BlocListener<HomeBloc, HomeState>(listener: _onHomeState),
       ],
       child: Scaffold(
-        backgroundColor: HomeDesign.page,
+        backgroundColor: AppBackground.scaffold(context, HomeDesign.page),
         body: Stack(
           fit: StackFit.expand,
           children: [

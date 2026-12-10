@@ -89,10 +89,12 @@ class AppTheme {
         margin: const EdgeInsets.all(AppSpacing.cardMargin),
       ),
 
-      // Elevated Button Theme
+      // Elevated / Filled Button Theme: the theme's colour with a soft glow of
+      // the same colour, rounded and bold (buttons with their own style keep it).
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          elevation: 0,
+          elevation: 2,
+          shadowColor: LightColors.primary.withValues(alpha: 0.32),
           backgroundColor: LightColors.primary,
           foregroundColor: LightColors.onPrimary,
           disabledBackgroundColor: AppColors.grey300,
@@ -102,10 +104,22 @@ class AppTheme {
             vertical: AppSpacing.buttonPaddingVertical,
           ),
           shape: const RoundedRectangleBorder(
-            borderRadius: AppTokens.buttonRadius,
+            borderRadius: BorderRadius.all(Radius.circular(14)),
           ),
-          textStyle: AppTypography.buttonText,
+          textStyle: AppTypography.buttonText.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0.2),
           minimumSize: const Size(0, AppTokens.buttonHeightMD),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          elevation: 2,
+          shadowColor: LightColors.primary.withValues(alpha: 0.35),
+          backgroundColor: LightColors.primary,
+          foregroundColor: LightColors.onPrimary,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+          textStyle: AppTypography.buttonText.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0.2),
         ),
       ),
 
@@ -113,6 +127,7 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: LightColors.primary,
+          backgroundColor: Colors.white.withValues(alpha: 0.85),
           disabledForegroundColor: AppColors.grey500,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.buttonPaddingHorizontal,
@@ -123,7 +138,7 @@ class AppTheme {
             width: AppTokens.borderWidthMedium,
           ),
           shape: const RoundedRectangleBorder(
-            borderRadius: AppTokens.buttonRadius,
+            borderRadius: BorderRadius.all(Radius.circular(14)),
           ),
           textStyle: AppTypography.buttonText,
           minimumSize: const Size(0, AppTokens.buttonHeightMD),

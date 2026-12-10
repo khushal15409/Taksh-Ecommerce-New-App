@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
@@ -54,7 +55,7 @@ class GuestAuthWall extends StatelessWidget {
     final mutedColor = isDark ? AppColors.grey400 : HomeDesign.inkMuted;
 
     return Scaffold(
-      backgroundColor: pageBackground,
+      backgroundColor: AppBackground.scaffold(context, pageBackground),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16),

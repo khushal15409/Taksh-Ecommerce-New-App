@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/constants/support_contacts.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
@@ -18,7 +19,7 @@ class RefundPolicyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBackground,
+      backgroundColor: AppBackground.scaffold(context, _pageBackground),
       appBar: AppBar(
         title: Text(
           AppLocalizations.of(context)!.refundPolicy,

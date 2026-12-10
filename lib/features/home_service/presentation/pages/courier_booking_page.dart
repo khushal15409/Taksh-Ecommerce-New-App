@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -797,7 +798,7 @@ class _CourierBookingFormState extends State<_CourierBookingForm> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: AppBackground.scaffold(context, _pageBg),
       appBar: AppBar(
         title: Text(
           widget.service.name,

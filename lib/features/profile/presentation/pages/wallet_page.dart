@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
@@ -12,7 +13,7 @@ class WalletPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBackground,
+      backgroundColor: AppBackground.scaffold(context, _pageBackground),
       appBar: AppBar(
         title: Text(
           'My Gift Cards',

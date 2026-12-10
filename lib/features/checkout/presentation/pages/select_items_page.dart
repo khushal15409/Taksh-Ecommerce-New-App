@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -37,7 +38,7 @@ class SelectItemsPage extends StatelessWidget {
     });
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F7F4),
+      backgroundColor: AppBackground.scaffold(context, const Color(0xFFF4F7F4)),
       appBar: AppBar(
         title: Text(
           'Select Items',
@@ -82,8 +83,8 @@ class SelectItemsPage extends StatelessWidget {
         ],
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          color: Color(0xFFF4F7F4),
+        decoration: BoxDecoration(
+          color: AppBackground.scaffold(context, const Color(0xFFF4F7F4)),
         ),
         child: BlocBuilder<CheckoutBloc, CheckoutState>(
           builder: (context, state) {

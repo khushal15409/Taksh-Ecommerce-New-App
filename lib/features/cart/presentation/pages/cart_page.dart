@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/core/utils/delivery_estimate.dart';
 import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
@@ -236,9 +237,9 @@ class _CartPageState extends State<CartPage>
 
   Widget _buildCartContent(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: AppBackground.scaffold(context, _pageBg),
       body: Container(
-        decoration: const BoxDecoration(color: _pageBg),
+        decoration: BoxDecoration(color: AppBackground.scaffold(context, _pageBg)),
         child: BlocConsumer<CartCubit, CartState>(
           listener: (context, state) {
             if (state is CartError) {

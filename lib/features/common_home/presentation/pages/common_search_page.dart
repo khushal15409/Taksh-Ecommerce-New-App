@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -94,7 +95,7 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: HomeDesign.page,
+      backgroundColor: AppBackground.scaffold(context, HomeDesign.page),
       appBar: AppBar(
         backgroundColor: HomeDesign.page,
         surfaceTintColor: HomeDesign.page,

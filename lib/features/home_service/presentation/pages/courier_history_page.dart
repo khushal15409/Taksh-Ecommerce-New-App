@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/constants/support_contacts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -223,7 +224,7 @@ class _CourierHistoryBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: AppBackground.scaffold(context, _pageBg),
       appBar: _gradientAppBar(
         'Courier History',
         actions: [
@@ -731,7 +732,7 @@ class _BookingDetailBody extends StatelessWidget {
             return _buildDetail(context, state.booking);
           }
           return Scaffold(
-            backgroundColor: _pageBg,
+            backgroundColor: AppBackground.scaffold(context, _pageBg),
             appBar: _gradientAppBar('Booking Details'),
             body: state is CourierBookingDetailError
                 ? _ErrorView(
@@ -765,7 +766,7 @@ class _BookingDetailBody extends StatelessWidget {
     final unit = booking.dimensionUnit;
 
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: AppBackground.scaffold(context, _pageBg),
       appBar: _gradientAppBar('Booking #${booking.bookingNumber}'),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),

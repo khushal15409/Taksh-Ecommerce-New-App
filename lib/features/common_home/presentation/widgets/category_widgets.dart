@@ -11,24 +11,59 @@ String? _pictureOf(Category c) {
   return image.isNotEmpty && image != 'null' ? image : null;
 }
 
-class _CategoryPicture extends StatelessWidget {
+/// Category picture filling a circle, with a thin ring in the theme's colour
+/// and a soft shadow (the dashboard's category strip).
+class _RoundCategoryPicture extends StatelessWidget {
   final Category category;
   final double size;
 
-  const _CategoryPicture({required this.category, required this.size});
+  const _RoundCategoryPicture({required this.category, required this.size});
 
   @override
   Widget build(BuildContext context) {
-    final url = _pictureOf(category);
-    if (url == null) {
-      return Icon(Icons.category_rounded, size: size * 0.6, color: HomeDesign.brandGreen);
-    }
-    return CachedNetworkImage(
-      imageUrl: url,
+    // A photo fills a circle best, so the category image comes first here.
+    final image = category.imageUrl?.trim() ?? '';
+    final url = image.isNotEmpty && image != 'null' ? image : _pictureOf(category);
+    final fallback = ColoredBox(
+      color: HomeDesign.brandGreenSoft,
+      child: Center(child: Icon(Icons.category_rounded, size: size * 0.5, color: HomeDesign.brandGreen)),
+    );
+    return Container(
       width: size,
       height: size,
-      fit: BoxFit.contain,
-      errorWidget: (_, __, ___) => Icon(Icons.category_rounded, size: size * 0.6, color: HomeDesign.brandGreen),
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            HomeDesign.brandGreen.withValues(alpha: 0.55),
+            HomeDesign.brandGreen.withValues(alpha: 0.12),
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: HomeDesign.brandGreen.withValues(alpha: 0.16),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(2),
+        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+        child: ClipOval(
+          child: url == null
+              ? fallback
+              : CachedNetworkImage(
+                  imageUrl: url,
+                  fit: BoxFit.cover,
+                  placeholder: (_, __) => ColoredBox(color: HomeDesign.brandGreenSoft),
+                  errorWidget: (_, __, ___) => fallback,
+                ),
+        ),
+      ),
     );
   }
 }
@@ -97,13 +132,9 @@ class _CategoryStripState extends State<CategoryStrip> {
                   child: Column(
                     children: [
                       const SizedBox(height: 3),
-                      // Just the category picture: no ring, disc or border.
-                      SizedBox(
-                        width: 56,
-                        height: 56,
-                        child: Center(child: _CategoryPicture(category: c, size: 52)),
-                      ),
-                      const SizedBox(height: 6),
+                      // Round picture: the image fills a circle.
+                      _RoundCategoryPicture(category: c, size: 58),
+                      const SizedBox(height: 5),
                       Text(
                         c.name,
                         maxLines: 2,

@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -90,7 +91,7 @@ class _OrdersPageState extends State<OrdersPage> {
 
   Widget _buildOrdersContent(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBackground,
+      backgroundColor: AppBackground.scaffold(context, _pageBackground),
       appBar: AppBar(
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -173,7 +174,7 @@ class _OrdersPageState extends State<OrdersPage> {
         ),
       ),
       body: ColoredBox(
-        color: _pageBackground,
+        color: AppBackground.scaffold(context, _pageBackground)!,
         child: Padding(
           padding: const EdgeInsets.only(top: 2),
           child: BlocConsumer<OrdersCubit, OrdersState>(

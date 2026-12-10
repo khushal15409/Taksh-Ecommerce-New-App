@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/features/go_live/data/go_live_api.dart';
 import 'package:taksh_e_commerce/features/go_live/domain/go_live_models.dart';
@@ -156,7 +157,7 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kShopsPageBg,
+      backgroundColor: AppBackground.scaffold(context, kShopsPageBg),
       body: _loading
           ? Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen))
           : _error != null || _shop == null

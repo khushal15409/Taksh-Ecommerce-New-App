@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -122,7 +123,7 @@ class _CommonCategoriesPageState extends State<CommonCategoriesPage> {
     return BlocListener<AddressBloc, AddressState>(
       listener: (_, __) => _onLocation(),
       child: Scaffold(
-        backgroundColor: HomeDesign.page,
+        backgroundColor: AppBackground.scaffold(context, HomeDesign.page),
         appBar: AppBar(
           backgroundColor: HomeDesign.page,
           surfaceTintColor: HomeDesign.page,

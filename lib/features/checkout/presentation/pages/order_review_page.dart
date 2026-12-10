@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
 import 'package:taksh_e_commerce/core/utils/delivery_estimate.dart';
 import 'package:flutter/material.dart';
@@ -47,7 +48,6 @@ class OrderReviewData {
 }
 
 /// Light page background behind the review cards.
-const Color _kReviewBg = Color(0xFFF4F7F4);
 
 /// Soft shadow shared by the review cards.
 const List<BoxShadow> _kReviewShadow = [
@@ -118,7 +118,7 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
     final data = widget.data;
     final light = _isLight(context);
     return Scaffold(
-      backgroundColor: light ? _kReviewBg : null,
+      backgroundColor: AppBackground.scaffold(context),
       appBar: AppBar(
         title: Text(
           AppLocalizations.of(context)!.orderReview,
@@ -142,7 +142,7 @@ class _OrderReviewPageState extends State<OrderReviewPage> {
       body: Container(
         decoration: BoxDecoration(
           color: light
-              ? _kReviewBg
+              ? Colors.transparent
               : Theme.of(context).scaffoldBackgroundColor,
         ),
         child: Column(

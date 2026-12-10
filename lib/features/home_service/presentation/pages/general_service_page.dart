@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -312,7 +313,7 @@ class _GeneralServiceFormState extends State<_GeneralServiceForm> {
     final payableCharge = widget.service.serviceCharge;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F7F4),
+      backgroundColor: AppBackground.scaffold(context, const Color(0xFFF4F7F4)),
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,

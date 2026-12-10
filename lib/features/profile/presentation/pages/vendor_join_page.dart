@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'dart:io';
 
@@ -295,7 +296,7 @@ class _VendorJoinViewState extends State<_VendorJoinView> {
         }
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F7F4),
+        backgroundColor: AppBackground.scaffold(context, const Color(0xFFF4F7F4)),
         appBar: AppBar(
           title: Text(
             l10n.joinAsVendorTitle,

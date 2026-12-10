@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -77,7 +78,7 @@ class _DeliveryBoyJoinPageState extends State<DeliveryBoyJoinPage> {
     return BlocProvider(
       create: (context) => getIt<DeliveryBoyBloc>(),
       child: Scaffold(
-        backgroundColor: _pageBackground,
+        backgroundColor: AppBackground.scaffold(context, _pageBackground),
         appBar: AppBar(
           title: Text(
             AppLocalizations.of(context)!.joinDeliveryManTitle,

@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -199,7 +200,7 @@ class _ShopsPageState extends State<ShopsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kShopsPageBg,
+      backgroundColor: AppBackground.scaffold(context, kShopsPageBg),
       appBar: _appBar(),
       body: SafeArea(top: false, child: _scrollView()),
     );

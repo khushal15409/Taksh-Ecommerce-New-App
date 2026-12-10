@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/constants/support_contacts.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
@@ -256,7 +257,7 @@ class _ServiceHistoryBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: AppBackground.scaffold(context, _pageBg),
       appBar: _whiteAppBar(
         const Text('Service History'),
         actions: [
@@ -876,7 +877,7 @@ class _BookingDetailBody extends StatelessWidget {
             return _buildDetail(context, state.booking);
           }
           return Scaffold(
-            backgroundColor: _pageBg,
+            backgroundColor: AppBackground.scaffold(context, _pageBg),
             appBar: _whiteAppBar(const Text('Booking Details')),
             body: state is ServiceBookingDetailError
                 ? _ErrorView(
@@ -903,7 +904,7 @@ class _BookingDetailBody extends StatelessWidget {
     final showCancel = _canCancel(booking);
 
     return Scaffold(
-      backgroundColor: _pageBg,
+      backgroundColor: AppBackground.scaffold(context, _pageBg),
       appBar: _whiteAppBar(Text('Booking #${booking.bookingNumber}')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),

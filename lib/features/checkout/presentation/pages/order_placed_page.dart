@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
@@ -9,7 +10,6 @@ import 'package:taksh_e_commerce/features/checkout/domain/entities/placed_order_
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
 /// Light page background behind the cards.
-const Color _kPlacedBg = Color(0xFFF4F7F4);
 
 /// Soft shadow shared by the cards on this page.
 const List<BoxShadow> _kPlacedShadow = [
@@ -75,7 +75,7 @@ class OrderPlacedPage extends StatelessWidget {
         _navigateToOrders(context);
       },
       child: Scaffold(
-        backgroundColor: light ? _kPlacedBg : null,
+        backgroundColor: AppBackground.scaffold(context),
         appBar: AppBar(
           backgroundColor: light
               ? Colors.white
@@ -107,7 +107,7 @@ class OrderPlacedPage extends StatelessWidget {
         body: Container(
           decoration: BoxDecoration(
             color: light
-                ? _kPlacedBg
+                ? Colors.transparent
                 : Theme.of(context).scaffoldBackgroundColor,
           ),
           child: SafeArea(

@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -70,7 +71,7 @@ class NotificationDetailPage extends StatelessWidget {
     final visual = NotificationVisual.of(n.type);
 
     return Scaffold(
-      backgroundColor: _pageBackground,
+      backgroundColor: AppBackground.scaffold(context, _pageBackground),
       appBar: _appBar(context),
       body: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
@@ -296,7 +297,7 @@ class NotificationDetailPage extends StatelessWidget {
   /// was restored): nothing is invented, the customer is sent back to the list.
   Widget _buildUnavailable(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBackground,
+      backgroundColor: AppBackground.scaffold(context, _pageBackground),
       appBar: _appBar(context, fallback: true),
       body: Center(
         child: Padding(

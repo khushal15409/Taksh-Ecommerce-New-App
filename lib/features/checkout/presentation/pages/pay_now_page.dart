@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -135,7 +136,7 @@ class _PayNowPageState extends State<PayNowPage> {
         _phase == _Phase.confirming;
 
     return Scaffold(
-      backgroundColor: _kPayBg,
+      backgroundColor: AppBackground.scaffold(context, _kPayBg),
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,

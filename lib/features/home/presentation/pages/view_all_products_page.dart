@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -77,7 +78,7 @@ class _ViewAllProductsPageState extends State<ViewAllProductsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: HomeDesign.page,
+      backgroundColor: AppBackground.scaffold(context, HomeDesign.page),
       appBar: AppBar(
         backgroundColor: HomeDesign.page,
         surfaceTintColor: HomeDesign.page,

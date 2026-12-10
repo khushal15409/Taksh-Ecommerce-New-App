@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -82,7 +83,7 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
         }
       },
       child: Scaffold(
-        backgroundColor: _pageBg,
+        backgroundColor: AppBackground.scaffold(context, _pageBg),
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_rounded, color: HomeDesign.ink),
@@ -102,7 +103,7 @@ class _QuickDeliveryTrackingPageState extends State<QuickDeliveryTrackingPage> {
           ),
         ),
         body: Container(
-          color: _pageBg,
+          color: AppBackground.scaffold(context, _pageBg),
           child:
               BlocConsumer<
                 QuickDeliveryTrackingCubit,
