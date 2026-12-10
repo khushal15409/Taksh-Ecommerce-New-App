@@ -2619,4 +2619,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homePromoQuality => 'Quality Products';
+
+  @override
+  String get joinVendorTitle => 'Join as Vendor';
+
+  @override
+  String get vendorLeadInfo => 'Share your business details. The Taksh team will call you and help you register on the vendor panel.';
+
+  @override
+  String get deliveryLeadInfo => 'Share your details. The Taksh team will call you and help you register as a delivery partner.';
+
+  @override
+  String get businessNameLabel => 'Shop / Business Name';
+
+  @override
+  String get businessNameRequired => 'Shop / business name is required';
+
+  @override
+  String get businessCategoryLabel => 'What do you sell?';
+
+  @override
+  String get businessCategoryHint => 'e.g. Grocery, Fashion, Electronics';
+
+  @override
+  String get cityRequired => 'City is required';
+
+  @override
+  String get vehicleTypeLabel => 'Vehicle';
+
+  @override
+  String get vehicleMotorcycle => 'Motorcycle';
+
+  @override
+  String get vehicleScooter => 'Scooter';
+
+  @override
+  String get vehicleBicycle => 'Bicycle';
+
+  @override
+  String get vehicleNone => 'No vehicle';
+
+  @override
+  String get joinRequestThankYou => 'Thank you! Your request has been received. The Taksh team will contact you soon.';
+
+  @override
+  String get rateReviewTaksh => 'Rate & Review Taksh';
+
+  @override
+  String get appReviewHeading => 'How do you like Taksh?';
+
+  @override
+  String get appReviewSubheading => 'Your rating helps us make Taksh better for everyone.';
+
+  @override
+  String get appReviewHint => 'Tell us what you liked or what we can improve (optional)';
+
+  @override
+  String get appReviewOnceNote => 'You can rate Taksh only once.';
+
+  @override
+  String get appReviewSubmit => 'Submit Review';
+
+  @override
+  String get appReviewSelectRating => 'Please select a star rating';
+
+  @override
+  String get appReviewTapToRate => 'Tap a star to rate';
+
+  @override
+  String get appReviewRating1 => 'Poor';
+
+  @override
+  String get appReviewRating2 => 'Fair';
+
+  @override
+  String get appReviewRating3 => 'Good';
+
+  @override
+  String get appReviewRating4 => 'Very Good';
+
+  @override
+  String get appReviewRating5 => 'Excellent';
+
+  @override
+  String get appReviewThanksTitle => 'Thank you for your review!';
+
+  @override
+  String get appReviewThanksBody => 'You have already rated Taksh. Here is what you shared with us.';
+
+  @override
+  String get myWalletBannerTitle => 'My Wallet';
+
+  @override
+  String get myWalletBannerSubtitle => 'Gift cards, cashback & wallet balance';
+
+  @override
+  String get myWalletBannerCta => 'Open Wallet';
 }

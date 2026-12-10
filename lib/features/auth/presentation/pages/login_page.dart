@@ -179,8 +179,8 @@ class _LoginPageState extends State<LoginPage> {
                                 child: Image.asset(
                                   HomeDesign.logoAsset,
                                   filterQuality: FilterQuality.high,
-                                  width: 170,
-                                  height: 58,
+                                  width: 196,
+                                  height: 66,
                                   fit: BoxFit.contain,
                                 ),
                               ),

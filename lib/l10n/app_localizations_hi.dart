@@ -2615,4 +2615,100 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homePromoQuality => 'क्वालिटी प्रोडक्ट';
+
+  @override
+  String get joinVendorTitle => 'वेंडर के रूप में जुड़ें';
+
+  @override
+  String get vendorLeadInfo => 'अपने व्यवसाय का विवरण साझा करें। Taksh टीम आपको कॉल करेगी और वेंडर पैनल पर रजिस्टर करने में मदद करेगी।';
+
+  @override
+  String get deliveryLeadInfo => 'अपना विवरण साझा करें। Taksh टीम आपको कॉल करेगी और डिलीवरी पार्टनर के रूप में रजिस्टर करने में मदद करेगी।';
+
+  @override
+  String get businessNameLabel => 'दुकान / व्यवसाय का नाम';
+
+  @override
+  String get businessNameRequired => 'दुकान / व्यवसाय का नाम आवश्यक है';
+
+  @override
+  String get businessCategoryLabel => 'आप क्या बेचते हैं?';
+
+  @override
+  String get businessCategoryHint => 'जैसे किराना, फैशन, इलेक्ट्रॉनिक्स';
+
+  @override
+  String get cityRequired => 'शहर आवश्यक है';
+
+  @override
+  String get vehicleTypeLabel => 'वाहन';
+
+  @override
+  String get vehicleMotorcycle => 'मोटरसाइकिल';
+
+  @override
+  String get vehicleScooter => 'स्कूटर';
+
+  @override
+  String get vehicleBicycle => 'साइकिल';
+
+  @override
+  String get vehicleNone => 'वाहन नहीं है';
+
+  @override
+  String get joinRequestThankYou => 'धन्यवाद! आपका अनुरोध मिल गया है। Taksh टीम जल्द ही आपसे संपर्क करेगी।';
+
+  @override
+  String get rateReviewTaksh => 'Taksh को रेटिंग और रिव्यू दें';
+
+  @override
+  String get appReviewHeading => 'आपको Taksh कैसा लगा?';
+
+  @override
+  String get appReviewSubheading => 'आपकी रेटिंग Taksh को सबके लिए बेहतर बनाने में मदद करती है।';
+
+  @override
+  String get appReviewHint => 'बताएं आपको क्या पसंद आया या हम क्या सुधार सकते हैं (वैकल्पिक)';
+
+  @override
+  String get appReviewOnceNote => 'आप Taksh को केवल एक बार रेटिंग दे सकते हैं।';
+
+  @override
+  String get appReviewSubmit => 'रिव्यू सबमिट करें';
+
+  @override
+  String get appReviewSelectRating => 'कृपया स्टार रेटिंग चुनें';
+
+  @override
+  String get appReviewTapToRate => 'रेटिंग देने के लिए स्टार पर टैप करें';
+
+  @override
+  String get appReviewRating1 => 'खराब';
+
+  @override
+  String get appReviewRating2 => 'ठीक';
+
+  @override
+  String get appReviewRating3 => 'अच्छा';
+
+  @override
+  String get appReviewRating4 => 'बहुत अच्छा';
+
+  @override
+  String get appReviewRating5 => 'शानदार';
+
+  @override
+  String get appReviewThanksTitle => 'आपके रिव्यू के लिए धन्यवाद!';
+
+  @override
+  String get appReviewThanksBody => 'आप Taksh को पहले ही रेटिंग दे चुके हैं। आपने हमें यह बताया था।';
+
+  @override
+  String get myWalletBannerTitle => 'मेरा वॉलेट';
+
+  @override
+  String get myWalletBannerSubtitle => 'गिफ्ट कार्ड, कैशबैक और वॉलेट बैलेंस';
+
+  @override
+  String get myWalletBannerCta => 'वॉलेट खोलें';
 }

@@ -209,8 +209,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                           child: Image.asset(
                             HomeDesign.logoAsset,
                             filterQuality: FilterQuality.high,
-                            width: 150,
-                            height: 50,
+                            width: 172,
+                            height: 58,
                             fit: BoxFit.contain,
                           ),
                         ),

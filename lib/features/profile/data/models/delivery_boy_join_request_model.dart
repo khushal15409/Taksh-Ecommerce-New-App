@@ -8,7 +8,9 @@ class DeliveryBoyJoinRequestModel extends DeliveryBoyJoinRequest {
     required super.mobile,
     super.email,
     super.address,
+    super.city,
     super.pincode,
+    super.vehicleType,
     super.description,
   });
 
@@ -21,7 +23,9 @@ class DeliveryBoyJoinRequestModel extends DeliveryBoyJoinRequest {
       mobile: entity.mobile,
       email: entity.email,
       address: entity.address,
+      city: entity.city,
       pincode: entity.pincode,
+      vehicleType: entity.vehicleType,
       description: entity.description,
     );
   }
@@ -34,18 +38,16 @@ class DeliveryBoyJoinRequestModel extends DeliveryBoyJoinRequest {
     };
 
     // Add optional fields only if they are not null and not empty
-    if (email != null && email!.isNotEmpty) {
-      data['email'] = email;
+    void addIfPresent(String key, String? value) {
+      if (value != null && value.isNotEmpty) data[key] = value;
     }
-    if (address != null && address!.isNotEmpty) {
-      data['address'] = address;
-    }
-    if (pincode != null && pincode!.isNotEmpty) {
-      data['pincode'] = pincode;
-    }
-    if (description != null && description!.isNotEmpty) {
-      data['description'] = description;
-    }
+
+    addIfPresent('email', email);
+    addIfPresent('address', address);
+    addIfPresent('city', city);
+    addIfPresent('pincode', pincode);
+    addIfPresent('vehicle_type', vehicleType);
+    addIfPresent('description', description);
 
     return data;
   }

@@ -244,18 +244,14 @@ class _HomeHeaderState extends State<HomeHeader>
     // Same Taksh logo, now a cleaned-up high-resolution copy cropped to the
     // artwork (the old file was a small image scaled down 8x, which made it
     // look soft). The box is a little wider so the wordmark is bigger and sharp.
-    const double logoHeight = 44.0;
-    const double logoWidth = 92.0;
-    const double logoRadius = 12.0;
+    // The logo PNG is transparent now (no white box behind it), so it sits
+    // straight on the header artwork and can use the whole box.
+    const double logoHeight = 46.0;
+    const double logoWidth = 118.0;
 
-    return Container(
+    return SizedBox(
       height: logoHeight,
       width: logoWidth,
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(logoRadius),
-      ),
       child: Image.asset(
         _homeLogoAssetPath,
         fit: BoxFit.contain,

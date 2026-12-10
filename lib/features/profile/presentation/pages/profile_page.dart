@@ -18,10 +18,12 @@ import 'package:taksh_e_commerce/features/profile/presentation/pages/about_us_pa
 import 'package:taksh_e_commerce/features/profile/presentation/pages/privacy_policy_page.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/pages/refund_policy_page.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/pages/update_profile_details_page.dart';
-// import 'package:taksh_e_commerce/features/profile/presentation/pages/delivery_boy_join_page.dart';  // hidden menu items
-// import 'package:taksh_e_commerce/features/profile/presentation/pages/vendor_join_page.dart';  // hidden menu items
+import 'package:taksh_e_commerce/features/profile/presentation/pages/delivery_boy_join_page.dart';
+import 'package:taksh_e_commerce/features/profile/presentation/pages/vendor_join_page.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/pages/development_request_page.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/pages/wallet_page.dart';
+import 'package:taksh_e_commerce/features/app_review/presentation/app_review_page.dart';
+import 'package:taksh_e_commerce/features/profile/presentation/widgets/wallet_note_banner.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/pages/wishlist_page.dart';
@@ -177,34 +179,34 @@ class _ProfilePageState extends State<ProfilePage> {
                   context,
                   title: AppLocalizations.of(context)!.earnings,
                   items: [
-                    // TEMPORARILY HIDDEN: "Join as delivery man" and "Open vendor" menu items (commented out, not removed).
-//                    _MenuItemData(
-//                      icon: Icons.delivery_dining_rounded,
-//                      title: AppLocalizations.of(context)!.joinAsDeliveryMan,
-//                      iconColor: AppColors.black,
-//                      onTap: () {
-//                        // Navigate to delivery boy join form
-//                        Navigator.push(
-//                          context,
-//                          MaterialPageRoute(
-//                            builder: (context) => const DeliveryBoyJoinPage(),
-//                          ),
-//                        );
-//                      },
-//                    ),
-//                    _MenuItemData(
-//                      icon: Icons.store_rounded,
-//                      title: AppLocalizations.of(context)!.openVendor,
-//                      iconColor: AppColors.black,
-//                      onTap: () {
-//                        Navigator.push(
-//                          context,
-//                          MaterialPageRoute(
-//                            builder: (context) => const VendorJoinPage(),
-//                          ),
-//                        );
-//                      },
-//                    ),
+                    // Join leads: the Taksh team calls back and registers them in the panel.
+                    _MenuItemData(
+                      icon: Icons.delivery_dining_rounded,
+                      title: AppLocalizations.of(context)!.joinAsDeliveryMan,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        // Navigate to delivery boy join form
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const DeliveryBoyJoinPage(),
+                          ),
+                        );
+                      },
+                    ),
+                    _MenuItemData(
+                      icon: Icons.store_rounded,
+                      title: AppLocalizations.of(context)!.openVendor,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const VendorJoinPage(),
+                          ),
+                        );
+                      },
+                    ),
                     _MenuItemData(
                       icon: Icons.phone_android_rounded,
                       title: AppLocalizations.of(context)!.createApplication,
@@ -249,6 +251,19 @@ class _ProfilePageState extends State<ProfilePage> {
                   context,
                   title: AppLocalizations.of(context)!.helpSupport,
                   items: [
+                    _MenuItemData(
+                      icon: Icons.star_rate_rounded,
+                      title: AppLocalizations.of(context)!.rateReviewTaksh,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const AppReviewPage(),
+                          ),
+                        );
+                      },
+                    ),
                     _MenuItemData(
                       icon: Icons.help_outline_rounded,
                       title: AppLocalizations.of(context)!.helpAndSupport,
@@ -725,45 +740,37 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Orders and Wallet
-          Row(
-            children: [
-              Expanded(
-                child: _buildQuickActionCard(
-                  context,
-                  icon: Icons.shopping_basket_rounded,
-                  title: 'Your Accounts',
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const YourAccountsPage(),
-                      ),
-                    );
-                  },
+          // My Wallet banner (₹100 notes) — opens the wallet / gift cards page.
+          WalletNoteBanner(
+            title: AppLocalizations.of(context)!.myWalletBannerTitle,
+            subtitle: AppLocalizations.of(context)!.myWalletBannerSubtitle,
+            cta: AppLocalizations.of(context)!.myWalletBannerCta,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BlocProvider(
+                    create: (context) => getIt<WalletCubit>()..loadWallet(),
+                    child: const WalletPage(),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _buildQuickActionCard(
-                  context,
-                  icon: Icons.account_balance_wallet_rounded,
-                  title: 'Gift Cards',
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => BlocProvider(
-                          create: (context) =>
-                              getIt<WalletCubit>()..loadWallet(),
-                          child: const WalletPage(),
-                        ),
-                      ),
-                    );
-                  },
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          // Your Accounts
+          _buildWideActionCard(
+            context,
+            icon: Icons.shopping_basket_rounded,
+            title: 'Your Accounts',
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const YourAccountsPage(),
                 ),
-              ),
-            ],
+              );
+            },
           ),
           const SizedBox(height: 12),
           // Birthday Banner
@@ -837,41 +844,50 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _buildQuickActionCard(
+  /// Full-width quick action row: tinted icon, title, chevron.
+  Widget _buildWideActionCard(
     BuildContext context, {
     required IconData icon,
     required String title,
     required VoidCallback onTap,
   }) {
     return Container(
-      height: 100,
       clipBehavior: Clip.antiAlias,
       decoration: _cardDecoration,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: HomeDesign.brandGreenSoft,
-                  shape: BoxShape.circle,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: HomeDesign.brandGreen, size: 20),
                 ),
-                child: Icon(icon, color: HomeDesign.brandGreen, size: 22),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                title,
-                style: HomeDesign.tileLabel.copyWith(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w800,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: HomeDesign.tileLabel.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ),
-              ),
-            ],
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: HomeDesign.ink,
+                  size: 22,
+                ),
+              ],
+            ),
           ),
         ),
       ),

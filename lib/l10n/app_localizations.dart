@@ -4853,6 +4853,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quality Products'**
   String get homePromoQuality;
+
+  /// No description provided for @joinVendorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as Vendor'**
+  String get joinVendorTitle;
+
+  /// No description provided for @vendorLeadInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your business details. The Taksh team will call you and help you register on the vendor panel.'**
+  String get vendorLeadInfo;
+
+  /// No description provided for @deliveryLeadInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your details. The Taksh team will call you and help you register as a delivery partner.'**
+  String get deliveryLeadInfo;
+
+  /// No description provided for @businessNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop / Business Name'**
+  String get businessNameLabel;
+
+  /// No description provided for @businessNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop / business name is required'**
+  String get businessNameRequired;
+
+  /// No description provided for @businessCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you sell?'**
+  String get businessCategoryLabel;
+
+  /// No description provided for @businessCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Grocery, Fashion, Electronics'**
+  String get businessCategoryHint;
+
+  /// No description provided for @cityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'City is required'**
+  String get cityRequired;
+
+  /// No description provided for @vehicleTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicleTypeLabel;
+
+  /// No description provided for @vehicleMotorcycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Motorcycle'**
+  String get vehicleMotorcycle;
+
+  /// No description provided for @vehicleScooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Scooter'**
+  String get vehicleScooter;
+
+  /// No description provided for @vehicleBicycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicycle'**
+  String get vehicleBicycle;
+
+  /// No description provided for @vehicleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicle'**
+  String get vehicleNone;
+
+  /// No description provided for @joinRequestThankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Your request has been received. The Taksh team will contact you soon.'**
+  String get joinRequestThankYou;
+
+  /// No description provided for @rateReviewTaksh.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate & Review Taksh'**
+  String get rateReviewTaksh;
+
+  /// No description provided for @appReviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you like Taksh?'**
+  String get appReviewHeading;
+
+  /// No description provided for @appReviewSubheading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating helps us make Taksh better for everyone.'**
+  String get appReviewSubheading;
+
+  /// No description provided for @appReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you liked or what we can improve (optional)'**
+  String get appReviewHint;
+
+  /// No description provided for @appReviewOnceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can rate Taksh only once.'**
+  String get appReviewOnceNote;
+
+  /// No description provided for @appReviewSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Review'**
+  String get appReviewSubmit;
+
+  /// No description provided for @appReviewSelectRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a star rating'**
+  String get appReviewSelectRating;
+
+  /// No description provided for @appReviewTapToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star to rate'**
+  String get appReviewTapToRate;
+
+  /// No description provided for @appReviewRating1.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get appReviewRating1;
+
+  /// No description provided for @appReviewRating2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get appReviewRating2;
+
+  /// No description provided for @appReviewRating3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get appReviewRating3;
+
+  /// No description provided for @appReviewRating4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Good'**
+  String get appReviewRating4;
+
+  /// No description provided for @appReviewRating5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get appReviewRating5;
+
+  /// No description provided for @appReviewThanksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your review!'**
+  String get appReviewThanksTitle;
+
+  /// No description provided for @appReviewThanksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already rated Taksh. Here is what you shared with us.'**
+  String get appReviewThanksBody;
+
+  /// No description provided for @myWalletBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Wallet'**
+  String get myWalletBannerTitle;
+
+  /// No description provided for @myWalletBannerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift cards, cashback & wallet balance'**
+  String get myWalletBannerSubtitle;
+
+  /// No description provided for @myWalletBannerCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet'**
+  String get myWalletBannerCta;
 }
 
 class _AppLocalizationsDelegate

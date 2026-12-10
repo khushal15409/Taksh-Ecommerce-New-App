@@ -318,9 +318,9 @@ class _LogoCard extends StatelessWidget {
       ),
       child: Image.asset(
         'assets/images/logo/taksh_logo_tight.png',
-        height: 62,
+        height: 70,
         fit: BoxFit.contain,
-        errorBuilder: (_, __, ___) => const SizedBox(height: 62, width: 120),
+        errorBuilder: (_, __, ___) => const SizedBox(height: 70, width: 136),
       ),
     );
   }

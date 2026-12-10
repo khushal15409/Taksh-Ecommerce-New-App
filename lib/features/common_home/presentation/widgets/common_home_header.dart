@@ -39,7 +39,7 @@ class CommonHomeHeader extends StatelessWidget {
     // Sizes follow the screen width, in the design's proportions: the logo is
     // about a fifth of the width, each icon button about a twelfth.
     final width = MediaQuery.sizeOf(context).width;
-    final logoWidth = (width * 0.22).clamp(72.0, 120.0);
+    final logoWidth = (width * 0.27).clamp(88.0, 140.0);
     final iconBox = (width * 0.105).clamp(36.0, 46.0);
     final brand = HomeDesign.brandGreen;
     final topInset = extendUnderStatusBar ? MediaQuery.paddingOf(context).top : 0.0;

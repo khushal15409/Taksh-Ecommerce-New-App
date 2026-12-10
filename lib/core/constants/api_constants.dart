@@ -211,6 +211,13 @@ class ApiConstants {
   /// Vendor endpoints
   static const String vendorRegister = '/vendor/register';
 
+  /// Vendor join lead (customer app). The Taksh team calls back and
+  /// registers the vendor on the panel.
+  static const String vendorJoinRequest = '/vendor/join-request';
+
+  /// Rate & review the Taksh app (one per user)
+  static const String appReview = '/app-review';
+
   /// Development endpoints
   static const String developmentRequest = '/development-request';
 
