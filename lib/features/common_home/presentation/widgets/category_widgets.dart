@@ -17,7 +17,10 @@ class _RoundCategoryPicture extends StatelessWidget {
   final Category category;
   final double size;
 
-  const _RoundCategoryPicture({required this.category, required this.size});
+  /// Drawn with a stronger brand-to-accent ring (the open category).
+  final bool selected;
+
+  const _RoundCategoryPicture({required this.category, required this.size, this.selected = false});
 
   @override
   Widget build(BuildContext context) {
@@ -31,20 +34,22 @@ class _RoundCategoryPicture extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      padding: const EdgeInsets.all(2),
+      padding: EdgeInsets.all(selected ? 2.6 : 2),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            HomeDesign.brandGreen.withValues(alpha: 0.55),
-            HomeDesign.brandGreen.withValues(alpha: 0.12),
-          ],
+          colors: selected
+              ? [HomeDesign.brandGreen, HomeDesign.orange]
+              : [
+                  HomeDesign.brandGreen.withValues(alpha: 0.55),
+                  HomeDesign.brandGreen.withValues(alpha: 0.12),
+                ],
         ),
         boxShadow: [
           BoxShadow(
-            color: HomeDesign.brandGreen.withValues(alpha: 0.16),
+            color: HomeDesign.brandGreen.withValues(alpha: selected ? 0.3 : 0.16),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -74,7 +79,10 @@ class CategoryStrip extends StatefulWidget {
   final List<Category> categories;
   final ValueChanged<Category> onTap;
 
-  const CategoryStrip({super.key, required this.categories, required this.onTap});
+  /// The open category (product listing): highlighted and scrolled into view.
+  final int? selectedId;
+
+  const CategoryStrip({super.key, required this.categories, required this.onTap, this.selectedId});
 
   @override
   State<CategoryStrip> createState() => _CategoryStripState();
@@ -91,7 +99,20 @@ class _CategoryStripState extends State<CategoryStrip> {
   void initState() {
     super.initState();
     _controller.addListener(_update);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scrollToSelected();
+      _update();
+    });
+  }
+
+  /// Brings the selected category into view (roughly centred).
+  void _scrollToSelected() {
+    if (!mounted || !_controller.hasClients || widget.selectedId == null) return;
+    final index = widget.categories.indexWhere((c) => c.id == widget.selectedId);
+    if (index <= 0) return;
+    final pos = _controller.position;
+    final target = HomeDesign.pagePadding + index * (_tileWidth + _gap) - (pos.viewportDimension - _tileWidth) / 2;
+    _controller.jumpTo(target.clamp(0.0, pos.maxScrollExtent));
   }
 
   void _update() {
@@ -124,6 +145,7 @@ class _CategoryStripState extends State<CategoryStrip> {
             separatorBuilder: (_, __) => const SizedBox(width: _gap),
             itemBuilder: (context, i) {
               final c = widget.categories[i];
+              final selected = c.id == widget.selectedId;
               return SizedBox(
                 width: _tileWidth,
                 child: InkWell(
@@ -133,14 +155,18 @@ class _CategoryStripState extends State<CategoryStrip> {
                     children: [
                       const SizedBox(height: 3),
                       // Round picture: the image fills a circle.
-                      _RoundCategoryPicture(category: c, size: 58),
+                      _RoundCategoryPicture(category: c, size: 58, selected: selected),
                       const SizedBox(height: 5),
                       Text(
                         c.name,
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
-                        style: HomeDesign.tileLabel.copyWith(fontSize: 10.5, fontWeight: FontWeight.w800),
+                        style: HomeDesign.tileLabel.copyWith(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w800,
+                          color: selected ? HomeDesign.brandGreenDark : null,
+                        ),
                       ),
                     ],
                   ),

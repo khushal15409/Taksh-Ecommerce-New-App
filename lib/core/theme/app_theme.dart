@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/routing/page_transitions.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/app_typography.dart';
 import 'package:taksh_e_commerce/core/theme/app_tokens.dart';
@@ -19,8 +20,8 @@ class AppTheme {
       scaffoldBackgroundColor: Colors.transparent,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android:
-              BackgroundPageTransitionsBuilder(ZoomPageTransitionsBuilder()),
+          // Same slide + fade as the router's pages (carries the backdrop).
+          TargetPlatform.android: SmoothPageTransitionsBuilder(),
           TargetPlatform.iOS:
               BackgroundPageTransitionsBuilder(CupertinoPageTransitionsBuilder()),
         },

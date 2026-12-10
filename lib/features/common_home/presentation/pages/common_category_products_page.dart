@@ -13,12 +13,15 @@ import 'package:taksh_e_commerce/features/common_home/domain/usecases/common_cat
 import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/cubit/common_listing_cubit.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/home_navigation.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/category_widgets.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/common_product_card.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/home_states.dart';
+import 'package:taksh_e_commerce/features/product/domain/entities/category.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
-/// Products of one category (common mode), 4 cards in every row, with the
-/// category's sub-categories as chips on top. Opened from a category card, the
+/// Products of one category (common mode), 4 cards in every row. On top: the
+/// same round category carousel as the home (tap one to switch category in
+/// place), then the category's sub-categories as chips. Opened from a category card, the
 /// home's category strip, a category banner or "View All" of similar products.
 ///
 /// [categoryId] may be a parent or a sub-category: a sub-category opens its
@@ -44,6 +47,10 @@ class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage>
   /// The parent category shown (null until the list arrives, or when the id
   /// is not in it: the products of [widget.categoryId] are listed anyway).
   CommonCategory? _parent;
+
+  /// Every top-level category, for the carousel on top (as the home shows it).
+  List<Category> _strip = const [];
+  List<CommonCategory> _all = const [];
   int? _subId;
   bool _resolved = false;
   bool _started = false;
@@ -94,6 +101,18 @@ class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage>
         if (parent != null) sub = wanted;
       }
       setState(() {
+        _all = list;
+        _strip = [
+          for (final c in list)
+            Category(
+              id: c.id,
+              name: c.name,
+              slug: '',
+              imageUrl: c.imageUrl,
+              iconUrl: c.iconUrl,
+              status: 'active',
+            ),
+        ];
         _parent = parent;
         _subId = parent?.children.any((s) => s.id == sub) == true ? sub : null;
         // Retried on the next location change when the list could not load.
@@ -108,6 +127,17 @@ class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage>
     _started = true;
     if (_scroll.hasClients) _scroll.jumpTo(0);
     _listing.load(_location, categoryId: id);
+  }
+
+  /// A category tapped in the top carousel: list its products here.
+  void _selectCategory(Category tapped) {
+    final next = _all.where((c) => c.id == tapped.id).firstOrNull;
+    if (next == null || next.id == _parent?.id) return;
+    setState(() {
+      _parent = next;
+      _subId = null;
+    });
+    _loadProducts();
   }
 
   void _selectSub(int? id) {
@@ -150,8 +180,35 @@ class _CommonCategoryProductsPageState extends State<CommonCategoryProductsPage>
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (_parent != null && _parent!.children.isNotEmpty)
-              _SubChips(parent: _parent!, selectedId: _subId, onSelect: _selectSub),
+            if (_strip.length > 1 || (_parent != null && _parent!.children.isNotEmpty))
+              Container(
+                width: double.infinity,
+                // A light wash of the theme colour behind the carousel.
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [HomeDesign.brandGreenSoft, Color.lerp(HomeDesign.brandGreenSoft, Colors.white, 0.7)!],
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    if (_strip.length > 1)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8, bottom: 4),
+                        child: CategoryStrip(
+                          // A new key per category scrolls the new one into view.
+                          key: ValueKey('strip-${_parent?.id}'),
+                          categories: _strip,
+                          selectedId: _parent?.id,
+                          onTap: _selectCategory,
+                        ),
+                      ),
+                    if (_parent != null && _parent!.children.isNotEmpty)
+                      _SubChips(parent: _parent!, selectedId: _subId, onSelect: _selectSub),
+                  ],
+                ),
+              ),
             const Divider(height: 1, color: HomeDesign.line),
             Expanded(child: _products(l10n)),
           ],

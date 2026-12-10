@@ -20,11 +20,16 @@ class CommonHomeHeader extends StatelessWidget {
   final VoidCallback onLocationTap;
   final VoidCallback onSearchTap;
 
+  /// Paint the theme wash under the status bar too (the page then leaves the
+  /// top inset to the header instead of wrapping it in a top SafeArea).
+  final bool extendUnderStatusBar;
+
   const CommonHomeHeader({
     super.key,
     required this.locationLabel,
     required this.onLocationTap,
     required this.onSearchTap,
+    this.extendUnderStatusBar = false,
   });
 
   @override
@@ -35,9 +40,32 @@ class CommonHomeHeader extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final logoWidth = (width * 0.22).clamp(72.0, 120.0);
     final iconBox = (width * 0.105).clamp(36.0, 46.0);
+    final brand = HomeDesign.brandGreen;
+    final topInset = extendUnderStatusBar ? MediaQuery.paddingOf(context).top : 0.0;
     return Container(
-      color: HomeDesign.page,
-      padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, 8, HomeDesign.pagePadding, 10),
+      // A light wash of the App Theme's colour (fading to near white), so the
+      // header follows the theme the admin picks.
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(brand, Colors.white, 0.78)!,
+            HomeDesign.brandGreenSoft,
+            Color.lerp(HomeDesign.brandGreenSoft, Colors.white, 0.55)!,
+          ],
+          stops: const [0, 0.55, 1],
+        ),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
+        boxShadow: [
+          BoxShadow(
+            color: brand.withOpacity(0.10),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      padding: EdgeInsets.fromLTRB(HomeDesign.pagePadding, 8 + topInset, HomeDesign.pagePadding, 12),
       child: Column(
         children: [
           Row(
@@ -52,7 +80,7 @@ class CommonHomeHeader extends StatelessWidget {
                 width: 1.2,
                 height: iconBox * 0.7,
                 margin: const EdgeInsets.symmetric(horizontal: 8),
-                color: HomeDesign.line,
+                color: Color.lerp(brand, Colors.white, 0.7),
               ),
               Expanded(
                 child: InkWell(

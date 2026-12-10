@@ -163,6 +163,8 @@ class _CommonHomeViewState extends State<_CommonHomeView> {
             // Festival wash / animation behind the home (nothing without a festival).
             const Positioned.fill(child: FestivalHomeBackdrop()),
             SafeArea(
+          // The header paints its theme wash under the status bar itself.
+          top: false,
           bottom: false,
           child: Column(
             children: [
@@ -173,6 +175,7 @@ class _CommonHomeViewState extends State<_CommonHomeView> {
                     locationLabel: catalogLocationLabel(readCatalogLocation(context)),
                     onLocationTap: _chooseLocation,
                     onSearchTap: () => context.push(AppRoutes.search),
+                    extendUnderStatusBar: true,
                   ),
                 ),
               ),

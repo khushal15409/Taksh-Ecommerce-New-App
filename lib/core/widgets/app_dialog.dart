@@ -7,19 +7,21 @@ enum AppDialogTone { brand, info, success, warning, danger }
 
 extension AppDialogToneColors on AppDialogTone {
   Color get color => switch (this) {
+        // Brand, success and info follow the App Theme's main colour and
+        // warning its accent, so every popup matches the active theme. Only
+        // danger stays red in every theme.
         AppDialogTone.brand => HomeDesign.brandGreen,
-        // Success stays green in every theme.
-        AppDialogTone.success => const Color(0xFF0E7A32),
-        AppDialogTone.info => const Color(0xFF1565C0),
-        AppDialogTone.warning => const Color(0xFFE8730C),
+        AppDialogTone.success => HomeDesign.brandGreen,
+        AppDialogTone.info => HomeDesign.brandGreen,
+        AppDialogTone.warning => HomeDesign.orange,
         AppDialogTone.danger => HomeDesign.discountRed,
       };
 
   Color get colorLight => switch (this) {
         AppDialogTone.brand => HomeDesign.ctaLight,
-        AppDialogTone.success => const Color(0xFF3FB86A),
-        AppDialogTone.info => const Color(0xFF4F9BEA),
-        AppDialogTone.warning => const Color(0xFFFFA24C),
+        AppDialogTone.success => HomeDesign.ctaLight,
+        AppDialogTone.info => HomeDesign.ctaLight,
+        AppDialogTone.warning => Color.lerp(HomeDesign.orange, Colors.white, 0.3)!,
         AppDialogTone.danger => const Color(0xFFFF6B6B),
       };
 }
@@ -179,7 +181,7 @@ class AppAlertDialog extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [c.withOpacity(dark ? 0.18 : 0.10), c.withOpacity(0)],
+                        colors: [c.withOpacity(dark ? 0.18 : 0.14), c.withOpacity(0)],
                       ),
                     ),
                   ),
@@ -227,7 +229,7 @@ class AppAlertDialog extends StatelessWidget {
                   top: 10,
                   right: 10,
                   child: Material(
-                    color: dark ? Colors.white10 : const Color(0xFFF2F4F3),
+                    color: dark ? Colors.white10 : Color.lerp(c, Colors.white, 0.9),
                     shape: const CircleBorder(),
                     child: InkWell(
                       customBorder: const CircleBorder(),
@@ -273,7 +275,10 @@ class _DialogActions extends StatelessWidget {
       ),
       foregroundColor: const WidgetStatePropertyAll(Colors.white),
       overlayColor: WidgetStatePropertyAll(Colors.white.withOpacity(0.12)),
-      elevation: const WidgetStatePropertyAll(0),
+      elevation: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.disabled) ? 0 : 3,
+      ),
+      shadowColor: WidgetStatePropertyAll(c.withOpacity(0.35)),
       minimumSize: const WidgetStatePropertyAll(size),
       padding: const WidgetStatePropertyAll(padding),
       shape: const WidgetStatePropertyAll(shape),
@@ -281,9 +286,21 @@ class _DialogActions extends StatelessWidget {
     );
 
     final secondary = ButtonStyle(
-      backgroundColor: WidgetStatePropertyAll(dark ? Colors.white10 : const Color(0xFFF2F4F3)),
+      // Light tint of the popup's colour, so "Cancel" matches the theme too.
+      // (Danger popups keep a neutral grey "Cancel".)
+      backgroundColor: WidgetStatePropertyAll(
+        dark
+            ? Colors.white10
+            : tone == AppDialogTone.danger
+                ? const Color(0xFFF2F4F3)
+                : Color.lerp(c, Colors.white, 0.9),
+      ),
       foregroundColor: WidgetStateProperty.resolveWith((s) {
-        final base = dark ? Colors.white70 : HomeDesign.inkSoft;
+        final base = dark
+            ? Colors.white70
+            : tone == AppDialogTone.danger
+                ? HomeDesign.inkSoft
+                : Color.lerp(c, HomeDesign.ink, 0.35)!;
         return s.contains(WidgetState.disabled) ? base.withOpacity(0.45) : base;
       }),
       overlayColor: WidgetStatePropertyAll(c.withOpacity(0.08)),

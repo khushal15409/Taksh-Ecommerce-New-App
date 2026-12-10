@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:taksh_e_commerce/core/routing/page_transitions.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/home_mode_gate.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_home_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_categories_page.dart';
@@ -981,28 +982,17 @@ class AppRouter {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) {
-    return FadeTransition(
-      opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
-      child: child,
-    );
-  }
+  ) =>
+      AppTransitions.fadeScale(context, animation, secondaryAnimation, child);
 
-  /// Slide transition (from right)
+  /// Slide transition (from right, with a fade; see [AppTransitions.slide]).
   static Widget _slideTransition(
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) {
-    const begin = Offset(1.0, 0.0);
-    const end = Offset.zero;
-    const curve = Curves.easeInOut;
-
-    final tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-
-    return SlideTransition(position: animation.drive(tween), child: child);
-  }
+  ) =>
+      AppTransitions.slide(context, animation, secondaryAnimation, child);
 }
 
 // ==================== Placeholder Pages ====================

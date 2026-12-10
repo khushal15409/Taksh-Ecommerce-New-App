@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:taksh_e_commerce/core/utils/secure_store.dart';
@@ -501,6 +502,38 @@ class CartCubit extends Cubit<CartState> {
     required int productVariantId,
     required int qty,
     String? deliveryType,
+  }) =>
+      _endBusyOnError(() => _addItemToCart(
+            productVariantId: productVariantId,
+            qty: qty,
+            deliveryType: deliveryType,
+          ));
+
+  /// Runs one cart change. Should anything unexpected throw on the way (after
+  /// the "adding / updating / removing" state was emitted), that busy state is
+  /// ended with the last known cart, so no add / quantity button keeps
+  /// spinning forever (the server may well have applied the change: the cart
+  /// is fetched again to show it).
+  Future<void> _endBusyOnError(Future<void> Function() change) async {
+    try {
+      await change();
+    } catch (error, stack) {
+      debugPrint('CartCubit: cart change failed unexpectedly: $error\n$stack');
+      if (isClosed) return;
+      emit(CartLoaded(_lastKnownCart ?? Cart.empty()));
+      try {
+        await _fetchAndStoreDeliveryBucket(_activeDeliveryType);
+        if (!isClosed) emit(CartLoaded(_lastKnownCart ?? Cart.empty()));
+      } catch (_) {
+        // Keep the last known cart.
+      }
+    }
+  }
+
+  Future<void> _addItemToCart({
+    required int productVariantId,
+    required int qty,
+    String? deliveryType,
   }) async {
     if (isClosed) return;
 
@@ -635,11 +668,11 @@ class CartCubit extends Cubit<CartState> {
   }) async {
     if (isClosed || !_updatingCartItemIds.add(cartItemId)) return;
     try {
-      await _updateItem(
+      await _endBusyOnError(() => _updateItem(
         cartItemId: cartItemId,
         qty: qty,
         deliveryType: deliveryType,
-      );
+      ));
     } finally {
       _updatingCartItemIds.remove(cartItemId);
     }
@@ -688,7 +721,10 @@ class CartCubit extends Cubit<CartState> {
     });
   }
 
-  Future<void> removeItem(int itemId, {String? deliveryType}) async {
+  Future<void> removeItem(int itemId, {String? deliveryType}) =>
+      _endBusyOnError(() => _removeItem(itemId, deliveryType: deliveryType));
+
+  Future<void> _removeItem(int itemId, {String? deliveryType}) async {
     if (isClosed) return;
     emit(RemovingFromCart(currentCart: _lastKnownCart, cartItemId: itemId));
 
