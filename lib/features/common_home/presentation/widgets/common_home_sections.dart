@@ -10,6 +10,8 @@ import 'package:taksh_e_commerce/features/common_home/presentation/home_navigati
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/category_widgets.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/home_section_header.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/nearby_shops_section.dart' show ShopCardCompact;
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/popular_services_section.dart' show openHomeService;
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/product_layouts.dart';
 import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
 import 'package:taksh_e_commerce/features/home/data/models/dashboard_section_model.dart';
