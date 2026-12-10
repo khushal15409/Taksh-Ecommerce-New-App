@@ -5,6 +5,7 @@ import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/widgets/product_add_to_cart_button.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/delivery_tag.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/wishlist_heart_button.dart';
 import 'package:taksh_e_commerce/features/product/domain/usecases/get_ecommerce_product_details.dart';
@@ -180,7 +181,15 @@ class _ProductCardState extends State<ProductCard>
             children: [
               _buildVisualCard(product, isCompact, discount),
               SizedBox(height: isCompact ? 6 : 7),
-              if (_isQuick) ...[
+              // Common screens send a tag for every card (Quick, or the Standard
+              // 1 / 2 day estimate); older screens keep the Quick-only chip.
+              if (DeliveryTag.hasLabel(product)) ...[
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: DeliveryTag(product: product, compact: isCompact),
+                ),
+                const SizedBox(height: 4),
+              ] else if (_isQuick) ...[
                 _buildDeliveryChip(isCompact),
                 const SizedBox(height: 4),
               ],

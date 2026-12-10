@@ -10,10 +10,7 @@ import 'package:taksh_e_commerce/features/common_home/presentation/home_navigati
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/category_widgets.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/home_section_header.dart';
-import 'package:taksh_e_commerce/features/common_home/presentation/widgets/nearby_shops_section.dart';
-import 'package:taksh_e_commerce/features/common_home/presentation/widgets/popular_services_section.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/widgets/product_layouts.dart';
-import 'package:taksh_e_commerce/features/common_home/presentation/widgets/promo_banner.dart';
 import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
 import 'package:taksh_e_commerce/features/home/data/models/dashboard_section_model.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/banner_carousel.dart';
@@ -75,8 +72,9 @@ HomeSectionKind homeSectionKindOf(DashboardSectionModel section) {
   return HomeSectionKind.productRail;
 }
 
-/// Every section of the common home in the server's order, then Popular
-/// Services and Recommended Shops, then the bottom banners.
+/// Exactly the sections the admin made (Admin > App Dashboard), in the
+/// server's order, then the bottom banners. Nothing is added by the app:
+/// no default promo banner, services or shops rows.
 class CommonHomeSections extends StatelessWidget {
   final CommonDashboard dashboard;
   final CatalogLocation location;
@@ -94,11 +92,6 @@ class CommonHomeSections extends StatelessWidget {
     final slots = groupBannersBySlot(bannerSection?.banners ?? const <BannerModel>[]);
     final middle = slots[BannerSlot.middle]!;
     final placedMiddle = <BannerModel>{};
-
-    // Where the in-app promo banner goes when the admin set no top banner:
-    // under the category strip (or first, without a strip).
-    var promoAt = 0;
-    var topBannerShown = false;
 
     Widget gap(Widget child) => Padding(
           padding: const EdgeInsets.only(bottom: HomeDesign.sectionGap),
@@ -124,13 +117,9 @@ class CommonHomeSections extends StatelessWidget {
             categories: section.categories,
             onTap: (c) => context.push(AppRoutes.categoriesToCategory(c.id)),
           )));
-          if (promoAt == 0) promoAt = children.length;
         case HomeSectionKind.banners:
           final top = section.key == 'Banners' ? slots[BannerSlot.top]! : section.banners;
-          if (top.isNotEmpty) {
-            children.add(carousel(top));
-            topBannerShown = true;
-          }
+          if (top.isNotEmpty) children.add(carousel(top));
         case HomeSectionKind.categoryCards:
           children.add(gap(Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,13 +235,6 @@ class CommonHomeSections extends StatelessWidget {
     // Middle banners without (or with an unknown) section: after the sections.
     final unplaced = middle.where((b) => !placedMiddle.contains(b)).toList();
     if (unplaced.isNotEmpty) children.add(carousel(unplaced));
-
-    if (!topBannerShown) {
-      children.insert(promoAt, gap(HomePromoBanner(onTap: () => context.push(AppRoutes.shops))));
-    }
-
-    children.add(const PopularServicesSection());
-    children.add(NearbyShopsSection(location: location));
 
     final bottom = slots[BannerSlot.bottom]!;
     if (bottom.isNotEmpty) children.add(carousel(bottom));

@@ -11,6 +11,11 @@ class DeliveryTag extends StatelessWidget {
 
   const DeliveryTag({super.key, required this.product, this.compact = false});
 
+  /// Whether the server sent a tag for this card. Only the common screens send one
+  /// (Quick: "Quick delivery"; Standard: "Delivery in 1 day" before the cut-off time,
+  /// "Delivery in 2 days" after it), so the older screens stay exactly as they were.
+  static bool hasLabel(ProductEntity product) => product.deliveryLabel?.trim().isNotEmpty ?? false;
+
   @override
   Widget build(BuildContext context) {
     final quick = product.isQuick;

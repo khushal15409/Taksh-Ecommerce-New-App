@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/widgets/product_add_to_cart_button.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/delivery_tag.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/wishlist_heart_button.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
@@ -123,8 +124,9 @@ class _HeartDisc extends StatelessWidget {
 }
 
 /// Product card of the common home design: discount pill, wishlist heart,
-/// image, name, price + MRP and the orange add button. No Quick / Standard tag:
-/// the app has one dashboard (the cart still files the product by its version).
+/// image, name, price + MRP, the orange add button and, at the bottom, the
+/// delivery tag the server sent (Quick, or the Standard 1 / 2 day estimate).
+/// The cart files the product by its own version.
 class CommonProductCard extends StatelessWidget {
   final ProductModel product;
   final VoidCallback? onTap;
@@ -140,7 +142,8 @@ class CommonProductCard extends StatelessWidget {
 
     // Height budget (parent gives commonCardHeight(w) = 0.86w + 94):
     // padding 8 + 8, gap 6, name 32, gap 4, price/add row <= 34 => 92 fixed,
-    // the picture box takes the rest (0.86w + 2).
+    // plus gap 4 + tag 18 when there is a delivery tag; the picture box
+    // (Expanded) takes the rest, so the card never overflows.
     return Material(
       color: Colors.white,
       borderRadius: HomeDesign.cardRadius,
@@ -248,6 +251,16 @@ class CommonProductCard extends StatelessWidget {
                   ),
                 ],
               ),
+              if (DeliveryTag.hasLabel(product)) ...[
+                const SizedBox(height: 4),
+                SizedBox(
+                  height: 18,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: DeliveryTag(product: product, compact: true),
+                  ),
+                ),
+              ],
             ],
           ),
         ),
@@ -423,6 +436,23 @@ class CompactProductCard extends StatelessWidget {
                   ),
                 ),
               ),
+              // Delivery tag (Quick / Standard 1-2 days). The picture box above is
+              // Expanded, so it gives up these 20 px and the card keeps its height.
+              // Align (not FittedBox): the tag's text is Flexible and needs a width
+              // limit, so a long tag ends in "..." inside the card.
+              if (DeliveryTag.hasLabel(product)) ...[
+                const SizedBox(height: 2),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: SizedBox(
+                    height: 18,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: DeliveryTag(product: product, compact: true),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

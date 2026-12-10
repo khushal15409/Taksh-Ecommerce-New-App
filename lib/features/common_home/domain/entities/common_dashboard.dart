@@ -18,8 +18,10 @@ class CommonDashboard extends Equatable {
     required this.sections,
   });
 
-  /// True when no section has anything to show.
-  bool get isEmpty => sections.every((s) => s.key == 'Logo' || s.data.isEmpty);
+  /// True when no section has anything to show. Services / shops sections carry
+  /// their items in their own lists (their `data` is empty on purpose).
+  bool get isEmpty => sections.every((s) =>
+      s.key == 'Logo' || (s.data.isEmpty && s.sectionServices.isEmpty && s.sectionShops.isEmpty));
 
   @override
   List<Object?> get props => [locationValid, quickServiceable, quickRadiusKm, sections];
