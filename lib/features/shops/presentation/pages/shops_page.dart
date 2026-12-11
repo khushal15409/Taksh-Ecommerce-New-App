@@ -37,6 +37,9 @@ class _ShopsPageState extends State<ShopsPage> {
   List<ShopCategory> _categories = const [];
   int? _categoryId;
   String _sort = 'popular';
+
+  /// The customer picked a sort themselves: a new location keeps it.
+  bool _sortChosen = false;
   String _search = '';
   int _page = 1;
   int _total = 0;
@@ -194,16 +197,32 @@ class _ShopsPageState extends State<ShopsPage> {
     );
     if (picked != null && picked != _sort) {
       _sort = picked;
+      _sortChosen = true;
       _load(reset: true);
     }
   }
 
+  /// Another address / place was chosen: list the shops that deliver there.
+  void _onLocation(CatalogLocation location) {
+    if (location.key == _location.key) return;
+    _location = location;
+    if (!_location.hasCoordinates && _sort == 'nearest') {
+      _sort = 'popular'; // "Nearest" needs coordinates
+    } else if (_location.hasCoordinates && !_sortChosen) {
+      _sort = 'nearest';
+    }
+    _load(reset: true);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppBackground.scaffold(context, kShopsPageBg),
-      appBar: _appBar(),
-      body: SafeArea(top: false, child: _scrollView()),
+    return CatalogLocationListener(
+      onChanged: _onLocation,
+      child: Scaffold(
+        backgroundColor: AppBackground.scaffold(context, kShopsPageBg),
+        appBar: _appBar(),
+        body: SafeArea(top: false, child: _scrollView()),
+      ),
     );
   }
 

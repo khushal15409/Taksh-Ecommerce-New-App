@@ -419,6 +419,24 @@ class CartCubit extends Cubit<CartState> {
     return failureMessage;
   }
 
+  /// Stores the bucket a cart change (add / update / remove) answered with. The server
+  /// returns the whole bucket in that answer, priced exactly as GET cart prices it (same
+  /// delivery type and address), so it is used as is and the cart is not fetched again
+  /// (that second request made every "+" tap twice as slow). When the answer does not
+  /// look like the changed bucket ([looksComplete] is false, e.g. an older server that
+  /// sends no cart), the bucket is fetched as before.
+  Future<String?> _storeChangeAnswer(
+    String deliveryType,
+    Cart cart, {
+    required bool Function(Cart cart) looksComplete,
+  }) async {
+    if (looksComplete(cart)) {
+      _storeCart(deliveryType, cart);
+      return null;
+    }
+    return _fetchAndStoreDeliveryBucket(deliveryType);
+  }
+
   Future<void> setGuestToken(String? token) async {
     _guestToken = token;
     if (token != null) {
@@ -565,8 +583,12 @@ class CartCubit extends Cubit<CartState> {
       emit(CartError(failure.message));
     }, (cart) async {
       _saveGuestTokenIfPresent(cart.guestToken);
-      final refreshFailure = await _fetchAndStoreDeliveryBucket(
+      final refreshFailure = await _storeChangeAnswer(
         resolvedDeliveryType,
+        cart,
+        // The added product must be in the answer.
+        looksComplete: (c) =>
+            c.items.any((item) => item.productVariantId == productVariantId),
       );
       if (isClosed) return;
       if (refreshFailure != null && refreshFailure != 'closed') {
@@ -726,8 +748,12 @@ class CartCubit extends Cubit<CartState> {
       emit(CartError(failure.message));
     }, (cart) async {
       _saveGuestTokenIfPresent(cart.guestToken);
-      final refreshFailure = await _fetchAndStoreDeliveryBucket(
+      final refreshFailure = await _storeChangeAnswer(
         resolvedDeliveryType,
+        cart,
+        // The changed line must be in the answer with its new quantity.
+        looksComplete: (c) =>
+            c.items.any((item) => item.id == cartItemId && item.qty == qty),
       );
       if (isClosed) return;
       if (refreshFailure != null && refreshFailure != 'closed') {
@@ -767,8 +793,13 @@ class CartCubit extends Cubit<CartState> {
       emit(CartError(failure.message));
     }, (cart) async {
       _saveGuestTokenIfPresent(cart.guestToken);
-      final refreshFailure = await _fetchAndStoreDeliveryBucket(
+      // An empty answer is ambiguous (the last line went, or an older server sent no
+      // cart): only a non-empty answer without the removed line is used as is.
+      final refreshFailure = await _storeChangeAnswer(
         resolvedDeliveryType,
+        cart,
+        looksComplete: (c) =>
+            c.items.isNotEmpty && c.items.every((item) => item.id != itemId),
       );
       if (isClosed) return;
       if (refreshFailure != null && refreshFailure != 'closed') {

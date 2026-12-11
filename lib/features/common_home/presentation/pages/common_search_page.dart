@@ -9,6 +9,7 @@ import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:taksh_e_commerce/core/image_search/image_search.dart';
+import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/cubit/common_search_cubit.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/home_navigation.dart';
@@ -118,13 +119,25 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
   void _run(String value) {
     if (!mounted) return;
     final snapshot = readCatalogLocation(context);
+    _searchedKey = snapshot.location.key;
     context.read<CommonSearchCubit>().search(snapshot.location, value);
+  }
+
+  /// Location key of the last search, so results follow a new address.
+  String? _searchedKey;
+
+  void _onLocation(CatalogLocation location) {
+    if (_searchedKey == null || location.key == _searchedKey) return;
+    if (_text.text.trim().isEmpty) return;
+    _run(_text.text);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
+    return CatalogLocationListener(
+      onChanged: _onLocation,
+      child: Scaffold(
       backgroundColor: AppBackground.scaffold(context, HomeDesign.page),
       appBar: AppBar(
         backgroundColor: HomeDesign.page,
@@ -268,6 +281,7 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
           );
         },
       ),
+    ),
     );
   }
 }

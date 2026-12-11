@@ -115,7 +115,20 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
   @override
   void initState() {
     super.initState();
+    // Another address chosen (or a pincode typed): check again whether this
+    // shop delivers there, so the "does not deliver" banner stays right.
+    DeliveryContext.instance.addListener(_onDeliveryPlace);
     _load();
+  }
+
+  void _onDeliveryPlace() {
+    if (mounted && _shop != null) _checkAvailability();
+  }
+
+  @override
+  void dispose() {
+    DeliveryContext.instance.removeListener(_onDeliveryPlace);
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -502,13 +515,42 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
             ],
           ),
         );
+    // Only business details: the seller's phone, email and street address are
+    // never sent or shown (orders and help go through Taksh).
+    final about = shop.about;
+    final categories =
+        (about?.categories.isNotEmpty ?? false) ? about!.categories : shop.categories;
+    final since = about?.memberSince;
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final distance = shop.distanceKm;
     final rows = <Widget>[
       row(Icons.storefront_rounded, 'Shop', shop.name),
-      if (shop.location != null)
+      if (about?.businessName != null)
+        row(Icons.business_rounded, 'Business name', about!.businessName!),
+      if (about?.ownerName != null)
+        row(Icons.person_outline_rounded, 'Owner', about!.ownerName!),
+      if (about?.verified ?? false)
+        row(Icons.verified_outlined, 'Status', 'Verified seller'),
+      if (since != null)
+        row(Icons.event_available_outlined, 'Selling on Taksh since',
+            '${months[since.month - 1]} ${since.year}'),
+      if (about?.area != null)
+        row(Icons.location_on_outlined, 'Location', about!.area!)
+      else if (shop.location != null)
         row(Icons.location_on_outlined, 'Location', shop.location!),
-      if (shop.categories.isNotEmpty)
-        row(Icons.category_outlined, 'Sells', shop.categories.join(', ')),
+      if (distance != null)
+        row(Icons.near_me_outlined, 'Distance',
+            '${distance.toStringAsFixed(1)} km away${shop.quickAvailable ? ' • Quick delivery' : ''}'),
+      if (categories.isNotEmpty)
+        row(Icons.category_outlined, 'Sells', categories.join(', ')),
       row(Icons.inventory_2_outlined, 'Products', '${shop.productsCount}'),
+      if (shop.reviewsCount > 0)
+        row(Icons.star_outline_rounded, 'Rating',
+            '${shop.rating.toStringAsFixed(1)} (${shop.reviewsCount} reviews)'),
+      if (about?.gstNumber != null)
+        row(Icons.receipt_long_outlined, 'GSTIN', about!.gstNumber!),
+      if (about?.fssaiNumber != null)
+        row(Icons.verified_user_outlined, 'FSSAI licence no.', about!.fssaiNumber!),
     ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),

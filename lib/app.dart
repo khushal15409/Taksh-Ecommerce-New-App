@@ -298,7 +298,9 @@ Future<void> runApp(AppConfig config) async {
 
     // Push notifications (Firebase). Never blocks or fails start-up: without a matching
     // google-services.json it logs and the app runs as before.
-    await PushNotificationService.instance.initialize(
+    // Started now and awaited together with the cached theme below (they do not depend on
+    // each other), so start-up waits for the slowest one instead of all of them in a row.
+    final pushReady = PushNotificationService.instance.initialize(
       apiClient: getIt<ApiClient>(),
       router: getIt<AppRouter>(),
     );
@@ -317,8 +319,11 @@ Future<void> runApp(AppConfig config) async {
 
     // App Theme: apply the last known theme now (no colour flash), then ask the
     // server for the admin's current choice in the background.
-    await AppThemeController.instance.loadCached();
-    await FestivalController.instance.loadCached();
+    await Future.wait<void>([
+      pushReady,
+      AppThemeController.instance.loadCached(),
+      FestivalController.instance.loadCached(),
+    ]);
     AppThemeController.instance.refresh();
 
     // Run the app

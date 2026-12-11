@@ -139,6 +139,7 @@ class CommonHomeSections extends StatelessWidget {
         case HomeSectionKind.designedProducts:
           children.add(gap(DesignedProductSection(
             section: section,
+            compactCards: true,
             onProductTap: (p) => openCommonProduct(context, p),
             onViewAllTap: () => openCommonViewAll(context, section.key, section.products),
           )));

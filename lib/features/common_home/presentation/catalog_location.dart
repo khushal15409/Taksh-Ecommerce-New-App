@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/location/guest_location.dart';
 import 'package:taksh_e_commerce/core/utils/quick_location.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/address.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_bloc.dart';
+import 'package:taksh_e_commerce/features/address/presentation/bloc/address_event.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_state.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
@@ -100,4 +103,84 @@ String? catalogLocationLabel(CatalogLocationSnapshot snapshot) {
   final guest = GuestLocation.instance;
   if (guest.hasLocation && guest.label.trim().isNotEmpty) return guest.label.trim();
   return null;
+}
+
+/// Tells [onChanged] the customer's catalog location every time it may have
+/// changed: another address selected (or the addresses finished loading), a
+/// place picked while signed out, the device location found, sign in / out.
+/// Never while the addresses are still loading. The screen compares
+/// `location.key` with what it last loaded and reloads only when it differs.
+///
+/// Safe on any screen: when a bloc is not reachable it is simply not watched.
+class CatalogLocationListener extends StatefulWidget {
+  final ValueChanged<CatalogLocation> onChanged;
+  final Widget child;
+
+  const CatalogLocationListener({super.key, required this.onChanged, required this.child});
+
+  @override
+  State<CatalogLocationListener> createState() => _CatalogLocationListenerState();
+}
+
+class _CatalogLocationListenerState extends State<CatalogLocationListener> {
+  final _subscriptions = <StreamSubscription<Object?>>[];
+
+  @override
+  void initState() {
+    super.initState();
+    GuestLocation.instance.addListener(_check);
+    GuestLocation.instance.ensureLoaded();
+    void watch<T extends BlocBase<Object?>>() {
+      try {
+        _subscriptions.add(context.read<T>().stream.listen((_) => _check()));
+      } catch (_) {
+        // Not provided above this screen: nothing to watch.
+      }
+    }
+
+    watch<AuthBloc>();
+    watch<AddressBloc>();
+    watch<SplashCubit>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadAddressesIfNeeded();
+      _check();
+    });
+  }
+
+  /// Signed in but the addresses were never asked for: ask, so the screen
+  /// does not wait for them forever.
+  void _loadAddressesIfNeeded() {
+    if (!mounted) return;
+    try {
+      if (context.read<AuthBloc>().state is! Authenticated) return;
+      final bloc = context.read<AddressBloc>();
+      if (bloc.state is AddressInitial) bloc.add(const LoadAddressesEvent());
+    } catch (_) {
+      // Blocs not reachable here.
+    }
+  }
+
+  void _check() {
+    if (!mounted) return;
+    final CatalogLocationSnapshot snapshot;
+    try {
+      snapshot = readCatalogLocation(context);
+    } catch (_) {
+      return; // location blocs not reachable here
+    }
+    if (snapshot.pending) return;
+    widget.onChanged(snapshot.location);
+  }
+
+  @override
+  void dispose() {
+    GuestLocation.instance.removeListener(_check);
+    for (final s in _subscriptions) {
+      s.cancel();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

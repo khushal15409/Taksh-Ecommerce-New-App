@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
@@ -69,6 +71,41 @@ class GoLiveGuard {
   static void prefetch({required int productId}) {
     if (!DeliveryContext.instance.hasLocation) return;
     _check(productId: productId).then((_) {}, onError: (_) {});
+  }
+
+  static final Set<int> _warmQueue = <int>{};
+  static bool _warmScheduled = false;
+
+  /// A listed card with an "Add" button asks for its product's answer in the background.
+  /// The cards built together (one screen of a list) are asked in ONE request, and the
+  /// answers are cached, so the "+" tap no longer waits for a Go Live request. Silent:
+  /// nothing is shown or blocked, errors are ignored, the tap still checks as before.
+  static void warm(int productId) {
+    if (productId <= 0 || !DeliveryContext.instance.hasLocation) return;
+    _warmQueue.add(productId);
+    if (_warmScheduled) return;
+    _warmScheduled = true;
+    scheduleMicrotask(_flushWarm);
+  }
+
+  static void _flushWarm() {
+    _warmScheduled = false;
+    final ids = _warmQueue.toList();
+    _warmQueue.clear();
+    if (ids.isEmpty) return;
+    try {
+      final ctx = DeliveryContext.instance;
+      if (!ctx.hasLocation) return;
+      final pincode = ctx.pincode;
+      final addressId = (pincode == null) ? ctx.serverAddressId : null;
+      // Same place as [_check] asks for, so the tap finds these answers.
+      _api.warmProducts(ids, pincode: pincode, addressId: addressId).then(
+            (_) {},
+            onError: (_) {},
+          );
+    } catch (_) {
+      // Best effort only.
+    }
   }
 
   static Future<GoLiveAnswer> _check({int? productId, int? variantId}) async {

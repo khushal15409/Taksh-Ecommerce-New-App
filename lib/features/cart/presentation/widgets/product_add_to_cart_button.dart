@@ -285,6 +285,8 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
   @override
   void initState() {
     super.initState();
+    // The Go Live answer is asked with the other cards on screen, so the tap is instant.
+    GoLiveGuard.warm(widget.productId);
     _discoverVariantsIfNeeded();
   }
 
@@ -292,6 +294,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
   void didUpdateWidget(covariant ProductAddToCartButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.productId != widget.productId) {
+      GoLiveGuard.warm(widget.productId);
       _discoveredVariants = null;
       _discoverVariantsIfNeeded();
     }
@@ -483,6 +486,11 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
     }
 
     return BlocBuilder<CartCubit, CartState>(
+      // Only a change that concerns THIS product rebuilds it (one add emits several
+      // states and every card on screen listens). The card's own changes (variants
+      // found, a tap in progress) rebuild it through setState as before.
+      buildWhen: (previous, current) =>
+          _cartViewKey(previous) != _cartViewKey(current),
       builder: (context, cartState) {
         final cart = _getCartFromState(cartState);
 
@@ -554,6 +562,38 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
         );
       },
     );
+  }
+
+  /// Everything [build] reads from a cart state for this product: whether there is a cart,
+  /// this product's lines (id, variant, quantity, delivery type) and whether one of them
+  /// is being added / updated / removed. Equal keys build the same button.
+  String _cartViewKey(CartState state) {
+    final cart = _getCartFromState(state);
+    if (cart == null) return 'none';
+
+    final variantIds = <int>{
+      ...?_effectiveVariants?.map((v) => v.id),
+      if (_effectiveVariantId != null) _effectiveVariantId!,
+    };
+    final lines = cart.items
+        .where((item) => variantIds.contains(item.productVariantId))
+        .toList();
+    final buffer = StringBuffer('cart');
+    for (final item in lines) {
+      buffer.write('|${item.id}:${item.productVariantId}:${item.qty}:${item.isExpress30}');
+    }
+
+    final busy = switch (state) {
+      AddingToCart(:final productVariantId, :final deliveryType) =>
+        variantIds.contains(productVariantId) ? 'add:$productVariantId:$deliveryType' : '',
+      UpdatingCartItem(:final cartItemId) =>
+        lines.any((item) => item.id == cartItemId) ? 'upd:$cartItemId' : '',
+      RemovingFromCart(:final cartItemId) =>
+        lines.any((item) => item.id == cartItemId) ? 'rm:$cartItemId' : '',
+      _ => '',
+    };
+    buffer.write('#$busy');
+    return buffer.toString();
   }
 
   /// Get cart from various state types (including loading states that preserve cart)

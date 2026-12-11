@@ -291,11 +291,15 @@ class CompactProductCard extends StatelessWidget {
 
   const CompactProductCard({super.key, required this.product, this.onTap, this.quickFallback = false});
 
+  /// Height of the bottom row: delivery tag on the left, "+" on the right.
+  static const double actionRowHeight = 26;
+
   /// Height of a card [width] wide.
   ///
-  /// Fixed part 59 (padding 4 + 4, gap 5, name 26, gap 2, price 18) plus a
-  /// picture box of 0.92 * width + 3: never overflows at any width.
-  static double heightFor(double width) => width * 0.92 + 62;
+  /// Fixed part 59 (padding 4 + 4, gap 5, name 26, gap 2, price 18), the
+  /// bottom row (gap 3 + [actionRowHeight]) plus a picture box of
+  /// 0.92 * width + 3: never overflows at any width.
+  static double heightFor(double width) => width * 0.92 + 62 + 3 + actionRowHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -373,31 +377,6 @@ class CompactProductCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // "+" (or the quantity pill once added), scaled down to fit the card.
-                    Positioned(
-                      left: 0,
-                      right: 2,
-                      bottom: 2,
-                      height: 28,
-                      child: Align(
-                        alignment: Alignment.bottomRight,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.bottomRight,
-                          child: ProductAddToCartButton(
-                            productId: product.id,
-                            productVariantId: product.productVariantId,
-                            style: ProductAddToCartButtonStyle.outlinedGreen,
-                            inStock: product.canOrder,
-                            isQuickDelivery: quickFallback ? (product.isExpress30 ?? true) : isQuickBucket(product),
-                            variants: product.variants,
-                            productName: product.name,
-                            productImageUrl: image,
-                            compactCircle: true,
-                          ),
-                        ),
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -436,23 +415,55 @@ class CompactProductCard extends StatelessWidget {
                   ),
                 ),
               ),
-              // Delivery tag (Quick / Standard 1-2 days). The picture box above is
-              // Expanded, so it gives up these 20 px and the card keeps its height.
-              // Align (not FittedBox): the tag's text is Flexible and needs a width
-              // limit, so a long tag ends in "..." inside the card.
-              if (DeliveryTag.hasLabel(product)) ...[
-                const SizedBox(height: 2),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: SizedBox(
-                    height: 18,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: DeliveryTag(product: product, compact: true),
-                    ),
-                  ),
+              // Bottom row: the delivery time (Quick "15 min" / Standard "2 days",
+              // worked out by the server from the shop's distance) on the left
+              // and the "+" (or the quantity pill once added) on the right.
+              const SizedBox(height: 3),
+              SizedBox(
+                height: actionRowHeight,
+                child: LayoutBuilder(
+                  builder: (context, row) {
+                    final hasTag = DeliveryTag.hasLabel(product);
+                    // With a tag the button keeps at most ~60% of the row, so
+                    // the tag stays readable (it ends in "..." if still too long).
+                    final buttonMax = hasTag ? row.maxWidth * 0.6 : row.maxWidth;
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: hasTag
+                              ? Padding(
+                                  padding: const EdgeInsets.only(left: 2),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: DeliveryTag(product: product, compact: true),
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                        const SizedBox(width: 3),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: buttonMax, maxHeight: actionRowHeight),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerRight,
+                            child: ProductAddToCartButton(
+                              productId: product.id,
+                              productVariantId: product.productVariantId,
+                              style: ProductAddToCartButtonStyle.outlinedGreen,
+                              inStock: product.canOrder,
+                              isQuickDelivery: quickFallback ? (product.isExpress30 ?? true) : isQuickBucket(product),
+                              variants: product.variants,
+                              productName: product.name,
+                              productImageUrl: image,
+                              compactCircle: true,
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
-              ],
+              ),
             ],
           ),
         ),

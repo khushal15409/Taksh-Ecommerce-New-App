@@ -28,6 +28,7 @@ class GoLiveApi {
 
   final Map<String, _Cached> _cache = {};
   final Map<String, Future<dynamic>> _inFlight = {};
+  final Map<String, Future<void>> _warming = {};
   final List<DateTime> _sent = [];
 
   void clearCache() => _cache.clear();
@@ -84,6 +85,86 @@ class GoLiveApi {
     );
     if (data == null) return const GoLiveAnswer.notDeployed();
     return GoLiveAnswer.fromJson(data);
+  }
+
+  /// Asks several products at once (one `POST /go-live/products`) and keeps each answer
+  /// exactly as [checkProduct] would have received it for that product (the server builds
+  /// both with the same check), so a later "Add" tap on a listed card is answered from the
+  /// cache instead of waiting for a request. While the batch is running, a [checkProduct]
+  /// for one of its products waits for it rather than sending its own request.
+  ///
+  /// Best effort and silent: products already answered or being asked are skipped, nothing
+  /// is sent when the per-minute budget is getting low (the taps themselves must never run
+  /// out of it), and a product the batch did not answer is simply asked on its own later.
+  Future<void> warmProducts(
+    Iterable<int> productIds, {
+    String? pincode,
+    int? addressId,
+  }) async {
+    final query = _where(pincode: pincode, addressId: addressId);
+    final now = DateTime.now();
+    final ids = <int>[];
+    for (final id in productIds.toSet()) {
+      final key = _key('GET', '/go-live/products/$id', query, null);
+      final hit = _cache[key];
+      if (hit != null && now.difference(hit.at) < _ttl) continue;
+      if (_inFlight.containsKey(key) || _warming.containsKey(key)) continue;
+      ids.add(id);
+      if (ids.length == maxBulk) break;
+    }
+    if (ids.isEmpty || !_hasWarmBudget) return;
+
+    final batch = _send(
+      'POST',
+      '/go-live/products',
+      null,
+      {...query, 'product_ids': ids},
+      false,
+    ).then((data) {
+      if (data == null) return; // older backend: single checks answer "not deployed"
+      final at = DateTime.now();
+      final lines = data['lines'];
+      if (lines is! List) return;
+      final echoed = data['pincode'];
+      for (final line in lines.whereType<Map>()) {
+        final id = int.tryParse('${line['product_id']}');
+        // Only "available" is kept: a product that is not available is asked on its own
+        // at the tap, so the customer sees exactly the message that check gives.
+        if (id == null || !ids.contains(id) || line['available'] != true) continue;
+        _cache[_key('GET', '/go-live/products/$id', query, null)] = _Cached(
+          {
+            ...Map<String, dynamic>.from(line),
+            if (!line.containsKey('pincode')) 'pincode': echoed,
+          },
+          at,
+        );
+      }
+    });
+
+    // A tap during the batch waits for it, then reads the cache (or asks on its own).
+    final done = batch.then((_) {}, onError: (Object _) {});
+    for (final id in ids) {
+      _warming[_key('GET', '/go-live/products/$id', query, null)] = done;
+    }
+    done.whenComplete(() {
+      for (final id in ids) {
+        final key = _key('GET', '/go-live/products/$id', query, null);
+        if (identical(_warming[key], done)) _warming.remove(key);
+      }
+    });
+
+    try {
+      await batch;
+    } catch (_) {
+      // Silent: the taps check on their own.
+    }
+  }
+
+  /// A warm-up batch is only sent while well under the per-minute limit.
+  bool get _hasWarmBudget {
+    final now = DateTime.now();
+    _sent.removeWhere((t) => now.difference(t) > const Duration(minutes: 1));
+    return _sent.length < _maxPerMinute ~/ 2;
   }
 
   // ---- G4 ----------------------------------------------------------------
@@ -188,6 +269,9 @@ class GoLiveApi {
     return const {};
   }
 
+  String _key(String method, String path, Map<String, dynamic>? query, Map<String, dynamic>? body) =>
+      '$method $path ${query ?? ''} ${body ?? ''}';
+
   /// Returns the `data` map of a successful answer, or null when the server has no Go Live API.
   Future<Map<String, dynamic>?> _call(
     String method,
@@ -197,7 +281,7 @@ class GoLiveApi {
     bool cacheable = false,
     bool notFoundAsAnswer = false,
   }) {
-    final key = '$method $path ${query ?? ''} ${body ?? ''}';
+    final key = _key(method, path, query, body);
 
     if (cacheable) {
       final hit = _cache[key];
@@ -206,14 +290,33 @@ class GoLiveApi {
       }
       final running = _inFlight[key];
       if (running != null) return running as Future<Map<String, dynamic>?>;
+      // A warm-up batch is asking this product right now: wait for it, then look again
+      // (its answer is in the cache, or this request is sent as usual).
+      final warming = _warming.remove(key);
+      if (warming != null) {
+        return warming.then((_) => _call(
+              method,
+              path,
+              query: query,
+              body: body,
+              cacheable: cacheable,
+              notFoundAsAnswer: notFoundAsAnswer,
+            ));
+      }
     }
 
-    final future = _send(method, path, query, body, notFoundAsAnswer).then((data) {
+    late final Future<Map<String, dynamic>?> future;
+    future = _send(method, path, query, body, notFoundAsAnswer).then((data) {
       if (cacheable && data != null) {
         _cache[key] = _Cached(data, DateTime.now());
       }
       return data;
-    }).whenComplete(() => _inFlight.remove(key));
+    }).whenComplete(() {
+      // A block, not `=> _inFlight.remove(key)`: that returns this very future, and
+      // whenComplete waits for a returned future, so the request waited for itself and
+      // never finished (the Add to cart / Buy now spinner kept turning).
+      if (identical(_inFlight[key], future)) _inFlight.remove(key);
+    });
 
     if (cacheable) _inFlight[key] = future;
     return future;
