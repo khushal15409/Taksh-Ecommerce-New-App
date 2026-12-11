@@ -10,6 +10,7 @@ import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.speech.RecognizerIntent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -34,6 +35,21 @@ class MainActivity : FlutterActivity() {
                         call.argument<String>("prompt"),
                         result
                     )
+                    else -> result.notImplemented()
+                }
+            }
+        // Stable phone id (ANDROID_ID: same after reinstalling the app), only to stop referral
+        // abuse. See lib/core/device/device_id.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, DEVICE_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "androidId" -> try {
+                        result.success(
+                            Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID)
+                        )
+                    } catch (e: Exception) {
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }
@@ -127,6 +143,7 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val VOICE_CHANNEL = "taksh/voice_search"
+        private const val DEVICE_CHANNEL = "taksh/device"
         private const val VOICE_REQUEST_CODE = 7341
     }
 }

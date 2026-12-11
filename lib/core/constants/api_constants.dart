@@ -224,6 +224,17 @@ class ApiConstants {
   /// Rate & review the Taksh app (one per user)
   static const String appReview = '/app-review';
 
+  /// The customer's coupons for Profile > My Coupons (active first).
+  static const String myCoupons = '/coupons/mine';
+
+  /// Refer & Earn: my code and referrals / apply a friend's code / is it on (no login).
+  static const String referral = '/referral';
+  static const String referralApply = '/referral/apply';
+  static const String referralStatus = '/referral/status';
+
+  /// Offer popups set by admin (Offers & Popups). Works without login too.
+  static const String offerPopups = '/offers/popups';
+
   /// Development endpoints
   static const String developmentRequest = '/development-request';
 

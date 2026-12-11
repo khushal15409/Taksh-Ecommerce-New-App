@@ -2719,4 +2719,206 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get serviceUnavailable => 'सध्या उपलब्ध नाही';
+
+  @override
+  String get myCouponsTitle => 'माझे कूपन';
+
+  @override
+  String get myCouponsSubtitle => 'तुमचे सर्व डिस्काउंट कोड एकाच ठिकाणी';
+
+  @override
+  String myCouponsActiveCount(String count) {
+    return '$count वापरण्यास तयार';
+  }
+
+  @override
+  String get couponSectionActive => 'वापरण्यास तयार';
+
+  @override
+  String get couponSectionUpcoming => 'लवकरच';
+
+  @override
+  String get couponSectionPast => 'वापरलेले आणि कालबाह्य';
+
+  @override
+  String get couponCopy => 'कॉपी';
+
+  @override
+  String get couponCopied => 'कोड कॉपी झाला';
+
+  @override
+  String get couponCopiedHint => 'सवलतीसाठी कार्टमध्ये लावा.';
+
+  @override
+  String get couponOff => 'सूट';
+
+  @override
+  String couponMinOrder(String amount) {
+    return '₹$amount पेक्षा जास्त ऑर्डरवर';
+  }
+
+  @override
+  String get couponNoMinOrder => 'कोणत्याही ऑर्डरवर';
+
+  @override
+  String couponUpTo(String amount) {
+    return '₹$amount पर्यंत सूट';
+  }
+
+  @override
+  String couponDefaultTitle(String discount) {
+    return 'तुमच्या ऑर्डरवर $discount';
+  }
+
+  @override
+  String couponValidTill(String date) {
+    return '$date पर्यंत वैध';
+  }
+
+  @override
+  String get couponExpiresToday => 'आज कालबाह्य होईल';
+
+  @override
+  String couponExpiresInDays(String days) {
+    return '$days दिवसांत कालबाह्य';
+  }
+
+  @override
+  String get couponNoExpiry => 'कालबाह्यता नाही';
+
+  @override
+  String couponStartsOn(String date) {
+    return '$date पासून सुरू';
+  }
+
+  @override
+  String couponExpiredOn(String date) {
+    return '$date रोजी कालबाह्य';
+  }
+
+  @override
+  String get couponUsedStamp => 'वापरले';
+
+  @override
+  String get couponExpiredStamp => 'कालबाह्य';
+
+  @override
+  String get couponForYou => 'फक्त तुमच्यासाठी';
+
+  @override
+  String get couponsEmptyTitle => 'अजून कूपन नाहीत';
+
+  @override
+  String get couponsEmptyBody => 'Taksh कडून मिळालेले कूपन येथे दिसतील.';
+
+  @override
+  String get couponsLoadError => 'तुमचे कूपन लोड झाले नाहीत.';
+
+  @override
+  String get couponsEntrySubtitle => 'प्रत्येक ऑर्डरवर अधिक बचत';
+
+  @override
+  String get referEarnTitle => 'रेफर करा आणि कमवा';
+
+  @override
+  String get referEntrySubtitle => 'मित्रांना बोलवा, बक्षीस मिळवा';
+
+  @override
+  String referHeroTitle(String reward) {
+    return 'मित्राला बोलवा, $reward मिळवा';
+  }
+
+  @override
+  String get referHeroGeneric => 'मित्रांना बोलवा आणि बक्षीस कमवा';
+
+  @override
+  String referFriendGets(String reward) {
+    return 'तुमच्या मित्रालाही $reward मिळेल';
+  }
+
+  @override
+  String get referYourCode => 'तुमचा रेफरल कोड';
+
+  @override
+  String get referShare => 'मित्रांसोबत शेअर करा';
+
+  @override
+  String get referCodeCopied => 'रेफरल कोड कॉपी झाला';
+
+  @override
+  String get referHowTitle => 'हे कसे काम करते';
+
+  @override
+  String get referStep1 => 'तुमचा कोड मित्रांसोबत शेअर करा';
+
+  @override
+  String get referStep2 => 'तुमचा मित्र पहिल्यांदा तुमच्या कोडने Taksh मध्ये लॉगिन करतो';
+
+  @override
+  String referStep3(String reward) {
+    return 'तुम्हाला $reward मिळतो';
+  }
+
+  @override
+  String get referStep3Generic => 'तुम्हाला बक्षीस मिळते';
+
+  @override
+  String get referStatInvited => 'आमंत्रित';
+
+  @override
+  String get referStatRewarded => 'बक्षीस मिळाले';
+
+  @override
+  String get referStatReview => 'तपासणीत';
+
+  @override
+  String get referMyReferrals => 'तुमचे रेफरल';
+
+  @override
+  String get referNoReferrals => 'अजून रेफरल नाहीत. कमावण्यासाठी तुमचा कोड शेअर करा!';
+
+  @override
+  String get referStatusRewarded => 'बक्षीस मिळाले';
+
+  @override
+  String get referStatusReview => 'तपासणीत';
+
+  @override
+  String get referStatusRejected => 'स्वीकारले नाही';
+
+  @override
+  String get referHaveCode => 'रेफरल कोड आहे?';
+
+  @override
+  String get referEnterCode => 'रेफरल कोड टाका';
+
+  @override
+  String get referApply => 'लागू करा';
+
+  @override
+  String get referApplyHint => 'मित्राकडून कोड मिळाला? पहिल्या ऑर्डरआधी टाका.';
+
+  @override
+  String get referNotActive => 'रेफर करा आणि कमवा सध्या सुरू नाही.';
+
+  @override
+  String get referLoadError => 'रेफर करा आणि कमवा लोड झाले नाही.';
+
+  @override
+  String get referFairUse => 'बक्षीस फक्त खऱ्या नवीन ग्राहकांसाठी आहे. बनावट किंवा पुन्हा केलेल्या खात्यांना बक्षीस मिळत नाही.';
+
+  @override
+  String get referLoginCodeHint => 'रेफरल कोड (पर्यायी)';
+
+  @override
+  String get referViewCoupons => 'माझे कूपन पहा';
+
+  @override
+  String get offerCodeCopied => 'कोड कॉपी झाला';
+
+  @override
+  String get offerTapToCopy => 'कॉपी करण्यासाठी टॅप करा';
+
+  @override
+  String get offerClose => 'बंद करा';
 }

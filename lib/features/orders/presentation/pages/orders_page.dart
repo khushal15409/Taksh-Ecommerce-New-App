@@ -588,7 +588,7 @@ class _OrdersPageState extends State<OrdersPage> {
 
   Widget _buildOrderCard(BuildContext context, Order order) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: HomeDesign.cardRadius,
@@ -623,20 +623,20 @@ class _OrdersPageState extends State<OrdersPage> {
             children: [
               // Header: Order ID, placed date and Statuses
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 14, 12),
+                padding: const EdgeInsets.fromLTRB(12, 10, 10, 9),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Container(
-                      width: 38,
-                      height: 38,
+                      width: 32,
+                      height: 32,
                       decoration: BoxDecoration(
                         color: HomeDesign.brandGreenSoft,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.receipt_long_rounded,
-                        size: 19,
+                        size: 16,
                         color: HomeDesign.brandGreen,
                       ),
                     ),
@@ -654,7 +654,7 @@ class _OrdersPageState extends State<OrdersPage> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(height: 3),
+                          const SizedBox(height: 2),
                           Row(
                             children: [
                               const Icon(
@@ -701,7 +701,7 @@ class _OrdersPageState extends State<OrdersPage> {
               const Divider(height: 1, thickness: 1, color: HomeDesign.line),
               // Body: product preview and delivery address
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -712,10 +712,10 @@ class _OrdersPageState extends State<OrdersPage> {
                     ),
                     // Address Section
                     if (order.address != null) ...[
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 8),
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+                        padding: const EdgeInsets.fromLTRB(8, 7, 10, 7),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF7FAF7),
                           borderRadius: BorderRadius.circular(12),
@@ -725,27 +725,27 @@ class _OrdersPageState extends State<OrdersPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              width: 26,
-                              height: 26,
+                              width: 22,
+                              height: 22,
                               decoration: BoxDecoration(
                                 color: HomeDesign.brandGreenSoft,
                                 shape: BoxShape.circle,
                               ),
                               child: Icon(
                                 Icons.location_on_rounded,
-                                size: 14,
+                                size: 12,
                                 color: HomeDesign.brandGreen,
                               ),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Padding(
-                                padding: const EdgeInsets.only(top: 1),
+                                padding: const EdgeInsets.only(top: 2),
                                 child: Text(
                                   _formatAddress(order.address!),
                                   style: HomeDesign.caption.copyWith(
                                     color: HomeDesign.inkSoft,
-                                    height: 1.4,
+                                    height: 1.3,
                                   ),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
@@ -762,7 +762,7 @@ class _OrdersPageState extends State<OrdersPage> {
               // Footer: delivery type, order total and actions
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(16, 12, 14, 14),
+                padding: const EdgeInsets.fromLTRB(12, 8, 10, 9),
                 decoration: const BoxDecoration(
                   color: Color(0xFFF9FBF9),
                   border: Border(top: BorderSide(color: HomeDesign.line)),
@@ -776,8 +776,8 @@ class _OrdersPageState extends State<OrdersPage> {
                         Flexible(
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 6,
+                              horizontal: 9,
+                              vertical: 4,
                             ),
                             decoration: BoxDecoration(
                               color: order.isExpress
@@ -821,14 +821,14 @@ class _OrdersPageState extends State<OrdersPage> {
                         Text(
                           '₹${order.totalAmount}',
                           style: HomeDesign.price.copyWith(
-                            fontSize: 18,
+                            fontSize: 16,
                             color: HomeDesign.brandGreenDark,
                           ),
                         ),
                         const SizedBox(width: 8),
                         Container(
-                          width: 28,
-                          height: 28,
+                          width: 24,
+                          height: 24,
                           decoration: BoxDecoration(
                             color: Colors.white,
                             shape: BoxShape.circle,
@@ -836,7 +836,7 @@ class _OrdersPageState extends State<OrdersPage> {
                           ),
                           child: Icon(
                             Icons.chevron_right_rounded,
-                            size: 18,
+                            size: 16,
                             color: HomeDesign.brandGreen,
                           ),
                         ),
@@ -844,7 +844,7 @@ class _OrdersPageState extends State<OrdersPage> {
                     ),
                     // An online order that is still unpaid can be paid (again) from here.
                     if (_canPayNow(order)) ...[
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton.icon(
@@ -864,8 +864,8 @@ class _OrdersPageState extends State<OrdersPage> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            minimumSize: const Size(0, 46),
-                            padding: const EdgeInsets.symmetric(vertical: 11),
+                            minimumSize: const Size(0, 40),
+                            padding: const EdgeInsets.symmetric(vertical: 8),
                             textStyle: HomeDesign.headerStrong.copyWith(
                               fontSize: 14.5,
                             ),
@@ -1228,9 +1228,9 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
     return Row(
       children: [
         Container(
-          width: 72,
-          height: 72,
-          padding: const EdgeInsets.all(7),
+          width: 58,
+          height: 58,
+          padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
             color: HomeDesign.tint(0),
             borderRadius: HomeDesign.tileRadius,
@@ -1250,7 +1250,7 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
                 : const Icon(Icons.image_rounded, color: HomeDesign.inkMuted),
           ),
         ),
-        const SizedBox(width: 14),
+        const SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1287,7 +1287,7 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
                   ),
                 ),
               Padding(
-                padding: const EdgeInsets.only(top: 4),
+                padding: const EdgeInsets.only(top: 3),
                 child: Text(
                   '₹${item.price} × ${item.qty}',
                   style: HomeDesign.tileLabel.copyWith(
@@ -1314,9 +1314,9 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
           return Padding(
             padding: const EdgeInsets.only(right: 8),
             child: Container(
-              width: 58,
-              height: 58,
-              padding: const EdgeInsets.all(6),
+              width: 48,
+              height: 48,
+              padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
                 color: HomeDesign.tint(entry.key),
                 borderRadius: BorderRadius.circular(12),
@@ -1347,8 +1347,8 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
         }),
         if (items.length > 3)
           Container(
-            width: 58,
-            height: 58,
+            width: 48,
+            height: 48,
             decoration: BoxDecoration(
               color: HomeDesign.brandGreenSoft,
               borderRadius: BorderRadius.circular(12),
@@ -1367,7 +1367,7 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
         const SizedBox(width: 12),
         Flexible(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: HomeDesign.standardTagBg,
               borderRadius: BorderRadius.circular(HomeDesign.radiusPill),

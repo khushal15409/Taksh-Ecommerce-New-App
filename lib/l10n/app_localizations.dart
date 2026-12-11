@@ -5069,6 +5069,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currently unavailable'**
   String get serviceUnavailable;
+
+  /// My Coupons screen title
+  ///
+  /// In en, this message translates to:
+  /// **'My Coupons'**
+  String get myCouponsTitle;
+
+  /// My Coupons subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Your discount codes, all in one place'**
+  String get myCouponsSubtitle;
+
+  /// Number of active coupons
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ready to use'**
+  String myCouponsActiveCount(String count);
+
+  /// Section: active coupons
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use'**
+  String get couponSectionActive;
+
+  /// Section: coupons not started yet
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get couponSectionUpcoming;
+
+  /// Section: used and expired coupons
+  ///
+  /// In en, this message translates to:
+  /// **'Used & expired'**
+  String get couponSectionPast;
+
+  /// Copy coupon code button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get couponCopy;
+
+  /// Toast title after copying a code
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get couponCopied;
+
+  /// Toast message after copying a code
+  ///
+  /// In en, this message translates to:
+  /// **'Apply it in your cart to get the discount.'**
+  String get couponCopiedHint;
+
+  /// Word under the discount amount on a coupon
+  ///
+  /// In en, this message translates to:
+  /// **'OFF'**
+  String get couponOff;
+
+  /// Minimum order of a coupon
+  ///
+  /// In en, this message translates to:
+  /// **'On orders above ₹{amount}'**
+  String couponMinOrder(String amount);
+
+  /// Coupon without minimum order
+  ///
+  /// In en, this message translates to:
+  /// **'On any order'**
+  String get couponNoMinOrder;
+
+  /// Maximum discount of a percentage coupon
+  ///
+  /// In en, this message translates to:
+  /// **'Up to ₹{amount} off'**
+  String couponUpTo(String amount);
+
+  /// Coupon title when the admin wrote none
+  ///
+  /// In en, this message translates to:
+  /// **'{discount} on your order'**
+  String couponDefaultTitle(String discount);
+
+  /// Coupon end date
+  ///
+  /// In en, this message translates to:
+  /// **'Valid till {date}'**
+  String couponValidTill(String date);
+
+  /// Coupon ending today
+  ///
+  /// In en, this message translates to:
+  /// **'Expires today'**
+  String get couponExpiresToday;
+
+  /// Coupon ending soon
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {days} days'**
+  String couponExpiresInDays(String days);
+
+  /// Coupon without end date
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry'**
+  String get couponNoExpiry;
+
+  /// Coupon start date
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String couponStartsOn(String date);
+
+  /// Coupon past end date
+  ///
+  /// In en, this message translates to:
+  /// **'Expired on {date}'**
+  String couponExpiredOn(String date);
+
+  /// Stamp on a used coupon
+  ///
+  /// In en, this message translates to:
+  /// **'USED'**
+  String get couponUsedStamp;
+
+  /// Stamp on an expired coupon
+  ///
+  /// In en, this message translates to:
+  /// **'EXPIRED'**
+  String get couponExpiredStamp;
+
+  /// Badge on a personal coupon
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you'**
+  String get couponForYou;
+
+  /// My Coupons empty title
+  ///
+  /// In en, this message translates to:
+  /// **'No coupons yet'**
+  String get couponsEmptyTitle;
+
+  /// My Coupons empty message
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons you get from Taksh will show up here.'**
+  String get couponsEmptyBody;
+
+  /// My Coupons load error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn't load your coupons.'**
+  String get couponsLoadError;
+
+  /// Profile coupons card subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Save more on every order'**
+  String get couponsEntrySubtitle;
+
+  /// Refer & Earn screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Refer & Earn'**
+  String get referEarnTitle;
+
+  /// Profile Refer & Earn card subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends, earn rewards'**
+  String get referEntrySubtitle;
+
+  /// Refer & Earn headline with the reward
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend, get a {reward}'**
+  String referHeroTitle(String reward);
+
+  /// Refer & Earn headline without a reward
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends and earn rewards'**
+  String get referHeroGeneric;
+
+  /// What the invited friend gets
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend gets a {reward} too'**
+  String referFriendGets(String reward);
+
+  /// Label above the own referral code
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral code'**
+  String get referYourCode;
+
+  /// Share referral code button
+  ///
+  /// In en, this message translates to:
+  /// **'Share with friends'**
+  String get referShare;
+
+  /// Toast after copying own code
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code copied'**
+  String get referCodeCopied;
+
+  /// How it works heading
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get referHowTitle;
+
+  /// Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Share your code with friends'**
+  String get referStep1;
+
+  /// Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend logs in to Taksh for the first time with your code'**
+  String get referStep2;
+
+  /// Step 3 with the reward
+  ///
+  /// In en, this message translates to:
+  /// **'You get a {reward}'**
+  String referStep3(String reward);
+
+  /// Step 3 without a reward text
+  ///
+  /// In en, this message translates to:
+  /// **'You get your reward'**
+  String get referStep3Generic;
+
+  /// Stat: friends invited
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get referStatInvited;
+
+  /// Stat: rewarded referrals
+  ///
+  /// In en, this message translates to:
+  /// **'Rewarded'**
+  String get referStatRewarded;
+
+  /// Stat: referrals being checked
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get referStatReview;
+
+  /// List heading
+  ///
+  /// In en, this message translates to:
+  /// **'Your referrals'**
+  String get referMyReferrals;
+
+  /// Empty referrals list
+  ///
+  /// In en, this message translates to:
+  /// **'No referrals yet. Share your code to start earning!'**
+  String get referNoReferrals;
+
+  /// Referral status rewarded
+  ///
+  /// In en, this message translates to:
+  /// **'Rewarded'**
+  String get referStatusRewarded;
+
+  /// Referral status in review
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get referStatusReview;
+
+  /// Referral status rejected
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get referStatusRejected;
+
+  /// Link to enter a friend's code
+  ///
+  /// In en, this message translates to:
+  /// **'Have a referral code?'**
+  String get referHaveCode;
+
+  /// Referral code field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter referral code'**
+  String get referEnterCode;
+
+  /// Apply referral code button
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get referApply;
+
+  /// Explains the apply box
+  ///
+  /// In en, this message translates to:
+  /// **'Got a code from a friend? Enter it before your first order.'**
+  String get referApplyHint;
+
+  /// Programme switched off
+  ///
+  /// In en, this message translates to:
+  /// **'Refer & Earn is not active right now.'**
+  String get referNotActive;
+
+  /// Load error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn't load Refer & Earn.'**
+  String get referLoadError;
+
+  /// Fair use note
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards are only for real new customers. Fake or repeat accounts are not rewarded.'**
+  String get referFairUse;
+
+  /// Login screen referral field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code (optional)'**
+  String get referLoginCodeHint;
+
+  /// Button to My Coupons
+  ///
+  /// In en, this message translates to:
+  /// **'See my coupons'**
+  String get referViewCoupons;
+
+  /// Toast after copying the code shown in an offer popup
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get offerCodeCopied;
+
+  /// Hint under the code in an offer popup
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to copy'**
+  String get offerTapToCopy;
+
+  /// Accessibility label of the offer popup close button
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get offerClose;
 }
 
 class _AppLocalizationsDelegate

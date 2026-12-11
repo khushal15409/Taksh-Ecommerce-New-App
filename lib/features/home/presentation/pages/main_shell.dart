@@ -15,6 +15,8 @@ import 'package:taksh_e_commerce/features/product/presentation/cubit/product_cub
 
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:taksh_e_commerce/core/routing/deep_links.dart';
+import 'package:taksh_e_commerce/features/referral/data/referral_api.dart' show PendingReferral;
+import 'package:taksh_e_commerce/features/offers/presentation/offer_popups.dart';
 import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/bottom_nav_bar.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
@@ -90,6 +92,14 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     super.initState();
     // The app has started: open a shared product / shop link that is waiting, if any.
     DeepLinks.onHomeShown();
+    // Result of a referral code typed on the login screen (shown once).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) PendingReferral.showResultIfAny(context);
+    });
+    // Offer popup set by admin (Offers & Popups), once per app start at most.
+    Future<void>.delayed(const Duration(milliseconds: 900), () {
+      if (mounted) OfferPopups.maybeShow(context);
+    });
     _cartCubit = getIt<CartCubit>();
     _wishlistCubit = getIt<WishlistCubit>();
     _cartCubit.fetchAllCarts();

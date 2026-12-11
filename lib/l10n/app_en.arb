@@ -1079,5 +1079,300 @@
   "serviceUnavailable": "Currently unavailable",
   "@serviceUnavailable": {
     "description": "Badge on a service the admin switched off (greyed out, not tappable)"
+  },
+  "myCouponsTitle": "My Coupons",
+  "@myCouponsTitle": {
+    "description": "My Coupons screen title"
+  },
+  "myCouponsSubtitle": "Your discount codes, all in one place",
+  "@myCouponsSubtitle": {
+    "description": "My Coupons subtitle"
+  },
+  "myCouponsActiveCount": "{count} ready to use",
+  "@myCouponsActiveCount": {
+    "description": "Number of active coupons",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "couponSectionActive": "Ready to use",
+  "@couponSectionActive": {
+    "description": "Section: active coupons"
+  },
+  "couponSectionUpcoming": "Coming soon",
+  "@couponSectionUpcoming": {
+    "description": "Section: coupons not started yet"
+  },
+  "couponSectionPast": "Used & expired",
+  "@couponSectionPast": {
+    "description": "Section: used and expired coupons"
+  },
+  "couponCopy": "Copy",
+  "@couponCopy": {
+    "description": "Copy coupon code button"
+  },
+  "couponCopied": "Code copied",
+  "@couponCopied": {
+    "description": "Toast title after copying a code"
+  },
+  "couponCopiedHint": "Apply it in your cart to get the discount.",
+  "@couponCopiedHint": {
+    "description": "Toast message after copying a code"
+  },
+  "couponOff": "OFF",
+  "@couponOff": {
+    "description": "Word under the discount amount on a coupon"
+  },
+  "couponMinOrder": "On orders above ₹{amount}",
+  "@couponMinOrder": {
+    "description": "Minimum order of a coupon",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "couponNoMinOrder": "On any order",
+  "@couponNoMinOrder": {
+    "description": "Coupon without minimum order"
+  },
+  "couponUpTo": "Up to ₹{amount} off",
+  "@couponUpTo": {
+    "description": "Maximum discount of a percentage coupon",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "couponDefaultTitle": "{discount} on your order",
+  "@couponDefaultTitle": {
+    "description": "Coupon title when the admin wrote none",
+    "placeholders": {
+      "discount": {
+        "type": "String"
+      }
+    }
+  },
+  "couponValidTill": "Valid till {date}",
+  "@couponValidTill": {
+    "description": "Coupon end date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couponExpiresToday": "Expires today",
+  "@couponExpiresToday": {
+    "description": "Coupon ending today"
+  },
+  "couponExpiresInDays": "Expires in {days} days",
+  "@couponExpiresInDays": {
+    "description": "Coupon ending soon",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "couponNoExpiry": "No expiry",
+  "@couponNoExpiry": {
+    "description": "Coupon without end date"
+  },
+  "couponStartsOn": "Starts {date}",
+  "@couponStartsOn": {
+    "description": "Coupon start date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couponExpiredOn": "Expired on {date}",
+  "@couponExpiredOn": {
+    "description": "Coupon past end date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couponUsedStamp": "USED",
+  "@couponUsedStamp": {
+    "description": "Stamp on a used coupon"
+  },
+  "couponExpiredStamp": "EXPIRED",
+  "@couponExpiredStamp": {
+    "description": "Stamp on an expired coupon"
+  },
+  "couponForYou": "Just for you",
+  "@couponForYou": {
+    "description": "Badge on a personal coupon"
+  },
+  "couponsEmptyTitle": "No coupons yet",
+  "@couponsEmptyTitle": {
+    "description": "My Coupons empty title"
+  },
+  "couponsEmptyBody": "Coupons you get from Taksh will show up here.",
+  "@couponsEmptyBody": {
+    "description": "My Coupons empty message"
+  },
+  "couponsLoadError": "Couldn't load your coupons.",
+  "@couponsLoadError": {
+    "description": "My Coupons load error"
+  },
+  "couponsEntrySubtitle": "Save more on every order",
+  "@couponsEntrySubtitle": {
+    "description": "Profile coupons card subtitle"
+  },
+  "referEarnTitle": "Refer & Earn",
+  "@referEarnTitle": {
+    "description": "Refer & Earn screen title"
+  },
+  "referEntrySubtitle": "Invite friends, earn rewards",
+  "@referEntrySubtitle": {
+    "description": "Profile Refer & Earn card subtitle"
+  },
+  "referHeroTitle": "Invite a friend, get a {reward}",
+  "@referHeroTitle": {
+    "description": "Refer & Earn headline with the reward",
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    }
+  },
+  "referHeroGeneric": "Invite friends and earn rewards",
+  "@referHeroGeneric": {
+    "description": "Refer & Earn headline without a reward"
+  },
+  "referFriendGets": "Your friend gets a {reward} too",
+  "@referFriendGets": {
+    "description": "What the invited friend gets",
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    }
+  },
+  "referYourCode": "Your referral code",
+  "@referYourCode": {
+    "description": "Label above the own referral code"
+  },
+  "referShare": "Share with friends",
+  "@referShare": {
+    "description": "Share referral code button"
+  },
+  "referCodeCopied": "Referral code copied",
+  "@referCodeCopied": {
+    "description": "Toast after copying own code"
+  },
+  "referHowTitle": "How it works",
+  "@referHowTitle": {
+    "description": "How it works heading"
+  },
+  "referStep1": "Share your code with friends",
+  "@referStep1": {
+    "description": "Step 1"
+  },
+  "referStep2": "Your friend logs in to Taksh for the first time with your code",
+  "@referStep2": {
+    "description": "Step 2"
+  },
+  "referStep3": "You get a {reward}",
+  "@referStep3": {
+    "description": "Step 3 with the reward",
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    }
+  },
+  "referStep3Generic": "You get your reward",
+  "@referStep3Generic": {
+    "description": "Step 3 without a reward text"
+  },
+  "referStatInvited": "Invited",
+  "@referStatInvited": {
+    "description": "Stat: friends invited"
+  },
+  "referStatRewarded": "Rewarded",
+  "@referStatRewarded": {
+    "description": "Stat: rewarded referrals"
+  },
+  "referStatReview": "Checking",
+  "@referStatReview": {
+    "description": "Stat: referrals being checked"
+  },
+  "referMyReferrals": "Your referrals",
+  "@referMyReferrals": {
+    "description": "List heading"
+  },
+  "referNoReferrals": "No referrals yet. Share your code to start earning!",
+  "@referNoReferrals": {
+    "description": "Empty referrals list"
+  },
+  "referStatusRewarded": "Rewarded",
+  "@referStatusRewarded": {
+    "description": "Referral status rewarded"
+  },
+  "referStatusReview": "Checking",
+  "@referStatusReview": {
+    "description": "Referral status in review"
+  },
+  "referStatusRejected": "Not accepted",
+  "@referStatusRejected": {
+    "description": "Referral status rejected"
+  },
+  "referHaveCode": "Have a referral code?",
+  "@referHaveCode": {
+    "description": "Link to enter a friend's code"
+  },
+  "referEnterCode": "Enter referral code",
+  "@referEnterCode": {
+    "description": "Referral code field hint"
+  },
+  "referApply": "Apply",
+  "@referApply": {
+    "description": "Apply referral code button"
+  },
+  "referApplyHint": "Got a code from a friend? Enter it before your first order.",
+  "@referApplyHint": {
+    "description": "Explains the apply box"
+  },
+  "referNotActive": "Refer & Earn is not active right now.",
+  "@referNotActive": {
+    "description": "Programme switched off"
+  },
+  "referLoadError": "Couldn't load Refer & Earn.",
+  "@referLoadError": {
+    "description": "Load error"
+  },
+  "referFairUse": "Rewards are only for real new customers. Fake or repeat accounts are not rewarded.",
+  "@referFairUse": {
+    "description": "Fair use note"
+  },
+  "referLoginCodeHint": "Referral code (optional)",
+  "@referLoginCodeHint": {
+    "description": "Login screen referral field hint"
+  },
+  "referViewCoupons": "See my coupons",
+  "@referViewCoupons": {
+    "description": "Button to My Coupons"
+  },
+  "offerCodeCopied": "Code copied",
+  "@offerCodeCopied": {
+    "description": "Toast after copying the code shown in an offer popup"
+  },
+  "offerTapToCopy": "Tap to copy",
+  "@offerTapToCopy": {
+    "description": "Hint under the code in an offer popup"
+  },
+  "offerClose": "Close",
+  "@offerClose": {
+    "description": "Accessibility label of the offer popup close button"
   }
 }

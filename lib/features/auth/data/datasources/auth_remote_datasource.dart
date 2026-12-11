@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
+import 'package:taksh_e_commerce/core/device/device_id.dart';
+import 'package:taksh_e_commerce/features/referral/data/referral_api.dart' show PendingReferral;
 import 'package:taksh_e_commerce/core/error/exceptions.dart';
 import 'package:taksh_e_commerce/core/network/api_client.dart';
 import 'package:taksh_e_commerce/core/network/base_response_model.dart';
@@ -123,12 +125,24 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         },
       );
 
+      // Refer & earn: the phone's id (the server keeps only a hash) and a friend's
+      // code typed on the login screen. Neither is required; login works without them.
+      String? deviceId;
+      try {
+        deviceId = await DeviceId.get();
+      } catch (_) {
+        deviceId = null;
+      }
+      final referralCode = PendingReferral.code?.trim() ?? '';
+
       final response = await _apiClient.post(
         ApiConstants.verifyOtp,
         data: FormData.fromMap({
           'mobile': phone,
           'otp': otp,
           'guest_token': guestToken,
+          if (deviceId != null) 'device_id': deviceId,
+          if (referralCode.isNotEmpty) 'referral_code': referralCode,
         }),
       );
 
@@ -170,6 +184,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           },
         );
         throw const ServerException('Auth data not received');
+      }
+
+      // The referral code's result, shown once the home screen opens.
+      if (referralCode.isNotEmpty) {
+        final data = responseData['data'];
+        PendingReferral.setResult(data is Map ? data['referral'] : null);
       }
 
       // Convert BaseResponse to AuthResponseModel for backward compatibility

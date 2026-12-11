@@ -2729,4 +2729,206 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serviceUnavailable => 'Currently unavailable';
+
+  @override
+  String get myCouponsTitle => 'My Coupons';
+
+  @override
+  String get myCouponsSubtitle => 'Your discount codes, all in one place';
+
+  @override
+  String myCouponsActiveCount(String count) {
+    return '$count ready to use';
+  }
+
+  @override
+  String get couponSectionActive => 'Ready to use';
+
+  @override
+  String get couponSectionUpcoming => 'Coming soon';
+
+  @override
+  String get couponSectionPast => 'Used & expired';
+
+  @override
+  String get couponCopy => 'Copy';
+
+  @override
+  String get couponCopied => 'Code copied';
+
+  @override
+  String get couponCopiedHint => 'Apply it in your cart to get the discount.';
+
+  @override
+  String get couponOff => 'OFF';
+
+  @override
+  String couponMinOrder(String amount) {
+    return 'On orders above ₹$amount';
+  }
+
+  @override
+  String get couponNoMinOrder => 'On any order';
+
+  @override
+  String couponUpTo(String amount) {
+    return 'Up to ₹$amount off';
+  }
+
+  @override
+  String couponDefaultTitle(String discount) {
+    return '$discount on your order';
+  }
+
+  @override
+  String couponValidTill(String date) {
+    return 'Valid till $date';
+  }
+
+  @override
+  String get couponExpiresToday => 'Expires today';
+
+  @override
+  String couponExpiresInDays(String days) {
+    return 'Expires in $days days';
+  }
+
+  @override
+  String get couponNoExpiry => 'No expiry';
+
+  @override
+  String couponStartsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String couponExpiredOn(String date) {
+    return 'Expired on $date';
+  }
+
+  @override
+  String get couponUsedStamp => 'USED';
+
+  @override
+  String get couponExpiredStamp => 'EXPIRED';
+
+  @override
+  String get couponForYou => 'Just for you';
+
+  @override
+  String get couponsEmptyTitle => 'No coupons yet';
+
+  @override
+  String get couponsEmptyBody => 'Coupons you get from Taksh will show up here.';
+
+  @override
+  String get couponsLoadError => 'Couldn\'t load your coupons.';
+
+  @override
+  String get couponsEntrySubtitle => 'Save more on every order';
+
+  @override
+  String get referEarnTitle => 'Refer & Earn';
+
+  @override
+  String get referEntrySubtitle => 'Invite friends, earn rewards';
+
+  @override
+  String referHeroTitle(String reward) {
+    return 'Invite a friend, get a $reward';
+  }
+
+  @override
+  String get referHeroGeneric => 'Invite friends and earn rewards';
+
+  @override
+  String referFriendGets(String reward) {
+    return 'Your friend gets a $reward too';
+  }
+
+  @override
+  String get referYourCode => 'Your referral code';
+
+  @override
+  String get referShare => 'Share with friends';
+
+  @override
+  String get referCodeCopied => 'Referral code copied';
+
+  @override
+  String get referHowTitle => 'How it works';
+
+  @override
+  String get referStep1 => 'Share your code with friends';
+
+  @override
+  String get referStep2 => 'Your friend logs in to Taksh for the first time with your code';
+
+  @override
+  String referStep3(String reward) {
+    return 'You get a $reward';
+  }
+
+  @override
+  String get referStep3Generic => 'You get your reward';
+
+  @override
+  String get referStatInvited => 'Invited';
+
+  @override
+  String get referStatRewarded => 'Rewarded';
+
+  @override
+  String get referStatReview => 'Checking';
+
+  @override
+  String get referMyReferrals => 'Your referrals';
+
+  @override
+  String get referNoReferrals => 'No referrals yet. Share your code to start earning!';
+
+  @override
+  String get referStatusRewarded => 'Rewarded';
+
+  @override
+  String get referStatusReview => 'Checking';
+
+  @override
+  String get referStatusRejected => 'Not accepted';
+
+  @override
+  String get referHaveCode => 'Have a referral code?';
+
+  @override
+  String get referEnterCode => 'Enter referral code';
+
+  @override
+  String get referApply => 'Apply';
+
+  @override
+  String get referApplyHint => 'Got a code from a friend? Enter it before your first order.';
+
+  @override
+  String get referNotActive => 'Refer & Earn is not active right now.';
+
+  @override
+  String get referLoadError => 'Couldn\'t load Refer & Earn.';
+
+  @override
+  String get referFairUse => 'Rewards are only for real new customers. Fake or repeat accounts are not rewarded.';
+
+  @override
+  String get referLoginCodeHint => 'Referral code (optional)';
+
+  @override
+  String get referViewCoupons => 'See my coupons';
+
+  @override
+  String get offerCodeCopied => 'Code copied';
+
+  @override
+  String get offerTapToCopy => 'Tap to copy';
+
+  @override
+  String get offerClose => 'Close';
 }

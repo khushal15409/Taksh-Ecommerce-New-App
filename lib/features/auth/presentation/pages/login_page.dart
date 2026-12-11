@@ -13,6 +13,7 @@ import 'package:taksh_e_commerce/core/utils/validators.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_event.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
+import 'package:taksh_e_commerce/features/referral/presentation/widgets/login_referral_field.dart';
 
 /// Login page with phone number input
 /// Uses global AuthBloc - no local BlocProvider needed
@@ -435,6 +436,9 @@ class _LoginPageState extends State<LoginPage> {
                                     onFieldSubmitted: (_) =>
                                         _handleSendOtp(context),
                                   ),
+
+                                  // Refer & earn: a friend's code (only while it is on).
+                                  LoginReferralField(enabled: !_isLoading),
 
                                   const SizedBox(height: 20),
 

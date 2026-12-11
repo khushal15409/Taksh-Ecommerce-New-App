@@ -1,4 +1,8 @@
 import 'package:taksh_e_commerce/core/widgets/app_background.dart';
+import 'package:taksh_e_commerce/features/coupons/presentation/my_coupons_page.dart';
+import 'package:taksh_e_commerce/features/coupons/presentation/widgets/my_coupons_entry_card.dart';
+import 'package:taksh_e_commerce/features/referral/presentation/refer_earn_page.dart';
+import 'package:taksh_e_commerce/features/referral/presentation/widgets/refer_earn_entry_card.dart';
 import 'package:taksh_e_commerce/core/constants/support_contacts.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
@@ -145,15 +149,31 @@ class _ProfilePageState extends State<ProfilePage> {
                         );
                       },
                     ),
-                    // Coupons feature not available yet — hidden from UI.
-                    // _MenuItemData(
-                    //   icon: Icons.card_giftcard_rounded,
-                    //   title: AppLocalizations.of(context)!.coupons,
-                    //   iconColor: AppColors.black,
-                    //   onTap: () {
-                    //     // Coupons logic
-                    //   },
-                    // ),
+                    _MenuItemData(
+                      icon: Icons.group_add_rounded,
+                      title: AppLocalizations.of(context)!.referEarnTitle,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const ReferEarnPage(),
+                          ),
+                        );
+                      },
+                    ),
+                    // My Coupons: the customer's coupon codes (active first).
+                    _MenuItemData(
+                      icon: Icons.card_giftcard_rounded,
+                      title: AppLocalizations.of(context)!.myCouponsTitle,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const MyCouponsPage(),
+                          ),
+                        );
+                      },
+                    ),
                     _MenuItemData(
                       icon: Icons.favorite_outline_rounded,
                       title: AppLocalizations.of(context)!.wishlist,
@@ -758,6 +778,12 @@ class _ProfilePageState extends State<ProfilePage> {
               );
             },
           ),
+          const SizedBox(height: 12),
+          // My Coupons (ticket card with the number ready to use).
+          const MyCouponsEntryCard(),
+          const SizedBox(height: 12),
+          // Refer & Earn (code to share, reward for each friend who joins).
+          const ReferEarnEntryCard(),
           const SizedBox(height: 12),
           // Your Accounts
           _buildWideActionCard(
