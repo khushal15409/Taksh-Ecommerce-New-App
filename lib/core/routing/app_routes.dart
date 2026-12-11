@@ -162,6 +162,9 @@ class AppRoutes {
   static const String productDetailsPath = '/product/:id';
   static const String viewAllProducts = '/products/view-all';
 
+  /// Every product (common listing, no category): opened by a home banner.
+  static const String allProducts = '/products/all';
+
   // Shops
   static const String shops = '/shops';
   static const String shopDetailsPath = '/shops/:id';

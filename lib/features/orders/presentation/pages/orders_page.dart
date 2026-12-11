@@ -1,14 +1,13 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
-import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
 import 'package:taksh_e_commerce/core/widgets/guest_auth_wall.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
@@ -32,6 +31,9 @@ class OrdersPage extends StatefulWidget {
 }
 
 class _OrdersPageState extends State<OrdersPage> {
+  /// Light dashboard page colour behind the white cards.
+  static const Color _pageBackground = Color(0xFFF4F7F4);
+
   final ScrollController _ordersScroll = ScrollController();
 
   /// Loads the next page of orders when the list is scrolled near its end, or
@@ -89,81 +91,92 @@ class _OrdersPageState extends State<OrdersPage> {
 
   Widget _buildOrdersContent(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      extendBodyBehindAppBar: true,
+      backgroundColor: AppBackground.scaffold(context, _pageBackground),
       appBar: AppBar(
         elevation: 0,
         scrolledUnderElevation: 0,
-        toolbarHeight: 100,
-        backgroundColor: Colors.transparent,
+        toolbarHeight: 64,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         automaticallyImplyLeading: false,
-        flexibleSpace: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      AppLocalizations.of(context)!.myOrders,
-                      style: const TextStyle(
-                        color: Color(0xFF1F2A44),
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Flexible(
-                      child: BlocBuilder<OrdersCubit, OrdersState>(
-                        builder: (context, state) {
-                          if (state is OrdersLoaded) {
-                            return Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.9),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text(
-                                '${state.orders.total} orders',
-                                style: const TextStyle(
-                                  color: AppColors.secondaryGreen,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 12,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            );
-                          }
-                          return const SizedBox.shrink();
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Track and manage your orders',
-                  style: TextStyle(
-                    color: Color(0xFF3D4A6B),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
+        titleSpacing: 16,
+        shape: const Border(bottom: BorderSide(color: HomeDesign.line)),
+        title: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: HomeDesign.brandGreenSoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.receipt_long_rounded,
+                size: 19,
+                color: HomeDesign.brandGreen,
+              ),
             ),
-          ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    AppLocalizations.of(context)!.myOrders,
+                    style: HomeDesign.headerStrong.copyWith(fontSize: 17),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    'Track and manage your orders',
+                    style: HomeDesign.caption,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              flex: 0,
+              child: BlocBuilder<OrdersCubit, OrdersState>(
+                builder: (context, state) {
+                  if (state is OrdersLoaded) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: HomeDesign.brandGreenSoft,
+                        borderRadius: BorderRadius.circular(
+                          HomeDesign.radiusPill,
+                        ),
+                      ),
+                      child: Text(
+                        '${state.orders.total} orders',
+                        style: HomeDesign.tileLabel.copyWith(
+                          color: HomeDesign.brandGreen,
+                          fontWeight: FontWeight.w800,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
+          ],
         ),
       ),
-      body: FestiveHeaderBackdrop(
-        asset: FestiveHeaderBackdrop.festiveGreenAsset,
+      body: ColoredBox(
+        color: AppBackground.scaffold(context, _pageBackground)!,
         child: Padding(
-          padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 100),
+          padding: const EdgeInsets.only(top: 2),
           child: BlocConsumer<OrdersCubit, OrdersState>(
           listener: (context, state) {
             if (state is OrdersError) {
@@ -179,7 +192,9 @@ class _OrdersPageState extends State<OrdersPage> {
           },
           builder: (context, state) {
             if (state is OrdersLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return Center(
+                child: CircularProgressIndicator(color: HomeDesign.brandGreen),
+              );
             }
 
             if (state is OrdersLoaded) {
@@ -206,6 +221,7 @@ class _OrdersPageState extends State<OrdersPage> {
                   // Orders List
                   Expanded(
                     child: RefreshIndicator(
+                      color: HomeDesign.brandGreen,
                       onRefresh: () async {
                         context.read<OrdersCubit>().fetchOrders();
                       },
@@ -215,7 +231,7 @@ class _OrdersPageState extends State<OrdersPage> {
                               controller: _ordersScroll,
                               // Keeps pull-to-refresh working on short lists
                               physics: const AlwaysScrollableScrollPhysics(),
-                              padding: const EdgeInsets.all(16),
+                              padding: const EdgeInsets.fromLTRB(14, 6, 14, 28),
                               itemCount: orders.length,
                               itemBuilder: (context, index) {
                                 return _buildOrderCard(context, orders[index]);
@@ -268,7 +284,7 @@ class _OrdersPageState extends State<OrdersPage> {
         : null;
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
       width: double.infinity,
       child: Row(
         children: [
@@ -276,20 +292,15 @@ class _OrdersPageState extends State<OrdersPage> {
             child: DropdownButtonFormField<String?>(
               initialValue: selectedDeliveryType,
               isExpanded: true,
-              decoration: InputDecoration(
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                hintText: l10n.deliveryType,
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide.none,
-                ),
+              style: HomeDesign.tileLabel,
+              icon: Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 20,
+                color: HomeDesign.brandGreen,
               ),
+              borderRadius: HomeDesign.tileRadius,
+              dropdownColor: Colors.white,
+              decoration: _filterPillDecoration(l10n.deliveryType),
               items: deliveryOptions.map((option) {
                 return DropdownMenuItem<String?>(
                   value: option['key'],
@@ -304,20 +315,15 @@ class _OrdersPageState extends State<OrdersPage> {
             child: DropdownButtonFormField<String?>(
               initialValue: selectedStatus,
               isExpanded: true,
-              decoration: InputDecoration(
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                hintText: 'Delivery Status',
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide.none,
-                ),
+              style: HomeDesign.tileLabel,
+              icon: Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 20,
+                color: HomeDesign.brandGreen,
               ),
+              borderRadius: HomeDesign.tileRadius,
+              dropdownColor: Colors.white,
+              decoration: _filterPillDecoration('Delivery Status'),
               items: statusOptions.map((option) {
                 return DropdownMenuItem<String?>(
                   value: option['key'],
@@ -330,6 +336,27 @@ class _OrdersPageState extends State<OrdersPage> {
           const SizedBox(width: 8),
           _buildDateFilterChip(cubit),
         ],
+      ),
+    );
+  }
+
+  /// Pill-shaped white field with a hairline border (dashboard filter look).
+  InputDecoration _filterPillDecoration(String hintText) {
+    final pillBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+      borderSide: const BorderSide(color: HomeDesign.line),
+    );
+    return InputDecoration(
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      hintText: hintText,
+      hintStyle: HomeDesign.caption,
+      filled: true,
+      fillColor: Colors.white,
+      border: pillBorder,
+      enabledBorder: pillBorder,
+      focusedBorder: pillBorder.copyWith(
+        borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.2),
       ),
     );
   }
@@ -351,15 +378,15 @@ class _OrdersPageState extends State<OrdersPage> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: EdgeInsets.symmetric(
-            horizontal: hasDate ? 10 : 12,
+            horizontal: hasDate ? 12 : 13,
             vertical: 11,
           ),
           decoration: BoxDecoration(
-            color: hasDate ? AppColors.secondaryGreen : Colors.white,
-            borderRadius: BorderRadius.circular(10),
-            border: hasDate
-                ? Border.all(color: Colors.white.withOpacity(0.6))
-                : null,
+            color: hasDate ? HomeDesign.brandGreen : Colors.white,
+            borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+            border: Border.all(
+              color: hasDate ? HomeDesign.brandGreen : HomeDesign.line,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -367,16 +394,15 @@ class _OrdersPageState extends State<OrdersPage> {
               Icon(
                 Icons.calendar_today_rounded,
                 size: 16,
-                color: hasDate ? Colors.white : AppColors.secondaryGreen,
+                color: hasDate ? Colors.white : HomeDesign.brandGreen,
               ),
               if (hasDate) ...[
                 const SizedBox(width: 6),
                 Text(
                   _formatDateLong(selectedDate),
-                  style: const TextStyle(
+                  style: HomeDesign.tileLabel.copyWith(
                     color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(width: 2),
@@ -428,7 +454,7 @@ class _OrdersPageState extends State<OrdersPage> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: ColorScheme.light(
-              primary: AppColors.secondaryGreen,
+              primary: HomeDesign.brandGreen,
               onPrimary: Colors.white,
               onSurface:
                   Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black87,
@@ -447,92 +473,98 @@ class _OrdersPageState extends State<OrdersPage> {
   /// Build no results found view
   Widget _buildNoResultsFound() {
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SvgPicture.asset(
-            'assets/images/illustrations/no_results.svg',
-            height: 160,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            AppLocalizations.of(context)!.noOrdersFound,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).textTheme.bodyLarge?.color,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _buildStateIcon(Icons.search_off_rounded),
+            const SizedBox(height: 16),
+            Text(
+              AppLocalizations.of(context)!.noOrdersFound,
+              style: HomeDesign.headerStrong.copyWith(fontSize: 17),
+              textAlign: TextAlign.center,
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            AppLocalizations.of(context)!.tryAdjustingFilters,
-            style: TextStyle(
-              color: Theme.of(context).textTheme.bodyMedium?.color,
-              fontSize: 14,
+            const SizedBox(height: 6),
+            Text(
+              AppLocalizations.of(context)!.tryAdjustingFilters,
+              style: HomeDesign.body,
+              textAlign: TextAlign.center,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
+    );
+  }
+
+  /// Soft green circle with a green icon, used by the empty states.
+  Widget _buildStateIcon(IconData icon) {
+    return Container(
+      width: 96,
+      height: 96,
+      decoration: BoxDecoration(
+        color: HomeDesign.brandGreenSoft,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, size: 44, color: HomeDesign.brandGreen),
     );
   }
 
   /// Build empty orders view
   Widget _buildEmptyOrders(BuildContext context) {
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SvgPicture.asset(
-            'assets/images/illustrations/no_orders.svg',
-            height: 180,
-          ),
-          const SizedBox(height: 24),
-          Text(
-            AppLocalizations.of(context)!.noOrdersYet,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            AppLocalizations.of(context)!.yourOrdersAppearHere,
-            style: TextStyle(
-              color: Theme.of(context).textTheme.bodyMedium?.color,
-              fontSize: 16,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _buildStateIcon(Icons.shopping_bag_outlined),
+            const SizedBox(height: 18),
+            Text(
+              AppLocalizations.of(context)!.noOrdersYet,
+              style: HomeDesign.headerStrong.copyWith(fontSize: 18),
+              textAlign: TextAlign.center,
             ),
-          ),
-          const SizedBox(height: 24),
-          Container(
-            decoration: BoxDecoration(
-              gradient: IndiaGradients.greenGradient,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.secondaryGreen.withOpacity(0.3),
-                  blurRadius: 8,
-                  offset: const Offset(0, 4),
+            const SizedBox(height: 6),
+            Text(
+              AppLocalizations.of(context)!.yourOrdersAppearHere,
+              style: HomeDesign.body,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 22),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: HomeDesign.softShadow,
+              ),
+              child: ElevatedButton(
+                onPressed: () {
+                  context.push(AppRoutes.home);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: HomeDesign.brandGreen,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  shadowColor: Colors.transparent,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32,
+                    vertical: 13,
+                  ),
                 ),
-              ],
-            ),
-            child: ElevatedButton(
-              onPressed: () {
-                context.push(AppRoutes.home);
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.transparent,
-                shadowColor: Colors.transparent,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 32,
-                  vertical: 12,
+                child: Text(
+                  AppLocalizations.of(context)!.startShopping,
+                  style: HomeDesign.headerStrong.copyWith(
+                    fontSize: 14.5,
+                    color: Colors.white,
+                  ),
                 ),
               ),
-              child: Text(
-                AppLocalizations.of(context)!.startShopping,
-                style: const TextStyle(color: Colors.white),
-              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -547,180 +579,304 @@ class _OrdersPageState extends State<OrdersPage> {
         !settled.contains(order.paymentStatus.toLowerCase());
   }
 
+  /// Lifted "shadow card" look: a strong soft drop shadow plus a faint green
+  /// glow, so each order card clearly floats above the page background.
+  static const List<BoxShadow> _liftedShadow = [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+    BoxShadow(color: Color(0x0A0E7A32), blurRadius: 6, offset: Offset(0, 1)),
+  ];
+
   Widget _buildOrderCard(BuildContext context, Order order) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: _liftedShadow,
       ),
-      child: InkWell(
-        onTap: () async {
-          final statusMessage = await context.push<String?>(
-            AppRoutes.orderDetails(order.id.toString()),
-          );
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: HomeDesign.cardRadius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () async {
+            final statusMessage = await context.push<String?>(
+              AppRoutes.orderDetails(order.id.toString()),
+            );
 
-          if (!mounted || statusMessage == null) {
-            return;
-          }
+            if (!mounted || statusMessage == null) {
+              return;
+            }
 
-          this.context.read<OrdersCubit>().fetchOrders();
-          AppToastMessenger.of(this.context).showSnackBar(
-            SnackBar(
-              content: Text(statusMessage),
-              backgroundColor: Colors.green,
-            ),
-          );
-        },
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+            this.context.read<OrdersCubit>().fetchOrders();
+            AppToastMessenger.of(this.context).showSnackBar(
+              SnackBar(
+                content: Text(statusMessage),
+                backgroundColor: Colors.green,
+              ),
+            );
+          },
+          borderRadius: HomeDesign.cardRadius,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header: Order ID and Statuses
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    '#ORD-${order.orderNumber}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 15,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  Flexible(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Flexible(child: _buildStatusChip(order.orderStatus)),
-                        // Payment status chip intentionally hidden for now.
-                        // Keep this commented so we can re-enable quickly if
-                        // product requirements change.
-                        // const SizedBox(width: 4),
-                        // Flexible(
-                        //   child: _buildPaymentStatusChip(
-                        //     order.paymentStatus,
-                        //     order.paymentMethod,
-                        //   ),
-                        // ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              // Price and Date Row
-              Row(
-                children: [
-                  Text(
-                    '₹${order.totalAmount}',
-                    style: const TextStyle(
-                      color: AppColors.secondaryGreen,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 18,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Container(width: 1, height: 14, color: Colors.grey.shade300),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Placed on ${_formatDateLong(order.createdAt)}',
-                    style: TextStyle(
-                      color: Colors.grey.shade600,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              // Delivery Type Info
-              Row(
-                children: [
-                  Icon(
-                    order.isExpress
-                        ? Icons.flash_on_rounded
-                        : Icons.local_shipping_rounded,
-                    size: 14,
-                    color: Colors.grey.shade500,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    _formatDeliveryTypeLabel(context, order),
-                    style: TextStyle(
-                      color: Colors.grey.shade500,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              // An online order that is still unpaid can be paid (again) from here.
-              if (_canPayNow(order)) ...[
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    onPressed: () => context.push(
-                      AppRoutes.payNowPath(
-                        orderId: order.id,
-                        orderNumber: order.orderNumber,
+              // Header: Order ID, placed date and Statuses
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 10, 9),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: HomeDesign.brandGreenSoft,
+                        shape: BoxShape.circle,
                       ),
-                    ),
-                    icon: const Icon(Icons.payment_rounded),
-                    label: const Text('Pay now'),
-                  ),
-                ),
-                const SizedBox(height: 12),
-              ],
-              // Address Section
-              if (order.address != null)
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF9F9F9),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(
-                        Icons.location_on_rounded,
+                      child: Icon(
+                        Icons.receipt_long_rounded,
                         size: 16,
-                        color: AppColors.secondaryGreen,
+                        color: HomeDesign.brandGreen,
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          _formatAddress(order.address!),
-                          style: TextStyle(
-                            color: Colors.grey.shade700,
-                            fontSize: 12,
-                            height: 1.4,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '#ORD-${order.orderNumber}',
+                            style: HomeDesign.headerStrong.copyWith(
+                              fontSize: 15,
+                              letterSpacing: 0.2,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+                          const SizedBox(height: 2),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.calendar_today_rounded,
+                                size: 12,
+                                color: HomeDesign.inkMuted,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  'Placed on ${_formatDateLong(order.createdAt)}',
+                                  style: HomeDesign.caption,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Flexible(child: _buildStatusChip(order.orderStatus)),
+                          // Payment status chip intentionally hidden for now.
+                          // Keep this commented so we can re-enable quickly if
+                          // product requirements change.
+                          // const SizedBox(width: 4),
+                          // Flexible(
+                          //   child: _buildPaymentStatusChip(
+                          //     order.paymentStatus,
+                          //     order.paymentMethod,
+                          //   ),
+                          // ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(height: 1, thickness: 1, color: HomeDesign.line),
+              // Body: product preview and delivery address
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Product Preview Section
+                    _OrderProductPreview(
+                      order: order,
+                      resolveImageUrl: _resolveOrderItemImageUrl,
+                    ),
+                    // Address Section
+                    if (order.address != null) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.fromLTRB(8, 7, 10, 7),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF7FAF7),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: HomeDesign.line),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 22,
+                              height: 22,
+                              decoration: BoxDecoration(
+                                color: HomeDesign.brandGreenSoft,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.location_on_rounded,
+                                size: 12,
+                                color: HomeDesign.brandGreen,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Text(
+                                  _formatAddress(order.address!),
+                                  style: HomeDesign.caption.copyWith(
+                                    color: HomeDesign.inkSoft,
+                                    height: 1.3,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
-                  ),
+                  ],
                 ),
-              const SizedBox(height: 16),
-              const Divider(height: 1),
-              const SizedBox(height: 16),
-              // Product Preview Section
-              _OrderProductPreview(
-                order: order,
-                resolveImageUrl: _resolveOrderItemImageUrl,
+              ),
+              // Footer: delivery type, order total and actions
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(12, 8, 10, 9),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFF9FBF9),
+                  border: Border(top: BorderSide(color: HomeDesign.line)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Delivery type and order total
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: order.isExpress
+                                  ? HomeDesign.quickTagBg
+                                  : HomeDesign.standardTagBg,
+                              borderRadius: BorderRadius.circular(
+                                HomeDesign.radiusPill,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  order.isExpress
+                                      ? Icons.flash_on_rounded
+                                      : Icons.local_shipping_rounded,
+                                  size: 13,
+                                  color: order.isExpress
+                                      ? HomeDesign.quickTagInk
+                                      : HomeDesign.standardTagInk,
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    _formatDeliveryTypeLabel(context, order),
+                                    style: HomeDesign.tag.copyWith(
+                                      color: order.isExpress
+                                          ? HomeDesign.quickTagInk
+                                          : HomeDesign.standardTagInk,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Spacer(),
+                        Text(
+                          '₹${order.totalAmount}',
+                          style: HomeDesign.price.copyWith(
+                            fontSize: 16,
+                            color: HomeDesign.brandGreenDark,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: HomeDesign.line),
+                          ),
+                          child: Icon(
+                            Icons.chevron_right_rounded,
+                            size: 16,
+                            color: HomeDesign.brandGreen,
+                          ),
+                        ),
+                      ],
+                    ),
+                    // An online order that is still unpaid can be paid (again) from here.
+                    if (_canPayNow(order)) ...[
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => context.push(
+                            AppRoutes.payNowPath(
+                              orderId: order.id,
+                              orderNumber: order.orderNumber,
+                            ),
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: HomeDesign.brandGreen,
+                            backgroundColor: Colors.white,
+                            side: BorderSide(
+                              color: HomeDesign.brandGreen,
+                              width: 1.4,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            minimumSize: const Size(0, 40),
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            textStyle: HomeDesign.headerStrong.copyWith(
+                              fontSize: 14.5,
+                            ),
+                          ),
+                          icon: const Icon(Icons.payment_rounded, size: 18),
+                          label: const Text('Pay now'),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -793,19 +949,34 @@ class _OrdersPageState extends State<OrdersPage> {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+        border: Border.all(color: textColor.withOpacity(0.22)),
       ),
-      child: Text(
-        displayText,
-        style: TextStyle(
-          color: textColor,
-          fontSize: 10,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 0.5,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: textColor, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              displayText,
+              style: HomeDesign.badge.copyWith(
+                color: textColor,
+                fontSize: 11,
+                letterSpacing: 0.4,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -822,18 +993,17 @@ class _OrdersPageState extends State<OrdersPage> {
         : const Color(0xFFEF6C00);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
       ),
       child: Text(
         status.toUpperCase(),
-        style: TextStyle(
+        style: HomeDesign.badge.copyWith(
           color: textColor,
-          fontSize: 10,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 0.5,
+          fontSize: 10.5,
+          letterSpacing: 0.4,
         ),
       ),
     );
@@ -1058,26 +1228,29 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
     return Row(
       children: [
         Container(
-          width: 60,
-          height: 60,
+          width: 58,
+          height: 58,
+          padding: const EdgeInsets.all(5),
           decoration: BoxDecoration(
-            color: Colors.grey.shade100,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey.shade200),
+            color: HomeDesign.tint(0),
+            borderRadius: HomeDesign.tileRadius,
+            border: Border.all(color: HomeDesign.line),
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(11),
+            borderRadius: BorderRadius.circular(8),
             child: imageUrl != null
                 ? Image.network(
                     imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) =>
-                        const Icon(Icons.image_rounded, color: Colors.grey),
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => const Icon(
+                      Icons.image_rounded,
+                      color: HomeDesign.inkMuted,
+                    ),
                   )
-                : const Icon(Icons.image_rounded, color: Colors.grey),
+                : const Icon(Icons.image_rounded, color: HomeDesign.inkMuted),
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1086,11 +1259,7 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
                 item.productName ??
                     item.productVariant?.product?.name ??
                     'Product',
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                  color: Colors.black87,
-                ),
+                style: HomeDesign.productName.copyWith(fontSize: 14),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -1099,10 +1268,8 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
                   padding: const EdgeInsets.only(top: 2),
                   child: Text(
                     variantLabel,
-                    style: TextStyle(
-                      color: Colors.grey.shade600,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
+                    style: HomeDesign.caption.copyWith(
+                      color: HomeDesign.inkSoft,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -1116,21 +1283,17 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
                     item.brandName != null
                         ? 'by ${item.brandName}'
                         : 'Qty: ${item.qty}',
-                    style: TextStyle(
-                      color: Colors.grey.shade500,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: HomeDesign.caption,
                   ),
                 ),
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: 3),
                 child: Text(
                   '₹${item.price} × ${item.qty}',
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                  style: HomeDesign.tileLabel.copyWith(
+                    color: HomeDesign.ink,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
@@ -1144,7 +1307,8 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
   Widget _buildMultiItemPreview(BuildContext context, List<OrderItem> items) {
     return Row(
       children: [
-        ...items.take(3).map((item) {
+        ...items.take(3).toList().asMap().entries.map((entry) {
+          final item = entry.value;
           final imageUrl = _resolvedImageUrl(item);
 
           return Padding(
@@ -1152,28 +1316,30 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
             child: Container(
               width: 48,
               height: 48,
+              padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.shade200),
+                color: HomeDesign.tint(entry.key),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.white, width: 2),
+                boxShadow: HomeDesign.softShadow,
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(7),
                 child: imageUrl != null
                     ? Image.network(
                         imageUrl,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.contain,
                         errorBuilder: (context, error, stackTrace) =>
                             const Icon(
                               Icons.image_rounded,
                               size: 20,
-                              color: Colors.grey,
+                              color: HomeDesign.inkMuted,
                             ),
                       )
                     : const Icon(
                         Icons.image_rounded,
                         size: 20,
-                        color: Colors.grey,
+                        color: HomeDesign.inkMuted,
                       ),
               ),
             ),
@@ -1184,28 +1350,38 @@ class _OrderProductPreviewState extends State<_OrderProductPreview> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: const Color(0xFFF0F0F0),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.grey.shade200),
+              color: HomeDesign.brandGreenSoft,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: HomeDesign.searchBorder),
             ),
             child: Center(
               child: Text(
                 '+${items.length - 3}',
-                style: TextStyle(
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.bold,
+                style: HomeDesign.headerStrong.copyWith(
                   fontSize: 14,
+                  color: HomeDesign.brandGreen,
                 ),
               ),
             ),
           ),
         const SizedBox(width: 12),
-        Text(
-          '${items.length} items',
-          style: TextStyle(
-            color: Colors.grey.shade600,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
+        Flexible(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: HomeDesign.standardTagBg,
+              borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+            ),
+            child: Text(
+              '${items.length} items',
+              style: HomeDesign.tileLabel.copyWith(
+                color: HomeDesign.inkSoft,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ],

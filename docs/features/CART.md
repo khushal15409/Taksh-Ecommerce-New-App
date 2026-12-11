@@ -60,6 +60,8 @@ Some paths may be hardcoded in the datasource — keep in sync with `ApiConstant
 - Expose counts for badges  
 - Persist/refresh guest token lifecycle  
 
+**Bucket per product (common home):** the add button uses the product's own `is_express_30` (`ProductEntity.isQuick`), not the screen it is on. A Quick product goes to the `30_min` cart and a Standard one to the `normal` cart, even when they sit side by side.
+
 Because it is a singleton, never `BlocProvider(create: getIt<CartCubit>())` in a way that confuses ownership — provide the **same** instance from shell/root.
 
 ---

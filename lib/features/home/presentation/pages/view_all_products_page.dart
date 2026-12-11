@@ -1,22 +1,32 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
-import 'package:taksh_e_commerce/core/theme/app_spacing.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/common_product_card.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/product_layouts.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
-import 'package:taksh_e_commerce/features/home/presentation/widgets/product_card.dart';
 
 class ViewAllProductsArgs {
   final String title;
   final List<ProductModel> products;
 
+  /// The dashboard these products came from is the Quick one. Used only for
+  /// products whose own payload does not say (each product's flag wins).
+  final bool isQuickDelivery;
+
   const ViewAllProductsArgs({
     required this.title,
     required this.products,
+    this.isQuickDelivery = false,
   });
 }
 
+/// "View All" of a product section: the section's products, 4 in every row
+/// (dashboard card style), with a search box over them.
 class ViewAllProductsPage extends StatefulWidget {
   final ViewAllProductsArgs args;
 
@@ -67,171 +77,156 @@ class _ViewAllProductsPageState extends State<ViewAllProductsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.sm,
-              ),
-              child: Row(
-                children: [
-                  InkWell(
-                    onTap: () => context.pop(),
-                    borderRadius: BorderRadius.circular(12),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: AppColors.black.withOpacity(0.08),
-                          width: 1,
-                        ),
-                      ),
-                      child: const Icon(Icons.arrow_back_rounded, size: 20),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      widget.args.title,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.2,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: _buildSearchBar(context),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                child: _buildProductsGrid(context),
-              ),
-            ),
-          ],
+      backgroundColor: AppBackground.scaffold(context, HomeDesign.page),
+      appBar: AppBar(
+        backgroundColor: HomeDesign.page,
+        surfaceTintColor: HomeDesign.page,
+        elevation: 0,
+        titleSpacing: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded, color: HomeDesign.ink),
+          onPressed: () => context.pop(),
         ),
-      ),
-    );
-  }
-
-  Widget _buildSearchBar(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: AppColors.black.withOpacity(0.12),
-          width: 1,
+        title: Text(
+          widget.args.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: HomeDesign.sectionTitle,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
+        actions: [
+          if (widget.args.products.isNotEmpty)
+            Center(
+              child: Container(
+                margin: const EdgeInsets.only(right: HomeDesign.pagePadding),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                ),
+                child: Text(
+                  l10n.itemsCount(_filteredProducts.length),
+                  style: HomeDesign.caption.copyWith(
+                    color: HomeDesign.brandGreenDark,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(HomeDesign.pagePadding, 4, HomeDesign.pagePadding, 10),
+            child: _buildSearchBar(l10n),
+          ),
+          const Divider(height: 1, color: HomeDesign.line),
+          Expanded(child: _buildProductsGrid(l10n)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSearchBar(AppLocalizations l10n) {
+    return SizedBox(
+      height: 48,
       child: TextField(
         controller: _searchController,
+        textInputAction: TextInputAction.search,
+        style: HomeDesign.body.copyWith(color: HomeDesign.ink, fontSize: 15),
         decoration: InputDecoration(
-          hintText: AppLocalizations.of(context)!.searchProducts,
-          hintStyle: TextStyle(color: Colors.grey[600], fontSize: 14),
-          prefixIcon: Container(
-            margin: const EdgeInsets.all(6),
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.primaryOrange, AppColors.primaryOrangeLight],
-              ),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: const Icon(Icons.search_rounded, color: AppColors.black, size: 18),
-          ),
+          hintText: l10n.searchProducts,
+          hintStyle: HomeDesign.searchHint,
+          isDense: true,
           filled: true,
           fillColor: Colors.white,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          prefixIcon: Icon(Icons.search_rounded, color: HomeDesign.brandGreenDark),
+          suffixIcon: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (_searchController.text.isNotEmpty)
+                IconButton(
+                  icon: const Icon(Icons.close_rounded, color: HomeDesign.inkMuted),
+                  onPressed: _searchController.clear,
+                ),
+              // The controller's listener filters the list.
+              VoiceSearchButton(
+                onResult: (text) => _searchController.value = TextEditingValue(
+                  text: text,
+                  selection: TextSelection.collapsed(offset: text.length),
+                ),
+              ),
+              const ImageSearchButton(),
+              const SizedBox(width: 4),
+            ],
+          ),
+          contentPadding: const EdgeInsets.symmetric(vertical: 12),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide.none,
+            borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+            borderSide: BorderSide(color: HomeDesign.searchBorder),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide.none,
+            borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+            borderSide: BorderSide(color: HomeDesign.searchBorder, width: 1.3),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide.none,
+            borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+            borderSide: BorderSide(color: HomeDesign.brandGreen, width: 1.6),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildProductsGrid(BuildContext context) {
+  Widget _buildProductsGrid(AppLocalizations l10n) {
     if (_filteredProducts.isEmpty) {
       return Center(
-        child: Text(
-          AppLocalizations.of(context)!.noProductsFound,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(color: HomeDesign.brandGreenSoft, shape: BoxShape.circle),
+                child: Icon(Icons.search_off_rounded, size: 34, color: HomeDesign.brandGreen),
               ),
+              const SizedBox(height: 12),
+              Text(l10n.noProductsFound, textAlign: TextAlign.center, style: HomeDesign.headerStrong),
+            ],
+          ),
         ),
       );
     }
 
     return LayoutBuilder(
-      builder: (context, constraints) {
-        final screenWidth = constraints.maxWidth;
-        const spacing = 12.0;
-        const crossAxisCount = 2;
-        final itemWidth =
-            (screenWidth - (spacing * (crossAxisCount - 1))) / crossAxisCount;
-        const itemHeight = 310.0;
-        final aspectRatio = itemWidth / itemHeight;
-
-        return GridView.builder(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            crossAxisSpacing: spacing,
-            mainAxisSpacing: spacing,
-            childAspectRatio: aspectRatio,
-          ),
-          itemCount: _filteredProducts.length,
-          itemBuilder: (context, index) {
-            final product = _filteredProducts[index];
-            return ProductCard(
-              product: product,
-              variant: ProductCardVariant.standard,
-              onTap: () => context.push(
-                AppRoutes.productDetails(product.id),
-                extra: {
-                  'inStock': product.canOrder,
-                  'outOfStockMessage': product.outOfStockMessage,
-                },
-              ),
-            );
-          },
-        );
-      },
+      builder: (context, constraints) => GridView.builder(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        // 3 products in every row, like the dashboard's product rows.
+        gridDelegate: compactProductGridDelegate(constraints.maxWidth - 24),
+        itemCount: _filteredProducts.length,
+        itemBuilder: (context, index) {
+          final product = _filteredProducts[index];
+          return CompactProductCard(
+            product: product,
+            // Products from the Quick dashboard that do not say go in the
+            // Quick cart (as before); each product's own flag wins.
+            quickFallback: widget.args.isQuickDelivery,
+            onTap: () => context.push(
+              AppRoutes.productDetails(product.id),
+              extra: {
+                'inStock': product.canOrder,
+                'outOfStockMessage': product.outOfStockMessage,
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 }

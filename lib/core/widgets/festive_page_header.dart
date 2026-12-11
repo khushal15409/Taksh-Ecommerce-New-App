@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 
 /// White rounded-square icon button used on [FestivePageHeader].
 class FestiveHeaderIconButton extends StatelessWidget {
@@ -67,7 +69,7 @@ class FestivePageHeader extends StatelessWidget {
     this.artOpacity = 0.55,
   });
 
-  static const Color _accent = Color(0xFFF97316);
+  static Color get _accent => AppColors.primaryOrange;
 
   @override
   Widget build(BuildContext context) {
@@ -102,10 +104,10 @@ class FestivePageHeader extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(16, topPadding + 8, 16, 16),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFE8431C), Color(0xFFF97316)],
+          colors: [HomeDesign.headerStart, AppColors.primaryOrange],
         ),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
         boxShadow: [

@@ -237,6 +237,23 @@ class ProductCubit extends Cubit<ProductState> {
     );
   }
 
+  /// The last product asked for by [fetchEcommerceProductDetails], so a
+  /// retry loads that same product (with the same listing stock hints).
+  ({int productId, bool? inStock, String? outOfStockMessage})?
+      _lastDetailsRequest;
+
+  /// Loads again the product of the last [fetchEcommerceProductDetails] call
+  /// (e.g. "Retry" after a failure). Does nothing when none was asked for.
+  Future<void> retryEcommerceProductDetails() async {
+    final last = _lastDetailsRequest;
+    if (last == null) return;
+    await fetchEcommerceProductDetails(
+      last.productId,
+      initialInStock: last.inStock,
+      initialOutOfStockMessage: last.outOfStockMessage,
+    );
+  }
+
   /// Fetch ecommerce product details by ID.
   ///
   /// [initialInStock] and [initialOutOfStockMessage] are optional values
@@ -251,6 +268,11 @@ class ProductCubit extends Cubit<ProductState> {
     String? initialOutOfStockMessage,
   }) async {
     if (isClosed) return;
+    _lastDetailsRequest = (
+      productId: productId,
+      inStock: initialInStock,
+      outOfStockMessage: initialOutOfStockMessage,
+    );
     emit(const ProductDetailsLoading());
 
     final result = await getEcommerceProductDetails(

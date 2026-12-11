@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/widgets/product_add_to_cart_button.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/delivery_tag.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/wishlist_heart_button.dart';
 import 'package:taksh_e_commerce/features/product/domain/usecases/get_ecommerce_product_details.dart';
@@ -140,6 +142,10 @@ class _ProductCardState extends State<ProductCard>
     });
   }
 
+  /// Quick or Standard: the product's own flag when the server sent one; the
+  /// screen's flag only for older payloads that do not say.
+  bool get _isQuick => widget.product.isExpress30 ?? widget.showDeliveryTime;
+
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
@@ -160,12 +166,13 @@ class _ProductCardState extends State<ProductCard>
           padding: EdgeInsets.all(isCompact ? 6 : 7),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: [
+            borderRadius: BorderRadius.circular(isCompact ? 14 : 16),
+            border: Border.all(color: HomeDesign.line),
+            boxShadow: const [
               BoxShadow(
-                color: Colors.black.withOpacity(0.07),
-                blurRadius: 10,
-                offset: const Offset(0, 3),
+                color: Color(0x12000000),
+                blurRadius: 14,
+                offset: Offset(0, 5),
               ),
             ],
           ),
@@ -174,7 +181,15 @@ class _ProductCardState extends State<ProductCard>
             children: [
               _buildVisualCard(product, isCompact, discount),
               SizedBox(height: isCompact ? 6 : 7),
-              if (widget.showDeliveryTime) ...[
+              // Common screens send a tag for every card (Quick, or the Standard
+              // 1 / 2 day estimate); older screens keep the Quick-only chip.
+              if (DeliveryTag.hasLabel(product)) ...[
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: DeliveryTag(product: product, compact: isCompact),
+                ),
+                const SizedBox(height: 4),
+              ] else if (_isQuick) ...[
                 _buildDeliveryChip(isCompact),
                 const SizedBox(height: 4),
               ],
@@ -202,11 +217,11 @@ class _ProductCardState extends State<ProductCard>
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                color: HomeDesign.tint(product.id),
+                borderRadius: BorderRadius.circular(isCompact ? 10 : 12),
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(isCompact ? 10 : 12),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -216,12 +231,13 @@ class _ProductCardState extends State<ProductCard>
                           ? CachedNetworkImage(
                               imageUrl: imageUrl,
                               fit: BoxFit.contain,
-                              placeholder: (context, url) => const Center(
+                              placeholder: (context, url) => Center(
                                 child: SizedBox(
                                   width: 18,
                                   height: 18,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
+                                    color: HomeDesign.brandGreen,
                                   ),
                                 ),
                               ),
@@ -232,12 +248,13 @@ class _ProductCardState extends State<ProductCard>
                               ),
                             )
                           : _isResolvingImage
-                          ? const Center(
+                          ? Center(
                               child: SizedBox(
                                 width: 18,
                                 height: 18,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
+                                  color: HomeDesign.brandGreen,
                                 ),
                               ),
                             )
@@ -294,7 +311,7 @@ class _ProductCardState extends State<ProductCard>
               productVariantId: product.productVariantId,
               style: ProductAddToCartButtonStyle.outlinedGreen,
               inStock: product.canOrder,
-              isQuickDelivery: widget.showDeliveryTime,
+              isQuickDelivery: _isQuick,
               variants: product.variants,
               productName: product.name,
               productImageUrl: imageUrl,
@@ -320,14 +337,21 @@ class _ProductCardState extends State<ProductCard>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: const Color(0xFFE5242B),
-        borderRadius: BorderRadius.circular(8),
+        color: HomeDesign.discountRed,
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33E12D2E),
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
+        ],
       ),
       child: Text(
         '$discount% OFF',
         style: const TextStyle(
           color: Colors.white,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w900,
           fontSize: 10,
           letterSpacing: 0.2,
           height: 1,
@@ -336,26 +360,11 @@ class _ProductCardState extends State<ProductCard>
     );
   }
 
+  /// Quick delivery time badge (bolt icon + "30 min"), same as every card.
   Widget _buildDeliveryChip(bool isCompact) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: isCompact ? 8 : 10,
-        vertical: isCompact ? 1.5 : 2,
-      ),
-      decoration: BoxDecoration(
-        color: const Color(0xFFE6F6EC),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Text(
-        // No guaranteed delivery time exists: never promise "30 minutes".
-        AppLocalizations.of(context)!.quickDelivery,
-        style: TextStyle(
-          color: const Color(0xFF0B6B38),
-          fontSize: isCompact ? 11 : 12,
-          fontWeight: FontWeight.w700,
-          height: 1.1,
-        ),
-      ),
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: DeliveryBadge(quick: true, compact: isCompact),
     );
   }
 
@@ -366,8 +375,8 @@ class _ProductCardState extends State<ProductCard>
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: isCompact ? 11 : 11.5,
-        fontWeight: FontWeight.w600,
-        color: AppColors.grey900,
+        fontWeight: FontWeight.w700,
+        color: HomeDesign.ink,
         height: 1.2,
       ),
     );
@@ -382,20 +391,20 @@ class _ProductCardState extends State<ProductCard>
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF7B500)),
+          const Icon(Icons.star_rounded, size: 14, color: HomeDesign.starYellow),
           const SizedBox(width: 2),
           Text(
             product.averageRating!.toStringAsFixed(1),
             style: const TextStyle(
               fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: AppColors.grey700,
+              fontWeight: FontWeight.w700,
+              color: HomeDesign.inkSoft,
             ),
           ),
           if (reviews != null && reviews > 0)
             Text(
               ' ($reviews)',
-              style: const TextStyle(fontSize: 11, color: AppColors.grey500),
+              style: const TextStyle(fontSize: 11, color: HomeDesign.inkMuted),
             ),
         ],
       ),
@@ -414,9 +423,9 @@ class _ProductCardState extends State<ProductCard>
           Text(
             '₹${_formatPrice(product.salePrice)}',
             style: TextStyle(
-              color: AppColors.grey900,
+              color: HomeDesign.ink,
               fontSize: isCompact ? 13 : 14,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w900,
             ),
           ),
           if (discount != null) ...[
@@ -425,10 +434,10 @@ class _ProductCardState extends State<ProductCard>
               '₹${_formatPrice(product.originalPrice)}',
               style: const TextStyle(
                 fontSize: 10,
-                color: AppColors.grey500,
+                color: HomeDesign.inkMuted,
                 decoration: TextDecoration.lineThrough,
-                decorationColor: AppColors.grey500,
-                fontWeight: FontWeight.w500,
+                decorationColor: HomeDesign.inkMuted,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],

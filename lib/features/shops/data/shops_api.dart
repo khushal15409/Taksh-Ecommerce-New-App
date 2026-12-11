@@ -11,7 +11,6 @@ class Shop {
   final String name;
   final String? logoUrl;
   final String? coverUrl;
-  final String? phone;
   final int productsCount;
   final double rating;
   final int reviewsCount;
@@ -20,12 +19,20 @@ class Shop {
   final List<ShopCategory> categoryList;
   final List<String> previewImages;
 
+  /// Straight-line km from the customer, when the list was asked with a location.
+  final double? distanceKm;
+
+  /// The shop is inside the Quick delivery radius of the customer.
+  final bool quickAvailable;
+
+  /// The "About" details (shop details screen only; null on list cards).
+  final ShopAbout? about;
+
   const Shop({
     required this.id,
     required this.name,
     this.logoUrl,
     this.coverUrl,
-    this.phone,
     this.productsCount = 0,
     this.rating = 0,
     this.reviewsCount = 0,
@@ -33,6 +40,9 @@ class Shop {
     this.location,
     this.categoryList = const [],
     this.previewImages = const [],
+    this.distanceKm,
+    this.quickAvailable = false,
+    this.about,
   });
 
   String get initial => name.trim().isEmpty ? 'S' : name.trim()[0].toUpperCase();
@@ -51,7 +61,6 @@ class Shop {
       name: str(json['name']) ?? 'Shop',
       logoUrl: str(json['logo_url']),
       coverUrl: str(json['cover_url']),
-      phone: str(json['phone']),
       productsCount: (json['products_count'] as num?)?.toInt() ?? 0,
       rating: double.tryParse('${json['rating'] ?? 0}') ?? 0,
       reviewsCount: (json['reviews_count'] as num?)?.toInt() ?? 0,
@@ -63,10 +72,72 @@ class Shop {
           .map((e) => e.toString())
           .where((e) => e.isNotEmpty)
           .toList(growable: false),
+      distanceKm: (json['distance_km'] as num?)?.toDouble(),
+      quickAvailable: json['quick_available'] == true,
+      about: json['about'] is Map ? ShopAbout.fromJson(Map<String, dynamic>.from(json['about'] as Map)) : null,
       categoryList: ((json['categories_list'] as List?) ?? const [])
           .whereType<Map>()
           .map((e) => ShopCategory.fromJson(Map<String, dynamic>.from(e)))
           .toList(growable: false),
+    );
+  }
+}
+
+/// What the shop's About tab shows about the seller. The server sends only
+/// business details: never a way to contact the seller (no phone, email or
+/// street address), so the app has no field for them either.
+class ShopAbout {
+  final String? businessName;
+  final String? ownerName;
+  final String? city;
+  final String? state;
+  final String? pincode;
+  final List<String> categories;
+  final String? gstNumber;
+  final String? fssaiNumber;
+  final bool verified;
+  final DateTime? memberSince;
+
+  const ShopAbout({
+    this.businessName,
+    this.ownerName,
+    this.city,
+    this.state,
+    this.pincode,
+    this.categories = const [],
+    this.gstNumber,
+    this.fssaiNumber,
+    this.verified = false,
+    this.memberSince,
+  });
+
+  /// "Surat, Gujarat - 395003"
+  String? get area {
+    final place = [city, state].whereType<String>().join(', ');
+    if (place.isEmpty) return pincode;
+    return pincode == null ? place : '$place - $pincode';
+  }
+
+  factory ShopAbout.fromJson(Map<String, dynamic> json) {
+    String? str(dynamic v) {
+      final s = v?.toString().trim();
+      return (s == null || s.isEmpty) ? null : s;
+    }
+
+    return ShopAbout(
+      businessName: str(json['business_name']),
+      ownerName: str(json['owner_name']),
+      city: str(json['city']),
+      state: str(json['state']),
+      pincode: str(json['pincode']),
+      categories: ((json['categories'] as List?) ?? const [])
+          .map((e) => e.toString().trim())
+          .where((e) => e.isNotEmpty)
+          .toList(growable: false),
+      gstNumber: str(json['gst_number']),
+      fssaiNumber: str(json['fssai_number']),
+      verified: json['verified'] == true,
+      memberSince: DateTime.tryParse(json['member_since']?.toString() ?? ''),
     );
   }
 }
@@ -132,6 +203,9 @@ class ShopsApi {
     String sort = 'popular',
     int page = 1,
     int limit = 12,
+    double? latitude,
+    double? longitude,
+    String? pincode,
   }) async {
     final response = await _client.get(
       ApiConstants.ecommerceShops,
@@ -139,6 +213,9 @@ class ShopsApi {
         'page': page,
         'limit': limit,
         'sort': sort,
+        // With a location every shop gets its distance; sort=nearest orders by it.
+        if (latitude != null && longitude != null) ...{'latitude': latitude, 'longitude': longitude},
+        if (pincode != null && RegExp(r'^\d{6}$').hasMatch(pincode) && pincode != '000000') 'pincode': pincode,
         if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
         if (categoryId != null) 'category_id': categoryId,
       },

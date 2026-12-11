@@ -11,6 +11,7 @@ import 'package:taksh_e_commerce/features/address/presentation/bloc/address_even
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_state.dart';
 import 'package:taksh_e_commerce/features/address/presentation/widgets/address_card.dart';
 import 'package:taksh_e_commerce/features/address/presentation/pages/add_address_page.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Page to display list of saved addresses.
 class AddressListPage extends StatefulWidget {
@@ -355,46 +356,14 @@ class _AddressListView extends StatelessWidget {
 
     showDialog(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppTokens.borderRadiusLG,
-        ),
-        icon: Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            color: AppColors.error.withOpacity(0.1),
-            shape: BoxShape.circle,
-          ),
-          child: const Icon(
-            Icons.delete_forever_rounded,
-            color: AppColors.error,
-            size: 28,
-          ),
-        ),
-        title: Text(
-          l10n.deleteAddress,
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        content: Text(
-          l10n.deleteAddressConfirm,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: colorScheme.onSurface.withOpacity(0.7),
-          ),
-          textAlign: TextAlign.center,
-        ),
-        actionsAlignment: MainAxisAlignment.center,
+      builder: (dialogContext) => AppAlertDialog(
+        tone: AppDialogTone.danger,
+        iconData: Icons.delete_forever_rounded,
+        title: Text(l10n.deleteAddress),
+        content: Text(l10n.deleteAddressConfirm),
         actions: [
-          OutlinedButton(
+          TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: AppSpacing.sm,
-              ),
-            ),
             child: Text(l10n.cancel),
           ),
           FilledButton(
@@ -402,14 +371,6 @@ class _AddressListView extends StatelessWidget {
               Navigator.of(dialogContext).pop();
               context.read<AddressBloc>().add(DeleteAddressEvent(address.id));
             },
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.error,
-              foregroundColor: AppColors.white,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: AppSpacing.sm,
-              ),
-            ),
             child: Text(l10n.delete),
           ),
         ],

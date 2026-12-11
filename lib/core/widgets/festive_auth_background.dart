@@ -54,15 +54,18 @@ class FestiveGradientButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Widget child;
   final Gradient gradient;
-  final Color shadowColor;
+  final Color? _shadowColor;
+
+  /// Glow colour; the theme's main colour unless one is given.
+  Color get shadowColor => _shadowColor ?? AppColors.primaryOrange;
 
   const FestiveGradientButton({
     super.key,
     required this.onPressed,
     required this.child,
     this.gradient = festiveOrangeGradient,
-    this.shadowColor = AppColors.primaryOrange,
-  });
+    Color? shadowColor,
+  }) : _shadowColor = shadowColor;
 
   @override
   Widget build(BuildContext context) {

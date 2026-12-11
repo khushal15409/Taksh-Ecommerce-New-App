@@ -122,6 +122,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get hindi => 'हिंदी';
 
   @override
+  String get gujarati => 'गुजराती';
+
+  @override
+  String get marathi => 'मराठी';
+
+  @override
   String languageChanged(String language) {
     return 'भाषा बदलकर $language कर दी गई';
   }
@@ -446,152 +452,133 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get termsIntroTitle =>
-      '1. परिचय और स्वीकृति';
+  String get termsIntroTitle => '1. परिचय और स्वीकृति';
 
   @override
   String get termsIntroContent =>
-      'TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED ("Taksh", "हम") द्वारा संचालित Taksh में आपका स्वागत है। ये नियम और शर्तें हमारे मोबाइल एप्लिकेशन और संबंधित सेवाओं ("प्लेटफ़ॉर्म") के उपयोग को नियंत्रित करती हैं। प्लेटफ़ॉर्म को डाउनलोड करने, रजिस्टर करने या उपयोग करने पर आप इन शर्तों से सहमत होते हैं। यदि आप सहमत नहीं हैं, तो कृपया प्लेटफ़ॉर्म का उपयोग न करें।\n\nआपकी आयु कम से कम 18 वर्ष होनी चाहिए और आप भारतीय अनुबंध अधिनियम, 1872 के तहत अनुबंध करने में सक्षम होने चाहिए। नाबालिग केवल माता-पिता या अभिभावक की निगरानी में प्लेटफ़ॉर्म का उपयोग कर सकते हैं।';
+      'TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED (\"Taksh\", \"हम\") द्वारा संचालित Taksh में आपका स्वागत है। ये नियम और शर्तें हमारे मोबाइल एप्लिकेशन और संबंधित सेवाओं (\"प्लेटफ़ॉर्म\") के उपयोग को नियंत्रित करती हैं। प्लेटफ़ॉर्म को डाउनलोड करने, रजिस्टर करने या उपयोग करने पर आप इन शर्तों से सहमत होते हैं। यदि आप सहमत नहीं हैं, तो कृपया प्लेटफ़ॉर्म का उपयोग न करें।\n\nआपकी आयु कम से कम 18 वर्ष होनी चाहिए और आप भारतीय अनुबंध अधिनियम, 1872 के तहत अनुबंध करने में सक्षम होने चाहिए। नाबालिग केवल माता-पिता या अभिभावक की निगरानी में प्लेटफ़ॉर्म का उपयोग कर सकते हैं।';
 
   @override
-  String get termsAccountTitle =>
-      '2. अकाउंट रजिस्ट्रेशन';
+  String get termsAccountTitle => '2. अकाउंट रजिस्ट्रेशन';
 
   @override
   String get termsAccountContent =>
       'आप अपने मोबाइल नंबर से साइन इन करते हैं, जिसे वन-टाइम पासवर्ड (OTP) से सत्यापित किया जाता है। आप सहमत हैं कि आप:\n\n• सही और पूरी जानकारी देंगे\n• अपने डिवाइस और OTP को गोपनीय रखेंगे और OTP किसी के साथ साझा नहीं करेंगे\n• अनधिकृत उपयोग का संदेह होने पर हमें तुरंत बताएंगे\n• अपने अकाउंट की सभी गतिविधियों की ज़िम्मेदारी लेंगे\n\nहम गलत जानकारी देने वाले या इन शर्तों का उल्लंघन करने वाले अकाउंट को निलंबित या बंद कर सकते हैं।';
 
   @override
-  String get termsUserRespTitle =>
-      '3. उपयोगकर्ता की ज़िम्मेदारियाँ';
+  String get termsUserRespTitle => '3. उपयोगकर्ता की ज़िम्मेदारियाँ';
 
   @override
   String get termsUserRespContent =>
       'प्लेटफ़ॉर्म के उपयोगकर्ता के रूप में आप सहमत हैं कि आप:\n\n• इसका उपयोग केवल कानूनी उद्देश्यों के लिए करेंगे\n• गलत जानकारी नहीं देंगे और किसी और का रूप नहीं धरेंगे\n• ऑफ़र, कूपन या रेफ़रल लाभों का दुरुपयोग नहीं करेंगे\n• अपमानजनक, भ्रामक या गैरकानूनी रिव्यू या सामग्री पोस्ट नहीं करेंगे\n• प्लेटफ़ॉर्म की नकल, स्क्रैपिंग या उसमें बाधा नहीं डालेंगे और हमारे सिस्टम तक अनधिकृत पहुँच का प्रयास नहीं करेंगे\n• दूसरों के बौद्धिक संपदा अधिकारों का उल्लंघन नहीं करेंगे';
 
   @override
-  String get termsProductsTitle =>
-      '4. उत्पाद और कीमतें';
+  String get termsProductsTitle => '4. उत्पाद और कीमतें';
 
   @override
   String get termsProductsContent =>
       'हम उत्पाद का विवरण, तस्वीरें, कीमतें और उपलब्धता सही दिखाने का प्रयास करते हैं। फिर भी:\n\n• तस्वीरें केवल उदाहरण के लिए हैं; रंग या पैकेजिंग थोड़ी अलग हो सकती है\n• सभी कीमतें भारतीय रुपये (INR) में हैं और जब तक अन्यथा न लिखा हो, लागू करों सहित हैं\n• डिलीवरी या हैंडलिंग शुल्क, यदि कोई हो, ऑर्डर देने से पहले दिखाया जाता है\n• कीमतें, ऑफ़र और उपलब्धता बिना सूचना के बदल सकती हैं; ऑर्डर देते समय दिखाई गई कीमत लागू होगी\n• यदि किसी तकनीकी या टाइपिंग त्रुटि से उत्पाद की कीमत गलत दिखे, तो हम ऑर्डर रद्द कर सकते हैं और चुकाई गई राशि लौटा देंगे';
 
   @override
-  String get termsOrdersTitle =>
-      '5. ऑर्डर';
+  String get termsOrdersTitle => '5. ऑर्डर';
 
   @override
   String get termsOrdersContent =>
       '• ऑर्डर देना खरीदने का प्रस्ताव है। अनुबंध तभी बनता है जब हम आपका ऑर्डर कन्फ़र्म करते हैं\n• आप पुष्टि करते हैं कि आपकी दी हुई जानकारी (डिलीवरी पता और फ़ोन नंबर सहित) सही है\n• स्टॉक न होने, कीमत की गलती, धोखाधड़ी के संदेह या पता सेवा क्षेत्र से बाहर होने पर हम ऑर्डर रद्द या अस्वीकार कर सकते हैं। यदि आपने भुगतान कर दिया है, तो राशि लौटाई जाएगी\n• कुछ उत्पादों पर मात्रा की सीमा लागू हो सकती है';
 
   @override
-  String get termsPaymentTitle =>
-      '6. भुगतान';
+  String get termsPaymentTitle => '6. भुगतान';
 
   @override
   String get termsPaymentContent =>
       '• आप हमारे पेमेंट गेटवे से ऑनलाइन (UPI, कार्ड, नेट बैंकिंग या वॉलेट) भुगतान कर सकते हैं, या जहाँ उपलब्ध हो वहाँ कैश ऑन डिलीवरी चुन सकते हैं\n• ऑनलाइन भुगतान तृतीय-पक्ष पेमेंट गेटवे द्वारा प्रोसेस होते हैं। हम आपका कार्ड नंबर, CVV, UPI PIN या बैंकिंग पासवर्ड स्टोर नहीं करते\n• आप पुष्टि करते हैं कि आप चुने गए भुगतान माध्यम का उपयोग करने के लिए अधिकृत हैं\n• यदि पैसा कट गया लेकिन ऑर्डर कन्फ़र्म नहीं हुआ, तो राशि सामान्यतः 5 से 7 कार्य दिवसों में अपने-आप वापस आ जाती है। न आने पर कृपया लेन-देन विवरण के साथ हमसे संपर्क करें\n• कैश ऑन डिलीवरी के लिए कृपया डिलीवरी पर भुगतान तैयार रखें। बार-बार ऑर्डर अस्वीकार करने या न लेने वाले अकाउंट पर हम कैश ऑन डिलीवरी सीमित या बंद कर सकते हैं';
 
   @override
-  String get termsShippingTitle =>
-      '7. डिलीवरी';
+  String get termsShippingTitle => '7. डिलीवरी';
 
   @override
   String get termsShippingContent =>
       '• डिलीवरी विकल्प (एक्सप्रेस 30-मिनट, नेक्स्ट-डे और स्टैंडर्ड) आपके स्थान और उत्पाद की उपलब्धता पर निर्भर हैं\n• डिलीवरी का समय अनुमानित है, गारंटी नहीं। मौसम, ट्रैफ़िक, अधिक माँग या हमारे नियंत्रण से बाहर कारणों से देरी हो सकती है\n• कृपया पूरा और सही पता दें और अपना फ़ोन उपलब्ध रखें। गलत या अधूरी जानकारी से डिलीवरी विफल होने पर हम ज़िम्मेदार नहीं हैं\n• कृपया डिलीवरी पर अपना सामान जाँचें और कोई समस्या हो तो जल्द से जल्द बताएं\n• डिलीवरी के बाद नुकसान का जोखिम आपका होगा';
 
   @override
-  String get termsCancelTitle =>
-      '8. रद्द करना';
+  String get termsCancelTitle => '8. रद्द करना';
 
   @override
   String get termsCancelContent =>
       '• आप ऑर्डर डिस्पैच होने से पहले ऐप से या हमसे संपर्क करके उसे रद्द कर सकते हैं\n• डिस्पैच होने के बाद ऑर्डर रद्द नहीं हो सकता, लेकिन हमारी रिफंड और रिटर्न पॉलिसी के अनुसार वापस किया जा सकता है\n• डिस्पैच से पहले रद्द किए गए प्रीपेड ऑर्डर का रिफंड हमारी रिफंड और रिटर्न पॉलिसी के अनुसार किया जाता है';
 
   @override
-  String get termsReturnsTitle =>
-      '9. रिटर्न और रिफंड';
+  String get termsReturnsTitle => '9. रिटर्न और रिफंड';
 
   @override
   String get termsReturnsContent =>
       'रिटर्न, रिप्लेसमेंट और रिफंड हमारी रिफंड और रिटर्न पॉलिसी से नियंत्रित होते हैं, जो इन शर्तों का हिस्सा है। संक्षेप में:\n\n• रिटर्न अनुरोध उत्पाद के लिए बताई गई रिटर्न अवधि के भीतर ऐप में करना होगा\n• सामान अनयूज़्ड और मूल स्थिति व पैकेजिंग में होना चाहिए\n• कुछ वस्तुएँ वापस नहीं हो सकतीं, जैसा पॉलिसी में बताया गया है\n• वापस किए गए सामान का स्वीकृत रिफंड आपके Taksh वॉलेट में जमा किया जाता है';
 
   @override
-  String get termsOffersTitle =>
-      '10. ऑफ़र और तृतीय-पक्ष विक्रेता';
+  String get termsOffersTitle => '10. ऑफ़र और तृतीय-पक्ष विक्रेता';
 
   @override
   String get termsOffersContent =>
       '• ऑफ़र, छूट और कूपन की अपनी शर्तें, वैधता और उपयोग सीमा होती हैं और उन्हें कभी भी बदला या हटाया जा सकता है\n• कुछ उत्पाद तृतीय-पक्ष विक्रेताओं द्वारा बेचे जाते हैं और हमारे फ़ुलफ़िलमेंट सेंटर या डिलीवरी पार्टनर के ज़रिए पहुँचाए जाते हैं। Taksh बिक्री की सुविधा देता है और जहाँ लागू हो, विक्रेता का विवरण उत्पाद पेज पर दिखाया जाता है\n• प्लेटफ़ॉर्म में तृतीय-पक्ष सेवाओं के लिंक हो सकते हैं। उनकी सामग्री या तरीकों के लिए हम ज़िम्मेदार नहीं हैं';
 
   @override
-  String get termsIpTitle =>
-      '11. बौद्धिक संपदा';
+  String get termsIpTitle => '11. बौद्धिक संपदा';
 
   @override
   String get termsIpContent =>
       'प्लेटफ़ॉर्म की सभी सामग्री, जिसमें लोगो, ट्रेडमार्क, टेक्स्ट, ग्राफ़िक्स, तस्वीरें और सॉफ़्टवेयर शामिल हैं, Taksh या उसके लाइसेंसदाताओं की है और भारतीय बौद्धिक संपदा कानूनों से सुरक्षित है। हमारी लिखित अनुमति के बिना आप इसकी नकल, बदलाव, वितरण या व्यावसायिक उपयोग नहीं कर सकते।';
 
   @override
-  String get termsPrivacyTitle =>
-      '12. गोपनीयता और डेटा सुरक्षा';
+  String get termsPrivacyTitle => '12. गोपनीयता और डेटा सुरक्षा';
 
   @override
   String get termsPrivacyContent =>
       'आपकी गोपनीयता हमारे लिए महत्वपूर्ण है। हम आपका व्यक्तिगत डेटा हमारी प्राइवेसी पॉलिसी के अनुसार एकत्र और उपयोग करते हैं। प्लेटफ़ॉर्म का उपयोग करके आप इसके लिए सहमति देते हैं।';
 
   @override
-  String get termsLiabilityTitle =>
-      '13. दायित्व की सीमा';
+  String get termsLiabilityTitle => '13. दायित्व की सीमा';
 
   @override
   String get termsLiabilityContent =>
-      'कानून द्वारा अनुमत सीमा तक:\n\n• प्लेटफ़ॉर्म "जैसा है" और "जैसा उपलब्ध है" के आधार पर दिया जाता है। हम वादा नहीं करते कि यह हमेशा निर्बाध या त्रुटिरहित रहेगा\n• हम अप्रत्यक्ष या परिणामी नुकसान के लिए उत्तरदायी नहीं हैं\n• किसी ऑर्डर से जुड़े दावे पर हमारा कुल दायित्व उस ऑर्डर के लिए आपके द्वारा चुकाई गई राशि तक सीमित है\n• निर्माता की वारंटी, यदि कोई हो, निर्माता द्वारा दी जाती है\n\nइन शर्तों में कुछ भी उपभोक्ता संरक्षण अधिनियम, 2019 के तहत आपके अधिकारों को सीमित नहीं करता।';
+      'कानून द्वारा अनुमत सीमा तक:\n\n• प्लेटफ़ॉर्म \"जैसा है\" और \"जैसा उपलब्ध है\" के आधार पर दिया जाता है। हम वादा नहीं करते कि यह हमेशा निर्बाध या त्रुटिरहित रहेगा\n• हम अप्रत्यक्ष या परिणामी नुकसान के लिए उत्तरदायी नहीं हैं\n• किसी ऑर्डर से जुड़े दावे पर हमारा कुल दायित्व उस ऑर्डर के लिए आपके द्वारा चुकाई गई राशि तक सीमित है\n• निर्माता की वारंटी, यदि कोई हो, निर्माता द्वारा दी जाती है\n\nइन शर्तों में कुछ भी उपभोक्ता संरक्षण अधिनियम, 2019 के तहत आपके अधिकारों को सीमित नहीं करता।';
 
   @override
-  String get termsIndemnifyTitle =>
-      '14. क्षतिपूर्ति';
+  String get termsIndemnifyTitle => '14. क्षतिपूर्ति';
 
   @override
   String get termsIndemnifyContent =>
       'आप सहमत हैं कि इन शर्तों के उल्लंघन, किसी कानून के उल्लंघन या दूसरों के अधिकारों के हनन से उत्पन्न दावों, नुकसान और खर्चों से आप Taksh को सुरक्षित रखेंगे।';
 
   @override
-  String get termsModTitle =>
-      '15. शर्तों में बदलाव';
+  String get termsModTitle => '15. शर्तों में बदलाव';
 
   @override
   String get termsModContent =>
-      'हम समय-समय पर इन शर्तों को अपडेट कर सकते हैं। अपडेट की गई शर्तें नई "अंतिम अपडेट" तारीख के साथ ऐप में दिखाई जाएंगी। बदलाव के बाद प्लेटफ़ॉर्म का उपयोग जारी रखने पर आप अपडेट की गई शर्तें स्वीकार करते हैं।';
+      'हम समय-समय पर इन शर्तों को अपडेट कर सकते हैं। अपडेट की गई शर्तें नई \"अंतिम अपडेट\" तारीख के साथ ऐप में दिखाई जाएंगी। बदलाव के बाद प्लेटफ़ॉर्म का उपयोग जारी रखने पर आप अपडेट की गई शर्तें स्वीकार करते हैं।';
 
   @override
-  String get termsTerminationTitle =>
-      '16. निलंबन और समाप्ति';
+  String get termsTerminationTitle => '16. निलंबन और समाप्ति';
 
   @override
   String get termsTerminationContent =>
       'यदि आप इन शर्तों का उल्लंघन करते हैं, प्लेटफ़ॉर्म का दुरुपयोग करते हैं या कानून इसकी माँग करता है, तो हम आपकी पहुँच निलंबित या समाप्त कर सकते हैं। आप कभी भी प्लेटफ़ॉर्म का उपयोग बंद कर सकते हैं और अपना अकाउंट हटा सकते हैं। समाप्ति से पहले उत्पन्न अधिकार और दायित्व जारी रहते हैं।';
 
   @override
-  String get termsLawTitle =>
-      '17. लागू कानून और क्षेत्राधिकार';
+  String get termsLawTitle => '17. लागू कानून और क्षेत्राधिकार';
 
   @override
   String get termsLawContent =>
       'ये शर्तें भारत के कानूनों द्वारा नियंत्रित हैं। लागू कानून के तहत उपभोक्ता के रूप में आपके अधिकारों के अधीन, विवादों पर भोपाल, मध्य प्रदेश की अदालतों का क्षेत्राधिकार होगा।';
 
   @override
-  String get termsGrievanceTitle =>
-      '18. शिकायत अधिकारी';
+  String get termsGrievanceTitle => '18. शिकायत अधिकारी';
 
   @override
   String get termsGrievanceContent =>
       'सूचना प्रौद्योगिकी अधिनियम, 2000 और उपभोक्ता संरक्षण (ई-कॉमर्स) नियम, 2020 के अनुसार, आप अपनी शिकायतें हमारे शिकायत अधिकारी को भेज सकते हैं:\n\nशिकायत अधिकारी\nTAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED\nईमेल: customersupport@takshallinone.in\nपता: भोपाल, मध्य प्रदेश, भारत\n\nहम शिकायत की प्राप्ति 48 घंटे में स्वीकार करते हैं और उसे एक महीने के भीतर सुलझाने का प्रयास करते हैं।';
 
   @override
-  String get termsContactTitle =>
-      '19. संपर्क करें';
+  String get termsContactTitle => '19. संपर्क करें';
 
   @override
   String get termsContactContent =>
@@ -602,8 +589,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'Taksh का उपयोग करके आप पुष्टि करते हैं कि आपने इन नियम और शर्तों को पढ़ और समझ लिया है।';
 
   @override
-  String get refundCommitmentTitle =>
-      'हमारी प्रतिबद्धता';
+  String get refundCommitmentTitle => 'हमारी प्रतिबद्धता';
 
   @override
   String get refundCommitmentContent =>
@@ -614,8 +600,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'कृपया इस पॉलिसी को ध्यान से पढ़ें। यह हमारी नियम और शर्तों का हिस्सा है।';
 
   @override
-  String get refundEligibilityTitle =>
-      '1. रिटर्न की पात्रता';
+  String get refundEligibilityTitle => '1. रिटर्न की पात्रता';
 
   @override
   String get refundEligibilityContent =>
@@ -642,8 +627,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'आप ऐप में कारण और साफ़ तस्वीरों के साथ अनुरोध करते हैं';
 
   @override
-  String get refundNonReturnableTitle =>
-      '2. वापस न होने वाली वस्तुएँ';
+  String get refundNonReturnableTitle => '2. वापस न होने वाली वस्तुएँ';
 
   @override
   String get refundNonReturnableContent =>
@@ -658,88 +642,75 @@ class AppLocalizationsHi extends AppLocalizations {
       'खोले या इस्तेमाल किए गए पर्सनल केयर, हाइजीन और इंटिमेट आइटम';
 
   @override
-  String get refundNonReturnableItem3 =>
-      'कस्टमाइज़्ड या पर्सनलाइज़्ड आइटम';
+  String get refundNonReturnableItem3 => 'कस्टमाइज़्ड या पर्सनलाइज़्ड आइटम';
 
   @override
-  String get refundNonReturnableItem4 =>
-      'डिजिटल उत्पाद, गिफ़्ट कार्ड और वाउचर';
+  String get refundNonReturnableItem4 => 'डिजिटल उत्पाद, गिफ़्ट कार्ड और वाउचर';
 
   @override
   String get refundNonReturnableItem5 =>
-      'उत्पाद पेज पर "वापसी योग्य नहीं" लिखे उत्पाद';
+      'उत्पाद पेज पर \"वापसी योग्य नहीं\" लिखे उत्पाद';
 
   @override
   String get refundNonReturnableItem6 =>
       'डिलीवरी के बाद दुरुपयोग से क्षतिग्रस्त वस्तुएँ';
 
   @override
-  String get refundProcessTitle =>
-      '3. रिटर्न प्रक्रिया';
+  String get refundProcessTitle => '3. रिटर्न प्रक्रिया';
 
   @override
-  String get refundProcessContent =>
-      'सामान वापस करने के लिए ये चरण अपनाएं:';
+  String get refundProcessContent => 'सामान वापस करने के लिए ये चरण अपनाएं:';
 
   @override
-  String get refundStep1Title =>
-      'रिटर्न अनुरोध करें';
+  String get refundStep1Title => 'रिटर्न अनुरोध करें';
 
   @override
   String get refundStep1Desc =>
-      '"आपके ऑर्डर" में जाएं, सामान चुनें और Return दबाएं। कारण चुनें, 5 तक फ़ोटो जोड़ें और सबमिट करें।';
+      '\"आपके ऑर्डर\" में जाएं, सामान चुनें और Return दबाएं। कारण चुनें, 5 तक फ़ोटो जोड़ें और सबमिट करें।';
 
   @override
-  String get refundStep2Title =>
-      'अनुरोध की समीक्षा';
+  String get refundStep2Title => 'अनुरोध की समीक्षा';
 
   @override
   String get refundStep2Desc =>
       'हमारी टीम आमतौर पर 24 से 48 घंटे में आपके अनुरोध की समीक्षा करती है। स्थिति आप ऐप में देख सकते हैं।';
 
   @override
-  String get refundStep3Title =>
-      'सामान पैक करें';
+  String get refundStep3Title => 'सामान पैक करें';
 
   @override
   String get refundStep3Desc =>
       'सामान को मूल पैकेजिंग में सभी एक्सेसरीज़, टैग और इनवॉइस के साथ रखें।';
 
   @override
-  String get refundStep4Title =>
-      'पिकअप और समाधान';
+  String get refundStep4Title => 'पिकअप और समाधान';
 
   @override
   String get refundStep4Desc =>
       'स्वीकृत होने पर हम पिकअप की व्यवस्था करेंगे या बताएंगे कि सामान कैसे भेजें। सामान मिलने और जाँच के बाद आपका रिफंड या रिप्लेसमेंट प्रोसेस किया जाता है।';
 
   @override
-  String get refundTimelineTitle =>
-      '4. रिफंड की समय-सीमा';
+  String get refundTimelineTitle => '4. रिफंड की समय-सीमा';
 
   @override
   String get refundTimelineContent =>
       'आपका रिटर्न अनुरोध स्वीकृत होने के बाद सामान्य समय-सीमा (वास्तविक समय स्थान और उत्पाद के अनुसार बदल सकता है):';
 
   @override
-  String get refundTimelineItem1Day =>
-      'दिन 1-2';
+  String get refundTimelineItem1Day => 'दिन 1-2';
 
   @override
   String get refundTimelineItem1Desc =>
       'सामान पिकअप या प्राप्त हुआ और क्वालिटी जाँच शुरू';
 
   @override
-  String get refundTimelineItem2Day =>
-      'दिन 3-4';
+  String get refundTimelineItem2Day => 'दिन 3-4';
 
   @override
-  String get refundTimelineItem2Desc =>
-      'क्वालिटी जाँच पूरी और रिफंड स्वीकृत';
+  String get refundTimelineItem2Desc => 'क्वालिटी जाँच पूरी और रिफंड स्वीकृत';
 
   @override
-  String get refundTimelineItem3Day =>
-      'दिन 5-7';
+  String get refundTimelineItem3Day => 'दिन 5-7';
 
   @override
   String get refundTimelineItem3Desc =>
@@ -750,68 +721,58 @@ class AppLocalizationsHi extends AppLocalizations {
       'ये समय-सीमाएँ अनुमानित हैं। सेल, छुट्टियों के दौरान या अतिरिक्त सत्यापन की ज़रूरत होने पर देरी हो सकती है।';
 
   @override
-  String get refundMethodsTitle =>
-      '5. आपको पैसे कैसे वापस मिलते हैं';
+  String get refundMethodsTitle => '5. आपको पैसे कैसे वापस मिलते हैं';
 
   @override
   String get refundMethodsContent =>
       'आपके मामले के अनुसार, आपका अनुरोध इनमें से किसी एक तरीके से निपटाया जाता है:';
 
   @override
-  String get refundMethodOriginalTitle =>
-      'Taksh वॉलेट क्रेडिट';
+  String get refundMethodOriginalTitle => 'Taksh वॉलेट क्रेडिट';
 
   @override
   String get refundMethodOriginalDesc =>
       'स्वीकृत रिटर्न का रिफंड आपके Taksh वॉलेट में जमा होता है और अगले ऑर्डर में उपयोग किया जा सकता है';
 
   @override
-  String get refundMethodOriginalDays =>
-      'जाँच के बाद';
+  String get refundMethodOriginalDays => 'जाँच के बाद';
 
   @override
-  String get refundMethodCreditTitle =>
-      'रिप्लेसमेंट';
+  String get refundMethodCreditTitle => 'रिप्लेसमेंट';
 
   @override
   String get refundMethodCreditDesc =>
       'वही सामान दोबारा भेजा जाता है, स्टॉक की उपलब्धता के अनुसार';
 
   @override
-  String get refundMethodCreditDays =>
-      'स्टॉक अनुसार';
+  String get refundMethodCreditDays => 'स्टॉक अनुसार';
 
   @override
-  String get refundMethodBankTitle =>
-      'मूल भुगतान माध्यम';
+  String get refundMethodBankTitle => 'मूल भुगतान माध्यम';
 
   @override
   String get refundMethodBankDesc =>
       'डिस्पैच से पहले रद्द किए गए प्रीपेड ऑर्डर का रिफंड उसी कार्ड, UPI या बैंक खाते में होता है जिससे भुगतान किया था';
 
   @override
-  String get refundMethodBankDays =>
-      '5-7 दिन';
+  String get refundMethodBankDays => '5-7 दिन';
 
   @override
-  String get refundDamagedTitle =>
-      '6. क्षतिग्रस्त या दोषपूर्ण उत्पाद';
+  String get refundDamagedTitle => '6. क्षतिग्रस्त या दोषपूर्ण उत्पाद';
 
   @override
   String get refundDamagedContent =>
       'यदि आपको क्षतिग्रस्त या दोषपूर्ण उत्पाद मिले:\n\n• ऐप में जल्द से जल्द बताएं, बेहतर होगा डिलीवरी के 48 घंटे के भीतर और हमेशा रिटर्न अवधि के भीतर\n• सामान और उसकी पैकेजिंग की साफ़ तस्वीरें जोड़ें\n• सत्यापन के बाद हम रिप्लेसमेंट या रिफंड देंगे\n• जल्दी खराब होने वाले सामान के लिए डिलीवरी के समय या 24 घंटे के भीतर बताएं';
 
   @override
-  String get refundWrongTitle =>
-      '7. गलत उत्पाद की डिलीवरी';
+  String get refundWrongTitle => '7. गलत उत्पाद की डिलीवरी';
 
   @override
   String get refundWrongContent =>
       'यदि आपको गलत उत्पाद मिले:\n\n• ऐप में तस्वीरों के साथ रिटर्न करें\n• हमारी गलती से हुए रिटर्न का कोई शुल्क आपसे नहीं लिया जाएगा\n• हम सही सामान भेजेंगे, स्टॉक के अनुसार\n• सही सामान उपलब्ध न होने पर आपको रिफंड मिलेगा';
 
   @override
-  String get refundPartialTitle =>
-      '8. आंशिक रिफंड';
+  String get refundPartialTitle => '8. आंशिक रिफंड';
 
   @override
   String get refundPartialContent =>
@@ -822,8 +783,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'सामान पर इस्तेमाल के निशान या हमारी वजह से न हुआ मामूली नुकसान है';
 
   @override
-  String get refundPartialItem2 =>
-      'एक्सेसरीज़, टैग या मूल पैकेजिंग गायब है';
+  String get refundPartialItem2 => 'एक्सेसरीज़, टैग या मूल पैकेजिंग गायब है';
 
   @override
   String get refundPartialItem3 =>
@@ -834,108 +794,93 @@ class AppLocalizationsHi extends AppLocalizations {
       'ऑर्डर के साथ आए मुफ़्त या प्रमोशनल आइटम वापस नहीं किए गए';
 
   @override
-  String get refundExchangeTitle =>
-      '9. रिप्लेसमेंट';
+  String get refundExchangeTitle => '9. रिप्लेसमेंट';
 
   @override
   String get refundExchangeContent =>
       'रिटर्न करते समय आप रिफंड की जगह रिप्लेसमेंट माँग सकते हैं। हम वही सामान दोबारा भेजते हैं, स्टॉक के अनुसार। उपलब्ध न होने पर राशि आपके Taksh वॉलेट में लौटा दी जाती है।';
 
   @override
-  String get refundCancelTitle =>
-      '10. कैंसलेशन पॉलिसी';
+  String get refundCancelTitle => '10. कैंसलेशन पॉलिसी';
 
   @override
   String get refundCancelContent =>
       'आप ऑर्डर डिस्पैच होने से पहले ऐप से या हमसे संपर्क करके उसे रद्द कर सकते हैं:\n\n• डिस्पैच से पहले रद्द करने पर कोई शुल्क नहीं\n• प्रीपेड ऑर्डर का रिफंड मूल भुगतान माध्यम में आमतौर पर 5 से 7 कार्य दिवसों में होता है (आपके बैंक का समय अलग हो सकता है)\n• कैश ऑन डिलीवरी ऑर्डर में लौटाने के लिए कोई राशि नहीं होती\n• डिस्पैच के बाद ऑर्डर रद्द नहीं हो सकता, लेकिन आप इस पॉलिसी के अनुसार उसे वापस कर सकते हैं\n• यदि डिलीवरी पर ऑर्डर लेने से मना किया जाए या गलत पते के कारण डिलीवरी न हो सके, तो ऑर्डर रद्द हो सकता है और रिफंड से डिलीवरी शुल्क काटा जा सकता है';
 
   @override
-  String get refundContactTitle =>
-      '11. रिटर्न के लिए संपर्क';
+  String get refundContactTitle => '11. रिटर्न के लिए संपर्क';
 
   @override
   String get refundContactContent =>
       'रिटर्न या रिफंड में मदद चाहिए? अपने ऑर्डर नंबर के साथ हमें customersupport@takshallinone.in पर ईमेल करें, हम जल्द से जल्द जवाब देंगे।\n\nयह पॉलिसी उपभोक्ता संरक्षण अधिनियम, 2019 के तहत आपके अधिकारों को प्रभावित नहीं करती।';
 
   @override
-  String get refundSatisfactionTitle =>
-      'हम मदद के लिए हैं';
+  String get refundSatisfactionTitle => 'हम मदद के लिए हैं';
 
   @override
   String get refundSatisfactionContent =>
       'यदि आपके ऑर्डर में कुछ ठीक नहीं है, तो हमें बताएं और हम उसे सुलझाने में आपके साथ काम करेंगे।';
 
   @override
-  String get privacyIntroTitle =>
-      'परिचय';
+  String get privacyIntroTitle => 'परिचय';
 
   @override
   String get privacyIntroContent =>
-      'TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED ("Taksh", "हम") आपकी गोपनीयता का सम्मान करता है। यह पॉलिसी बताती है कि हम अपने मोबाइल ऐप के ज़रिए कौन सा व्यक्तिगत डेटा एकत्र करते हैं, क्यों करते हैं, उसका उपयोग, साझाकरण और सुरक्षा कैसे करते हैं, और आपके पास क्या विकल्प हैं। यह सूचना प्रौद्योगिकी अधिनियम, 2000, IT (उचित सुरक्षा प्रथाएँ और प्रक्रियाएँ) नियम, 2011 और डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 के अनुसार है।';
+      'TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED (\"Taksh\", \"हम\") आपकी गोपनीयता का सम्मान करता है। यह पॉलिसी बताती है कि हम अपने मोबाइल ऐप के ज़रिए कौन सा व्यक्तिगत डेटा एकत्र करते हैं, क्यों करते हैं, उसका उपयोग, साझाकरण और सुरक्षा कैसे करते हैं, और आपके पास क्या विकल्प हैं। यह सूचना प्रौद्योगिकी अधिनियम, 2000, IT (उचित सुरक्षा प्रथाएँ और प्रक्रियाएँ) नियम, 2011 और डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 के अनुसार है।';
 
   @override
   String get privacyAgreeContent =>
       'हमारे ऐप का उपयोग करके और जहाँ हम माँगें वहाँ सहमति देकर, आप इस पॉलिसी में बताई गई प्रथाओं से सहमत होते हैं।';
 
   @override
-  String get privacyCollectTitle =>
-      '1. हम कौन सी जानकारी एकत्र करते हैं';
+  String get privacyCollectTitle => '1. हम कौन सी जानकारी एकत्र करते हैं';
 
   @override
   String get privacyCollectContent =>
       'हम केवल वही जानकारी एकत्र करते हैं जो ऐप चलाने और आपके ऑर्डर पहुँचाने के लिए ज़रूरी है:';
 
   @override
-  String get privacyPersonalTitle =>
-      'जो जानकारी आप देते हैं';
+  String get privacyPersonalTitle => 'जो जानकारी आप देते हैं';
 
   @override
   String get privacyPersonalContent =>
       '• नाम और मोबाइल नंबर (OTP से साइन इन के लिए)\n• ईमेल पता, यदि आप दें\n• डिलीवरी पते और पिनकोड\n• प्रोफ़ाइल की जो जानकारी आप जोड़ना चाहें';
 
   @override
-  String get privacyUsageTitle =>
-      'डिवाइस और उपयोग डेटा';
+  String get privacyUsageTitle => 'डिवाइस और उपयोग डेटा';
 
   @override
   String get privacyUsageContent =>
       '• डिवाइस की जानकारी (मॉडल, ऑपरेटिंग सिस्टम, ऐप वर्ज़न)\n• लोकेशन, केवल आपकी अनुमति से, ताकि दिखाया जा सके कि आपके यहाँ क्या डिलीवर हो सकता है\n• समस्याएँ ठीक करने के लिए तकनीकी लॉग (जैसे ऐप के हमारे सर्वर से बात करते समय की त्रुटियाँ)\n• ऑर्डर अपडेट भेजने के लिए नोटिफ़िकेशन टोकन';
 
   @override
-  String get privacyTransactionTitle =>
-      'ऑर्डर और भुगतान डेटा';
+  String get privacyTransactionTitle => 'ऑर्डर और भुगतान डेटा';
 
   @override
   String get privacyTransactionContent =>
       '• ऑर्डर, डिलीवरी और रिटर्न का विवरण\n• भुगतान की स्थिति और ट्रांज़ैक्शन रेफ़रेंस। कार्ड, UPI और बैंक विवरण हमारे पेमेंट गेटवे द्वारा संभाले जाते हैं और हम उन्हें स्टोर नहीं करते\n• रिटर्न अनुरोध के साथ आपकी अपलोड की गई फ़ोटो\n• आपके द्वारा दिए गए रिव्यू और रेटिंग';
 
   @override
-  String get privacyUseTitle =>
-      '2. हम आपकी जानकारी का उपयोग कैसे करते हैं';
+  String get privacyUseTitle => '2. हम आपकी जानकारी का उपयोग कैसे करते हैं';
 
   @override
-  String get privacyUseContent =>
-      'हम आपकी जानकारी का उपयोग इनके लिए करते हैं:';
+  String get privacyUseContent => 'हम आपकी जानकारी का उपयोग इनके लिए करते हैं:';
 
   @override
-  String get privacyUseItem1 =>
-      'आपका अकाउंट बनाना और OTP से सत्यापित करना';
+  String get privacyUseItem1 => 'आपका अकाउंट बनाना और OTP से सत्यापित करना';
 
   @override
-  String get privacyUseItem2 =>
-      'आपके ऑर्डर प्रोसेस, डिलीवर और ट्रैक करना';
+  String get privacyUseItem2 => 'आपके ऑर्डर प्रोसेस, डिलीवर और ट्रैक करना';
 
   @override
-  String get privacyUseItem3 =>
-      'भुगतान, कैंसलेशन, रिटर्न और रिफंड संभालना';
+  String get privacyUseItem3 => 'भुगतान, कैंसलेशन, रिटर्न और रिफंड संभालना';
 
   @override
   String get privacyUseItem4 =>
       'ग्राहक सहायता देना और आपके प्रश्नों का उत्तर देना';
 
   @override
-  String get privacyUseItem5 =>
-      'ऑर्डर अपडेट और ज़रूरी सूचनाएँ भेजना';
+  String get privacyUseItem5 => 'ऑर्डर अपडेट और ज़रूरी सूचनाएँ भेजना';
 
   @override
   String get privacyUseItem6 =>
@@ -950,52 +895,45 @@ class AppLocalizationsHi extends AppLocalizations {
       'ऐप को बेहतर और सुरक्षित रखना तथा धोखाधड़ी पहचानना व रोकना';
 
   @override
-  String get privacyUseItem9 =>
-      'कानूनी दायित्वों का पालन करना';
+  String get privacyUseItem9 => 'कानूनी दायित्वों का पालन करना';
 
   @override
-  String get privacySharingTitle =>
-      '3. जानकारी साझा करना';
+  String get privacySharingTitle => '3. जानकारी साझा करना';
 
   @override
   String get privacySharingContent =>
       'हम आपका व्यक्तिगत डेटा बेचते नहीं हैं। हम इसे केवल इन मामलों में साझा करते हैं:';
 
   @override
-  String get privacyProvidersTitle =>
-      'सेवा प्रदाता';
+  String get privacyProvidersTitle => 'सेवा प्रदाता';
 
   @override
   String get privacyProvidersContent =>
       'पेमेंट गेटवे, SMS और नोटिफ़िकेशन प्रदाता, क्लाउड होस्टिंग प्रदाता, जो गोपनीयता दायित्वों के तहत हमारी ओर से डेटा प्रोसेस करते हैं।';
 
   @override
-  String get privacyPartnersTitle =>
-      'विक्रेता और डिलीवरी पार्टनर';
+  String get privacyPartnersTitle => 'विक्रेता और डिलीवरी पार्टनर';
 
   @override
   String get privacyPartnersContent =>
       'विक्रेता, फ़ुलफ़िलमेंट सेंटर और डिलीवरी पार्टनर आपका नाम, पता, फ़ोन नंबर और ऑर्डर विवरण केवल आपका ऑर्डर तैयार करने और पहुँचाने के लिए प्राप्त करते हैं।';
 
   @override
-  String get privacyLegalTitle =>
-      'कानूनी आवश्यकताएँ';
+  String get privacyLegalTitle => 'कानूनी आवश्यकताएँ';
 
   @override
   String get privacyLegalContent =>
       'जब कानून, अदालती आदेश या सरकारी प्राधिकरण का अनुरोध इसकी माँग करे, या हमारे उपयोगकर्ताओं और Taksh के अधिकारों और सुरक्षा की रक्षा के लिए।';
 
   @override
-  String get privacyTransferTitle =>
-      'व्यवसाय हस्तांतरण';
+  String get privacyTransferTitle => 'व्यवसाय हस्तांतरण';
 
   @override
   String get privacyTransferContent =>
       'यदि Taksh का किसी अन्य व्यवसाय में विलय हो या उसका अधिग्रहण हो, तो आपका डेटा उसे हस्तांतरित हो सकता है, और किसी अलग पॉलिसी के अधीन होने से पहले हम आपको बताएंगे।';
 
   @override
-  String get privacySecurityTitle =>
-      '4. डेटा सुरक्षा';
+  String get privacySecurityTitle => '4. डेटा सुरक्षा';
 
   @override
   String get privacySecurityContent =>
@@ -1006,8 +944,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'कोई भी ट्रांसमिशन या स्टोरेज तरीका 100% सुरक्षित नहीं है। कृपया अपना OTP कभी किसी के साथ साझा न करें।';
 
   @override
-  String get privacyRightsTitle =>
-      '5. आपके अधिकार';
+  String get privacyRightsTitle => '5. आपके अधिकार';
 
   @override
   String get privacyRightsContent =>
@@ -1018,20 +955,17 @@ class AppLocalizationsHi extends AppLocalizations {
       'एक्सेस: जानना कि हमारे पास आपका कौन सा व्यक्तिगत डेटा है';
 
   @override
-  String get privacyRightsItem2 =>
-      'सुधार: गलत डेटा को अपडेट या ठीक करना';
+  String get privacyRightsItem2 => 'सुधार: गलत डेटा को अपडेट या ठीक करना';
 
   @override
   String get privacyRightsItem3 =>
       'विलोपन: ऐप से या हमें ईमेल करके अपना अकाउंट और डेटा हटवाना';
 
   @override
-  String get privacyRightsItem4 =>
-      'किसी भी समय सहमति वापस लेना';
+  String get privacyRightsItem4 => 'किसी भी समय सहमति वापस लेना';
 
   @override
-  String get privacyRightsItem5 =>
-      'प्रमोशनल संदेशों से बाहर होना';
+  String get privacyRightsItem5 => 'प्रमोशनल संदेशों से बाहर होना';
 
   @override
   String get privacyRightsItem6 =>
@@ -1042,64 +976,56 @@ class AppLocalizationsHi extends AppLocalizations {
       'हमारे शिकायत अधिकारी के पास शिकायत दर्ज करना';
 
   @override
-  String get privacyCookiesTitle =>
-      '6. ऐप अनुमतियाँ';
+  String get privacyCookiesTitle => '6. ऐप अनुमतियाँ';
 
   @override
   String get privacyCookiesContent =>
       'ऐप ये अनुमतियाँ माँग सकता है:\n\n• लोकेशन: आपके पास डिलीवरी की उपलब्धता दिखाने के लिए\n• नोटिफ़िकेशन: ऑर्डर अपडेट और ऑफ़र के लिए\n• कैमरा और फ़ोटो: रिटर्न अनुरोध या प्रोफ़ाइल में तस्वीर जोड़ने के लिए\n\nआप डिवाइस सेटिंग्स में कोई भी अनुमति बदल सकते हैं। इनके बिना कुछ सुविधाएँ काम नहीं कर सकतीं।';
 
   @override
-  String get privacyLinksTitle =>
-      '7. तृतीय-पक्ष लिंक';
+  String get privacyLinksTitle => '7. तृतीय-पक्ष लिंक';
 
   @override
   String get privacyLinksContent =>
       'ऐप में तृतीय-पक्ष वेबसाइट या सेवाओं के लिंक हो सकते हैं। उनकी गोपनीयता प्रथाओं के लिए हम ज़िम्मेदार नहीं हैं, इसलिए कृपया उनकी पॉलिसी पढ़ें।';
 
   @override
-  String get privacyChildrenTitle =>
-      '8. बच्चों की गोपनीयता';
+  String get privacyChildrenTitle => '8. बच्चों की गोपनीयता';
 
   @override
   String get privacyChildrenContent =>
       'हमारी सेवा 18 वर्ष और उससे अधिक आयु के लोगों के लिए है। हम माता-पिता या अभिभावक की सहमति के बिना जानबूझकर बच्चों का व्यक्तिगत डेटा एकत्र नहीं करते। यदि आपको लगता है कि किसी बच्चे ने हमें डेटा दिया है, तो कृपया हमसे संपर्क करें, हम उसे हटा देंगे।';
 
   @override
-  String get privacyRetentionTitle =>
-      '9. डेटा प्रतिधारण';
+  String get privacyRetentionTitle => '9. डेटा प्रतिधारण';
 
   @override
   String get privacyRetentionContent =>
       'हम आपका डेटा तब तक रखते हैं जब तक आपका अकाउंट सक्रिय है और हमारी सेवाएँ देने के लिए ज़रूरी है। उसके बाद हम केवल वही रखते हैं जो कानून के अनुसार आवश्यक है, जैसे इनवॉइस और लेन-देन रिकॉर्ड, या विवाद सुलझाने के लिए ज़रूरी है। फिर उसे हटा या अनाम कर दिया जाता है। यदि आप ऐप में अपना अकाउंट हटाते हैं (प्रोफ़ाइल > अकाउंट हटाएँ), तो हम आपकी प्रोफ़ाइल, सेव किए पते और बैंक विवरण हटा देते हैं और आपका नाम व मोबाइल नंबर अनाम कर देते हैं; ऑर्डर और इनवॉइस रिकॉर्ड कानून के अनुसार आपके नाम के बिना रखे जाते हैं।';
 
   @override
-  String get privacyInternationalTitle =>
-      '10. डेटा स्टोरेज और हस्तांतरण';
+  String get privacyInternationalTitle => '10. डेटा स्टोरेज और हस्तांतरण';
 
   @override
   String get privacyInternationalContent =>
       'हमारे सेवा प्रदाता डेटा को भारत के भीतर या बाहर के सर्वरों पर स्टोर या प्रोसेस कर सकते हैं। जहाँ डेटा भारत के बाहर प्रोसेस होता है, हम कानून के अनुसार उसकी सुरक्षा सुनिश्चित करने के कदम उठाते हैं।';
 
   @override
-  String get privacyChangesTitle =>
-      '11. इस पॉलिसी में बदलाव';
+  String get privacyChangesTitle => '11. इस पॉलिसी में बदलाव';
 
   @override
   String get privacyChangesContent =>
-      'हम समय-समय पर इस पॉलिसी को अपडेट कर सकते हैं। नया संस्करण नई "अंतिम अपडेट" तारीख के साथ ऐप में दिखाया जाएगा।';
+      'हम समय-समय पर इस पॉलिसी को अपडेट कर सकते हैं। नया संस्करण नई \"अंतिम अपडेट\" तारीख के साथ ऐप में दिखाया जाएगा।';
 
   @override
-  String get privacyContactTitle =>
-      '12. संपर्क और शिकायत अधिकारी';
+  String get privacyContactTitle => '12. संपर्क और शिकायत अधिकारी';
 
   @override
   String get privacyContactContent =>
       'अपने डेटा से जुड़े प्रश्नों, अनुरोधों या शिकायतों के लिए हमारे शिकायत अधिकारी से संपर्क करें:\n\nशिकायत अधिकारी\nTAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED\nईमेल: customersupport@takshallinone.in\nपता: भोपाल, मध्य प्रदेश, भारत\n\nहम अनुरोध की प्राप्ति 48 घंटे में स्वीकार करते हैं और उसे एक महीने के भीतर सुलझाने का प्रयास करते हैं।';
 
   @override
-  String get privacyMattersTitle =>
-      'आपकी गोपनीयता महत्वपूर्ण है';
+  String get privacyMattersTitle => 'आपकी गोपनीयता महत्वपूर्ण है';
 
   @override
   String get privacyMattersContent =>
@@ -1509,8 +1435,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get customerCentricity => 'ग्राहक केंद्रितता';
 
   @override
-  String get sustainability =>
-      'स्थानीय पहले';
+  String get sustainability => 'स्थानीय पहले';
 
   @override
   String get innovation => 'नवाचार';
@@ -1519,32 +1444,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get whatWeOffer => 'हम क्या प्रदान करते हैं';
 
   @override
-  String get ourImpact =>
-      'Taksh से खरीदारी क्यों करें';
+  String get ourImpact => 'Taksh से खरीदारी क्यों करें';
 
   @override
-  String get aboutHighlightLocal =>
-      'स्थानीय विक्रेता';
+  String get aboutHighlightLocal => 'स्थानीय विक्रेता';
 
   @override
-  String get aboutHighlightReturns =>
-      'आसान रिटर्न';
+  String get aboutHighlightReturns => 'आसान रिटर्न';
 
   @override
-  String get aboutHighlightCod =>
-      'कैश ऑन डिलीवरी';
+  String get aboutHighlightCod => 'कैश ऑन डिलीवरी';
 
   @override
-  String get aboutHighlightPayments =>
-      'सुरक्षित भुगतान';
+  String get aboutHighlightPayments => 'सुरक्षित भुगतान';
 
   @override
-  String get aboutHighlightDelivery =>
-      'लचीली डिलीवरी';
+  String get aboutHighlightDelivery => 'लचीली डिलीवरी';
 
   @override
-  String get aboutHighlightExpress =>
-      'चुनिंदा क्षेत्रों में त्वरित डिलीवरी';
+  String get aboutHighlightExpress => 'चुनिंदा क्षेत्रों में त्वरित डिलीवरी';
 
   @override
   String get happyCustomers => 'खुश ग्राहक';
@@ -1744,8 +1662,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get grantLocationPermission => 'स्थान अनुमति प्रदान करें';
 
   @override
-  String get dataAlreadyLoaded =>
-      'अद्यतन';
+  String get dataAlreadyLoaded => 'अद्यतन';
 
   @override
   String get searchSavedAddresses => 'सहेजे गए पते खोजें';
@@ -2190,53 +2107,53 @@ class AppLocalizationsHi extends AppLocalizations {
       'डिलीवरी उपलब्धता जांचने में असमर्थ। कृपया पुनः प्रयास करें।';
 
   @override
-  String get homeServices => 'Home Services';
+  String get homeServices => 'होम सर्विसेज़';
 
   @override
   String get homeServicesSubtitle =>
-      'Book professional services at your doorstep';
+      'अपने दरवाज़े पर प्रोफेशनल सर्विस बुक करें';
 
   @override
-  String get couldNotLoadServices => 'Could not load services';
+  String get couldNotLoadServices => 'सर्विसेज़ लोड नहीं हो सकीं';
 
   @override
-  String get courierBooking => 'Courier Booking';
+  String get courierBooking => 'कूरियर बुकिंग';
 
   @override
   String get customerAndPickupDetails => 'ग्राहक और पिकअप विवरण';
 
   @override
-  String get electrician => 'Electrician';
+  String get electrician => 'इलेक्ट्रीशियन';
 
   @override
-  String get plumber => 'Plumber';
+  String get plumber => 'प्लंबर';
 
   @override
-  String get salonParlor => 'Salon / Parlor';
+  String get salonParlor => 'सैलून / पार्लर';
 
   @override
-  String get pickupDetails => 'Pickup Details';
+  String get pickupDetails => 'पिकअप विवरण';
 
   @override
-  String get pickupAddress => 'Pickup Address';
+  String get pickupAddress => 'पिकअप पता';
 
   @override
-  String get enterPickupAddress => 'Enter full pickup address';
+  String get enterPickupAddress => 'पिकअप का पूरा पता दर्ज करें';
 
   @override
-  String get pickupPincode => 'Pickup Pincode';
+  String get pickupPincode => 'पिकअप पिनकोड';
 
   @override
-  String get deliveryDetails => 'Delivery Details';
+  String get deliveryDetails => 'डिलीवरी विवरण';
 
   @override
-  String get enterDeliveryAddress => 'Enter full delivery address';
+  String get enterDeliveryAddress => 'डिलीवरी का पूरा पता दर्ज करें';
 
   @override
-  String get deliveryPincode => 'Delivery Pincode';
+  String get deliveryPincode => 'डिलीवरी पिनकोड';
 
   @override
-  String get parcelDetails => 'Parcel Details';
+  String get parcelDetails => 'पार्सल विवरण';
 
   @override
   String get packagingDetails => 'पैकेजिंग विवरण';
@@ -2248,74 +2165,73 @@ class AppLocalizationsHi extends AppLocalizations {
   String get enterPackagingDetails => 'लिफाफा, बॉक्स आदि दर्ज करें';
 
   @override
-  String get weightKg => 'Weight (kg)';
+  String get weightKg => 'वज़न (kg)';
 
   @override
-  String get dimensionUnit => 'Dimension Unit';
+  String get dimensionUnit => 'माप की इकाई';
 
   @override
-  String get additionalInfo => 'Additional Info';
+  String get additionalInfo => 'अतिरिक्त जानकारी';
 
   @override
-  String get customerNotes => 'Customer Notes (optional)';
+  String get customerNotes => 'ग्राहक नोट्स (वैकल्पिक)';
 
   @override
-  String get addProductImage => 'Add Product Image (optional)';
+  String get addProductImage => 'प्रोडक्ट की फोटो जोड़ें (वैकल्पिक)';
 
   @override
-  String get checkPrice => 'Check Price';
+  String get checkPrice => 'कीमत जांचें';
 
   @override
-  String get bookService => 'Book Service';
+  String get bookService => 'सर्विस बुक करें';
 
   @override
-  String get priceCheckComplete => 'Price Check Complete';
+  String get priceCheckComplete => 'कीमत जांच पूरी';
 
   @override
-  String get bookingSubmitted => 'Booking Submitted';
+  String get bookingSubmitted => 'बुकिंग सबमिट हो गई';
 
   @override
-  String get tokenAmount => 'Token Amount';
+  String get tokenAmount => 'टोकन राशि';
 
   @override
-  String get serviceHistory => 'Service History';
+  String get serviceHistory => 'सर्विस हिस्ट्री';
 
   @override
-  String get history => 'History';
+  String get history => 'हिस्ट्री';
 
   @override
-  String get noPreviousOrders => 'No previous orders';
+  String get noPreviousOrders => 'कोई पिछला ऑर्डर नहीं';
 
   @override
-  String get serviceHistoryEmpty =>
-      'Your service booking history will appear here';
+  String get serviceHistoryEmpty => 'आपकी सर्विस बुकिंग हिस्ट्री यहाँ दिखेगी';
 
   @override
-  String get couldNotLoadHistory => 'Could not load history';
+  String get couldNotLoadHistory => 'हिस्ट्री लोड नहीं हो सकी';
 
   @override
-  String get inquiryId => 'Inquiry ID';
+  String get inquiryId => 'पूछताछ आईडी';
 
   @override
-  String get yourAddress => 'Your Address';
+  String get yourAddress => 'आपका पता';
 
   @override
-  String get fullAddress => 'Full Address';
+  String get fullAddress => 'पूरा पता';
 
   @override
-  String get enterCompleteAddress => 'Enter your complete address';
+  String get enterCompleteAddress => 'अपना पूरा पता दर्ज करें';
 
   @override
-  String get serviceDescription => 'Service Description';
+  String get serviceDescription => 'सर्विस का विवरण';
 
   @override
-  String get describeServiceNeeded => 'Describe the service you need';
+  String get describeServiceNeeded => 'बताएं आपको कौन-सी सर्विस चाहिए';
 
   @override
-  String get sixDigitPincode => '6-digit pincode';
+  String get sixDigitPincode => '6-अंकों का पिनकोड';
 
   @override
-  String get enterValidPincode => 'Enter a valid 6-digit pincode';
+  String get enterValidPincode => 'मान्य 6-अंकों का पिनकोड दर्ज करें';
 
   @override
   String guestWallTitle(String contentLabel) {
@@ -2428,10 +2344,18 @@ class AppLocalizationsHi extends AppLocalizations {
       'इलेक्ट्रीशियन, प्लंबर, सैलून, क्लीनिंग और बहुत कुछ आपके दरवाज़े पर।';
 
   @override
+  String get onboardingTitle4 => 'सुरक्षित और आसान पेमेंट';
+
+  @override
+  String get onboardingSubtitle4 =>
+      'UPI, कार्ड, वॉलेट या कैश ऑन डिलीवरी — जैसे चाहें वैसे पेमेंट करें।';
+
+  @override
   String get exitAppSavedNote => 'आपकी शॉपिंग कार्ट और प्रगति सहेज ली जाएगी।';
 
   @override
-  String get cartEmptyDescription => 'लगता है आपने अभी तक कुछ नहीं जोड़ा है।\nहमारे उत्पादों की विस्तृत श्रृंखला देखना शुरू करें।';
+  String get cartEmptyDescription =>
+      'लगता है आपने अभी तक कुछ नहीं जोड़ा है।\nहमारे उत्पादों की विस्तृत श्रृंखला देखना शुरू करें।';
 
   @override
   String get splashPreparing => 'तैयार हो रहा है...';
@@ -2458,25 +2382,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String get trustSecurePayment => 'सुरक्षित भुगतान';
 
   @override
-  String get quickNoCategories => 'इस पते के लिए अभी कोई क्विक डिलीवरी श्रेणी उपलब्ध नहीं है।';
+  String get quickNoCategories =>
+      'इस पते के लिए अभी कोई क्विक डिलीवरी श्रेणी उपलब्ध नहीं है।';
 
   @override
   String get quickLocationNeededTitle => 'डिलीवरी पता चुनें';
 
   @override
-  String get quickLocationNeededBody => 'क्विक डिलीवरी के लिए मैप लोकेशन वाला डिलीवरी पता चाहिए। अपने पास उपलब्ध चीज़ें देखने के लिए पता चुनें या जोड़ें।';
+  String get quickLocationNeededBody =>
+      'क्विक डिलीवरी के लिए मैप लोकेशन वाला डिलीवरी पता चाहिए। अपने पास उपलब्ध चीज़ें देखने के लिए पता चुनें या जोड़ें।';
 
   @override
   String get quickNotServiceableTitle => 'क्विक डिलीवरी यहाँ उपलब्ध नहीं है';
 
   @override
-  String get quickNotServiceableDefault => 'इस पते पर अभी क्विक डिलीवरी उपलब्ध नहीं है। आप पता बदल सकते हैं या स्टैंडर्ड डिलीवरी चुन सकते हैं।';
+  String get quickNotServiceableDefault =>
+      'इस पते पर अभी क्विक डिलीवरी उपलब्ध नहीं है। आप पता बदल सकते हैं या स्टैंडर्ड डिलीवरी चुन सकते हैं।';
 
   @override
   String get changeAddress => 'पता बदलें';
 
   @override
-  String get quickCheckoutUnavailable => 'इस पते के लिए अभी क्विक डिलीवरी की पुष्टि नहीं हो सकी। कृपया पता बदलें या स्टैंडर्ड डिलीवरी चुनें।';
+  String get quickCheckoutUnavailable =>
+      'इस पते के लिए अभी क्विक डिलीवरी की पुष्टि नहीं हो सकी। कृपया पता बदलें या स्टैंडर्ड डिलीवरी चुनें।';
 
   @override
   String get quickDeliveryNearbyStore => 'पास के स्टोर से क्विक डिलीवरी';
@@ -2485,37 +2413,45 @@ class AppLocalizationsHi extends AppLocalizations {
   String get loginRequiredTitle => 'लॉगिन ज़रूरी है';
 
   @override
-  String get loginToAddToCart => 'कार्ट में आइटम जोड़ने के लिए कृपया लॉगिन करें।';
+  String get loginToAddToCart =>
+      'कार्ट में आइटम जोड़ने के लिए कृपया लॉगिन करें।';
 
   @override
   String get quickAvailabilityTitle => 'उपलब्धता';
 
   @override
-  String get quickAvailabilityChecking => 'आपके पते पर उपलब्धता जाँची जा रही है…';
+  String get quickAvailabilityChecking =>
+      'आपके पते पर उपलब्धता जाँची जा रही है…';
 
   @override
-  String get quickAvailabilityAvailable => 'आपके पते पर क्विक डिलीवरी के लिए उपलब्ध';
+  String get quickAvailabilityAvailable =>
+      'आपके पते पर क्विक डिलीवरी के लिए उपलब्ध';
 
   @override
-  String get quickAvailabilityNotInArea => 'यह उत्पाद आपके क्षेत्र में अभी उपलब्ध नहीं है।';
+  String get quickAvailabilityNotInArea =>
+      'यह उत्पाद आपके क्षेत्र में अभी उपलब्ध नहीं है।';
 
   @override
   String get quickAvailabilityOutOfStock => 'यह उत्पाद अभी स्टॉक में नहीं है।';
 
   @override
-  String get quickAvailabilityLocationRequired => 'उपलब्धता जाँचने के लिए मानचित्र स्थान वाला पता चुनें।';
+  String get quickAvailabilityLocationRequired =>
+      'उपलब्धता जाँचने के लिए मानचित्र स्थान वाला पता चुनें।';
 
   @override
-  String get quickAvailabilityUnavailable => 'यह उत्पाद अभी क्विक डिलीवरी के लिए उपलब्ध नहीं है।';
+  String get quickAvailabilityUnavailable =>
+      'यह उत्पाद अभी क्विक डिलीवरी के लिए उपलब्ध नहीं है।';
 
   @override
-  String get quickAvailabilityFailed => 'हम उपलब्धता नहीं जाँच सके। कृपया फिर से प्रयास करें।';
+  String get quickAvailabilityFailed =>
+      'हम उपलब्धता नहीं जाँच सके। कृपया फिर से प्रयास करें।';
 
   @override
   String get quickBadgeNotInArea => 'आपके क्षेत्र में नहीं';
 
   @override
-  String get quickCatalogueFallbackNotice => 'इस पते पर क्विक डिलीवरी उपलब्ध नहीं है। आप ये उत्पाद देख सकते हैं।';
+  String get quickCatalogueFallbackNotice =>
+      'इस पते पर क्विक डिलीवरी उपलब्ध नहीं है। आप ये उत्पाद देख सकते हैं।';
 
   @override
   String multiOrderTitle(int count) {
@@ -2523,7 +2459,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get multiOrderSubtitle => 'हर दुकान अपना ऑर्डर खुद तैयार करके पहुँचाती है।';
+  String get multiOrderSubtitle =>
+      'हर दुकान अपना ऑर्डर खुद तैयार करके पहुँचाती है।';
 
   @override
   String checkoutSplitNotice(int count) {
@@ -2539,5 +2476,475 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notificationPermissionTitle => 'नोटिफ़िकेशन चालू करें';
 
   @override
-  String get notificationPermissionMessage => 'Taksh से ऑर्डर अपडेट, पेमेंट कन्फर्मेशन और ऑफ़र पाने के लिए नोटिफ़िकेशन की अनुमति दें। आप इन्हें अपने डिवाइस की सेटिंग्स में चालू कर सकते हैं।';
+  String get notificationPermissionMessage =>
+      'Taksh से ऑर्डर अपडेट, पेमेंट कन्फर्मेशन और ऑफ़र पाने के लिए नोटिफ़िकेशन की अनुमति दें। आप इन्हें अपने डिवाइस की सेटिंग्स में चालू कर सकते हैं।';
+
+  @override
+  String get homeDeliverTo => 'डिलीवर करें';
+
+  @override
+  String get homeSelectLocation => 'लोकेशन चुनें';
+
+  @override
+  String get homeSearchHintCommon => 'प्रोडक्ट, सर्विस और बहुत कुछ खोजें...';
+
+  @override
+  String get homeServicesTitle => 'सर्विसेज़';
+
+  @override
+  String get homeServicesBody => 'घर पर भरोसेमंद प्रोफेशनल बुक करें';
+
+  @override
+  String get homeShopTitle => 'शॉप्स';
+
+  @override
+  String get homeShopBody =>
+      'किराना, रोज़ की ज़रूरतें और बहुत कुछ बेहतरीन दाम पर';
+
+  @override
+  String get homeViewAll => 'सभी देखें';
+
+  @override
+  String get homeShopByCategory => 'कैटेगरी के अनुसार खरीदें';
+
+  @override
+  String get homePopularServices => 'लोकप्रिय सर्विसेज़';
+
+  @override
+  String get homeRecommendedShops => 'सुझाई गई दुकानें';
+
+  @override
+  String homeShopDistance(String km) {
+    return '$km किमी दूर';
+  }
+
+  @override
+  String get homeQuickAvailable => 'आपकी लोकेशन पर क्विक डिलीवरी उपलब्ध है';
+
+  @override
+  String get homeQuickUnavailable =>
+      'यहाँ अभी क्विक डिलीवरी उपलब्ध नहीं है। स्टैंडर्ड डिलीवरी वाले प्रोडक्ट दिखाए जा रहे हैं।';
+
+  @override
+  String get homeSetLocationTitle => 'अपनी डिलीवरी लोकेशन सेट करें';
+
+  @override
+  String get homeSetLocationBody =>
+      'अपने पास उपलब्ध प्रोडक्ट देखने के लिए पता चुनें।';
+
+  @override
+  String get homeSetLocationAction => 'लोकेशन सेट करें';
+
+  @override
+  String get homeEmptyTitle => 'यहाँ अभी दिखाने के लिए कुछ नहीं है';
+
+  @override
+  String get homeEmptyBody =>
+      'आपकी लोकेशन के प्रोडक्ट जल्द ही यहाँ दिखेंगे। कोई दूसरा पता आज़माएँ।';
+
+  @override
+  String get homeErrorTitle => 'होम लोड नहीं हो सका';
+
+  @override
+  String get homeOfflineBody =>
+      'आप ऑफ़लाइन हैं। कनेक्शन जाँचें और फिर से कोशिश करें।';
+
+  @override
+  String homeDiscountOff(int percent) {
+    return '$percent% छूट';
+  }
+
+  @override
+  String get homeSearchPrompt => 'प्रोडक्ट और ब्रांड खोजें';
+
+  @override
+  String get homeAllInCategory => 'सभी';
+
+  @override
+  String get homeAllProducts => 'सभी प्रोडक्ट';
+
+  @override
+  String get productShare => 'शेयर करें';
+
+  @override
+  String productShareText(String name, String url) {
+    return 'Taksh All In One पर $name देखें:\n$url';
+  }
+
+  @override
+  String get imageSearch => 'फ़ोटो से सर्च करें';
+
+  @override
+  String get imageSearchTakePhoto => 'फ़ोटो लें';
+
+  @override
+  String get imageSearchFromGallery => 'गैलरी से चुनें';
+
+  @override
+  String get imageSearchLooking => 'आपकी फ़ोटो में प्रोडक्ट ढूँढ रहे हैं…';
+
+  @override
+  String imageSearchResultsFor(String keyword) {
+    return '\"$keyword\" के नतीजे';
+  }
+
+  @override
+  String get imageSearchNoProduct =>
+      'इस फ़ोटो में हमें कोई प्रोडक्ट नहीं मिला। प्रोडक्ट की साफ़ फ़ोटो लेकर देखें।';
+
+  @override
+  String get imageSearchPickFailed => 'कैमरा या गैलरी नहीं खुल पाई।';
+
+  @override
+  String get homeProductNotHere => 'यह प्रोडक्ट आपकी लोकेशन पर उपलब्ध नहीं है।';
+
+  @override
+  String get homeServicesPageTitle => 'सर्विसेज़';
+
+  @override
+  String get homePromoTitleLine1 => 'रोज़ की ज़रूरतें';
+
+  @override
+  String get homePromoTitleLine2 => 'सबसे अच्छे दाम पर!';
+
+  @override
+  String get homePromoOffers => 'शानदार ऑफ़र';
+
+  @override
+  String get homePromoDelivery => 'भरोसेमंद डिलीवरी';
+
+  @override
+  String get homePromoQuality => 'क्वालिटी प्रोडक्ट';
+
+  @override
+  String get joinVendorTitle => 'वेंडर के रूप में जुड़ें';
+
+  @override
+  String get vendorLeadInfo => 'अपने व्यवसाय का विवरण साझा करें। Taksh टीम आपको कॉल करेगी और वेंडर पैनल पर रजिस्टर करने में मदद करेगी।';
+
+  @override
+  String get deliveryLeadInfo => 'अपना विवरण साझा करें। Taksh टीम आपको कॉल करेगी और डिलीवरी पार्टनर के रूप में रजिस्टर करने में मदद करेगी।';
+
+  @override
+  String get businessNameLabel => 'दुकान / व्यवसाय का नाम';
+
+  @override
+  String get businessNameRequired => 'दुकान / व्यवसाय का नाम आवश्यक है';
+
+  @override
+  String get businessCategoryLabel => 'आप क्या बेचते हैं?';
+
+  @override
+  String get businessCategoryHint => 'जैसे किराना, फैशन, इलेक्ट्रॉनिक्स';
+
+  @override
+  String get cityRequired => 'शहर आवश्यक है';
+
+  @override
+  String get vehicleTypeLabel => 'वाहन';
+
+  @override
+  String get vehicleMotorcycle => 'मोटरसाइकिल';
+
+  @override
+  String get vehicleScooter => 'स्कूटर';
+
+  @override
+  String get vehicleBicycle => 'साइकिल';
+
+  @override
+  String get vehicleNone => 'वाहन नहीं है';
+
+  @override
+  String get joinRequestThankYou => 'धन्यवाद! आपका अनुरोध मिल गया है। Taksh टीम जल्द ही आपसे संपर्क करेगी।';
+
+  @override
+  String get rateReviewTaksh => 'Taksh को रेटिंग और रिव्यू दें';
+
+  @override
+  String get appReviewHeading => 'आपको Taksh कैसा लगा?';
+
+  @override
+  String get appReviewSubheading => 'आपकी रेटिंग Taksh को सबके लिए बेहतर बनाने में मदद करती है।';
+
+  @override
+  String get appReviewHint => 'बताएं आपको क्या पसंद आया या हम क्या सुधार सकते हैं (वैकल्पिक)';
+
+  @override
+  String get appReviewOnceNote => 'आप Taksh को केवल एक बार रेटिंग दे सकते हैं।';
+
+  @override
+  String get appReviewSubmit => 'रिव्यू सबमिट करें';
+
+  @override
+  String get appReviewSelectRating => 'कृपया स्टार रेटिंग चुनें';
+
+  @override
+  String get appReviewTapToRate => 'रेटिंग देने के लिए स्टार पर टैप करें';
+
+  @override
+  String get appReviewRating1 => 'खराब';
+
+  @override
+  String get appReviewRating2 => 'ठीक';
+
+  @override
+  String get appReviewRating3 => 'अच्छा';
+
+  @override
+  String get appReviewRating4 => 'बहुत अच्छा';
+
+  @override
+  String get appReviewRating5 => 'शानदार';
+
+  @override
+  String get appReviewThanksTitle => 'आपके रिव्यू के लिए धन्यवाद!';
+
+  @override
+  String get appReviewThanksBody => 'आप Taksh को पहले ही रेटिंग दे चुके हैं। आपने हमें यह बताया था।';
+
+  @override
+  String get myWalletBannerTitle => 'मेरा वॉलेट';
+
+  @override
+  String get myWalletBannerSubtitle => 'गिफ्ट कार्ड, कैशबैक और वॉलेट बैलेंस';
+
+  @override
+  String get myWalletBannerCta => 'वॉलेट खोलें';
+
+  @override
+  String shopShareText(String name, String url) {
+    return 'Taksh All In One पर $name दुकान देखें:\n$url';
+  }
+
+  @override
+  String get deliveryBadgeQuick => '30 मिनट';
+
+  @override
+  String get deliveryBadgeStandard => '1-2 दिन';
+
+  @override
+  String get serviceUnavailable => 'अभी उपलब्ध नहीं';
+
+  @override
+  String get myCouponsTitle => 'मेरे कूपन';
+
+  @override
+  String get myCouponsSubtitle => 'आपके सभी डिस्काउंट कोड एक ही जगह';
+
+  @override
+  String myCouponsActiveCount(String count) {
+    return '$count इस्तेमाल के लिए तैयार';
+  }
+
+  @override
+  String get couponSectionActive => 'इस्तेमाल के लिए तैयार';
+
+  @override
+  String get couponSectionUpcoming => 'जल्द आ रहे हैं';
+
+  @override
+  String get couponSectionPast => 'इस्तेमाल हुए और एक्सपायर';
+
+  @override
+  String get couponCopy => 'कॉपी';
+
+  @override
+  String get couponCopied => 'कोड कॉपी हो गया';
+
+  @override
+  String get couponCopiedHint => 'डिस्काउंट के लिए इसे कार्ट में लगाएं.';
+
+  @override
+  String get couponOff => 'छूट';
+
+  @override
+  String couponMinOrder(String amount) {
+    return '₹$amount से ऊपर के ऑर्डर पर';
+  }
+
+  @override
+  String get couponNoMinOrder => 'किसी भी ऑर्डर पर';
+
+  @override
+  String couponUpTo(String amount) {
+    return '₹$amount तक की छूट';
+  }
+
+  @override
+  String couponDefaultTitle(String discount) {
+    return 'आपके ऑर्डर पर $discount';
+  }
+
+  @override
+  String couponValidTill(String date) {
+    return '$date तक मान्य';
+  }
+
+  @override
+  String get couponExpiresToday => 'आज एक्सपायर होगा';
+
+  @override
+  String couponExpiresInDays(String days) {
+    return '$days दिन में एक्सपायर';
+  }
+
+  @override
+  String get couponNoExpiry => 'कोई एक्सपायरी नहीं';
+
+  @override
+  String couponStartsOn(String date) {
+    return '$date से शुरू';
+  }
+
+  @override
+  String couponExpiredOn(String date) {
+    return '$date को एक्सपायर';
+  }
+
+  @override
+  String get couponUsedStamp => 'इस्तेमाल हुआ';
+
+  @override
+  String get couponExpiredStamp => 'एक्सपायर';
+
+  @override
+  String get couponForYou => 'सिर्फ आपके लिए';
+
+  @override
+  String get couponsEmptyTitle => 'अभी कोई कूपन नहीं';
+
+  @override
+  String get couponsEmptyBody => 'Taksh से मिले कूपन यहां दिखेंगे.';
+
+  @override
+  String get couponsLoadError => 'आपके कूपन लोड नहीं हो सके.';
+
+  @override
+  String get couponsEntrySubtitle => 'हर ऑर्डर पर ज़्यादा बचत';
+
+  @override
+  String get referEarnTitle => 'रेफर करें और कमाएं';
+
+  @override
+  String get referEntrySubtitle => 'दोस्तों को बुलाएं, इनाम पाएं';
+
+  @override
+  String referHeroTitle(String reward) {
+    return 'दोस्त को बुलाएं, $reward पाएं';
+  }
+
+  @override
+  String get referHeroGeneric => 'दोस्तों को बुलाएं और इनाम कमाएं';
+
+  @override
+  String referFriendGets(String reward) {
+    return 'आपके दोस्त को भी $reward मिलेगा';
+  }
+
+  @override
+  String get referYourCode => 'आपका रेफरल कोड';
+
+  @override
+  String get referShare => 'दोस्तों के साथ शेयर करें';
+
+  @override
+  String get referCodeCopied => 'रेफरल कोड कॉपी हो गया';
+
+  @override
+  String get referHowTitle => 'यह कैसे काम करता है';
+
+  @override
+  String get referStep1 => 'अपना कोड दोस्तों के साथ शेयर करें';
+
+  @override
+  String get referStep2 => 'आपका दोस्त पहली बार आपके कोड से Taksh में लॉगिन करे';
+
+  @override
+  String referStep3(String reward) {
+    return 'आपको $reward मिलता है';
+  }
+
+  @override
+  String get referStep3Generic => 'आपको इनाम मिलता है';
+
+  @override
+  String get referStatInvited => 'आमंत्रित';
+
+  @override
+  String get referStatRewarded => 'इनाम मिला';
+
+  @override
+  String get referStatReview => 'जांच में';
+
+  @override
+  String get referMyReferrals => 'आपके रेफरल';
+
+  @override
+  String get referNoReferrals => 'अभी कोई रेफरल नहीं. कमाने के लिए अपना कोड शेयर करें!';
+
+  @override
+  String get referStatusRewarded => 'इनाम मिला';
+
+  @override
+  String get referStatusReview => 'जांच में';
+
+  @override
+  String get referStatusRejected => 'स्वीकार नहीं हुआ';
+
+  @override
+  String get referHaveCode => 'रेफरल कोड है?';
+
+  @override
+  String get referEnterCode => 'रेफरल कोड डालें';
+
+  @override
+  String get referApply => 'लागू करें';
+
+  @override
+  String get referApplyHint => 'दोस्त से कोड मिला है? पहले ऑर्डर से पहले डालें.';
+
+  @override
+  String get referNotActive => 'रेफर करें और कमाएं अभी चालू नहीं है.';
+
+  @override
+  String get referLoadError => 'रेफर करें और कमाएं लोड नहीं हुआ.';
+
+  @override
+  String get referFairUse => 'इनाम सिर्फ असली नए ग्राहकों के लिए है. नकली या दोहराए गए अकाउंट को इनाम नहीं मिलता.';
+
+  @override
+  String get referLoginCodeHint => 'रेफरल कोड (वैकल्पिक)';
+
+  @override
+  String get referViewCoupons => 'मेरे कूपन देखें';
+
+  @override
+  String get offerCodeCopied => 'कोड कॉपी हो गया';
+
+  @override
+  String get offerTapToCopy => 'कॉपी करने के लिए टैप करें';
+
+  @override
+  String get offerClose => 'बंद करें';
+
+  @override
+  String get profileTileWalletSub => 'बैलेंस और गिफ्ट कार्ड';
+
+  @override
+  String get profileTileCouponsSub => 'आपके कूपन कोड';
+
+  @override
+  String profileTileCouponsReady(String count) {
+    return '$count इस्तेमाल के लिए तैयार';
+  }
+
+  @override
+  String get profileTileReferSub => 'बुलाएं और कमाएं';
+
+  @override
+  String get profileNudgeTitle => 'अपनी प्रोफ़ाइल पूरी करें';
+
+  @override
+  String get profileNudgeBody => 'अपना ईमेल, जन्मदिन और दूसरी जानकारी जोड़ें';
 }

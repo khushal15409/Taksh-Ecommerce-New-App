@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/constants/app_constants.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
 import 'package:taksh_e_commerce/core/utils/quick_location.dart';
@@ -665,7 +666,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.search_rounded,
                   color: AppColors.primaryOrange,
                   size: 22,
@@ -687,7 +688,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     color: AppColors.primaryOrange.withOpacity(0.08),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.mic_none_rounded,
                     color: AppColors.primaryOrange,
                     size: 18,
@@ -755,37 +756,28 @@ class _CategoriesPageState extends State<CategoriesPage> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isNarrowWidth = constraints.maxWidth < 300;
-        final crossAxisCount = constraints.maxWidth >= 760
-            ? 3
-            : constraints.maxWidth >= 250
-            ? 2
-            : 1;
-        final mainAxisExtent = _homeDeliveryType == DeliveryType.quick
-            ? (crossAxisCount == 1
-                  ? 270.0
-                  : crossAxisCount == 2
-                  ? 236.0
-                  : 226.0)
-            : (crossAxisCount == 1
-                  ? 250.0
-                  : crossAxisCount == 2
-                  ? 214.0
-                  : 206.0);
+        // 3 products in every row (the grid sits next to the category sidebar,
+        // so it uses slightly tighter padding / spacing on phones).
+        final isNarrowWidth = constraints.maxWidth < 420;
+        const crossAxisCount = HomeDesign.productsPerRow;
+        final pad = isNarrowWidth ? 8.0 : 12.0;
+        final spacing = isNarrowWidth ? 8.0 : 12.0;
+        final cellWidth =
+            (constraints.maxWidth - pad * 2 - spacing * (crossAxisCount - 1)) /
+            crossAxisCount;
+        final mainAxisExtent = CategoryProductCard.gridExtent(
+          cellWidth,
+          showDeliveryTime: _homeDeliveryType == DeliveryType.quick,
+        );
 
         return GridView.builder(
           controller: _gridScroll,
-          padding: EdgeInsets.fromLTRB(
-            isNarrowWidth ? 8 : 12,
-            8,
-            isNarrowWidth ? 8 : 12,
-            16,
-          ),
+          padding: EdgeInsets.fromLTRB(pad, 8, pad, 16),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
             mainAxisExtent: mainAxisExtent,
-            crossAxisSpacing: isNarrowWidth ? 8 : 12,
-            mainAxisSpacing: isNarrowWidth ? 8 : 12,
+            crossAxisSpacing: spacing,
+            mainAxisSpacing: spacing,
           ),
           itemCount: state.paginatedProducts.products.length,
           itemBuilder: (context, index) => CategoryProductCard(

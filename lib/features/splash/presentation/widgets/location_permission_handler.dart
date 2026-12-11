@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Widget to handle location permission requests and status
 class LocationPermissionHandler extends StatelessWidget {
@@ -28,14 +29,10 @@ class LocationPermissionHandler extends StatelessWidget {
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Row(
-          children: [
-            Icon(Icons.location_on_rounded, color: Theme.of(context).primaryColor),
-            const SizedBox(width: 12),
-            Text(AppLocalizations.of(context)!.locationAccess),
-          ],
-        ),
+      builder: (context) => AppAlertDialog(
+        iconData: Icons.location_on_rounded,
+        centerContent: false,
+        title: Text(AppLocalizations.of(context)!.locationAccess),
         content: const Text(
           'We need your location to:\n\n'
           '• Show nearby stores\n'
@@ -62,7 +59,8 @@ class LocationPermissionHandler extends StatelessWidget {
   static Future<void> showPermissionDeniedDialog(BuildContext context) async {
     return showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => AppAlertDialog(
+        iconData: Icons.location_on_rounded,
         title: Text(AppLocalizations.of(context)!.locationPermissionRequired),
         content: const Text(
           'Location access is required to provide you with the best shopping experience.\n\n'
@@ -89,7 +87,9 @@ class LocationPermissionHandler extends StatelessWidget {
   static Future<void> showAppSettingsDialog(BuildContext context) async {
     return showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => AppAlertDialog(
+        tone: AppDialogTone.warning,
+        iconData: Icons.location_off_rounded,
         title: Text(AppLocalizations.of(context)!.permissionPermanentlyDenied),
         content: const Text(
           'Location permission has been permanently denied.\n\n'
@@ -166,7 +166,9 @@ class LocationPermissionHandler extends StatelessWidget {
   ) async {
     return showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => AppAlertDialog(
+        tone: AppDialogTone.warning,
+        iconData: Icons.location_disabled_rounded,
         title: Text(AppLocalizations.of(context)!.locationServicesDisabled),
         content: const Text(
           'Location services are currently disabled on your device.\n\n'

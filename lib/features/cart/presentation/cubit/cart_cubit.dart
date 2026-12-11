@@ -1,8 +1,10 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:taksh_e_commerce/core/utils/secure_store.dart';
@@ -417,6 +419,24 @@ class CartCubit extends Cubit<CartState> {
     return failureMessage;
   }
 
+  /// Stores the bucket a cart change (add / update / remove) answered with. The server
+  /// returns the whole bucket in that answer, priced exactly as GET cart prices it (same
+  /// delivery type and address), so it is used as is and the cart is not fetched again
+  /// (that second request made every "+" tap twice as slow). When the answer does not
+  /// look like the changed bucket ([looksComplete] is false, e.g. an older server that
+  /// sends no cart), the bucket is fetched as before.
+  Future<String?> _storeChangeAnswer(
+    String deliveryType,
+    Cart cart, {
+    required bool Function(Cart cart) looksComplete,
+  }) async {
+    if (looksComplete(cart)) {
+      _storeCart(deliveryType, cart);
+      return null;
+    }
+    return _fetchAndStoreDeliveryBucket(deliveryType);
+  }
+
   Future<void> setGuestToken(String? token) async {
     _guestToken = token;
     if (token != null) {
@@ -501,6 +521,38 @@ class CartCubit extends Cubit<CartState> {
     required int productVariantId,
     required int qty,
     String? deliveryType,
+  }) =>
+      _endBusyOnError(() => _addItemToCart(
+            productVariantId: productVariantId,
+            qty: qty,
+            deliveryType: deliveryType,
+          ));
+
+  /// Runs one cart change. Should anything unexpected throw on the way (after
+  /// the "adding / updating / removing" state was emitted), that busy state is
+  /// ended with the last known cart, so no add / quantity button keeps
+  /// spinning forever (the server may well have applied the change: the cart
+  /// is fetched again to show it).
+  Future<void> _endBusyOnError(Future<void> Function() change) async {
+    try {
+      await change();
+    } catch (error, stack) {
+      debugPrint('CartCubit: cart change failed unexpectedly: $error\n$stack');
+      if (isClosed) return;
+      emit(CartLoaded(_lastKnownCart ?? Cart.empty()));
+      try {
+        await _fetchAndStoreDeliveryBucket(_activeDeliveryType);
+        if (!isClosed) emit(CartLoaded(_lastKnownCart ?? Cart.empty()));
+      } catch (_) {
+        // Keep the last known cart.
+      }
+    }
+  }
+
+  Future<void> _addItemToCart({
+    required int productVariantId,
+    required int qty,
+    String? deliveryType,
   }) async {
     if (isClosed) return;
 
@@ -531,8 +583,12 @@ class CartCubit extends Cubit<CartState> {
       emit(CartError(failure.message));
     }, (cart) async {
       _saveGuestTokenIfPresent(cart.guestToken);
-      final refreshFailure = await _fetchAndStoreDeliveryBucket(
+      final refreshFailure = await _storeChangeAnswer(
         resolvedDeliveryType,
+        cart,
+        // The added product must be in the answer.
+        looksComplete: (c) =>
+            c.items.any((item) => item.productVariantId == productVariantId),
       );
       if (isClosed) return;
       if (refreshFailure != null && refreshFailure != 'closed') {
@@ -541,9 +597,28 @@ class CartCubit extends Cubit<CartState> {
       }
 
       final mergedCart = _lastKnownCart ?? Cart.empty();
+      _logMetaAddToCart(mergedCart, productVariantId, qty);
       emit(CartOperationSuccess(mergedCart, 'Item added to cart'));
       emit(CartLoaded(mergedCart));
     });
+  }
+
+  /// Meta "added to cart" (does nothing unless admin > Meta SDK is on; never throws).
+  void _logMetaAddToCart(Cart cart, int productVariantId, int qty) {
+    try {
+      CartItem? line;
+      for (final item in cart.items) {
+        if (item.productVariantId == productVariantId) {
+          line = item;
+          break;
+        }
+      }
+      MetaEvents.instance.addToCart(
+        id: '${line?.productId ?? productVariantId}',
+        price: double.tryParse(line?.price ?? '') ?? 0,
+        qty: qty,
+      );
+    } catch (_) {}
   }
 
   /// Forgets everything kept for the previous session: the in-memory carts, the merged
@@ -635,11 +710,11 @@ class CartCubit extends Cubit<CartState> {
   }) async {
     if (isClosed || !_updatingCartItemIds.add(cartItemId)) return;
     try {
-      await _updateItem(
+      await _endBusyOnError(() => _updateItem(
         cartItemId: cartItemId,
         qty: qty,
         deliveryType: deliveryType,
-      );
+      ));
     } finally {
       _updatingCartItemIds.remove(cartItemId);
     }
@@ -673,8 +748,12 @@ class CartCubit extends Cubit<CartState> {
       emit(CartError(failure.message));
     }, (cart) async {
       _saveGuestTokenIfPresent(cart.guestToken);
-      final refreshFailure = await _fetchAndStoreDeliveryBucket(
+      final refreshFailure = await _storeChangeAnswer(
         resolvedDeliveryType,
+        cart,
+        // The changed line must be in the answer with its new quantity.
+        looksComplete: (c) =>
+            c.items.any((item) => item.id == cartItemId && item.qty == qty),
       );
       if (isClosed) return;
       if (refreshFailure != null && refreshFailure != 'closed') {
@@ -688,7 +767,10 @@ class CartCubit extends Cubit<CartState> {
     });
   }
 
-  Future<void> removeItem(int itemId, {String? deliveryType}) async {
+  Future<void> removeItem(int itemId, {String? deliveryType}) =>
+      _endBusyOnError(() => _removeItem(itemId, deliveryType: deliveryType));
+
+  Future<void> _removeItem(int itemId, {String? deliveryType}) async {
     if (isClosed) return;
     emit(RemovingFromCart(currentCart: _lastKnownCart, cartItemId: itemId));
 
@@ -711,8 +793,13 @@ class CartCubit extends Cubit<CartState> {
       emit(CartError(failure.message));
     }, (cart) async {
       _saveGuestTokenIfPresent(cart.guestToken);
-      final refreshFailure = await _fetchAndStoreDeliveryBucket(
+      // An empty answer is ambiguous (the last line went, or an older server sent no
+      // cart): only a non-empty answer without the removed line is used as is.
+      final refreshFailure = await _storeChangeAnswer(
         resolvedDeliveryType,
+        cart,
+        looksComplete: (c) =>
+            c.items.isNotEmpty && c.items.every((item) => item.id != itemId),
       );
       if (isClosed) return;
       if (refreshFailure != null && refreshFailure != 'closed') {

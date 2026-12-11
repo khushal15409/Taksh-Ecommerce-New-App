@@ -4,7 +4,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:taksh_e_commerce/core/routing/page_transitions.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/home_mode_gate.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_home_page.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_categories_page.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_category_products_page.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/common_search_page.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/core/routing/deep_links.dart';
 import 'package:taksh_e_commerce/features/notifications/domain/entities/app_notification.dart';
 import 'package:taksh_e_commerce/features/notifications/presentation/pages/notification_detail_page.dart';
 import 'package:taksh_e_commerce/features/notifications/presentation/pages/notifications_page.dart';
@@ -77,13 +86,20 @@ import '../di/injector.dart';
 class AppRouter {
   AppRouter();
 
-  late final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.splash,
-    debugLogDiagnostics: true,
-    routes: _routes,
-    errorBuilder: _errorBuilder,
-    redirect: _redirect,
-  );
+  late final GoRouter router = _buildRouter();
+
+  GoRouter _buildRouter() {
+    final router = GoRouter(
+      initialLocation: AppRoutes.splash,
+      debugLogDiagnostics: true,
+      routes: _routes,
+      errorBuilder: _errorBuilder,
+      redirect: _redirect,
+    );
+    // Shared product / shop links (/p/<id>, /s/<id>) open through this router.
+    DeepLinks.attach(router);
+    return router;
+  }
 
   /// Shell tab locations (bottom nav). These are established via [GoRouter.go]
   /// so [MainShell] stays in the tree.
@@ -92,6 +108,8 @@ class AppRouter {
     AppRoutes.categories,
     AppRoutes.cart,
     AppRoutes.orders,
+    AppRoutes.shops,
+    ServicesPage.route,
     AppRoutes.profile,
   };
 
@@ -187,7 +205,14 @@ class AppRouter {
 
             return CustomTransitionPage(
               key: state.pageKey,
-              child: HomePage(initialDeliveryType: initialDeliveryType),
+              // Remote switch: the common home, or the old Quick / Standard homes.
+              child: HomeModeGate(
+                common: (_) => delivery == 'services'
+                    ? const ServicesPage()
+                    : const CommonHomePage(),
+                legacy: (_) =>
+                    HomePage(initialDeliveryType: initialDeliveryType),
+              ),
               transitionsBuilder: _fadeTransition,
             );
           },
@@ -212,14 +237,28 @@ class AppRouter {
             };
             return CustomTransitionPage(
               key: state.pageKey,
-              child: CategoriesPage(
-                initialCategoryId: categoryId != null
-                    ? int.tryParse(categoryId)
-                    : null,
-                initialSubcategoryId: subcategoryId != null
-                    ? int.tryParse(subcategoryId)
-                    : null,
-                initialDeliveryType: initialDeliveryType,
+              child: HomeModeGate(
+                // A link to one category opens its product listing; the tab
+                // itself lists the category cards.
+                common: (_) {
+                  final category = int.tryParse(categoryId ?? '');
+                  final sub = int.tryParse(subcategoryId ?? '');
+                  final target = category ?? sub;
+                  if (target == null) return const CommonCategoriesPage();
+                  return CommonCategoryProductsPage(
+                    categoryId: target,
+                    initialSubcategoryId: category == null ? null : sub,
+                  );
+                },
+                legacy: (_) => CategoriesPage(
+                  initialCategoryId: categoryId != null
+                      ? int.tryParse(categoryId)
+                      : null,
+                  initialSubcategoryId: subcategoryId != null
+                      ? int.tryParse(subcategoryId)
+                      : null,
+                  initialDeliveryType: initialDeliveryType,
+                ),
               ),
               transitionsBuilder: _fadeTransition,
             );
@@ -248,6 +287,26 @@ class AppRouter {
             transitionsBuilder: _fadeTransition,
           ),
         ),
+        // Shops and Services tabs of the bottom menu. Opening them with push (the
+        // "View all" links) still works and shows a back arrow.
+        GoRoute(
+          path: AppRoutes.shops,
+          name: 'shops',
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const ShopsPage(),
+            transitionsBuilder: _fadeTransition,
+          ),
+        ),
+        GoRoute(
+          path: ServicesPage.route,
+          name: 'services',
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const ServicesPage(),
+            transitionsBuilder: _fadeTransition,
+          ),
+        ),
         GoRoute(
           path: AppRoutes.profile,
           name: 'profile',
@@ -265,10 +324,17 @@ class AppRouter {
       name: 'search',
       pageBuilder: (context, state) => CustomTransitionPage(
         key: state.pageKey,
-        child: BlocProvider<SearchCubit>(
-          create: (context) => getIt<SearchCubit>()
-            ..deliveryType = state.uri.queryParameters['delivery_type'],
-          child: const SearchPage(),
+        child: HomeModeGate(
+          common: (_) => CommonSearchPage(
+            initialQuery: state.uri.queryParameters['q'],
+            // Opened from a camera button: search with that photo.
+            initialImagePath: state.extra is ImageSearchArgs ? (state.extra as ImageSearchArgs).imagePath : null,
+          ),
+          legacy: (_) => BlocProvider<SearchCubit>(
+            create: (context) => getIt<SearchCubit>()
+              ..deliveryType = state.uri.queryParameters['delivery_type'],
+            child: const SearchPage(),
+          ),
         ),
         transitionsBuilder: _slideTransition,
       ),
@@ -425,15 +491,8 @@ class AppRouter {
       },
     ),
 
-    GoRoute(
-      path: AppRoutes.shops,
-      name: 'shops',
-      pageBuilder: (context, state) => CustomTransitionPage(
-        key: state.pageKey,
-        child: const ShopsPage(),
-        transitionsBuilder: _slideTransition,
-      ),
-    ),
+    // Services (/services) and Shops (/shops) are bottom-menu tabs now: their routes are
+    // inside the ShellRoute above, so the menu stays on screen.
     GoRoute(
       path: AppRoutes.shopDetailsPath,
       name: 'shop-details',
@@ -482,6 +541,17 @@ class AppRouter {
           transitionsBuilder: _slideTransition,
         );
       },
+    ),
+
+    // Every product, nearest seller first: where a home banner leads.
+    GoRoute(
+      path: AppRoutes.allProducts,
+      name: 'all-products',
+      pageBuilder: (context, state) => CustomTransitionPage(
+        key: state.pageKey,
+        child: const CommonCategoryProductsPage.all(),
+        transitionsBuilder: _slideTransition,
+      ),
     ),
 
     GoRoute(
@@ -838,6 +908,12 @@ class AppRouter {
   /// Handles authentication checks and redirects based on AuthBloc state
   static String? _redirect(BuildContext context, GoRouterState state) {
     // Get the current auth state from the global BLoC
+    // A shared product / shop link opened from WhatsApp etc. (/p/<id>, /s/<id>).
+    final sharedLink = DeepLinks.redirect(state.uri);
+    if (sharedLink != null) {
+      return sharedLink;
+    }
+
     final authBloc = context.read<AuthBloc>();
     final authState = authBloc.state;
 
@@ -941,28 +1017,17 @@ class AppRouter {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) {
-    return FadeTransition(
-      opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
-      child: child,
-    );
-  }
+  ) =>
+      AppTransitions.fadeScale(context, animation, secondaryAnimation, child);
 
-  /// Slide transition (from right)
+  /// Slide transition (from right, with a fade; see [AppTransitions.slide]).
   static Widget _slideTransition(
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) {
-    const begin = Offset(1.0, 0.0);
-    const end = Offset.zero;
-    const curve = Curves.easeInOut;
-
-    final tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-
-    return SlideTransition(position: animation.drive(tween), child: child);
-  }
+  ) =>
+      AppTransitions.slide(context, animation, secondaryAnimation, child);
 }
 
 // ==================== Placeholder Pages ====================

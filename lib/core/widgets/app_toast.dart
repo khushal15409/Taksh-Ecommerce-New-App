@@ -218,7 +218,8 @@ class _ToastView extends StatefulWidget {
 class _ToastViewState extends State<_ToastView> with TickerProviderStateMixin {
   late final AnimationController _slide = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 280),
+    duration: const Duration(milliseconds: 520),
+    reverseDuration: const Duration(milliseconds: 220),
   );
   late final AnimationController _progress = AnimationController(
     vsync: this,
@@ -255,33 +256,63 @@ class _ToastViewState extends State<_ToastView> with TickerProviderStateMixin {
   Color get _color {
     switch (widget.type) {
       case AppToastType.success:
-        return const Color(0xFF2E9E4F);
+        return const Color(0xFF0E7A32);
       case AppToastType.error:
-        return const Color(0xFFE53935);
+        return const Color(0xFFD93A3A);
       case AppToastType.warning:
-        return const Color(0xFFF97316);
+        return const Color(0xFFE8730C);
       case AppToastType.info:
-        return const Color(0xFF2F80ED);
+        return const Color(0xFF2F6FDB);
+    }
+  }
+
+  /// Light wash behind the card, in the status colour.
+  Color get _soft {
+    switch (widget.type) {
+      case AppToastType.success:
+        return const Color(0xFFEFF9F1);
+      case AppToastType.error:
+        return const Color(0xFFFFF1F1);
+      case AppToastType.warning:
+        return const Color(0xFFFFF6EC);
+      case AppToastType.info:
+        return const Color(0xFFEFF4FF);
     }
   }
 
   IconData get _icon {
     switch (widget.type) {
       case AppToastType.success:
-        return Icons.check_circle_rounded;
+        return Icons.check_rounded;
       case AppToastType.error:
-        return Icons.cancel_rounded;
+        return Icons.close_rounded;
       case AppToastType.warning:
-        return Icons.warning_rounded;
+        return Icons.priority_high_rounded;
       case AppToastType.info:
-        return Icons.info_rounded;
+        return Icons.info_outline_rounded;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final top = MediaQuery.of(context).padding.top + 8;
+    final top = MediaQuery.of(context).padding.top + 10;
     final hasBody = widget.message != null || widget.messageWidget != null;
+
+    // Drop in from the top with a small bounce; leave with a quick fade-up.
+    final drop = CurvedAnimation(
+      parent: _slide,
+      curve: Curves.easeOutBack,
+      reverseCurve: Curves.easeInCubic,
+    );
+    final fade = CurvedAnimation(
+      parent: _slide,
+      curve: const Interval(0, 0.45, curve: Curves.easeOut),
+    );
+    final iconPop = CurvedAnimation(
+      parent: _slide,
+      curve: const Interval(0.35, 1, curve: Curves.elasticOut),
+      reverseCurve: Curves.easeIn,
+    );
 
     return Positioned(
       top: top,
@@ -289,136 +320,209 @@ class _ToastViewState extends State<_ToastView> with TickerProviderStateMixin {
       right: 16,
       child: SlideTransition(
         position: Tween<Offset>(
-          begin: const Offset(0, -1.4),
+          begin: const Offset(0, -1.3),
           end: Offset.zero,
-        ).animate(CurvedAnimation(parent: _slide, curve: Curves.easeOutCubic)),
+        ).animate(drop),
         child: FadeTransition(
-          opacity: _slide,
-          child: Align(
+          opacity: fade,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.92, end: 1).animate(drop),
             alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: GestureDetector(
-                onVerticalDragEnd: (d) {
-                  if ((d.primaryVelocity ?? 0) < -150) _close();
-                },
-                child: Material(
-                  color: Colors.transparent,
-                  child: Container(
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.16),
-                          blurRadius: 18,
-                          offset: const Offset(0, 6),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: GestureDetector(
+                  onVerticalDragEnd: (d) {
+                    if ((d.primaryVelocity ?? 0) < -150) _close();
+                  },
+                  child: Material(
+                    color: Colors.transparent,
+                    child: Container(
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: _color.withOpacity(0.18)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _color.withOpacity(0.16),
+                            blurRadius: 24,
+                            offset: const Offset(0, 10),
+                          ),
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.06),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [_soft, Colors.white],
+                            stops: const [0, 0.55],
+                          ),
                         ),
-                      ],
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(14, 12, 8, 10),
-                          child: Row(
-                            crossAxisAlignment: hasBody
-                                ? CrossAxisAlignment.start
-                                : CrossAxisAlignment.center,
-                            children: [
-                              Icon(_icon, color: _color, size: 40),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Padding(
-                                  padding: EdgeInsets.only(
-                                    top: hasBody ? 2 : 0,
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        widget.title,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w700,
-                                          color: Color(0xFF212121),
-                                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(12, 10, 4, 9),
+                              child: Row(
+                                crossAxisAlignment: hasBody
+                                    ? CrossAxisAlignment.start
+                                    : CrossAxisAlignment.center,
+                                children: [
+                                  ScaleTransition(
+                                    scale: iconPop,
+                                    child: Container(
+                                      width: 36,
+                                      height: 36,
+                                      decoration: BoxDecoration(
+                                        color: _color,
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: _color.withOpacity(0.18),
+                                            spreadRadius: 4,
+                                          ),
+                                        ],
                                       ),
-                                      if (widget.message != null)
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(top: 2),
-                                          child: Text(
-                                            widget.message!,
-                                            maxLines: 4,
+                                      child: Icon(
+                                        _icon,
+                                        color: Colors.white,
+                                        size: 21,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: EdgeInsets.only(
+                                        top: hasBody ? 1 : 0,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            widget.title,
+                                            maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
-                                              fontSize: 14,
-                                              color: Color(0xFF616161),
+                                              fontSize: 14.5,
+                                              fontWeight: FontWeight.w800,
+                                              color: Color(0xFF1B2A1F),
                                               height: 1.25,
                                             ),
                                           ),
-                                        ),
-                                      if (widget.messageWidget != null)
-                                        DefaultTextStyle(
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            color: Color(0xFF616161),
-                                          ),
-                                          child: widget.messageWidget!,
-                                        ),
-                                      if (widget.actionLabel != null)
-                                        GestureDetector(
-                                          onTap: () {
-                                            widget.onAction?.call();
-                                            _close();
-                                          },
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                              top: 6,
-                                            ),
-                                            child: Text(
-                                              widget.actionLabel!,
-                                              style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w700,
-                                                color: _color,
+                                          if (widget.message != null)
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.only(top: 2),
+                                              child: Text(
+                                                widget.message!,
+                                                maxLines: 4,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                  color: Color(0xFF5F6B63),
+                                                  height: 1.3,
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                        ),
-                                    ],
+                                          if (widget.messageWidget != null)
+                                            DefaultTextStyle(
+                                              style: const TextStyle(
+                                                fontSize: 13,
+                                                color: Color(0xFF5F6B63),
+                                              ),
+                                              child: widget.messageWidget!,
+                                            ),
+                                          if (widget.actionLabel != null)
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.only(top: 7),
+                                              child: GestureDetector(
+                                                onTap: () {
+                                                  widget.onAction?.call();
+                                                  _close();
+                                                },
+                                                child: Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 5,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    color: _soft,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            30),
+                                                    border: Border.all(
+                                                      color: _color
+                                                          .withOpacity(0.3),
+                                                    ),
+                                                  ),
+                                                  child: Text(
+                                                    widget.actionLabel!,
+                                                    style: TextStyle(
+                                                      fontSize: 13,
+                                                      fontWeight:
+                                                          FontWeight.w800,
+                                                      color: _color,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    onPressed: _close,
+                                    visualDensity: VisualDensity.compact,
+                                    splashRadius: 18,
+                                    icon: const Icon(
+                                      Icons.close_rounded,
+                                      size: 19,
+                                      color: Color(0xFF8A968E),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            AnimatedBuilder(
+                              animation: _progress,
+                              builder: (context, _) => Align(
+                                alignment: Alignment.centerLeft,
+                                child: FractionallySizedBox(
+                                  widthFactor: 1 - _progress.value,
+                                  child: Container(
+                                    height: 3,
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        colors: [
+                                          _color.withOpacity(0.55),
+                                          _color,
+                                        ],
+                                      ),
+                                      borderRadius: const BorderRadius.only(
+                                        topRight: Radius.circular(3),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
-                              IconButton(
-                                onPressed: _close,
-                                visualDensity: VisualDensity.compact,
-                                icon: Icon(
-                                  Icons.close_rounded,
-                                  size: 22,
-                                  color: _color,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        AnimatedBuilder(
-                          animation: _progress,
-                          builder: (context, _) => Align(
-                            alignment: Alignment.centerLeft,
-                            child: FractionallySizedBox(
-                              widthFactor: 1 - _progress.value,
-                              child: Container(height: 3, color: _color),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),

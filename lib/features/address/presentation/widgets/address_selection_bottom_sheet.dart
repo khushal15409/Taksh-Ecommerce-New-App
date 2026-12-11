@@ -86,7 +86,7 @@ class AddressSelectionBottomSheet extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.location_on_rounded,
                       color: AppColors.primaryOrange,
                       size: 24,
@@ -343,7 +343,7 @@ class AddressSelectionBottomSheet extends StatelessWidget {
                             color: AppColors.secondaryGreen.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text(
+                          child: Text(
                             'Default',
                             style: TextStyle(
                               color: AppColors.secondaryGreen,
@@ -379,7 +379,7 @@ class AddressSelectionBottomSheet extends StatelessWidget {
 
             // Selection indicator
             if (isSelected)
-              const Icon(
+              Icon(
                 Icons.check_circle_rounded,
                 color: AppColors.primaryOrange,
                 size: 24,

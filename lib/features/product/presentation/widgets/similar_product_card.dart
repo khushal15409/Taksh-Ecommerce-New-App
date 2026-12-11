@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/money_format.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 
+/// Soft shadow of the card.
+const List<BoxShadow> _cardShadow = [
+  BoxShadow(color: Color(0x12000000), blurRadius: 14, offset: Offset(0, 5)),
+];
+
+/// Pale wash behind the product picture.
+const Color _imageWash = Color(0xFFF6F8F6);
+
 /// Compact product card widget for displaying similar products
 ///
-/// Used in horizontal scrollable lists on the product details page.
-/// Shows product image, name, price, and discount badge.
+/// Used in horizontal scrollable lists on the product details page, in the
+/// dashboard's product-card style: tinted picture box, discount pill, name,
+/// brand and price.
 class SimilarProductCard extends StatelessWidget {
   final Product product;
   final VoidCallback? onTap;
@@ -23,104 +33,106 @@ class SimilarProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
+    const radius = BorderRadius.all(Radius.circular(14));
+    // Height budget (parent: 140 x 214, default 200): the picture box takes 3/5
+    // of the inner height, the info block 2/5 (>= 75dp), which holds a 2-line
+    // name (~29), brand (~14), price (~19) and 6dp top padding.
+    return SizedBox(
+      width: width,
+      height: height,
+      child: Material(
+        color: Colors.white,
+        borderRadius: radius,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Ink(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: radius,
+              border: Border.all(color: HomeDesign.line),
+              boxShadow: _cardShadow,
             ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Product image with discount badge
-            Expanded(
-              flex: 3,
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(12),
+            padding: const EdgeInsets.all(6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Product image with discount badge
+                Expanded(
+                  flex: 3,
+                  child: Container(
+                    width: double.infinity,
+                    decoration: const BoxDecoration(
+                      color: _imageWash,
+                      borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
-                    child: _buildProductImage(),
-                  ),
-                  // Discount badge
-                  if (product.hasDiscount && product.discountLabel != null)
-                    Positioned(
-                      top: 6,
-                      left: 6,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 3,
+                    clipBehavior: Clip.antiAlias,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
+                          child: _buildProductImage(),
                         ),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          product.discountLabel!,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 9,
-                            fontWeight: FontWeight.bold,
+                        if (product.hasDiscount && product.discountLabel != null)
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3.5),
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [HomeDesign.orange, HomeDesign.orangeDark],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(10),
+                                  bottomRight: Radius.circular(10),
+                                ),
+                              ),
+                              child: Text(
+                                product.discountLabel!,
+                                style: HomeDesign.badge.copyWith(fontSize: 9, letterSpacing: 0.2),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
+                      ],
                     ),
-                ],
-              ),
-            ),
-            // Product info
-            Expanded(
-              flex: 2,
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Product name
-                    Text(
-                      product.name,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    // Brand
-                    if (product.brand != null) ...[
-                      Text(
-                        product.brand!.name,
-                        style: TextStyle(
-                          fontSize: 9,
-                          color: Colors.grey[600],
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                    ],
-                    // Price row
-                    const Spacer(),
-                    _buildPriceRow(context),
-                  ],
+                  ),
                 ),
-              ),
+                // Product info
+                Expanded(
+                  flex: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(2, 6, 2, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          product.name,
+                          style: HomeDesign.productName.copyWith(fontSize: 12),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (product.brand != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            product.brand!.name,
+                            style: HomeDesign.caption.copyWith(fontSize: 10),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                        const Spacer(),
+                        _buildPriceRow(),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -128,68 +140,50 @@ class SimilarProductCard extends StatelessWidget {
 
   Widget _buildProductImage() {
     final imageUrl = product.primaryImageUrl;
+    const fallback = Center(
+      child: Icon(Icons.image_not_supported_rounded, size: 30, color: HomeDesign.inkMuted),
+    );
 
-    if (imageUrl == null || imageUrl.isEmpty) {
-      return Container(
-        color: Colors.grey[200],
-        child: const Center(
-          child: Icon(Icons.image_not_supported_rounded, size: 32),
-        ),
-      );
-    }
+    if (imageUrl == null || imageUrl.isEmpty) return fallback;
 
     return CachedNetworkImage(
       imageUrl: imageUrl,
-      width: double.infinity,
-      height: double.infinity,
-      fit: BoxFit.cover,
-      placeholder: (context, url) => Container(
-        color: Colors.grey[200],
-        child: const Center(
-          child: CircularProgressIndicator(strokeWidth: 2),
-        ),
+      fit: BoxFit.contain,
+      placeholder: (context, url) => Center(
+        child: CircularProgressIndicator(strokeWidth: 2, color: HomeDesign.brandGreen),
       ),
-      errorWidget: (context, url, error) => Container(
-        color: Colors.grey[200],
-        child: const Center(
-          child: Icon(Icons.broken_image_rounded, size: 32),
-        ),
-      ),
+      errorWidget: (context, url, error) => fallback,
     );
   }
 
-  Widget _buildPriceRow(BuildContext context) {
+  Widget _buildPriceRow() {
     final hasDiscount = product.hasDiscount;
     final salePrice = product.salePrice;
     final originalPrice = product.originalPrice;
 
-    return Row(
-      children: [
-        // Sale price (or original if no sale)
-        Text(
-          '₹${formatRupees(salePrice ?? originalPrice ?? 0)}',
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).primaryColor,
+    // Scales down on narrow (3-per-row) cards instead of overflowing.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerLeft,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          // Sale price (or original if no sale)
+          Text(
+            '₹${formatRupees(salePrice ?? originalPrice ?? 0)}',
+            style: HomeDesign.price.copyWith(fontSize: 14.5),
           ),
-        ),
-        // Original price (crossed out)
-        if (hasDiscount && originalPrice != null) ...[
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
+          // Original price (crossed out)
+          if (hasDiscount && originalPrice != null) ...[
+            const SizedBox(width: 4),
+            Text(
               '₹${formatRupees(originalPrice)}',
-              style: TextStyle(
-                fontSize: 9,
-                color: Colors.grey[500],
-                decoration: TextDecoration.lineThrough,
-              ),
-              overflow: TextOverflow.ellipsis,
+              style: HomeDesign.mrp.copyWith(fontSize: 10.5),
             ),
-          ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

@@ -19,27 +19,57 @@ class SecureStoreImpl implements SecureStore {
   SecureStoreImpl({FlutterSecureStorage? storage})
       : _storage = storage ?? const FlutterSecureStorage();
 
-  @override
-  Future<void> saveToken(String token) =>
-      _storage.write(key: _tokenKey, value: token);
+  // In-memory copies of the stored values. Every API request reads the token, and the
+  // platform keystore read is slow (tens of ms on Android), so it is read once and then
+  // kept here. Every write / delete goes through this class and updates the copy.
+  // Shared by all instances so one instance never serves a value another changed.
+  static final Map<String, Future<String?>> _memory = {};
 
-  @override
-  Future<String?> getToken() => _storage.read(key: _tokenKey);
+  Future<String?> _read(String key) =>
+      _memory[key] ??= _storage.read(key: key).catchError((Object e) {
+        // A failed read is not remembered: the next call reads the keystore again.
+        _memory.remove(key);
+        throw e;
+      });
 
-  @override
-  Future<void> clearToken() async {
-    await _storage.delete(key: _tokenKey);
+  Future<void> _write(String key, String value) async {
+    _memory[key] = Future.value(value);
+    try {
+      await _storage.write(key: key, value: value);
+    } catch (_) {
+      _memory.remove(key);
+      rethrow;
+    }
   }
 
-  @override
-  Future<void> saveGuestToken(String token) =>
-      _storage.write(key: _guestTokenKey, value: token);
-
-  @override
-  Future<String?> getGuestToken() => _storage.read(key: _guestTokenKey);
-
-  @override
-  Future<void> clearGuestToken() async {
-    await _storage.delete(key: _guestTokenKey);
+  Future<void> _delete(String key) async {
+    _memory[key] = Future.value(null);
+    try {
+      await _storage.delete(key: key);
+    } catch (_) {
+      _memory.remove(key);
+      rethrow;
+    }
   }
+
+  /// Forgets the in-memory copies (tests).
+  static void resetMemoryForTesting() => _memory.clear();
+
+  @override
+  Future<void> saveToken(String token) => _write(_tokenKey, token);
+
+  @override
+  Future<String?> getToken() => _read(_tokenKey);
+
+  @override
+  Future<void> clearToken() => _delete(_tokenKey);
+
+  @override
+  Future<void> saveGuestToken(String token) => _write(_guestTokenKey, token);
+
+  @override
+  Future<String?> getGuestToken() => _read(_guestTokenKey);
+
+  @override
+  Future<void> clearGuestToken() => _delete(_guestTokenKey);
 }

@@ -1,8 +1,9 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
-import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
 /// Shows a creative "Login to access" placeholder for guest users.
@@ -46,156 +47,141 @@ class GuestAuthWall extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     final isDark = theme.brightness == Brightness.dark;
 
-    return Scaffold(
-      body: FestiveAuthBackground(
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 28),
-            child: Column(
-              children: [
-                SizedBox(height: size.height * 0.1),
+    final pageBackground =
+        isDark ? theme.scaffoldBackgroundColor : const Color(0xFFF4F7F4);
+    final cardColor = isDark ? theme.cardColor : Colors.white;
+    final titleColor = isDark ? theme.textTheme.titleLarge?.color : HomeDesign.ink;
+    final bodyColor = isDark ? AppColors.grey400 : HomeDesign.inkSoft;
+    final mutedColor = isDark ? AppColors.grey400 : HomeDesign.inkMuted;
 
-                // ── Animated-style illustration area ──
-                Stack(
-                  alignment: Alignment.center,
+    return Scaffold(
+      backgroundColor: AppBackground.scaffold(context, pageBackground),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [
+              SizedBox(height: size.height * 0.1),
+
+              // ── Sign-in card ──
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
+                decoration: BoxDecoration(
+                  color: cardColor,
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusCard),
+                  border: isDark ? null : Border.all(color: HomeDesign.line),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x14000000),
+                      blurRadius: 18,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Column(
                   children: [
-                    // Outer decorative ring
+                    // Soft green circle icon
                     Container(
-                      width: 160,
-                      height: 160,
+                      width: 84,
+                      height: 84,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            AppColors.primaryOrange.withOpacity(0.10),
-                            AppColors.secondaryGreen.withOpacity(0.10),
-                          ],
-                        ),
-                      ),
-                    ),
-                    // Inner decorative ring
-                    Container(
-                      width: 120,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          begin: Alignment.topRight,
-                          end: Alignment.bottomLeft,
-                          colors: [
-                            AppColors.primaryOrange.withOpacity(0.18),
-                            AppColors.secondaryGreen.withOpacity(0.18),
-                          ],
-                        ),
-                      ),
-                    ),
-                    // Icon circle
-                    Container(
-                      padding: const EdgeInsets.all(22),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: theme.cardColor,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primaryOrange.withOpacity(0.15),
-                            blurRadius: 24,
-                            spreadRadius: 4,
-                          ),
-                        ],
+                        color: isDark
+                            ? HomeDesign.brandGreen.withOpacity(0.18)
+                            : HomeDesign.brandGreenSoft,
                       ),
                       child: Icon(
                         icon,
-                        size: 48,
-                        color: AppColors.primaryOrange,
+                        size: 40,
+                        color: HomeDesign.brandGreen,
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    // ── Title ──
+                    Text(
+                      l10n.guestWallTitle(contentLabel),
+                      style: HomeDesign.headerStrong.copyWith(
+                        fontSize: 20,
+                        color: titleColor,
+                        letterSpacing: -0.2,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 10),
+
+                    // ── Subtitle ──
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(
+                        l10n.guestWallSubtitle(contentLabel),
+                        style: HomeDesign.body.copyWith(
+                          color: bodyColor,
+                          height: 1.5,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // ── Login Button ──
+                    SizedBox(
+                      width: double.infinity,
+                      height: 52,
+                      child: ElevatedButton(
+                        onPressed: () => _goToLogin(context),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: HomeDesign.brandGreen,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.login_rounded, size: 20),
+                            const SizedBox(width: 8),
+                            Text(
+                              l10n.guestWallLoginButton,
+                              style: HomeDesign.headerStrong.copyWith(
+                                fontSize: 15,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    // ── Continue browsing hint ──
+                    TextButton.icon(
+                      onPressed: () => context.go(AppRoutes.home),
+                      icon: Icon(
+                        Icons.explore_rounded,
+                        size: 18,
+                        color: mutedColor,
+                      ),
+                      label: Text(
+                        l10n.guestWallContinueBrowsing,
+                        style: HomeDesign.caption.copyWith(
+                          fontSize: 13,
+                          color: mutedColor,
+                        ),
                       ),
                     ),
                   ],
                 ),
+              ),
 
-                const SizedBox(height: 36),
-
-                // ── Title ──
-                Text(
-                  l10n.guestWallTitle(contentLabel),
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.3,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-
-                // ── Subtitle ──
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    l10n.guestWallSubtitle(contentLabel),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: isDark ? AppColors.grey400 : AppColors.grey600,
-                      height: 1.5,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-
-                const SizedBox(height: 40),
-
-                // ── Login Button ──
-                FestiveGradientButton(
-                  onPressed: () => _goToLogin(context),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.login_rounded, size: 20),
-                      const SizedBox(width: 8),
-                      Text(
-                        l10n.guestWallLoginButton,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                // ── Continue browsing hint ──
-                TextButton.icon(
-                  onPressed: () => context.go(AppRoutes.home),
-                  icon: Icon(
-                    Icons.explore_rounded,
-                    size: 18,
-                    color: isDark ? AppColors.grey400 : AppColors.grey600,
-                  ),
-                  label: Text(
-                    l10n.guestWallContinueBrowsing,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: isDark ? AppColors.grey400 : AppColors.grey600,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 40),
-
-                // ── Bottom tricolor accent ──
-                Center(
-                  child: Container(
-                    width: 80,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      gradient: IndiaGradients.cardAccentGradient,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
-
-                SizedBox(height: size.height * 0.05),
-              ],
-            ),
+              SizedBox(height: size.height * 0.05),
+            ],
           ),
         ),
       ),

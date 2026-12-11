@@ -1,117 +1,122 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/constants/support_contacts.dart';
 import 'package:flutter/material.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 
 /// About Us page - displays company information and mission
 class AboutUsPage extends StatelessWidget {
   const AboutUsPage({super.key});
 
+  static const Color _pageBackground = Color(0xFFF4F7F4);
+  static const List<BoxShadow> _cardShadow = [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppBackground.scaffold(context, _pageBackground),
       appBar: AppBar(
         title: Text(
           AppLocalizations.of(context)!.aboutUs,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
         ),
-        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
-        foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        foregroundColor: HomeDesign.ink,
+        iconTheme: const IconThemeData(color: HomeDesign.ink),
         elevation: 0,
+        scrolledUnderElevation: 0,
+        shape: const Border(bottom: BorderSide(color: HomeDesign.line)),
       ),
       body: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Hero Section
             Container(
               width: double.infinity,
-              decoration: const BoxDecoration(
-                gradient: IndiaGradients.cardAccentGradient,
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [HomeDesign.brandGreenSoft, Color(0xFFF6FCF3)],
+                ),
+                borderRadius: HomeDesign.cardRadius,
+                border: Border.all(color: HomeDesign.searchBorder),
               ),
-              padding: const EdgeInsets.all(24),
               child: Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
+                    width: 76,
+                    height: 76,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 20,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
+                      boxShadow: HomeDesign.cardShadow,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.shopping_bag_rounded,
-                      size: 60,
-                      color: AppColors.primaryOrange,
+                      size: 38,
+                      color: HomeDesign.brandGreen,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  const Text(
+                  const SizedBox(height: 14),
+                  Text(
                     'Taksh E-Commerce', // Brand name usually remains same or localized separately if needed
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                    textAlign: TextAlign.center,
+                    style: HomeDesign.headerStrong.copyWith(
+                      fontSize: 22,
+                      color: HomeDesign.heroInk,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
+                  const SizedBox(height: 6),
+                  Text(
                     'Shopping, delivered to your door',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.white,
-                    ),
+                    textAlign: TextAlign.center,
+                    style: HomeDesign.body.copyWith(height: 1.5),
                   ),
                 ],
               ),
             ),
 
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
+            // Our Story
+            _buildSection(
+              context,
+              icon: Icons.auto_stories_rounded,
+              title: AppLocalizations.of(context)!.ourStory,
+              content: AppLocalizations.of(context)!.ourStoryContent,
+            ),
+
+            _buildSection(
+              context,
+              icon: Icons.flag_rounded,
+              title: AppLocalizations.of(context)!.ourMission,
+              content: AppLocalizations.of(context)!.ourMissionContent,
+            ),
+
+            _buildSection(
+              context,
+              icon: Icons.visibility_rounded,
+              title: AppLocalizations.of(context)!.ourVision,
+              content: AppLocalizations.of(context)!.ourVisionContent,
+            ),
+
+            // Core Values
+            _buildCard(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 8),
-
-                  // Our Story
-                  _buildSection(
-                    context,
-                    title: AppLocalizations.of(context)!.ourStory,
-                    content: AppLocalizations.of(context)!.ourStoryContent,
-                  ),
-
-                  _buildSection(
-                    context,
-                    title: AppLocalizations.of(context)!.ourMission,
-                    content: AppLocalizations.of(context)!.ourMissionContent,
-                  ),
-
-                  _buildSection(
-                    context,
-                    title: AppLocalizations.of(context)!.ourVision,
-                    content: AppLocalizations.of(context)!.ourVisionContent,
-                  ),
-
-                  // Core Values
-                  const SizedBox(height: 8),
-                  Text(
+                  _buildSectionHeader(
+                    Icons.favorite_rounded,
                     AppLocalizations.of(context)!.ourCoreValues,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).textTheme.titleLarge?.color,
-                    ),
                   ),
-                  const SizedBox(height: 16),
-
+                  const SizedBox(height: 6),
                   _buildValueCard(
                     context,
                     icon: Icons.verified_user_rounded,
@@ -120,15 +125,13 @@ class AboutUsPage extends StatelessWidget {
                         AppLocalizations.of(context)!.trustTransparencyDesc,
                     color: AppColors.primaryOrange,
                   ),
-
                   _buildValueCard(
                     context,
                     icon: Icons.stars_rounded,
                     title: AppLocalizations.of(context)!.qualityFirst,
                     description: AppLocalizations.of(context)!.qualityFirstDesc,
-                    color: AppColors.secondaryGreen,
+                    color: HomeDesign.brandGreen,
                   ),
-
                   _buildValueCard(
                     context,
                     icon: Icons.people_rounded,
@@ -137,204 +140,212 @@ class AboutUsPage extends StatelessWidget {
                         AppLocalizations.of(context)!.customerCentricityDesc,
                     color: AppColors.info,
                   ),
-
                   _buildValueCard(
                     context,
                     icon: Icons.storefront_rounded,
                     title: AppLocalizations.of(context)!.sustainability,
                     description:
                         AppLocalizations.of(context)!.sustainabilityDesc,
-                    color: AppColors.secondaryGreen,
+                    color: HomeDesign.brandGreen,
                   ),
-
                   _buildValueCard(
                     context,
                     icon: Icons.rocket_launch_rounded,
                     title: AppLocalizations.of(context)!.innovation,
                     description: AppLocalizations.of(context)!.innovationDesc,
                     color: AppColors.primaryOrange,
+                    showDivider: false,
                   ),
-
-                  const SizedBox(height: 8),
-
-                  // What We Offer
-                  _buildSection(
-                    context,
-                    title: AppLocalizations.of(context)!.whatWeOffer,
-                    content: AppLocalizations.of(context)!.whatWeOfferContent,
-                  ),
-
-                  // Statistics
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.primaryOrange.withOpacity(0.1),
-                          AppColors.secondaryGreen.withOpacity(0.1),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          AppLocalizations.of(context)!.ourImpact,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color:
-                                Theme.of(context).textTheme.titleLarge?.color,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _buildHighlight(
-                                context,
-                                Icons.bolt_rounded,
-                                AppLocalizations.of(context)!
-                                    .aboutHighlightExpress,
-                              ),
-                            ),
-                            Expanded(
-                              child: _buildHighlight(
-                                context,
-                                Icons.local_shipping_rounded,
-                                AppLocalizations.of(context)!
-                                    .aboutHighlightDelivery,
-                              ),
-                            ),
-                            Expanded(
-                              child: _buildHighlight(
-                                context,
-                                Icons.lock_outline_rounded,
-                                AppLocalizations.of(context)!
-                                    .aboutHighlightPayments,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _buildHighlight(
-                                context,
-                                Icons.payments_rounded,
-                                AppLocalizations.of(context)!
-                                    .aboutHighlightCod,
-                              ),
-                            ),
-                            Expanded(
-                              child: _buildHighlight(
-                                context,
-                                Icons.assignment_return_rounded,
-                                AppLocalizations.of(context)!
-                                    .aboutHighlightReturns,
-                              ),
-                            ),
-                            Expanded(
-                              child: _buildHighlight(
-                                context,
-                                Icons.storefront_rounded,
-                                AppLocalizations.of(context)!
-                                    .aboutHighlightLocal,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
-
-                  // Contact Section
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Theme.of(context).dividerColor),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          AppLocalizations.of(context)!.getInTouch,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(context).textTheme.bodyLarge?.color,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        ValueListenableBuilder<int>(
-                          valueListenable: SupportContacts.changes,
-                          builder: (context, _, __) => Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildContactItem(
-                                context,
-                                Icons.email_rounded,
-                                AppLocalizations.of(context)!.emailLabel,
-                                SupportContacts.email,
-                              ),
-                              if (SupportContacts.phone.isNotEmpty) ...[
-                                const SizedBox(height: 12),
-                                _buildContactItem(
-                                  context,
-                                  Icons.phone_rounded,
-                                  'Phone',
-                                  SupportContacts.phone,
-                                ),
-                              ],
-                              const SizedBox(height: 12),
-                              _buildContactItem(
-                                context,
-                                Icons.location_on_rounded,
-                                AppLocalizations.of(context)!.addressLabel,
-                                SupportContacts.address,
-                              ),
-                              if (SupportContacts.hours.isNotEmpty) ...[
-                                const SizedBox(height: 12),
-                                _buildContactItem(
-                                  context,
-                                  Icons.access_time_rounded,
-                                  'Support hours',
-                                  SupportContacts.hours,
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
-
-                  // Tricolor stripe
-                  Center(
-                    child: Container(
-                      width: 100,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        gradient: IndiaGradients.tricolorHorizontal,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
                 ],
               ),
             ),
+
+            // What We Offer
+            _buildSection(
+              context,
+              icon: Icons.local_mall_rounded,
+              title: AppLocalizations.of(context)!.whatWeOffer,
+              content: AppLocalizations.of(context)!.whatWeOfferContent,
+            ),
+
+            // Statistics
+            _buildCard(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildSectionHeader(
+                    Icons.insights_rounded,
+                    AppLocalizations.of(context)!.ourImpact,
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _buildHighlight(
+                          context,
+                          Icons.bolt_rounded,
+                          AppLocalizations.of(context)!.aboutHighlightExpress,
+                        ),
+                      ),
+                      Expanded(
+                        child: _buildHighlight(
+                          context,
+                          Icons.local_shipping_rounded,
+                          AppLocalizations.of(context)!.aboutHighlightDelivery,
+                        ),
+                      ),
+                      Expanded(
+                        child: _buildHighlight(
+                          context,
+                          Icons.lock_outline_rounded,
+                          AppLocalizations.of(context)!.aboutHighlightPayments,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _buildHighlight(
+                          context,
+                          Icons.payments_rounded,
+                          AppLocalizations.of(context)!.aboutHighlightCod,
+                        ),
+                      ),
+                      Expanded(
+                        child: _buildHighlight(
+                          context,
+                          Icons.assignment_return_rounded,
+                          AppLocalizations.of(context)!.aboutHighlightReturns,
+                        ),
+                      ),
+                      Expanded(
+                        child: _buildHighlight(
+                          context,
+                          Icons.storefront_rounded,
+                          AppLocalizations.of(context)!.aboutHighlightLocal,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // Contact Section
+            _buildCard(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildSectionHeader(
+                    Icons.support_agent_rounded,
+                    AppLocalizations.of(context)!.getInTouch,
+                  ),
+                  const SizedBox(height: 14),
+                  ValueListenableBuilder<int>(
+                    valueListenable: SupportContacts.changes,
+                    builder: (context, _, __) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildContactItem(
+                          context,
+                          Icons.email_rounded,
+                          AppLocalizations.of(context)!.emailLabel,
+                          SupportContacts.email,
+                        ),
+                        if (SupportContacts.phone.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          _buildContactItem(
+                            context,
+                            Icons.phone_rounded,
+                            'Phone',
+                            SupportContacts.phone,
+                          ),
+                        ],
+                        const SizedBox(height: 12),
+                        _buildContactItem(
+                          context,
+                          Icons.location_on_rounded,
+                          AppLocalizations.of(context)!.addressLabel,
+                          SupportContacts.address,
+                        ),
+                        if (SupportContacts.hours.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          _buildContactItem(
+                            context,
+                            Icons.access_time_rounded,
+                            'Support hours',
+                            SupportContacts.hours,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            // Tricolor stripe
+            Center(
+              child: Container(
+                width: 100,
+                height: 4,
+                decoration: BoxDecoration(
+                  gradient: IndiaGradients.tricolorHorizontal,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 28),
           ],
         ),
       ),
+    );
+  }
+
+  /// A white rounded shadow card (dashboard card style).
+  Widget _buildCard(Widget child) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: _cardShadow,
+      ),
+      child: child,
+    );
+  }
+
+  /// Green icon in a soft green circle, then a bold title.
+  Widget _buildSectionHeader(IconData icon, String title) {
+    return Row(
+      children: [
+        Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: HomeDesign.brandGreenSoft,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 17, color: HomeDesign.brandGreen),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            title,
+            style: HomeDesign.headerStrong.copyWith(fontSize: 15, height: 1.25),
+          ),
+        ),
+      ],
     );
   }
 
@@ -342,28 +353,17 @@ class AboutUsPage extends StatelessWidget {
     BuildContext context, {
     required String title,
     required String content,
+    IconData icon = Icons.article_rounded,
   }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: Column(
+    return _buildCard(
+      Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).textTheme.titleLarge?.color,
-            ),
-          ),
-          const SizedBox(height: 8),
+          _buildSectionHeader(icon, title),
+          const SizedBox(height: 10),
           Text(
             SupportContacts.applyTo(content),
-            style: TextStyle(
-              fontSize: 14,
-              color: Theme.of(context).textTheme.bodyMedium?.color,
-              height: 1.6,
-            ),
+            style: HomeDesign.body.copyWith(height: 1.5),
           ),
         ],
       ),
@@ -376,25 +376,26 @@ class AboutUsPage extends StatelessWidget {
     required String title,
     required String description,
     required Color color,
+    bool showDivider = true,
   }) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Theme.of(context).dividerColor),
+        border: showDivider
+            ? const Border(bottom: BorderSide(color: HomeDesign.line))
+            : null,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: const EdgeInsets.all(10),
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(10),
+              color: color.withOpacity(0.12),
+              shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: color, size: 24),
+            child: Icon(icon, color: color, size: 21),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -403,20 +404,12 @@ class AboutUsPage extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).textTheme.bodyLarge?.color,
-                  ),
+                  style: HomeDesign.headerStrong.copyWith(fontSize: 14),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(
                   description,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Theme.of(context).textTheme.bodySmall?.color,
-                    height: 1.4,
-                  ),
+                  style: HomeDesign.body.copyWith(fontSize: 13, height: 1.45),
                 ),
               ],
             ),
@@ -429,16 +422,23 @@ class AboutUsPage extends StatelessWidget {
   Widget _buildHighlight(BuildContext context, IconData icon, String label) {
     return Column(
       children: [
-        Icon(icon, size: 28, color: AppColors.primaryOrange),
-        const SizedBox(height: 6),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Theme.of(context).textTheme.bodyMedium?.color,
+        Container(
+          width: 46,
+          height: 46,
+          decoration: BoxDecoration(
+            color: HomeDesign.brandGreenSoft,
+            shape: BoxShape.circle,
           ),
-          textAlign: TextAlign.center,
+          child: Icon(icon, size: 23, color: HomeDesign.brandGreen),
+        ),
+        const SizedBox(height: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Text(
+            label,
+            style: HomeDesign.tileLabel.copyWith(color: HomeDesign.inkSoft),
+            textAlign: TextAlign.center,
+          ),
         ),
       ],
     );
@@ -448,26 +448,25 @@ class AboutUsPage extends StatelessWidget {
       BuildContext context, IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(icon, size: 20, color: AppColors.primaryOrange),
+        Container(
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            color: HomeDesign.brandGreenSoft,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 19, color: HomeDesign.brandGreen),
+        ),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Theme.of(context).textTheme.bodySmall?.color,
-                ),
-              ),
+              Text(label, style: HomeDesign.caption),
+              const SizedBox(height: 2),
               Text(
                 value,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context).textTheme.bodyLarge?.color,
-                ),
+                style: HomeDesign.productName.copyWith(fontSize: 14),
               ),
             ],
           ),

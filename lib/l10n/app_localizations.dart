@@ -6,7 +6,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_gu.dart';
 import 'app_localizations_hi.dart';
+import 'app_localizations_mr.dart';
 
 // ignore_for_file: type=lint
 
@@ -95,19 +97,21 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('gu'),
     Locale('hi'),
+    Locale('mr'),
   ];
 
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Taksh E-Commerce'**
+  /// **'Taksh All In One'**
   String get appTitle;
 
   /// No description provided for @madeInIndia.
   ///
   /// In en, this message translates to:
-  /// **'Made in India'**
+  /// **'Support local stores'**
   String get madeInIndia;
 
   /// No description provided for @initializing.
@@ -308,6 +312,18 @@ abstract class AppLocalizations {
   /// **'Hindi'**
   String get hindi;
 
+  /// No description provided for @gujarati.
+  ///
+  /// In en, this message translates to:
+  /// **'Gujarati'**
+  String get gujarati;
+
+  /// No description provided for @marathi.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathi'**
+  String get marathi;
+
   /// No description provided for @languageChanged.
   ///
   /// In en, this message translates to:
@@ -497,7 +513,7 @@ abstract class AppLocalizations {
   /// No description provided for @exitAppTitle.
   ///
   /// In en, this message translates to:
-  /// **'Exit app?'**
+  /// **'Exit App?'**
   String get exitAppTitle;
 
   /// No description provided for @exitAppContent.
@@ -887,7 +903,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsIntroContent.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Taksh, operated by TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED ("Taksh", "we", "us"). These Terms & Conditions govern your use of our mobile application and related services (the "Platform"). By downloading, registering or using the Platform, you agree to these Terms. If you do not agree, please do not use the Platform.\n\nYou must be at least 18 years old and legally able to enter into a contract under the Indian Contract Act, 1872. Minors may use the Platform only under the supervision of a parent or guardian.'**
+  /// **'Welcome to Taksh, operated by TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED (\"Taksh\", \"we\", \"us\"). These Terms & Conditions govern your use of our mobile application and related services (the \"Platform\"). By downloading, registering or using the Platform, you agree to these Terms. If you do not agree, please do not use the Platform.\n\nYou must be at least 18 years old and legally able to enter into a contract under the Indian Contract Act, 1872. Minors may use the Platform only under the supervision of a parent or guardian.'**
   String get termsIntroContent;
 
   /// No description provided for @termsAccountTitle.
@@ -1031,7 +1047,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsLiabilityContent.
   ///
   /// In en, this message translates to:
-  /// **'To the extent permitted by law:\n\n• The Platform is provided "as is" and "as available". We do not promise that it will always be uninterrupted or error-free\n• We are not liable for indirect or consequential losses\n• Our total liability for any claim about an order is limited to the amount you paid for that order\n• Manufacturer warranties, if any, are given by the manufacturer\n\nNothing in these Terms limits your rights under the Consumer Protection Act, 2019.'**
+  /// **'To the extent permitted by law:\n\n• The Platform is provided \"as is\" and \"as available\". We do not promise that it will always be uninterrupted or error-free\n• We are not liable for indirect or consequential losses\n• Our total liability for any claim about an order is limited to the amount you paid for that order\n• Manufacturer warranties, if any, are given by the manufacturer\n\nNothing in these Terms limits your rights under the Consumer Protection Act, 2019.'**
   String get termsLiabilityContent;
 
   /// No description provided for @termsIndemnifyTitle.
@@ -1055,7 +1071,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsModContent.
   ///
   /// In en, this message translates to:
-  /// **'We may update these Terms from time to time. The updated Terms will be shown in the app with a new "Last Updated" date. If you continue to use the Platform after the change, you accept the updated Terms.'**
+  /// **'We may update these Terms from time to time. The updated Terms will be shown in the app with a new \"Last Updated\" date. If you continue to use the Platform after the change, you accept the updated Terms.'**
   String get termsModContent;
 
   /// No description provided for @termsTerminationTitle.
@@ -1121,7 +1137,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundCommitmentContent.
   ///
   /// In en, this message translates to:
-  /// **'At Taksh E-Commerce we want you to be happy with every order. If something is wrong with your order, this policy explains how returns, replacements, cancellations and refunds work.'**
+  /// **'If something is wrong with your order, this policy explains how returns, replacements, cancellations and refunds work.'**
   String get refundCommitmentContent;
 
   /// No description provided for @refundReadPolicy.
@@ -1211,7 +1227,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundNonReturnableItem5.
   ///
   /// In en, this message translates to:
-  /// **'Products marked "non-returnable" on the product page'**
+  /// **'Products marked \"non-returnable\" on the product page'**
   String get refundNonReturnableItem5;
 
   /// No description provided for @refundNonReturnableItem6.
@@ -1241,7 +1257,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundStep1Desc.
   ///
   /// In en, this message translates to:
-  /// **'Go to "Your Orders", select the item and tap Return. Choose a reason, add up to 5 photos and submit.'**
+  /// **'Go to \"Your Orders\", select the item and tap Return. Choose a reason, add up to 5 photos and submit.'**
   String get refundStep1Desc;
 
   /// No description provided for @refundStep2Title.
@@ -1517,7 +1533,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIntroContent.
   ///
   /// In en, this message translates to:
-  /// **'TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED ("Taksh", "we", "us") respects your privacy. This policy explains what personal data we collect through our mobile app, why we collect it, how we use, share and protect it, and the choices you have. It follows the Information Technology Act, 2000, the IT (Reasonable Security Practices and Procedures) Rules, 2011 and the Digital Personal Data Protection Act, 2023.'**
+  /// **'TAKSH ALL IN ONE ECOMMERCE & LOGISTICS WITH MULTI SERVICES PRIVATE LIMITED (\"Taksh\", \"we\", \"us\") respects your privacy. This policy explains what personal data we collect through our mobile app, why we collect it, how we use, share and protect it, and the choices you have. It follows the Information Technology Act, 2000, the IT (Reasonable Security Practices and Procedures) Rules, 2011 and the Digital Personal Data Protection Act, 2023.'**
   String get privacyIntroContent;
 
   /// No description provided for @privacyAgreeContent.
@@ -1559,7 +1575,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyUsageContent.
   ///
   /// In en, this message translates to:
-  /// **'• Device information (model, operating system, app version)\n• Location, only with your permission, to show what can be delivered to you\n• App activity and crash reports, to fix problems\n• A notification token, to send you order updates'**
+  /// **'• Device information (model, operating system, app version)\n• Location, only with your permission, to show what can be delivered to you\n• Technical logs (for example errors when the app talks to our servers), to fix problems\n• A notification token, to send you order updates'**
   String get privacyUsageContent;
 
   /// No description provided for @privacyTransactionTitle.
@@ -1661,7 +1677,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyProvidersContent.
   ///
   /// In en, this message translates to:
-  /// **'Payment gateways, SMS and notification providers, cloud hosting and analytics providers who process data for us under confidentiality obligations.'**
+  /// **'Payment gateways, SMS and notification providers, cloud hosting providers who process data for us under confidentiality obligations.'**
   String get privacyProvidersContent;
 
   /// No description provided for @privacyPartnersTitle.
@@ -1817,7 +1833,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyRetentionContent.
   ///
   /// In en, this message translates to:
-  /// **'We keep your data while your account is active and as long as needed to provide our services. After that we keep only what the law requires, such as invoices and transaction records, or what is needed to resolve disputes. We then delete or anonymise it.'**
+  /// **'We keep your data while your account is active and as long as needed to provide our services. After that we keep only what the law requires, such as invoices and transaction records, or what is needed to resolve disputes. We then delete or anonymise it. If you delete your account in the app (Profile > Delete account), we remove your profile, saved addresses and bank details and anonymise your name and mobile number; order and invoice records are kept as the law requires, without your name.'**
   String get privacyRetentionContent;
 
   /// No description provided for @privacyInternationalTitle.
@@ -1841,7 +1857,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyChangesContent.
   ///
   /// In en, this message translates to:
-  /// **'We may update this policy from time to time. The new version will be shown in the app with a new "Last Updated" date.'**
+  /// **'We may update this policy from time to time. The new version will be shown in the app with a new \"Last Updated\" date.'**
   String get privacyChangesContent;
 
   /// No description provided for @privacyContactTitle.
@@ -1919,7 +1935,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatWeOfferContent.
   ///
   /// In en, this message translates to:
-  /// **'• Wide Range of Products: A growing selection across many categories from trusted sellers\n\n• Flexible Delivery: Express 30-minute (select areas), Next-Day and Standard delivery\n\n• Secure Payments: Pay online through a secure payment gateway, or choose Cash on Delivery where available\n\n• Easy Returns: Raise a return in the app for eligible items within the return window\n\n• Support: Write to us anytime and we will get back to you'**
+  /// **'• Wide Range of Products: A growing selection across many categories from approved sellers\n\n• Flexible Delivery: Quick delivery in select areas (times are estimates), Next-Day and Standard delivery\n\n• Secure Payments: Pay online through a secure payment gateway, or choose Cash on Delivery where available\n\n• Easy Returns: Raise a return in the app for eligible items within the return window\n\n• Support: Write to us anytime and we will get back to you'**
   String get whatWeOfferContent;
 
   /// No description provided for @emailLabel.
@@ -2693,7 +2709,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutHighlightExpress.
   ///
   /// In en, this message translates to:
-  /// **'30-Min Express'**
+  /// **'Quick delivery in select areas'**
   String get aboutHighlightExpress;
 
   /// No description provided for @happyCustomers.
@@ -3071,7 +3087,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataAlreadyLoaded.
   ///
   /// In en, this message translates to:
-  /// **'Data already loaded - instant display!'**
+  /// **'Up to date'**
   String get dataAlreadyLoaded;
 
   /// No description provided for @searchSavedAddresses.
@@ -3089,7 +3105,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchRestaurantsDishes.
   ///
   /// In en, this message translates to:
-  /// **'Search for restaurants, dishes...'**
+  /// **'Search for products, brands and services...'**
   String get searchRestaurantsDishes;
 
   /// No description provided for @searchAreaStreetName.
@@ -4331,38 +4347,50 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle1.
   ///
   /// In en, this message translates to:
-  /// **'Shop everything you need'**
+  /// **'Get it in 30 Minutes'**
   String get onboardingTitle1;
 
   /// No description provided for @onboardingSubtitle1.
   ///
   /// In en, this message translates to:
-  /// **'Discover thousands of products from local stores, delivered straight to your door.'**
+  /// **'Daily essentials, groceries and more delivered super fast to your door.'**
   String get onboardingSubtitle1;
 
   /// No description provided for @onboardingTitle2.
   ///
   /// In en, this message translates to:
-  /// **'Fast & reliable delivery'**
+  /// **'Shop Everything You Love'**
   String get onboardingTitle2;
 
   /// No description provided for @onboardingSubtitle2.
   ///
   /// In en, this message translates to:
-  /// **'Track your orders in real-time and get them delivered in minutes, not days.'**
+  /// **'Ecommerce, groceries, electronics and more, all in one app.'**
   String get onboardingSubtitle2;
 
   /// No description provided for @onboardingTitle3.
   ///
   /// In en, this message translates to:
-  /// **'Safe & secure payments'**
+  /// **'Trusted Home Services'**
   String get onboardingTitle3;
 
   /// No description provided for @onboardingSubtitle3.
   ///
   /// In en, this message translates to:
-  /// **'Pay with confidence using trusted payment methods, every single time.'**
+  /// **'Electrician, Plumber, Salon, Cleaning and more at your doorstep.'**
   String get onboardingSubtitle3;
+
+  /// No description provided for @onboardingTitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe & Easy Payments'**
+  String get onboardingTitle4;
+
+  /// No description provided for @onboardingSubtitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay your way with UPI, cards, wallets or cash on delivery.'**
+  String get onboardingSubtitle4;
 
   /// No description provided for @exitAppSavedNote.
   ///
@@ -4379,7 +4407,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashPreparing.
   ///
   /// In en, this message translates to:
-  /// **'Preparing the best shopping experience for you'**
+  /// **'Getting things ready...'**
   String get splashPreparing;
 
   /// No description provided for @trustFastDelivery.
@@ -4403,7 +4431,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustByIndia.
   ///
   /// In en, this message translates to:
-  /// **'Trusted by India'**
+  /// **'Shopping made simple'**
   String get trustByIndia;
 
   /// No description provided for @trustWideSelection.
@@ -4415,7 +4443,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustBestPrices.
   ///
   /// In en, this message translates to:
-  /// **'Best Prices'**
+  /// **'Fair prices'**
   String get trustBestPrices;
 
   /// No description provided for @trustSecurePayment.
@@ -4483,40 +4511,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please login to add items to your cart.'**
   String get loginToAddToCart;
-}
-
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
-  const _AppLocalizationsDelegate();
-
-  @override
-  Future<AppLocalizations> load(Locale locale) {
-    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
-  }
-
-  @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hi'].contains(locale.languageCode);
-
-  @override
-  bool shouldReload(_AppLocalizationsDelegate old) => false;
-}
-
-AppLocalizations lookupAppLocalizations(Locale locale) {
-  // Lookup logic when only language code is specified.
-  switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'hi':
-      return AppLocalizationsHi();
-  }
-
-  throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
 
   /// No description provided for @quickAvailabilityTitle.
   ///
@@ -4613,4 +4607,900 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   /// In en, this message translates to:
   /// **'Allow notifications to get order updates, payment confirmations and offers from Taksh. You can turn them on in your device settings.'**
   String get notificationPermissionMessage;
+
+  /// No description provided for @homeDeliverTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to'**
+  String get homeDeliverTo;
+
+  /// No description provided for @homeSelectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select location'**
+  String get homeSelectLocation;
+
+  /// No description provided for @homeSearchHintCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for products, services and more...'**
+  String get homeSearchHintCommon;
+
+  /// No description provided for @homeServicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get homeServicesTitle;
+
+  /// No description provided for @homeServicesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Book trusted professionals at your home'**
+  String get homeServicesBody;
+
+  /// No description provided for @homeShopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops'**
+  String get homeShopTitle;
+
+  /// No description provided for @homeShopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries, daily essentials & more at great prices'**
+  String get homeShopBody;
+
+  /// No description provided for @homeViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get homeViewAll;
+
+  /// No description provided for @homeShopByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop by Category'**
+  String get homeShopByCategory;
+
+  /// No description provided for @homePopularServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular Services'**
+  String get homePopularServices;
+
+  /// No description provided for @homeRecommendedShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended Shops'**
+  String get homeRecommendedShops;
+
+  /// No description provided for @homeShopDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String homeShopDistance(String km);
+
+  /// No description provided for @homeQuickAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick delivery available at your location'**
+  String get homeQuickAvailable;
+
+  /// No description provided for @homeQuickUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick delivery isn\'t available here yet. Showing standard delivery products.'**
+  String get homeQuickUnavailable;
+
+  /// No description provided for @homeSetLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your delivery location'**
+  String get homeSetLocationTitle;
+
+  /// No description provided for @homeSetLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an address to see products available near you.'**
+  String get homeSetLocationBody;
+
+  /// No description provided for @homeSetLocationAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set location'**
+  String get homeSetLocationAction;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show here yet'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Products for your location will appear here soon. Try another address.'**
+  String get homeEmptyBody;
+
+  /// No description provided for @homeErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the home'**
+  String get homeErrorTitle;
+
+  /// No description provided for @homeOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get homeOfflineBody;
+
+  /// No description provided for @homeDiscountOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% OFF'**
+  String homeDiscountOff(int percent);
+
+  /// No description provided for @homeSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for products and brands'**
+  String get homeSearchPrompt;
+
+  /// No description provided for @homeAllInCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get homeAllInCategory;
+
+  /// No description provided for @homeAllProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'All products'**
+  String get homeAllProducts;
+
+  /// No description provided for @productShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get productShare;
+
+  /// No description provided for @productShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out {name} on Taksh All In One:\n{url}'**
+  String productShareText(String name, String url);
+
+  /// No description provided for @imageSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by photo'**
+  String get imageSearch;
+
+  /// No description provided for @imageSearchTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get imageSearchTakePhoto;
+
+  /// No description provided for @imageSearchFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get imageSearchFromGallery;
+
+  /// No description provided for @imageSearchLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding products in your photo…'**
+  String get imageSearchLooking;
+
+  /// No description provided for @imageSearchResultsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Results for "{keyword}"'**
+  String imageSearchResultsFor(String keyword);
+
+  /// No description provided for @imageSearchNoProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find a product in this photo. Try a clearer photo of the product.'**
+  String get imageSearchNoProduct;
+
+  /// No description provided for @imageSearchPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the camera or gallery.'**
+  String get imageSearchPickFailed;
+
+  /// No description provided for @homeProductNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'This product isn\'t available at your location.'**
+  String get homeProductNotHere;
+
+  /// No description provided for @homeServicesPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get homeServicesPageTitle;
+
+  /// No description provided for @homePromoTitleLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Essentials'**
+  String get homePromoTitleLine1;
+
+  /// No description provided for @homePromoTitleLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'at Best Prices!'**
+  String get homePromoTitleLine2;
+
+  /// No description provided for @homePromoOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Great Offers'**
+  String get homePromoOffers;
+
+  /// No description provided for @homePromoDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable Delivery'**
+  String get homePromoDelivery;
+
+  /// No description provided for @homePromoQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality Products'**
+  String get homePromoQuality;
+
+  /// No description provided for @joinVendorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as Vendor'**
+  String get joinVendorTitle;
+
+  /// No description provided for @vendorLeadInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your business details. The Taksh team will call you and help you register on the vendor panel.'**
+  String get vendorLeadInfo;
+
+  /// No description provided for @deliveryLeadInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your details. The Taksh team will call you and help you register as a delivery partner.'**
+  String get deliveryLeadInfo;
+
+  /// No description provided for @businessNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop / Business Name'**
+  String get businessNameLabel;
+
+  /// No description provided for @businessNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop / business name is required'**
+  String get businessNameRequired;
+
+  /// No description provided for @businessCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you sell?'**
+  String get businessCategoryLabel;
+
+  /// No description provided for @businessCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Grocery, Fashion, Electronics'**
+  String get businessCategoryHint;
+
+  /// No description provided for @cityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'City is required'**
+  String get cityRequired;
+
+  /// No description provided for @vehicleTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicleTypeLabel;
+
+  /// No description provided for @vehicleMotorcycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Motorcycle'**
+  String get vehicleMotorcycle;
+
+  /// No description provided for @vehicleScooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Scooter'**
+  String get vehicleScooter;
+
+  /// No description provided for @vehicleBicycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicycle'**
+  String get vehicleBicycle;
+
+  /// No description provided for @vehicleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicle'**
+  String get vehicleNone;
+
+  /// No description provided for @joinRequestThankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Your request has been received. The Taksh team will contact you soon.'**
+  String get joinRequestThankYou;
+
+  /// No description provided for @rateReviewTaksh.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate & Review Taksh'**
+  String get rateReviewTaksh;
+
+  /// No description provided for @appReviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you like Taksh?'**
+  String get appReviewHeading;
+
+  /// No description provided for @appReviewSubheading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating helps us make Taksh better for everyone.'**
+  String get appReviewSubheading;
+
+  /// No description provided for @appReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you liked or what we can improve (optional)'**
+  String get appReviewHint;
+
+  /// No description provided for @appReviewOnceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can rate Taksh only once.'**
+  String get appReviewOnceNote;
+
+  /// No description provided for @appReviewSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Review'**
+  String get appReviewSubmit;
+
+  /// No description provided for @appReviewSelectRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a star rating'**
+  String get appReviewSelectRating;
+
+  /// No description provided for @appReviewTapToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star to rate'**
+  String get appReviewTapToRate;
+
+  /// No description provided for @appReviewRating1.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get appReviewRating1;
+
+  /// No description provided for @appReviewRating2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get appReviewRating2;
+
+  /// No description provided for @appReviewRating3.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get appReviewRating3;
+
+  /// No description provided for @appReviewRating4.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Good'**
+  String get appReviewRating4;
+
+  /// No description provided for @appReviewRating5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get appReviewRating5;
+
+  /// No description provided for @appReviewThanksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your review!'**
+  String get appReviewThanksTitle;
+
+  /// No description provided for @appReviewThanksBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already rated Taksh. Here is what you shared with us.'**
+  String get appReviewThanksBody;
+
+  /// No description provided for @myWalletBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Wallet'**
+  String get myWalletBannerTitle;
+
+  /// No description provided for @myWalletBannerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift cards, cashback & wallet balance'**
+  String get myWalletBannerSubtitle;
+
+  /// No description provided for @myWalletBannerCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet'**
+  String get myWalletBannerCta;
+
+  /// No description provided for @shopShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out the shop {name} on Taksh All In One:\n{url}'**
+  String shopShareText(String name, String url);
+
+  /// Quick delivery time shown on product card badge (no word "delivery")
+  ///
+  /// In en, this message translates to:
+  /// **'30 min'**
+  String get deliveryBadgeQuick;
+
+  /// Standard delivery time shown on product card badge
+  ///
+  /// In en, this message translates to:
+  /// **'1-2 days'**
+  String get deliveryBadgeStandard;
+
+  /// Badge on a service the admin switched off (greyed out, not tappable)
+  ///
+  /// In en, this message translates to:
+  /// **'Currently unavailable'**
+  String get serviceUnavailable;
+
+  /// My Coupons screen title
+  ///
+  /// In en, this message translates to:
+  /// **'My Coupons'**
+  String get myCouponsTitle;
+
+  /// My Coupons subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Your discount codes, all in one place'**
+  String get myCouponsSubtitle;
+
+  /// Number of active coupons
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ready to use'**
+  String myCouponsActiveCount(String count);
+
+  /// Section: active coupons
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use'**
+  String get couponSectionActive;
+
+  /// Section: coupons not started yet
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get couponSectionUpcoming;
+
+  /// Section: used and expired coupons
+  ///
+  /// In en, this message translates to:
+  /// **'Used & expired'**
+  String get couponSectionPast;
+
+  /// Copy coupon code button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get couponCopy;
+
+  /// Toast title after copying a code
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get couponCopied;
+
+  /// Toast message after copying a code
+  ///
+  /// In en, this message translates to:
+  /// **'Apply it in your cart to get the discount.'**
+  String get couponCopiedHint;
+
+  /// Word under the discount amount on a coupon
+  ///
+  /// In en, this message translates to:
+  /// **'OFF'**
+  String get couponOff;
+
+  /// Minimum order of a coupon
+  ///
+  /// In en, this message translates to:
+  /// **'On orders above ₹{amount}'**
+  String couponMinOrder(String amount);
+
+  /// Coupon without minimum order
+  ///
+  /// In en, this message translates to:
+  /// **'On any order'**
+  String get couponNoMinOrder;
+
+  /// Maximum discount of a percentage coupon
+  ///
+  /// In en, this message translates to:
+  /// **'Up to ₹{amount} off'**
+  String couponUpTo(String amount);
+
+  /// Coupon title when the admin wrote none
+  ///
+  /// In en, this message translates to:
+  /// **'{discount} on your order'**
+  String couponDefaultTitle(String discount);
+
+  /// Coupon end date
+  ///
+  /// In en, this message translates to:
+  /// **'Valid till {date}'**
+  String couponValidTill(String date);
+
+  /// Coupon ending today
+  ///
+  /// In en, this message translates to:
+  /// **'Expires today'**
+  String get couponExpiresToday;
+
+  /// Coupon ending soon
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {days} days'**
+  String couponExpiresInDays(String days);
+
+  /// Coupon without end date
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry'**
+  String get couponNoExpiry;
+
+  /// Coupon start date
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String couponStartsOn(String date);
+
+  /// Coupon past end date
+  ///
+  /// In en, this message translates to:
+  /// **'Expired on {date}'**
+  String couponExpiredOn(String date);
+
+  /// Stamp on a used coupon
+  ///
+  /// In en, this message translates to:
+  /// **'USED'**
+  String get couponUsedStamp;
+
+  /// Stamp on an expired coupon
+  ///
+  /// In en, this message translates to:
+  /// **'EXPIRED'**
+  String get couponExpiredStamp;
+
+  /// Badge on a personal coupon
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you'**
+  String get couponForYou;
+
+  /// My Coupons empty title
+  ///
+  /// In en, this message translates to:
+  /// **'No coupons yet'**
+  String get couponsEmptyTitle;
+
+  /// My Coupons empty message
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons you get from Taksh will show up here.'**
+  String get couponsEmptyBody;
+
+  /// My Coupons load error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn't load your coupons.'**
+  String get couponsLoadError;
+
+  /// Profile coupons card subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Save more on every order'**
+  String get couponsEntrySubtitle;
+
+  /// Refer & Earn screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Refer & Earn'**
+  String get referEarnTitle;
+
+  /// Profile Refer & Earn card subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends, earn rewards'**
+  String get referEntrySubtitle;
+
+  /// Refer & Earn headline with the reward
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend, get a {reward}'**
+  String referHeroTitle(String reward);
+
+  /// Refer & Earn headline without a reward
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends and earn rewards'**
+  String get referHeroGeneric;
+
+  /// What the invited friend gets
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend gets a {reward} too'**
+  String referFriendGets(String reward);
+
+  /// Label above the own referral code
+  ///
+  /// In en, this message translates to:
+  /// **'Your referral code'**
+  String get referYourCode;
+
+  /// Share referral code button
+  ///
+  /// In en, this message translates to:
+  /// **'Share with friends'**
+  String get referShare;
+
+  /// Toast after copying own code
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code copied'**
+  String get referCodeCopied;
+
+  /// How it works heading
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get referHowTitle;
+
+  /// Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Share your code with friends'**
+  String get referStep1;
+
+  /// Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend logs in to Taksh for the first time with your code'**
+  String get referStep2;
+
+  /// Step 3 with the reward
+  ///
+  /// In en, this message translates to:
+  /// **'You get a {reward}'**
+  String referStep3(String reward);
+
+  /// Step 3 without a reward text
+  ///
+  /// In en, this message translates to:
+  /// **'You get your reward'**
+  String get referStep3Generic;
+
+  /// Stat: friends invited
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get referStatInvited;
+
+  /// Stat: rewarded referrals
+  ///
+  /// In en, this message translates to:
+  /// **'Rewarded'**
+  String get referStatRewarded;
+
+  /// Stat: referrals being checked
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get referStatReview;
+
+  /// List heading
+  ///
+  /// In en, this message translates to:
+  /// **'Your referrals'**
+  String get referMyReferrals;
+
+  /// Empty referrals list
+  ///
+  /// In en, this message translates to:
+  /// **'No referrals yet. Share your code to start earning!'**
+  String get referNoReferrals;
+
+  /// Referral status rewarded
+  ///
+  /// In en, this message translates to:
+  /// **'Rewarded'**
+  String get referStatusRewarded;
+
+  /// Referral status in review
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get referStatusReview;
+
+  /// Referral status rejected
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get referStatusRejected;
+
+  /// Link to enter a friend's code
+  ///
+  /// In en, this message translates to:
+  /// **'Have a referral code?'**
+  String get referHaveCode;
+
+  /// Referral code field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter referral code'**
+  String get referEnterCode;
+
+  /// Apply referral code button
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get referApply;
+
+  /// Explains the apply box
+  ///
+  /// In en, this message translates to:
+  /// **'Got a code from a friend? Enter it before your first order.'**
+  String get referApplyHint;
+
+  /// Programme switched off
+  ///
+  /// In en, this message translates to:
+  /// **'Refer & Earn is not active right now.'**
+  String get referNotActive;
+
+  /// Load error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn't load Refer & Earn.'**
+  String get referLoadError;
+
+  /// Fair use note
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards are only for real new customers. Fake or repeat accounts are not rewarded.'**
+  String get referFairUse;
+
+  /// Login screen referral field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code (optional)'**
+  String get referLoginCodeHint;
+
+  /// Button to My Coupons
+  ///
+  /// In en, this message translates to:
+  /// **'See my coupons'**
+  String get referViewCoupons;
+
+  /// Toast after copying the code shown in an offer popup
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get offerCodeCopied;
+
+  /// Hint under the code in an offer popup
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to copy'**
+  String get offerTapToCopy;
+
+  /// Accessibility label of the offer popup close button
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get offerClose;
+
+  /// Small line under My Wallet on the profile tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Balance & gift cards'**
+  String get profileTileWalletSub;
+
+  /// Small line under My Coupons on the profile tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Your coupon codes'**
+  String get profileTileCouponsSub;
+
+  /// Small line under My Coupons when the customer has coupons to use
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ready to use'**
+  String profileTileCouponsReady(String count);
+
+  /// Small line under Refer & Earn on the profile tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Invite & earn'**
+  String get profileTileReferSub;
+
+  /// Title of the once-a-day tip pointing at the Profile tab
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get profileNudgeTitle;
+
+  /// Text of the once-a-day tip pointing at the Profile tab
+  ///
+  /// In en, this message translates to:
+  /// **'Add your email, birthday and other details'**
+  String get profileNudgeBody;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'gu', 'hi', 'mr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'gu':
+      return AppLocalizationsGu();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'mr':
+      return AppLocalizationsMr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

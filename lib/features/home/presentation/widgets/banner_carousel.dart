@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
+import 'package:taksh_e_commerce/features/home/presentation/widgets/banner_video.dart';
 
 /// Banner widget for displaying promotional banners.
 ///
@@ -12,16 +13,24 @@ import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
 /// The slider loops forward (after the last banner it slides on to the first
 /// instead of rewinding), pauses while the customer is touching it, and stops
 /// while the screen is not visible.
+///
+/// Banners can be pictures, animated GIFs (they play by themselves) or videos
+/// ([BannerVideo]: the current one plays with sound; the slider waits for it to
+/// end before moving on).
 class BannerCarousel extends StatefulWidget {
   final List<BannerModel> banners;
   final Function(BannerModel)? onBannerTap;
   final double horizontalPadding;
+
+  /// Colour of the current page's dot; the theme's primary colour when null.
+  final Color? activeDotColor;
 
   const BannerCarousel({
     super.key,
     required this.banners,
     this.onBannerTap,
     this.horizontalPadding = 16,
+    this.activeDotColor,
   });
 
   @override
@@ -87,7 +96,10 @@ class _BannerCarouselState extends State<BannerCarousel> {
   /// Height for the banner at [index] given the width it is drawn in.
   double _heightFor(int index, double width) {
     if (_count == 0) return 0;
-    final aspect = _aspects[widget.banners[index].imageUrl] ?? _defaultAspect;
+    final banner = widget.banners[index];
+    final aspect = (banner.isVideo ? _aspects[banner.videoUrl!] : null) ??
+        _aspects[banner.imageUrl] ??
+        _defaultAspect;
     // Wide ribbons are not allowed to collapse, very tall images not to take the page.
     return (width / aspect).clamp(110.0, 320.0);
   }
@@ -124,11 +136,29 @@ class _BannerCarouselState extends State<BannerCarousel> {
       // is not the one being shown (e.g. another tab is open).
       if (!mounted || _touching || !_pageController.hasClients) return;
       if (!TickerMode.of(context)) return;
+      // A video moves the slider on itself when it ends.
+      if (widget.banners[_currentIndex].isVideo) return;
       _pageController.nextPage(
         duration: const Duration(milliseconds: 350),
         curve: Curves.easeInOut,
       );
     });
+  }
+
+  /// A video banner ended: slide on (unless the customer already moved).
+  void _onVideoFinished(int page) {
+    if (!mounted || page != _page || _touching || !_pageController.hasClients) return;
+    _pageController.nextPage(
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeInOut,
+    );
+    _startAutoPlay();
+  }
+
+  void _setVideoAspect(BannerModel banner, double aspect) {
+    final key = banner.videoUrl;
+    if (key == null || !mounted || _aspects[key] == aspect) return;
+    setState(() => _aspects[key] = aspect);
   }
 
   void _onTouch(bool down) {
@@ -165,6 +195,9 @@ class _BannerCarouselState extends State<BannerCarousel> {
               banner: banner,
               horizontalPadding: widget.horizontalPadding,
               onTap: () => widget.onBannerTap?.call(banner),
+              active: true,
+              loop: true,
+              onAspect: (a) => _setVideoAspect(banner, a),
             ),
           );
         }
@@ -190,13 +223,20 @@ class _BannerCarouselState extends State<BannerCarousel> {
                       banner: banner,
                       horizontalPadding: widget.horizontalPadding,
                       onTap: () => widget.onBannerTap?.call(banner),
+                      active: page == _page,
+                      onFinished: () => _onVideoFinished(page),
+                      onAspect: (a) => _setVideoAspect(banner, a),
                     );
                   },
                 ),
               ),
             ),
             const SizedBox(height: 12),
-            _PageIndicator(itemCount: _count, currentIndex: _currentIndex),
+            _PageIndicator(
+              itemCount: _count,
+              currentIndex: _currentIndex,
+              activeColor: widget.activeDotColor,
+            ),
           ],
         );
       },
@@ -210,10 +250,20 @@ class _BannerItem extends StatelessWidget {
   final double horizontalPadding;
   final VoidCallback? onTap;
 
+  /// Video banners: play only while this is the banner on screen.
+  final bool active;
+  final bool loop;
+  final VoidCallback? onFinished;
+  final ValueChanged<double>? onAspect;
+
   const _BannerItem({
     required this.banner,
     required this.horizontalPadding,
     this.onTap,
+    this.active = false,
+    this.loop = false,
+    this.onFinished,
+    this.onAspect,
   });
 
   @override
@@ -235,7 +285,16 @@ class _BannerItem extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: CachedNetworkImage(
+            child: banner.isVideo
+                ? BannerVideo(
+                    videoUrl: banner.videoUrl!,
+                    coverUrl: banner.imageUrl,
+                    active: active,
+                    loop: loop,
+                    onFinished: onFinished,
+                    onAspect: onAspect,
+                  )
+                : CachedNetworkImage(
               imageUrl: banner.imageUrl,
               // Whole banner, never cropped (the box already has the image's shape).
               fit: BoxFit.contain,
@@ -262,10 +321,12 @@ class _BannerItem extends StatelessWidget {
 class _PageIndicator extends StatelessWidget {
   final int itemCount;
   final int currentIndex;
+  final Color? activeColor;
 
   const _PageIndicator({
     required this.itemCount,
     required this.currentIndex,
+    this.activeColor,
   });
 
   @override
@@ -274,14 +335,16 @@ class _PageIndicator extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(
         itemCount,
-        (index) => Container(
-          width: 8,
+        // The current page is a short pill, the others round dots.
+        (index) => AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          width: index == currentIndex ? 20 : 8,
           height: 8,
-          margin: const EdgeInsets.symmetric(horizontal: 4),
+          margin: const EdgeInsets.symmetric(horizontal: 3),
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
+            borderRadius: BorderRadius.circular(4),
             color: index == currentIndex
-                ? Theme.of(context).primaryColor
+                ? (activeColor ?? Theme.of(context).primaryColor)
                 : Colors.grey[300],
           ),
         ),

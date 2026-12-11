@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:taksh_e_commerce/features/checkout/data/delivery_charge_api.dart';
 
@@ -57,31 +58,73 @@ class _DeliveryChargeByShopState extends State<DeliveryChargeByShop> {
   Widget build(BuildContext context) {
     final q = _quote;
     if (q == null || !q.hasCharge || q.shops.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(2, 10, 2, 0),
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: HomeDesign.softShadow,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            q.estimated ? 'Delivery charge (estimate)' : 'Delivery charge by shop',
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+          Row(
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.local_shipping_rounded,
+                  size: 15,
+                  color: HomeDesign.brandGreen,
+                ),
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Text(
+                  q.estimated ? 'Delivery charge (estimate)' : 'Delivery charge by shop',
+                  style: HomeDesign.productName.copyWith(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 4),
-          for (final s in q.shops)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 3),
+          const SizedBox(height: 6),
+          for (var i = 0; i < q.shops.length; i++)
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 7),
+              decoration: BoxDecoration(
+                border: i == q.shops.length - 1
+                    ? null
+                    : const Border(bottom: BorderSide(color: HomeDesign.line)),
+              ),
               child: Row(
                 children: [
                   Expanded(
                     child: Text(
-                      s.distanceKm == null
-                          ? s.shopName
-                          : '${s.shopName} · ${s.distanceKm!.toStringAsFixed(1)} km',
-                      style: const TextStyle(fontSize: 11.5, color: Colors.black54),
+                      q.shops[i].distanceKm == null
+                          ? q.shops[i].shopName
+                          : '${q.shops[i].shopName} · ${q.shops[i].distanceKm!.toStringAsFixed(1)} km',
+                      style: HomeDesign.caption.copyWith(
+                        fontSize: 12,
+                        color: HomeDesign.inkSoft,
+                      ),
                     ),
                   ),
-                  Text('₹${s.amount.toStringAsFixed(2)}',
-                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600)),
+                  const SizedBox(width: 10),
+                  Text(
+                    '₹${q.shops[i].amount.toStringAsFixed(2)}',
+                    style: HomeDesign.productName.copyWith(fontSize: 12.5),
+                  ),
                 ],
               ),
             ),

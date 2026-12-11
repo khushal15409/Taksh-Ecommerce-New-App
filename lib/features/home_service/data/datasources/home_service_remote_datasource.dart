@@ -164,7 +164,11 @@ class HomeServiceRemoteDataSourceImpl implements HomeServiceRemoteDataSource {
     try {
       log.infoWithContext('Fetching available services', {});
 
-      final response = await _apiClient.get(ApiConstants.services);
+      // Switched-off services come too (is_active false), shown greyed out.
+      final response = await _apiClient.get(
+        ApiConstants.services,
+        queryParameters: const {'include_inactive': 1},
+      );
 
       final data = response.data as Map<String, dynamic>;
       final success = data['success'] as bool? ?? false;

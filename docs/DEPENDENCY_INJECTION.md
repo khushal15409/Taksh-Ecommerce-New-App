@@ -67,6 +67,7 @@ Called from `app.dart` with `AppConfig.baseUrl` and `AppConfig.useMockData`.
 | `quick_delivery/di/quick_delivery_di.dart` | `registerQuickDeliveryDependencies` | Tracking + express products + `QuickProductAvailabilityCubit` (factory) |
 | `wallet/di/wallet_di.dart` | `registerWalletDependencies` | Wallet |
 | `home_service/di/home_service_di.dart` | `registerHomeServiceDependencies` | Home services |
+| `common_home/di/common_home_di.dart` | `registerCommonHomeDependencies` | Common home: `HomeModeCubit` (lazy singleton), `HomeBloc` / `CommonListingCubit` / `CommonSearchCubit` (factories) |
 | `core/websocket/di/websocket_di.dart` | `registerWebSocketDependencies` | `WebSocketManagerFactory` |
 
 Simple features (auth, cart, product, wishlist, splash, profile pieces) register inline in `injector.dart`.

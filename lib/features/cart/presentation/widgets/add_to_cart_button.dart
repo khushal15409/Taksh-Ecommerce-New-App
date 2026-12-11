@@ -5,6 +5,8 @@ import 'package:taksh_e_commerce/features/cart/domain/entities/cart.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/utils/guest_cart_guard.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 
 /// A reusable add to cart button widget that shows:
 /// - "Add" button when product is not in cart
@@ -49,8 +51,21 @@ class AddToCartButton extends StatelessWidget {
       ? CartCubit.deliveryTypeExpress
       : CartCubit.deliveryTypeStandard;
 
+  /// Variants whose "Add" tap is being handled (availability check before the
+  /// cart call): their button shows a spinner from the tap on and ignores more taps.
+  static final ValueNotifier<Set<String>> _pending = ValueNotifier<Set<String>>(<String>{});
+
+  String get _pendingKey => '$productVariantId|$_deliveryType';
+
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: _pending,
+      builder: (context, pending, _) => _buildForCart(context, pending.contains(_pendingKey)),
+    );
+  }
+
+  Widget _buildForCart(BuildContext context, bool tapPending) {
     return BlocBuilder<CartCubit, CartState>(
       builder: (context, state) {
         // Get current cart and find this item
@@ -80,7 +95,7 @@ class AddToCartButton extends StatelessWidget {
           );
         }
 
-        return _buildAddButton(context, isLoading: isLoading);
+        return _buildAddButton(context, isLoading: isLoading || tapPending);
       },
     );
   }
@@ -122,7 +137,7 @@ class AddToCartButton extends StatelessWidget {
     // Round "+" button (compact cards, e.g. cart suggestions).
     if (size == 'icon') {
       return Material(
-        color: const Color(0xFFF97316),
+        color: AppColors.primaryOrange,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
@@ -182,23 +197,24 @@ class AddToCartButton extends StatelessWidget {
 
     // Large button for product details page
     if (outlined) {
-      const accent = Color(0xFFFF8A2B);
+      // Dashboard brand green (HomeDesign.brandGreen).
+      final accent = HomeDesign.brandGreen;
       return SizedBox(
         width: double.infinity,
         child: OutlinedButton(
           onPressed: isLoading ? null : () => _addToCart(context),
           style: OutlinedButton.styleFrom(
             foregroundColor: accent,
-            side: const BorderSide(color: accent, width: 1.2),
-            padding: const EdgeInsets.symmetric(vertical: 9),
-            minimumSize: const Size(0, 36),
+            side: BorderSide(color: accent, width: 1.5),
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            minimumSize: const Size(0, 46),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(9),
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
           child: isLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 22,
                   height: 22,
                   child: CircularProgressIndicator(
@@ -211,13 +227,13 @@ class AddToCartButton extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.shopping_cart_rounded, size: 14),
+                      Icon(Icons.shopping_cart_outlined, size: 17),
                       SizedBox(width: 6),
                       Text(
                         'Add to Cart',
                         style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
                         ),
                       ),
                     ],
@@ -413,13 +429,22 @@ class AddToCartButton extends StatelessWidget {
   /// Add item to cart
   /// Checks if item already exists in cart and updates quantity instead of adding duplicate
   Future<void> _addToCart(BuildContext context) async {
+    final key = _pendingKey;
+    if (_pending.value.contains(key)) return;
     if (!ensureLoggedInForCart(context)) return;
 
-    // Go Live: the shop must deliver to the customer's pincode / address.
-    if (!await GoLiveGuard.ensureCanBuy(context, productId: productId)) return;
-    if (!context.mounted) return;
-
+    // Taken before the check: the button may be rebuilt while it runs.
     final cartCubit = context.read<CartCubit>();
+    _pending.value = {..._pending.value, key};
+    final bool canBuy;
+    try {
+      // Go Live: the shop must deliver to the customer's pincode / address.
+      canBuy = await GoLiveGuard.ensureCanBuy(context, productId: productId);
+    } finally {
+      _pending.value = {..._pending.value}..remove(key);
+    }
+    if (!canBuy) return;
+
     final cart = _getCartFromState(cartCubit.state);
 
     // Check if this variant already exists in the cart

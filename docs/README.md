@@ -50,6 +50,7 @@ flutter run -t lib/main_mock.dart         # offline mocks, OTP: 1234
 | Document | Feature |
 |----------|---------|
 | [features/AUTH.md](features/AUTH.md) | OTP login, session, guest cart token |
+| [features/COMMON_HOME.md](features/COMMON_HOME.md) | One home for Quick + Standard, `home_mode` switch, common categories/search |
 | [features/HOME.md](features/HOME.md) | Dashboard, express 30-min, delivery tabs, services embed |
 | [features/PRODUCT.md](features/PRODUCT.md) | Catalog, details, search data, express products |
 | [features/CART.md](features/CART.md) | Dual carts, guest token, variants |

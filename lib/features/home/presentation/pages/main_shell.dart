@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -5,6 +6,7 @@ import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
+import 'package:taksh_e_commerce/features/cart/presentation/utils/cart_item_count.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
 import 'package:taksh_e_commerce/core/widgets/festive_confirm_dialog.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/cubit/wishlist_cubit.dart';
@@ -13,10 +15,15 @@ import 'package:taksh_e_commerce/features/home/presentation/bloc/express_dashboa
 import 'package:taksh_e_commerce/features/product/presentation/cubit/product_cubit.dart';
 
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/core/routing/deep_links.dart';
+import 'package:taksh_e_commerce/features/referral/data/referral_api.dart' show PendingReferral;
+import 'package:taksh_e_commerce/features/offers/presentation/offer_popups.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/pages/services_page.dart';
 import 'package:taksh_e_commerce/features/home/presentation/widgets/bottom_nav_bar.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
 import 'package:taksh_e_commerce/features/reviews/presentation/review_prompt.dart';
+import 'package:taksh_e_commerce/features/profile/presentation/widgets/profile_completion_nudge.dart';
 
 /// Main shell widget with bottom navigation bar
 /// Provides a consistent navigation structure across the main app screens
@@ -49,17 +56,30 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
       labelKey: (context) => AppLocalizations.of(context)!.categoriesTab,
       route: AppRoutes.categories,
     ),
-    _NavItem(
-      icon: Icons.shopping_cart_rounded,
-      activeIcon: Icons.shopping_cart_rounded,
-      labelKey: (context) => AppLocalizations.of(context)!.cartTab,
-      route: AppRoutes.cart,
-    ),
+    // Cart is not in the bottom menu any more (cart icon in the home header).
+    // _NavItem(
+    //   icon: Icons.shopping_cart_rounded,
+    //   activeIcon: Icons.shopping_cart_rounded,
+    //   labelKey: (context) => AppLocalizations.of(context)!.cartTab,
+    //   route: AppRoutes.cart,
+    // ),
     _NavItem(
       icon: Icons.receipt_long_rounded,
       activeIcon: Icons.receipt_long_rounded,
       labelKey: (context) => AppLocalizations.of(context)!.ordersTab,
       route: AppRoutes.orders,
+    ),
+    _NavItem(
+      icon: Icons.storefront_rounded,
+      activeIcon: Icons.storefront_rounded,
+      labelKey: (context) => AppLocalizations.of(context)!.homeShopTitle,
+      route: AppRoutes.shops,
+    ),
+    _NavItem(
+      icon: Icons.home_repair_service_rounded,
+      activeIcon: Icons.home_repair_service_rounded,
+      labelKey: (context) => AppLocalizations.of(context)!.homeServicesTitle,
+      route: ServicesPage.route,
     ),
     _NavItem(
       icon: Icons.person_outline_rounded,
@@ -69,9 +89,25 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     ),
   ];
 
+  /// Position of the Profile tab in [_navItems].
+  static final int _profileTabIndex =
+      _navItems.indexWhere((item) => item.route == AppRoutes.profile);
+
   @override
   void initState() {
     super.initState();
+    // The app has started: open a shared product / shop link that is waiting, if any.
+    DeepLinks.onHomeShown();
+    // Result of a referral code typed on the login screen (shown once).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) PendingReferral.showResultIfAny(context);
+    });
+    // Offer popup set by admin (Offers & Popups), once per app start at most.
+    Future<void>.delayed(const Duration(milliseconds: 900), () {
+      if (mounted) OfferPopups.maybeShow(context);
+    });
+    // Meta app events: wakes only if admin > Meta SDK is on for this build's App ID.
+    MetaEvents.instance.start();
     _cartCubit = getIt<CartCubit>();
     _wishlistCubit = getIt<WishlistCubit>();
     _cartCubit.fetchAllCarts();
@@ -88,7 +124,10 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _scheduleRatingPrompt();
+    if (state == AppLifecycleState.resumed) {
+      _scheduleRatingPrompt();
+      MetaEvents.instance.start(); // a no-op once started
+    }
   }
 
   /// A product that was just delivered: ask for its rating from any tab.
@@ -110,8 +149,13 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
   void _updateCurrentIndex() {
     final location = GoRouterState.of(context).matchedLocation;
     final index = _navItems.indexWhere(
-      (item) => location.startsWith(item.route),
+      (item) => location == item.route || location.startsWith('${item.route}/'),
     );
+    // Cart (not a tab): no tab is lit.
+    if (index == -1 && location == AppRoutes.cart && _currentIndex != -1) {
+      setState(() => _currentIndex = -1);
+      return;
+    }
     if (index != -1 && index != _currentIndex) {
       setState(() {
         _currentIndex = index;
@@ -119,22 +163,8 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     }
   }
 
-  /// Extracts the total item count from the current [CartState].
-  ///
-  /// Multiple states carry a [Cart] object (loaded, adding, updating, etc.).
-  /// This helper centralises the extraction so the badge stays accurate
-  /// across all transient operation states.
-  int _extractCartItemCount(CartState state) {
-    return switch (state) {
-      CartLoaded(:final cart) => cart.totalItems,
-      CartOperationSuccess(:final cart) => cart.totalItems,
-      AddingToCart(:final currentCart) => currentCart?.totalItems ?? 0,
-      UpdatingCartItem(:final currentCart) => currentCart?.totalItems ?? 0,
-      RemovingFromCart(:final currentCart) => currentCart?.totalItems ?? 0,
-      CartLoading(:final previousCart) => previousCart?.totalItems ?? 0,
-      _ => 0,
-    };
-  }
+  /// Total items in the cart for the badge (shared with the home header).
+  int _extractCartItemCount(CartState state) => cartItemCountOf(state);
 
   /// Handle navigation item tap
   void _onItemTapped(int index) {
@@ -206,7 +236,19 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
             }
           },
           child: Scaffold(
-          body: widget.child,
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              widget.child,
+              // Once a day: "Complete your profile" tip pointing at the Profile tab.
+              ProfileCompletionNudge(
+                onProfileTab: _currentIndex == _profileTabIndex,
+                tabCount: _navItems.length,
+                profileTabIndex: _profileTabIndex,
+                onOpen: () => _onItemTapped(_profileTabIndex),
+              ),
+            ],
+          ),
           bottomNavigationBar: BlocBuilder<CartCubit, CartState>(
             buildWhen: (previous, current) =>
                 _extractCartItemCount(previous) !=

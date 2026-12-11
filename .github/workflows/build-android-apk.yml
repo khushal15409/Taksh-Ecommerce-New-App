@@ -62,24 +62,42 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
-      # Production entry point (lib/main.dart). No flavors are defined in this project.
+      # main -> production (lib/main.dart, production admin). stage -> lib/main_staging.dart (dev admin).
       - name: Build release APK
         env:
           # Test APK only: explicitly allowed to be debug-signed (App Bundles never are).
           TAKSH_ALLOW_DEBUG_SIGNED_APK: "true"
           # Android Maps SDK key (optional for this test APK; without it the map is blank).
           MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_ANDROID_API_KEY }}
+          # Meta (Facebook) SDK; optional repository variables (empty = Meta events stay off).
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_CLIENT_TOKEN: ${{ vars.META_CLIENT_TOKEN }}
           STAGING_API_BASE_URL: ${{ vars.STAGING_API_BASE_URL }}
         run: |
           # main -> production (lib/main.dart). stage -> staging API (lib/main_staging.dart).
           # Any other branch (manual run) builds production, same as before.
           TARGET=lib/main.dart
           DEFINES=""
+          API_URL="https://taksh-admin.takshallinone.in/api"
           if [ "${GITHUB_REF_NAME}" = "stage" ]; then
             TARGET=lib/main_staging.dart
-            if [ -n "${STAGING_API_BASE_URL:-}" ]; then DEFINES="--dart-define=STAGING_API_BASE_URL=${STAGING_API_BASE_URL}"; fi
+            # stage always talks to the dev admin. The STAGING_API_BASE_URL repository
+            # variable may point elsewhere, but never at the production admin.
+            API_URL="${STAGING_API_BASE_URL:-https://dev-admin.takshallinone.in/api}"
+            case "$API_URL" in
+              *taksh-admin.takshallinone.in*)
+                echo "::error::STAGING_API_BASE_URL points at the production admin ($API_URL). A stage build must use the dev admin."
+                exit 1 ;;
+            esac
+            DEFINES="--dart-define=STAGING_API_BASE_URL=${API_URL}"
           fi
-          echo "Branch: ${GITHUB_REF_NAME} -> entry point: $TARGET"
+          echo "Branch: ${GITHUB_REF_NAME} -> entry point: $TARGET -> API: $API_URL"
+          {
+            echo "### Build target"
+            echo "- Branch: \`${GITHUB_REF_NAME}\`"
+            echo "- Entry point: \`$TARGET\`"
+            echo "- API: \`$API_URL\`"
+          } >> "$GITHUB_STEP_SUMMARY"
           # Maven Central sometimes answers 429 to CI runners; a retry normally succeeds.
           for attempt in 1 2 3; do
             if flutter build apk --release -t "$TARGET" $DEFINES; then exit 0; fi

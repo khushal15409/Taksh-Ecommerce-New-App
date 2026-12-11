@@ -1,8 +1,14 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
 import 'package:taksh_e_commerce/features/shops/presentation/widgets/shop_widgets.dart';
 
@@ -16,6 +22,7 @@ class ShopsPage extends StatefulWidget {
 
 class _ShopsPageState extends State<ShopsPage> {
   static const _sorts = {
+    'nearest': 'Nearest',
     'popular': 'Popular',
     'name': 'Name (A-Z)',
     'newest': 'Newest',
@@ -30,6 +37,9 @@ class _ShopsPageState extends State<ShopsPage> {
   List<ShopCategory> _categories = const [];
   int? _categoryId;
   String _sort = 'popular';
+
+  /// The customer picked a sort themselves: a new location keeps it.
+  bool _sortChosen = false;
   String _search = '';
   int _page = 1;
   int _total = 0;
@@ -39,11 +49,24 @@ class _ShopsPageState extends State<ShopsPage> {
   String? _error;
   int _requestId = 0;
 
+  /// The customer's location: shops get their distance, and "Nearest" (the
+  /// default when it is known) orders by it. Never invented.
+  CatalogLocation _location = CatalogLocation.none;
+
   @override
   void initState() {
     super.initState();
     _scroll.addListener(_onScroll);
-    _load(reset: true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      try {
+        _location = readCatalogLocation(context).location;
+      } catch (_) {
+        _location = CatalogLocation.none; // location blocs not reachable here
+      }
+      if (_location.hasCoordinates) _sort = 'nearest';
+      _load(reset: true);
+    });
   }
 
   @override
@@ -79,6 +102,9 @@ class _ShopsPageState extends State<ShopsPage> {
         categoryId: _categoryId,
         sort: _sort,
         page: next,
+        latitude: _location.latitude,
+        longitude: _location.longitude,
+        pincode: _location.pincode,
       );
       if (!mounted || id != _requestId) return;
       setState(() {
@@ -109,6 +135,17 @@ class _ShopsPageState extends State<ShopsPage> {
     });
   }
 
+  /// What the customer said: put it in the box and search right away.
+  void _onVoice(String text) {
+    _debounce?.cancel();
+    _searchCtrl.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    _search = text.trim();
+    _load(reset: true);
+  }
+
   void _pickCategory(int? id) {
     if (_categoryId == id) return;
     _categoryId = id;
@@ -126,14 +163,30 @@ class _ShopsPageState extends State<ShopsPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            const SizedBox(height: 10),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: HomeDesign.line,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
             const SizedBox(height: 12),
-            const Text('Sort by',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-            for (final e in _sorts.entries)
+            Text('Sort by', style: HomeDesign.headerStrong),
+            const SizedBox(height: 4),
+            for (final e in _sorts.entries.where((e) => e.key != 'nearest' || _location.hasCoordinates))
               ListTile(
-                title: Text(e.value),
+                title: Text(
+                  e.value,
+                  style: HomeDesign.productName.copyWith(
+                    fontSize: 14.5,
+                    fontWeight: _sort == e.key ? FontWeight.w800 : FontWeight.w600,
+                    color: _sort == e.key ? HomeDesign.brandGreen : HomeDesign.ink,
+                  ),
+                ),
                 trailing: _sort == e.key
-                    ? const Icon(Icons.check_circle_rounded, color: kShopAccent)
+                    ? Icon(Icons.check_circle_rounded, color: HomeDesign.brandGreen)
                     : null,
                 onTap: () => Navigator.pop(ctx, e.key),
               ),
@@ -144,40 +197,46 @@ class _ShopsPageState extends State<ShopsPage> {
     );
     if (picked != null && picked != _sort) {
       _sort = picked;
+      _sortChosen = true;
       _load(reset: true);
     }
   }
 
+  /// Another address / place was chosen: list the shops that deliver there.
+  void _onLocation(CatalogLocation location) {
+    if (location.key == _location.key) return;
+    _location = location;
+    if (!_location.hasCoordinates && _sort == 'nearest') {
+      _sort = 'popular'; // "Nearest" needs coordinates
+    } else if (_location.hasCoordinates && !_sortChosen) {
+      _sort = 'nearest';
+    }
+    _load(reset: true);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFF8F1),
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset(
-            'assets/images/shops/shops_page_bg.jpg',
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-          ),
-          SafeArea(child: _scrollView()),
-        ],
+    return CatalogLocationListener(
+      onChanged: _onLocation,
+      child: Scaffold(
+        backgroundColor: AppBackground.scaffold(context, kShopsPageBg),
+        appBar: _appBar(),
+        body: SafeArea(top: false, child: _scrollView()),
       ),
     );
   }
 
   Widget _scrollView() {
     return RefreshIndicator(
-          color: kShopAccent,
+          color: HomeDesign.brandGreen,
           onRefresh: () => _load(reset: true),
           child: CustomScrollView(
             controller: _scroll,
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              SliverToBoxAdapter(child: _header()),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
                   child: const ShopBanners(),
                 ),
               ),
@@ -191,23 +250,28 @@ class _ShopsPageState extends State<ShopsPage> {
     );
   }
 
-  Widget _header() => Padding(
-        padding: const EdgeInsets.fromLTRB(8, 6, 8, 10),
-        child: Row(
-          children: [
-            const ShopBackButton(),
-            const Expanded(
-              child: Center(
-                child: Text('Shops',
-                    style:
-                        TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
-              ),
-            ),
-            IconButton(
-              onPressed: () => context.push(AppRoutes.wishlist),
-              icon: const Icon(Icons.favorite_border_rounded, size: 26),
-            ),
-          ],
+  PreferredSizeWidget _appBar() => AppBar(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        automaticallyImplyLeading: false,
+        // Opened as a bottom-menu tab there is nothing to go back to: no arrow.
+        leading: context.canPop() ? const Center(child: ShopBackButton()) : null,
+        centerTitle: true,
+        title: Text('Shops',
+            style: HomeDesign.headerStrong.copyWith(fontSize: 17)),
+        actions: [
+          IconButton(
+            onPressed: () => context.push(AppRoutes.wishlist),
+            icon: const Icon(Icons.favorite_border_rounded,
+                size: 24, color: HomeDesign.ink),
+          ),
+          const SizedBox(width: 4),
+        ],
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, thickness: 1, color: HomeDesign.line),
         ),
       );
 
@@ -217,29 +281,33 @@ class _ShopsPageState extends State<ShopsPage> {
           children: [
             Expanded(
               child: Container(
-                height: 48,
+                height: 50,
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.black.withOpacity(0.06)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                  border: Border.all(color: HomeDesign.searchBorder, width: 1.4),
+                  boxShadow: HomeDesign.softShadow,
                 ),
                 child: TextField(
                   controller: _searchCtrl,
                   onChanged: _onSearchChanged,
                   textInputAction: TextInputAction.search,
-                  decoration: const InputDecoration(
+                  style: HomeDesign.productName.copyWith(fontSize: 14),
+                  cursorColor: HomeDesign.brandGreen,
+                  decoration: InputDecoration(
                     hintText: 'Search shops, brands or categories...',
-                    hintStyle: TextStyle(fontSize: 13.5, color: Colors.black45),
-                    prefixIcon: Icon(Icons.search_rounded, color: kShopAccent),
+                    hintStyle: HomeDesign.searchHint.copyWith(fontSize: 13.5),
+                    prefixIcon: Icon(Icons.search_rounded, color: HomeDesign.brandGreen),
+                    suffixIcon: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        VoiceSearchButton(onResult: _onVoice),
+                        const ImageSearchButton(),
+                        const SizedBox(width: 4),
+                      ],
+                    ),
                     border: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(vertical: 14),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                 ),
               ),
@@ -248,14 +316,15 @@ class _ShopsPageState extends State<ShopsPage> {
             GestureDetector(
               onTap: _openSortSheet,
               child: Container(
-                width: 48,
-                height: 48,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.black.withOpacity(0.06)),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: HomeDesign.searchBorder, width: 1.4),
+                  boxShadow: HomeDesign.softShadow,
                 ),
-                child: const Icon(Icons.tune_rounded, color: kShopAccentDark),
+                child: Icon(Icons.tune_rounded, color: HomeDesign.brandGreen),
               ),
             ),
           ],
@@ -263,10 +332,10 @@ class _ShopsPageState extends State<ShopsPage> {
       );
 
   Widget _chipRow() => SizedBox(
-        height: 94,
+        height: 64,
         child: ListView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           children: [
             ShopCategoryTile(
               label: 'All Shops',
@@ -295,19 +364,25 @@ class _ShopsPageState extends State<ShopsPage> {
             Expanded(
               child: Text(
                 _loading ? 'Shops' : '$_total Shops Near You',
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                style: HomeDesign.headerStrong,
               ),
             ),
             GestureDetector(
               onTap: _openSortSheet,
-              child: Row(
-                children: [
-                  Text('Sort: ${_sorts[_sort]}',
-                      style: const TextStyle(
-                          fontSize: 13, fontWeight: FontWeight.w700)),
-                  const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
-                ],
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+                decoration: BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
+                  borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+                ),
+                child: Row(
+                  children: [
+                    Text('Sort: ${_sorts[_sort]}',
+                        style: HomeDesign.viewAll.copyWith(fontSize: 12.5)),
+                    Icon(Icons.keyboard_arrow_down_rounded,
+                        size: 20, color: HomeDesign.brandGreen),
+                  ],
+                ),
               ),
             ),
           ],
@@ -320,12 +395,27 @@ class _ShopsPageState extends State<ShopsPage> {
         SliverList(
           delegate: SliverChildBuilderDelegate(
             (_, __) => Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
               child: Container(
-                height: 148,
+                height: 158,
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.white,
+                  borderRadius: HomeDesign.cardRadius,
+                  border: Border.all(color: HomeDesign.line),
+                ),
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 84,
+                      height: 84,
+                      decoration: BoxDecoration(
+                        color: HomeDesign.brandGreenSoft,
+                        borderRadius: HomeDesign.tileRadius,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -341,10 +431,30 @@ class _ShopsPageState extends State<ShopsPage> {
             padding: const EdgeInsets.all(32),
             child: Column(
               children: [
-                Text(_error!, textAlign: TextAlign.center),
-                const SizedBox(height: 12),
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.wifi_off_rounded,
+                      size: 32, color: HomeDesign.brandGreen),
+                ),
+                const SizedBox(height: 14),
+                Text(_error!,
+                    textAlign: TextAlign.center, style: HomeDesign.body),
+                const SizedBox(height: 14),
                 FilledButton(
-                  style: FilledButton.styleFrom(backgroundColor: kShopAccent),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: HomeDesign.brandGreen,
+                    elevation: 0,
+                    minimumSize: const Size(140, 48),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
+                    textStyle: const TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w800),
+                  ),
                   onPressed: () => _load(reset: true),
                   child: const Text('Retry'),
                 ),
@@ -355,17 +465,24 @@ class _ShopsPageState extends State<ShopsPage> {
       ];
     }
     if (_shops.isEmpty) {
-      return const [
+      return [
         SliverToBoxAdapter(
           child: Padding(
-            padding: EdgeInsets.all(40),
+            padding: const EdgeInsets.all(40),
             child: Column(
               children: [
-                Icon(Icons.storefront_outlined, size: 56, color: Colors.black26),
-                SizedBox(height: 10),
-                Text('No shops found',
-                    style:
-                        TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.storefront_outlined,
+                      size: 38, color: HomeDesign.brandGreen),
+                ),
+                const SizedBox(height: 14),
+                Text('No shops found', style: HomeDesign.headerStrong),
               ],
             ),
           ),
@@ -376,21 +493,22 @@ class _ShopsPageState extends State<ShopsPage> {
       SliverList(
         delegate: SliverChildBuilderDelegate(
           (_, i) => Padding(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
             child: ShopListCard(shop: _shops[i]),
           ),
           childCount: _shops.length,
         ),
       ),
       if (_loadingMore)
-        const SliverToBoxAdapter(
+        SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.all(16),
             child: Center(
               child: SizedBox(
                 width: 24,
                 height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2.5),
+                child: CircularProgressIndicator(
+                    strokeWidth: 2.5, color: HomeDesign.brandGreen),
               ),
             ),
           ),

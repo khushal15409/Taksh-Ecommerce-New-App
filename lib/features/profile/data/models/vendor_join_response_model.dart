@@ -1,34 +1,31 @@
 import 'package:taksh_e_commerce/core/utils/typedef.dart';
 import 'package:taksh_e_commerce/features/profile/domain/entities/vendor_join_response.dart';
 
-/// Model class for vendor registration response
+/// Model class for vendor join lead response
 class VendorJoinResponseModel extends VendorJoinResponse {
   const VendorJoinResponseModel({
-    required super.vendorId,
-    super.userId,
-    super.documentsUploaded,
-    super.assignedSalesman,
+    required super.id,
+    required super.status,
+    super.createdAt,
     required super.message,
   });
 
-  /// Create from JSON
-  factory VendorJoinResponseModel.fromJson(DataMap json) {
+  /// Create from the API's `data` object plus the top-level `message`.
+  factory VendorJoinResponseModel.fromJson(DataMap json, {String? message}) {
     return VendorJoinResponseModel(
-      vendorId: json['vendor_id'] as int,
-      userId: json['user_id'] as int?,
-      documentsUploaded: json['documents_uploaded'] as int?,
-      assignedSalesman: json['assigned_salesman'] as String?,
-      message: json['message'] as String,
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      status: json['status']?.toString() ?? 'open',
+      createdAt: json['created_at']?.toString(),
+      message: message ?? '',
     );
   }
 
   /// Convert to JSON
   DataMap toJson() {
     return {
-      'vendor_id': vendorId,
-      'user_id': userId,
-      'documents_uploaded': documentsUploaded,
-      'assigned_salesman': assignedSalesman,
+      'id': id,
+      'status': status,
+      'created_at': createdAt,
       'message': message,
     };
   }

@@ -2,6 +2,9 @@ import 'dart:async';
 import 'package:flutter/material.dart' as material;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:taksh_e_commerce/core/constants/app_constants.dart';
+import 'package:taksh_e_commerce/core/constants/storage_constants.dart';
 import 'package:taksh_e_commerce/core/utils/logger/app_logger.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_state.dart';
@@ -11,12 +14,31 @@ import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_state
 class SplashCubit extends Cubit<SplashState> {
   final AppLogger _logger;
 
-  SplashCubit()
-      : _logger = loggerWithContext({
+  /// Where the picked language is kept, so the app opens in it next time.
+  final SharedPreferences? _prefs;
+
+  SplashCubit({SharedPreferences? prefs})
+      : _prefs = prefs,
+        _logger = loggerWithContext({
           'feature': 'splash',
           'layer': 'cubit',
         }),
-        super(const SplashInitial());
+        super(const SplashInitial()) {
+    _locale = _savedLocale();
+  }
+
+  /// The language saved last time, or English (also for an unknown code).
+  material.Locale _savedLocale() {
+    try {
+      final code = _prefs?.getString(StorageConstants.language);
+      if (code != null && AppConstants.supportedLanguageCodes.contains(code)) {
+        return material.Locale(code);
+      }
+    } catch (_) {
+      // Unreadable storage: start in English.
+    }
+    return const material.Locale('en');
+  }
 
   bool _hasLocationPermission = false;
   bool _homeDataPrefetched = false;
@@ -31,9 +53,12 @@ class SplashCubit extends Cubit<SplashState> {
   material.Locale get locale => _locale;
   material.ThemeMode get themeMode => _themeMode;
 
-  /// Update app locale
+  /// Update app locale (English, Hindi, Gujarati or Marathi) and remember it.
   void updateLocale(material.Locale newLocale) {
-    _locale = newLocale;
+    final code = newLocale.languageCode;
+    if (!AppConstants.supportedLanguageCodes.contains(code)) return;
+    _locale = material.Locale(code);
+    _prefs?.setString(StorageConstants.language, code).catchError((_) => false);
     emit(SplashCompleted(
       hasLocationPermission: _hasLocationPermission,
       homeDataPrefetched: _homeDataPrefetched,

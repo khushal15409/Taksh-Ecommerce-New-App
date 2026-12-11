@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/checkout/domain/entities/delivery_option.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_bloc.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_event.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_state.dart';
+import 'package:taksh_e_commerce/features/checkout/presentation/widgets/checkout_section_card.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
 /// Widget for selecting delivery options.
@@ -33,10 +34,12 @@ class DeliveryOptionsWidget extends StatelessWidget {
       },
       builder: (context, state) {
         if (state is DeliveryOptionsLoading) {
-          return const Card(
-            child: Padding(
-              padding: EdgeInsets.all(16),
-              child: Center(child: CircularProgressIndicator()),
+          return Container(
+            width: double.infinity,
+            decoration: checkoutCardDecoration(),
+            padding: const EdgeInsets.all(20),
+            child: Center(
+              child: CircularProgressIndicator(color: HomeDesign.brandGreen),
             ),
           );
         }
@@ -63,12 +66,19 @@ class DeliveryOptionsWidget extends StatelessWidget {
 
         if (visibleOptions.isEmpty) return const SizedBox.shrink();
 
-        return Card(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
+        return Container(
+          width: double.infinity,
+          decoration: checkoutCardDecoration(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CheckoutSectionTitle(
+                icon: Icons.local_shipping_rounded,
+                title: AppLocalizations.of(context)!.deliveryType,
+              ),
+              const Divider(height: 1, color: HomeDesign.line),
+          Padding(
+            padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -80,30 +90,34 @@ class DeliveryOptionsWidget extends StatelessWidget {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.amber.shade50,
-                      border: Border.all(color: Colors.amber.shade300),
-                      borderRadius: BorderRadius.circular(8),
+                      color: const Color(0xFFFFF3E8),
+                      border: Border.all(
+                        color: HomeDesign.orange.withOpacity(0.25),
+                      ),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       children: [
                         Icon(
                           Icons.info_outline_rounded,
                           size: 16,
-                          color: Colors.amber.shade700,
+                          color: HomeDesign.orangeDark,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             'Your cart has items with different delivery types. '
                             'Standard Delivery has been selected automatically.',
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: Colors.amber.shade800),
+                            style: HomeDesign.caption.copyWith(
+                              color: HomeDesign.inkSoft,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                 ],
                 ...visibleOptions.map((option) {
                   final isSelected = selectedOption?.type == option.type;
@@ -130,24 +144,28 @@ class DeliveryOptionsWidget extends StatelessWidget {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.red.shade50,
-                      border: Border.all(color: Colors.red.shade200),
-                      borderRadius: BorderRadius.circular(8),
+                      color: const Color(0xFFFFF1F1),
+                      border: Border.all(
+                        color: HomeDesign.discountRed.withOpacity(0.2),
+                      ),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.info_outline_rounded,
                           size: 16,
-                          color: Colors.red.shade700,
+                          color: HomeDesign.discountRed,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             context.read<CheckoutBloc>().standardBlockMessage ??
                                 '',
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: Colors.red.shade800),
+                            style: HomeDesign.caption.copyWith(
+                              color: HomeDesign.discountRed,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                       ],
@@ -161,16 +179,18 @@ class DeliveryOptionsWidget extends StatelessWidget {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.red.shade50,
-                      border: Border.all(color: Colors.red.shade200),
-                      borderRadius: BorderRadius.circular(8),
+                      color: const Color(0xFFFFF1F1),
+                      border: Border.all(
+                        color: HomeDesign.discountRed.withOpacity(0.2),
+                      ),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.info_outline_rounded,
                           size: 16,
-                          color: Colors.red.shade700,
+                          color: HomeDesign.discountRed,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -179,8 +199,10 @@ class DeliveryOptionsWidget extends StatelessWidget {
                                 AppLocalizations.of(
                                   context,
                                 )!.quickCheckoutUnavailable,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: Colors.red.shade800),
+                            style: HomeDesign.caption.copyWith(
+                              color: HomeDesign.discountRed,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                       ],
@@ -188,6 +210,8 @@ class DeliveryOptionsWidget extends StatelessWidget {
                   ),
               ],
             ),
+          ),
+            ],
           ),
         );
       },
@@ -212,60 +236,59 @@ class _DeliveryOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+      color: Colors.transparent,
+      child: InkWell(
       onTap: isInteractive ? onSelect : null,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: HomeDesign.tileRadius,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: isSelected
-                ? AppColors.primaryOrange
-                : Theme.of(context).dividerColor,
-            width: isSelected ? 2 : 1,
-          ),
-          borderRadius: BorderRadius.circular(8),
-          color: isSelected ? AppColors.primaryOrange.withOpacity(0.05) : null,
-        ),
+        padding: const EdgeInsets.fromLTRB(4, 10, 12, 10),
+        decoration: checkoutOptionDecoration(selected: isSelected),
         child: Row(
           children: [
             Radio<bool>(
               value: true,
               groupValue: isSelected,
               onChanged: isInteractive ? (_) => onSelect?.call() : null,
-              activeColor: AppColors.primaryOrange,
+              activeColor: HomeDesign.brandGreen,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 4),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Text(
-                        option.displayName,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                      Flexible(
+                        child: Text(
+                          option.displayName,
+                          style: HomeDesign.productName.copyWith(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: isSelected
+                                ? HomeDesign.brandGreenDark
+                                : HomeDesign.ink,
+                          ),
+                        ),
                       ),
                       if (option.isExpress) ...[
                         const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
+                            horizontal: 7,
+                            vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryOrange,
-                            borderRadius: BorderRadius.circular(4),
+                            color: HomeDesign.orange,
+                            borderRadius: BorderRadius.circular(
+                              HomeDesign.radiusPill,
+                            ),
                           ),
                           child: Text(
                             'FAST',
-                            style: Theme.of(context).textTheme.labelSmall
-                                ?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                            style: HomeDesign.badge,
                           ),
                         ),
                       ],
@@ -274,39 +297,43 @@ class _DeliveryOptionTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.access_time_rounded,
-                        size: 16,
-                        color: Theme.of(context).textTheme.bodyMedium?.color,
+                        size: 14,
+                        color: HomeDesign.inkMuted,
                       ),
                       const SizedBox(width: 4),
-                      Text(
+                      Flexible(
+                        child: Text(
                         // No real ETA exists for Quick delivery: no promise.
                         option.isExpress
                             ? AppLocalizations.of(context)!.quickDeliveryNearbyStore
                             : 'Delivery in ${option.estimatedTime}',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).textTheme.bodyMedium?.color,
-                        ),
+                        style: HomeDesign.caption.copyWith(fontSize: 12),
+                      ),
                       ),
                     ],
                   ),
                 ],
               ),
             ),
+            const SizedBox(width: 8),
             Text(
               option.charges == 0
                   ? 'FREE'
                   : '+₹${option.chargesInRupees.toStringAsFixed(0)}',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
+              style: HomeDesign.productName.copyWith(
+                fontSize: 14,
+                fontWeight: FontWeight.w900,
                 color: option.charges == 0
-                    ? AppColors.secondaryGreen
-                    : AppColors.primaryOrange,
+                    ? HomeDesign.brandGreen
+                    : HomeDesign.orangeDark,
               ),
             ),
           ],
         ),
+      ),
+      ),
       ),
     );
   }

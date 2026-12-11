@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/routing/page_transitions.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
 import 'package:taksh_e_commerce/core/theme/app_typography.dart';
 import 'package:taksh_e_commerce/core/theme/app_tokens.dart';
@@ -19,8 +20,8 @@ class AppTheme {
       scaffoldBackgroundColor: Colors.transparent,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android:
-              BackgroundPageTransitionsBuilder(ZoomPageTransitionsBuilder()),
+          // Same slide + fade as the router's pages (carries the backdrop).
+          TargetPlatform.android: SmoothPageTransitionsBuilder(),
           TargetPlatform.iOS:
               BackgroundPageTransitionsBuilder(CupertinoPageTransitionsBuilder()),
         },
@@ -89,10 +90,12 @@ class AppTheme {
         margin: const EdgeInsets.all(AppSpacing.cardMargin),
       ),
 
-      // Elevated Button Theme
+      // Elevated / Filled Button Theme: the theme's colour with a soft glow of
+      // the same colour, rounded and bold (buttons with their own style keep it).
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          elevation: 0,
+          elevation: 2,
+          shadowColor: LightColors.primary.withValues(alpha: 0.32),
           backgroundColor: LightColors.primary,
           foregroundColor: LightColors.onPrimary,
           disabledBackgroundColor: AppColors.grey300,
@@ -102,10 +105,22 @@ class AppTheme {
             vertical: AppSpacing.buttonPaddingVertical,
           ),
           shape: const RoundedRectangleBorder(
-            borderRadius: AppTokens.buttonRadius,
+            borderRadius: BorderRadius.all(Radius.circular(14)),
           ),
-          textStyle: AppTypography.buttonText,
+          textStyle: AppTypography.buttonText.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0.2),
           minimumSize: const Size(0, AppTokens.buttonHeightMD),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          elevation: 2,
+          shadowColor: LightColors.primary.withValues(alpha: 0.35),
+          backgroundColor: LightColors.primary,
+          foregroundColor: LightColors.onPrimary,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+          ),
+          textStyle: AppTypography.buttonText.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0.2),
         ),
       ),
 
@@ -113,17 +128,18 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: LightColors.primary,
+          backgroundColor: Colors.white.withValues(alpha: 0.85),
           disabledForegroundColor: AppColors.grey500,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.buttonPaddingHorizontal,
             vertical: AppSpacing.buttonPaddingVertical,
           ),
-          side: const BorderSide(
+          side: BorderSide(
             color: LightColors.primary,
             width: AppTokens.borderWidthMedium,
           ),
           shape: const RoundedRectangleBorder(
-            borderRadius: AppTokens.buttonRadius,
+            borderRadius: BorderRadius.all(Radius.circular(14)),
           ),
           textStyle: AppTypography.buttonText,
           minimumSize: const Size(0, AppTokens.buttonHeightMD),
@@ -163,7 +179,7 @@ class AppTheme {
             width: AppTokens.borderWidthThin,
           ),
         ),
-        focusedBorder: const OutlineInputBorder(
+        focusedBorder: OutlineInputBorder(
           borderRadius: AppTokens.inputRadius,
           borderSide: BorderSide(
             color: LightColors.primary,
@@ -237,7 +253,7 @@ class AppTheme {
         backgroundColor: LightColors.surface,
         selectedItemColor: LightColors.primary,
         unselectedItemColor: AppColors.black,
-        selectedIconTheme: const IconThemeData(
+        selectedIconTheme: IconThemeData(
           size: AppTokens.iconMD,
           color: LightColors.primary,
         ),
@@ -260,6 +276,7 @@ class AppTheme {
       // Dialog Theme
       dialogTheme: DialogThemeData(
         backgroundColor: LightColors.surface,
+        surfaceTintColor: Colors.transparent,
         elevation: 24,
         shape: const RoundedRectangleBorder(
           borderRadius: AppTokens.dialogRadius,
@@ -269,6 +286,16 @@ class AppTheme {
         ),
         contentTextStyle: AppTypography.bodyMedium.copyWith(
           color: LightColors.onSurface,
+        ),
+      ),
+
+      // Bottom sheet theme: same rounded, untinted surface as the popups.
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: LightColors.surface,
+        modalBackgroundColor: LightColors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
         ),
       ),
 
@@ -285,7 +312,7 @@ class AppTheme {
       ),
 
       // Progress Indicator Theme
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
+      progressIndicatorTheme: ProgressIndicatorThemeData(
         color: LightColors.primary,
       ),
     );
@@ -388,7 +415,7 @@ class AppTheme {
             horizontal: AppSpacing.buttonPaddingHorizontal,
             vertical: AppSpacing.buttonPaddingVertical,
           ),
-          side: const BorderSide(
+          side: BorderSide(
             color: DarkColors.primary,
             width: AppTokens.borderWidthMedium,
           ),
@@ -433,7 +460,7 @@ class AppTheme {
             width: AppTokens.borderWidthThin,
           ),
         ),
-        focusedBorder: const OutlineInputBorder(
+        focusedBorder: OutlineInputBorder(
           borderRadius: AppTokens.inputRadius,
           borderSide: BorderSide(
             color: DarkColors.primary,
@@ -507,7 +534,7 @@ class AppTheme {
         backgroundColor: DarkColors.surface,
         selectedItemColor: DarkColors.primary,
         unselectedItemColor: AppColors.grey400,
-        selectedIconTheme: const IconThemeData(
+        selectedIconTheme: IconThemeData(
           size: AppTokens.iconMD,
           color: DarkColors.primary,
         ),
@@ -530,6 +557,7 @@ class AppTheme {
       // Dialog Theme
       dialogTheme: DialogThemeData(
         backgroundColor: DarkColors.surface,
+        surfaceTintColor: Colors.transparent,
         elevation: 24,
         shape: const RoundedRectangleBorder(
           borderRadius: AppTokens.dialogRadius,
@@ -539,6 +567,16 @@ class AppTheme {
         ),
         contentTextStyle: AppTypography.bodyMedium.copyWith(
           color: DarkColors.onSurface,
+        ),
+      ),
+
+      // Bottom sheet theme: same rounded, untinted surface as the popups.
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: DarkColors.surface,
+        modalBackgroundColor: DarkColors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
         ),
       ),
 
@@ -555,7 +593,7 @@ class AppTheme {
       ),
 
       // Progress Indicator Theme
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
+      progressIndicatorTheme: ProgressIndicatorThemeData(
         color: DarkColors.primary,
       ),
     );

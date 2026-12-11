@@ -9,8 +9,8 @@ import 'package:taksh_e_commerce/core/constants/app_constants.dart';
 import 'package:taksh_e_commerce/core/routing/app_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
-import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
 import 'package:taksh_e_commerce/core/utils/validators.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_event.dart';
@@ -94,24 +94,24 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         leading: Container(
           margin: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
+            color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8),
-            ],
+            border: Border.all(color: HomeDesign.line),
+            boxShadow: HomeDesign.softShadow,
           ),
           child: IconButton(
-            icon: const Icon(Icons.arrow_back_rounded, color: AppColors.primaryOrange),
+            icon: const Icon(Icons.arrow_back_rounded, color: HomeDesign.ink),
             onPressed: () => context.go(AppRoutes.login),
           ),
         ),
@@ -157,343 +157,390 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
           }
         },
         builder: (context, state) {
-          return FestiveAuthBackground(
+          return Container(
+            width: double.infinity,
+            height: double.infinity,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFFD6F1DC),
+                  Color(0xFFF1FAF2),
+                  Color(0xFFF4F7F4),
+                ],
+                stops: [0.0, 0.38, 1.0],
+              ),
+            ),
             child: SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppConstants.defaultPadding),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                 child: Form(
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SizedBox(height: size.height * 0.03),
+                      SizedBox(height: size.height * 0.05),
 
-                      // Icon with tricolor circle
+                      // App logo on a white rounded card
                       Center(
                         child: Container(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 16,
+                          ),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            shape: BoxShape.circle,
-                            boxShadow: [
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(22),
+                            border: Border.all(color: HomeDesign.line),
+                            boxShadow: const [
                               BoxShadow(
-                                color: AppColors.secondaryGreen.withOpacity(
-                                  0.2,
-                                ),
-                                blurRadius: 20,
-                                spreadRadius: 5,
+                                color: Color(0x1F0E7A32),
+                                blurRadius: 28,
+                                offset: Offset(0, 10),
+                              ),
+                              BoxShadow(
+                                color: Color(0x0A000000),
+                                blurRadius: 6,
+                                offset: Offset(0, 2),
                               ),
                             ],
                           ),
-                          child: Icon(
-                            Icons.phonelink_ring_rounded,
-                            size: 32,
-                            color: Theme.of(context).primaryColor,
+                          child: Image.asset(
+                            HomeDesign.logoAsset,
+                            filterQuality: FilterQuality.high,
+                            width: 172,
+                            height: 58,
+                            fit: BoxFit.contain,
                           ),
                         ),
                       ),
-                      const SizedBox(height: AppConstants.defaultPadding),
 
-                      // Title
-                      Text(
-                        AppLocalizations.of(context)!.verifyOtp,
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.grey900,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: AppConstants.smallPadding),
-
-                      // Description with tricolor dots
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: const BoxDecoration(
-                              color: AppColors.primaryOrange,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.enterOtpDescription(widget.phone),
-                              style: const TextStyle(
-                                fontSize: 13,
-                                height: 1.35,
-                                color: AppColors.grey700,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: const BoxDecoration(
-                              color: AppColors.secondaryGreen,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: AppConstants.defaultPadding * 2),
+                      const SizedBox(height: 28),
 
                       // OTP Card
                       Container(
-                        padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+                        padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
+                          color: Colors.white,
+                          borderRadius: HomeDesign.cardRadius,
+                          border: Border.all(color: HomeDesign.line),
+                          boxShadow: const [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.08),
-                              blurRadius: 20,
-                              offset: const Offset(0, 4),
+                              color: Color(0x14000000),
+                              blurRadius: 18,
+                              offset: Offset(0, 6),
                             ),
                           ],
                         ),
                         child: Column(
                           children: [
+                            // Icon in a soft green circle
+                            Container(
+                              width: 52,
+                              height: 52,
+                              decoration: BoxDecoration(
+                                color: HomeDesign.brandGreenSoft,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.phonelink_ring_rounded,
+                                size: 26,
+                                color: HomeDesign.brandGreen,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+
+                            // Title
+                            Text(
+                              AppLocalizations.of(context)!.verifyOtp,
+                              style: HomeDesign.headerStrong.copyWith(
+                                fontSize: 22,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 6),
+
+                            // Description
+                            Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.enterOtpDescription(widget.phone),
+                              style: HomeDesign.body,
+                              textAlign: TextAlign.center,
+                            ),
+
+                            const SizedBox(height: 22),
+
                             // OTP input: transparent real field on top of
                             // visual digit boxes (keeps controller/validator).
                             Center(
                               child: SizedBox(
                                 width: 4 * 58.0 + 3 * 12.0,
                                 child: Stack(
-                              children: [
-                                Positioned(
-                                  top: 0,
-                                  left: 0,
-                                  right: 0,
-                                  height: 58,
-                                  child: IgnorePointer(
-                                    child: ValueListenableBuilder<
-                                      TextEditingValue
-                                    >(
-                                      valueListenable: _otpController,
-                                      builder: (context, value, _) {
-                                        return Row(
-                                          children: List.generate(
-                                            AppConstants.otpLength,
-                                            (i) {
-                                              final filled =
-                                                  i < value.text.length;
-                                              final active =
-                                                  i == value.text.length;
-                                              return Expanded(
-                                                child: Container(
-                                                  margin: EdgeInsets.only(
-                                                    left: i == 0 ? 0 : 12,
-                                                  ),
-                                                  alignment: Alignment.center,
-                                                  decoration: BoxDecoration(
-                                                    color: filled
-                                                        ? const Color(
-                                                            0xFFFFF4E6,
-                                                          )
-                                                        : Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          16,
+                                  children: [
+                                    Positioned(
+                                      top: 0,
+                                      left: 0,
+                                      right: 0,
+                                      height: 58,
+                                      child: IgnorePointer(
+                                        child: ValueListenableBuilder<
+                                          TextEditingValue
+                                        >(
+                                          valueListenable: _otpController,
+                                          builder: (context, value, _) {
+                                            return Row(
+                                              children: List.generate(
+                                                AppConstants.otpLength,
+                                                (i) {
+                                                  final filled =
+                                                      i < value.text.length;
+                                                  final active =
+                                                      i == value.text.length;
+                                                  final focused = active &&
+                                                      _otpFocusNode.hasFocus;
+                                                  return Expanded(
+                                                    child: AnimatedContainer(
+                                                      duration: const Duration(
+                                                        milliseconds: 150,
+                                                      ),
+                                                      margin: EdgeInsets.only(
+                                                        left: i == 0 ? 0 : 12,
+                                                      ),
+                                                      alignment:
+                                                          Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                        color: filled
+                                                            ? HomeDesign
+                                                                .brandGreenSoft
+                                                            : Colors.white,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(14),
+                                                        border: Border.all(
+                                                          color: focused
+                                                              ? HomeDesign
+                                                                  .brandGreen
+                                                              : filled
+                                                                  ? HomeDesign
+                                                                      .brandGreen
+                                                                      .withOpacity(
+                                                                        0.45,
+                                                                      )
+                                                                  : HomeDesign
+                                                                      .searchBorder,
+                                                          width: focused
+                                                              ? 1.8
+                                                              : 1.2,
                                                         ),
-                                                    border: Border.all(
-                                                      color: active ||
+                                                        boxShadow: focused
+                                                            ? const [
+                                                                BoxShadow(
+                                                                  color: Color(
+                                                                    0x220E7A32,
+                                                                  ),
+                                                                  blurRadius:
+                                                                      10,
+                                                                  offset:
+                                                                      Offset(
+                                                                    0,
+                                                                    3,
+                                                                  ),
+                                                                ),
+                                                              ]
+                                                            : null,
+                                                      ),
+                                                      child: (active &&
+                                                              _otpFocusNode
+                                                                  .hasFocus &&
+                                                              !_isLoading)
+                                                          ? const _BlinkingCursor()
+                                                          : Text(
                                                               filled
-                                                          ? AppColors
-                                                                .primaryOrange
-                                                          : theme.dividerColor,
-                                                      width:
-                                                          active || filled
-                                                          ? 2
-                                                          : 1.2,
+                                                                  ? value
+                                                                      .text[i]
+                                                                  : '',
+                                                              style: HomeDesign
+                                                                  .headerStrong
+                                                                  .copyWith(
+                                                                fontSize: 24,
+                                                                color: HomeDesign
+                                                                    .ink,
+                                                              ),
+                                                            ),
                                                     ),
-                                                  ),
-                                                  child: (active &&
-                                                          _otpFocusNode
-                                                              .hasFocus &&
-                                                          !_isLoading)
-                                                      ? const _BlinkingCursor()
-                                                      : Text(
-                                                    filled
-                                                        ? value.text[i]
-                                                        : '',
-                                                    style: theme
-                                                        .textTheme
-                                                        .titleLarge
-                                                        ?.copyWith(
-                                                          fontWeight:
-                                                              FontWeight.w800,
-                                                          fontSize: 24,
-                                                          color: AppColors
-                                                              .grey900,
-                                                        ),
-                                                  ),
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        );
-                                      },
+                                                  );
+                                                },
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ),
-                                TextFormField(
-                                  controller: _otpController,
-                                  focusNode: _otpFocusNode,
-                                  keyboardType: TextInputType.number,
-                                  maxLength: AppConstants.otpLength,
-                                  enabled: !_isLoading,
-                                  autofocus: true,
-                                  showCursor: false,
-                                  enableInteractiveSelection: false,
-                                  autofillHints: const [
-                                    AutofillHints.oneTimeCode,
+                                    TextFormField(
+                                      controller: _otpController,
+                                      focusNode: _otpFocusNode,
+                                      keyboardType: TextInputType.number,
+                                      maxLength: AppConstants.otpLength,
+                                      enabled: !_isLoading,
+                                      autofocus: true,
+                                      showCursor: false,
+                                      enableInteractiveSelection: false,
+                                      autofillHints: const [
+                                        AutofillHints.oneTimeCode,
+                                      ],
+                                      style: const TextStyle(
+                                        color: Colors.transparent,
+                                        fontSize: 24,
+                                        height: 1.0,
+                                      ),
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.digitsOnly,
+                                        LengthLimitingTextInputFormatter(
+                                          AppConstants.otpLength,
+                                        ),
+                                      ],
+                                      decoration: const InputDecoration(
+                                        counterText: '',
+                                        // The app theme fills inputs; without
+                                        // this the field hides the digit boxes.
+                                        filled: false,
+                                        fillColor: Colors.transparent,
+                                        border: InputBorder.none,
+                                        enabledBorder: InputBorder.none,
+                                        focusedBorder: InputBorder.none,
+                                        disabledBorder: InputBorder.none,
+                                        contentPadding: EdgeInsets.symmetric(
+                                          vertical: 17,
+                                        ),
+                                      ),
+                                      validator: (value) =>
+                                          Validators.getOtpError(
+                                        context,
+                                        value ?? '',
+                                      ),
+                                      textInputAction: TextInputAction.done,
+                                      onFieldSubmitted: (_) =>
+                                          _handleVerifyOtp(),
+                                    ),
                                   ],
-                                  style: const TextStyle(
-                                    color: Colors.transparent,
-                                    fontSize: 24,
-                                    height: 1.0,
-                                  ),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(
-                                      AppConstants.otpLength,
-                                    ),
-                                  ],
-                                  decoration: const InputDecoration(
-                                    counterText: '',
-                                    // The app theme fills inputs; without
-                                    // this the field hides the digit boxes.
-                                    filled: false,
-                                    fillColor: Colors.transparent,
-                                    border: InputBorder.none,
-                                    enabledBorder: InputBorder.none,
-                                    focusedBorder: InputBorder.none,
-                                    disabledBorder: InputBorder.none,
-                                    contentPadding: EdgeInsets.symmetric(
-                                      vertical: 17,
-                                    ),
-                                  ),
-                                  validator: (value) => Validators.getOtpError(
-                                    context,
-                                    value ?? '',
-                                  ),
-                                  textInputAction: TextInputAction.done,
-                                  onFieldSubmitted: (_) => _handleVerifyOtp(),
                                 ),
-                              ],
-                            ),
                               ),
                             ),
 
-                            const SizedBox(
-                              height: AppConstants.defaultPadding * 1.5,
+                            const SizedBox(height: 22),
+
+                            // Verify button
+                            SizedBox(
+                              width: double.infinity,
+                              height: 52,
+                              child: ElevatedButton(
+                                onPressed:
+                                    _isLoading ? null : _handleVerifyOtp,
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: HomeDesign.brandGreen,
+                                  foregroundColor: Colors.white,
+                                  disabledBackgroundColor: HomeDesign
+                                      .brandGreen
+                                      .withOpacity(0.6),
+                                  disabledForegroundColor: Colors.white,
+                                  elevation: 0,
+                                  shadowColor: Colors.transparent,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                ),
+                                child: _isLoading
+                                    ? const SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            Colors.white,
+                                          ),
+                                        ),
+                                      )
+                                    : Text(
+                                        AppLocalizations.of(
+                                          context,
+                                        )!.verifyOtpButton,
+                                        style: HomeDesign.headerStrong
+                                            .copyWith(
+                                          fontSize: 15.5,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                              ),
                             ),
 
-                            // Verify button with green gradient
-                            FestiveGradientButton(
-                              gradient: festiveGreenGradient,
-                              shadowColor: AppColors.secondaryGreen,
-                              onPressed: _isLoading ? null : _handleVerifyOtp,
-                              child: _isLoading
-                                  ? const SizedBox(
-                                      height: 20,
-                                      width: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                              Colors.white,
-                                            ),
-                                      ),
-                                    )
-                                  : Text(
-                                      AppLocalizations.of(
-                                        context,
-                                      )!.verifyOtpButton,
-                                      style: const TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w700,
+                            const SizedBox(height: 14),
+                            const Divider(height: 1, color: HomeDesign.line),
+                            const SizedBox(height: 10),
+
+                            // Resend OTP
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 6,
+                              children: [
+                                Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.didNotReceiveCode,
+                                  style: HomeDesign.body.copyWith(
+                                    fontSize: 13,
+                                  ),
+                                ),
+                                if (_resendTimer > 0)
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 5,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: HomeDesign.brandGreenSoft,
+                                      borderRadius: BorderRadius.circular(
+                                        HomeDesign.radiusPill,
                                       ),
                                     ),
+                                    child: Text(
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.resendIn(_resendTimer),
+                                      style: HomeDesign.caption.copyWith(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w800,
+                                        color: HomeDesign.brandGreenDark,
+                                      ),
+                                    ),
+                                  )
+                                else
+                                  TextButton(
+                                    onPressed:
+                                        _isLoading ? null : _handleResendOtp,
+                                    style: TextButton.styleFrom(
+                                      foregroundColor: HomeDesign.brandGreen,
+                                    ),
+                                    child: Text(
+                                      AppLocalizations.of(context)!.resendOtp,
+                                      style: HomeDesign.headerStrong.copyWith(
+                                        fontSize: 13.5,
+                                        color: _isLoading
+                                            ? HomeDesign.inkMuted
+                                            : HomeDesign.brandGreen,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ],
                         ),
                       ),
 
-                      const SizedBox(height: AppConstants.defaultPadding),
-
-                      // Resend OTP
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            AppLocalizations.of(context)!.didNotReceiveCode,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: AppColors.grey700,
-                            ),
-                          ),
-                          if (_resendTimer > 0)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color:
-                                    theme.colorScheme.surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                AppLocalizations.of(
-                                  context,
-                                )!.resendIn(_resendTimer),
-                                style: const TextStyle(
-                                  fontSize: 12.5,
-                                  color: AppColors.grey800,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            )
-                          else
-                            TextButton(
-                              onPressed: _isLoading ? null : _handleResendOtp,
-                              style: TextButton.styleFrom(
-                                foregroundColor: AppColors.primaryOrange,
-                              ),
-                              child: Text(
-                                AppLocalizations.of(context)!.resendOtp,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-
-                      const SizedBox(height: AppConstants.defaultPadding * 2),
-
-                      // Bottom tricolor stripe
-                      Center(
-                        child: Container(
-                          width: 100,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            gradient: IndiaGradients.tricolorHorizontal,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                      ),
+                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
@@ -536,7 +583,7 @@ class _BlinkingCursorState extends State<_BlinkingCursor>
         width: 2,
         height: 26,
         decoration: BoxDecoration(
-          color: AppColors.primaryOrange,
+          color: HomeDesign.brandGreen,
           borderRadius: BorderRadius.circular(1),
         ),
       ),

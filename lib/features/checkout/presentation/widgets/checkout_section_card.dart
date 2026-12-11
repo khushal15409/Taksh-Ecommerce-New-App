@@ -1,12 +1,38 @@
 import 'package:flutter/material.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
-import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 
-/// White rounded card with a coloured icon tile + title header, used for every
-/// checkout section. Pass [expanded] + [onToggle] to make the body collapsible.
+/// Light page background behind the checkout cards.
+const Color kCheckoutPageBg = Color(0xFFF4F7F4);
+
+/// Soft shadow shared by the checkout cards.
+const List<BoxShadow> kCheckoutCardShadow = [
+  BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+];
+
+/// Pale circle behind a section icon: brandGreenSoft for the brand green, else a soft tint.
+Color _iconCircleColor(Color iconColor) => iconColor == HomeDesign.brandGreen
+    ? HomeDesign.brandGreenSoft
+    : iconColor.withOpacity(0.12);
+
+/// Decoration of a selectable option tile (delivery option, payment method):
+/// green border on a pale green fill when selected, white with a line border otherwise.
+BoxDecoration checkoutOptionDecoration({required bool selected}) => BoxDecoration(
+  color: selected ? HomeDesign.brandGreenSoft : Colors.white,
+  borderRadius: HomeDesign.tileRadius,
+  border: Border.all(
+    color: selected ? HomeDesign.brandGreen : HomeDesign.line,
+    width: selected ? 1.6 : 1,
+  ),
+);
+
+/// White rounded shadow card with a green icon circle + bold title header, used
+/// for checkout sections. Pass [expanded] + [onToggle] to make the body collapsible.
 class CheckoutSectionCard extends StatelessWidget {
   final IconData icon;
-  final Color iconColor;
+  final Color? _iconColor;
+
+  /// Header icon colour; the theme's brand colour unless one is given.
+  Color get iconColor => _iconColor ?? HomeDesign.brandGreen;
   final String title;
   final Widget child;
   final String? actionLabel;
@@ -20,20 +46,20 @@ class CheckoutSectionCard extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.child,
-    this.iconColor = AppColors.secondaryGreen,
+    Color? iconColor,
     this.actionLabel,
     this.onAction,
     this.expanded,
     this.onToggle,
-    this.bodyPadding = const EdgeInsets.fromLTRB(16, 0, 16, 16),
-  });
+    this.bodyPadding = const EdgeInsets.fromLTRB(14, 0, 14, 14),
+  }) : _iconColor = iconColor;
 
   @override
   Widget build(BuildContext context) {
     final isOpen = expanded ?? true;
 
     return Container(
-      decoration: festiveCardDecoration(radius: 22),
+      decoration: checkoutCardDecoration(),
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,23 +71,19 @@ class CheckoutSectionCard extends StatelessWidget {
               child: Row(
                 children: [
                   Container(
-                    width: 42,
-                    height: 42,
+                    width: 32,
+                    height: 32,
                     decoration: BoxDecoration(
-                      color: iconColor,
-                      borderRadius: BorderRadius.circular(13),
+                      color: _iconCircleColor(iconColor),
+                      shape: BoxShape.circle,
                     ),
-                    child: Icon(icon, color: Colors.white, size: 24),
+                    child: Icon(icon, color: iconColor, size: 17),
                   ),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.grey900,
-                      ),
+                      style: HomeDesign.headerStrong.copyWith(fontSize: 15.5),
                     ),
                   ),
                   if (actionLabel != null)
@@ -72,11 +94,7 @@ class CheckoutSectionCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: Text(
                           actionLabel!,
-                          style: const TextStyle(
-                            color: AppColors.primaryOrange,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16,
-                          ),
+                          style: HomeDesign.viewAll.copyWith(fontSize: 13.5),
                         ),
                       ),
                     ),
@@ -85,8 +103,8 @@ class CheckoutSectionCard extends StatelessWidget {
                       isOpen
                           ? Icons.keyboard_arrow_up_rounded
                           : Icons.keyboard_arrow_down_rounded,
-                      color: AppColors.grey900,
-                      size: 26,
+                      color: HomeDesign.inkMuted,
+                      size: 24,
                     ),
                 ],
               ),
@@ -108,11 +126,14 @@ class CheckoutSectionCard extends StatelessWidget {
   }
 }
 
-/// Section heading used above the checkout cards (icon + title + optional
-/// trailing action).
+/// Section header used at the top of the checkout cards: a green icon in a soft
+/// green circle, a bold title and an optional trailing action.
 class CheckoutSectionTitle extends StatelessWidget {
   final IconData icon;
-  final Color iconColor;
+  final Color? _iconColor;
+
+  /// Icon colour; the theme's brand colour unless one is given.
+  Color get iconColor => _iconColor ?? HomeDesign.brandGreen;
   final String title;
   final Widget? trailing;
 
@@ -120,26 +141,32 @@ class CheckoutSectionTitle extends StatelessWidget {
     super.key,
     required this.icon,
     required this.title,
-    this.iconColor = AppColors.primaryOrange,
+    Color? iconColor,
     this.trailing,
-  });
+  }) : _iconColor = iconColor;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 0, 8, 7),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
       child: Row(
         children: [
-          Icon(icon, color: iconColor, size: 16),
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: _iconCircleColor(iconColor),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: iconColor, size: 17),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
-                fontSize: 14.5,
-                fontWeight: FontWeight.w700,
-                color: AppColors.grey900,
-              ),
+              style: HomeDesign.headerStrong.copyWith(fontSize: 15.5),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           if (trailing != null) trailing!,
@@ -149,15 +176,10 @@ class CheckoutSectionTitle extends StatelessWidget {
   }
 }
 
-/// White rounded card used under [CheckoutSectionTitle].
+/// White rounded shadow card used for every checkout section.
 BoxDecoration checkoutCardDecoration() => BoxDecoration(
   color: Colors.white,
-  borderRadius: BorderRadius.circular(12),
-  boxShadow: [
-    BoxShadow(
-      color: Colors.black.withOpacity(0.06),
-      blurRadius: 10,
-      offset: const Offset(0, 2),
-    ),
-  ],
+  borderRadius: HomeDesign.cardRadius,
+  border: Border.all(color: HomeDesign.line),
+  boxShadow: kCheckoutCardShadow,
 );

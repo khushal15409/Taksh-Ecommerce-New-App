@@ -61,7 +61,56 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Shared product / shop links open in the app: the router gets the path
+                 (/p/<id>, /s/<id>), see lib/core/routing/deep_links.dart. -->
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="true" />
+            <!-- App Links: https://taksh-admin.takshallinone.in/p/<id> and /s/<id> open straight
+                 in the app once the server's /.well-known/assetlinks.json lists the app's
+                 signing key (ANDROID_APP_SHA256 in the admin .env). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="taksh-admin.takshallinone.in"
+                    android:pathPrefix="/p/" />
+                <data
+                    android:scheme="https"
+                    android:host="taksh-admin.takshallinone.in"
+                    android:pathPrefix="/s/" />
+            </intent-filter>
+            <!-- "Open in Taksh app" button of the share page: takshapp://open/p/<id> -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="takshapp"
+                    android:host="open" />
+            </intent-filter>
         </activity>
+        <!-- Meta (Facebook) SDK. App ID and Client Token come from the build (META_APP_ID /
+             META_CLIENT_TOKEN, see docs/meta-sdk.md); "0" when not given. The SDK stays asleep:
+             no auto init, no automatic events, no advertising ID, until the app wakes it because
+             admin > Meta SDK is on with the same App ID (lib/core/analytics/meta_events.dart). -->
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="@string/facebook_client_token" />
+        <meta-data
+            android:name="com.facebook.sdk.AutoInitEnabled"
+            android:value="false" />
+        <meta-data
+            android:name="com.facebook.sdk.AutoLogAppEventsEnabled"
+            android:value="false" />
+        <meta-data
+            android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled"
+            android:value="false" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
@@ -94,6 +143,10 @@
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="whatsapp" />
+        </intent>
+        <!-- Voice search: find the phone's speech popup on Android 11+ -->
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>
     </queries>
 </manifest>

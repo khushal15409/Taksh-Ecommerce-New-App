@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
 import 'package:dio/dio.dart';
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/error/exceptions.dart';
@@ -107,6 +108,19 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
 
     if (search != null && search.isNotEmpty) {
       queryParams['search'] = search;
+    }
+
+    // The selected address: the server lists the nearest sellers' products first, and
+    // hides those of sellers who may not sell in this state (it ignores these when it
+    // does not know them, so nothing else changes).
+    final place = DeliveryContext.instance;
+    if (place.latitude != null && place.longitude != null) {
+      queryParams['latitude'] = place.latitude;
+      queryParams['longitude'] = place.longitude;
+    }
+    final pincode = place.pincode;
+    if (pincode != null && RegExp(r'^\d{6}$').hasMatch(pincode) && pincode != '000000') {
+      queryParams['pincode'] = pincode;
     }
 
     final response = await apiClient.get(

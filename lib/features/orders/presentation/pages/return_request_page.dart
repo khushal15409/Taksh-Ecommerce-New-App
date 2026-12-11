@@ -100,10 +100,13 @@ class _ReturnRequestPageState extends State<ReturnRequestPage> {
         appBar: AppBar(
           title: const Text('Return Request'),
           backgroundColor: Theme.of(context).brightness == Brightness.light
-              ? AppColors.primaryOrange
-              : Theme.of(context).appBarTheme.backgroundColor,
-          foregroundColor: Theme.of(context).brightness == Brightness.light
               ? Colors.white
+              : Theme.of(context).appBarTheme.backgroundColor,
+          surfaceTintColor: Theme.of(context).brightness == Brightness.light
+              ? Colors.white
+              : null,
+          foregroundColor: Theme.of(context).brightness == Brightness.light
+              ? const Color(0xFF121212)
               : Theme.of(context).appBarTheme.foregroundColor,
         ),
         body: Form(
@@ -383,7 +386,7 @@ class _ReturnRequestPageState extends State<ReturnRequestPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
+          Icon(
             Icons.account_balance_wallet_rounded,
             size: 20,
             color: AppColors.primaryOrange,

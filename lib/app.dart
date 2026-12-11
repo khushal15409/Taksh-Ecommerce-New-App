@@ -1,3 +1,5 @@
+import 'package:taksh_e_commerce/core/festival/festival_controller.dart';
+import 'package:taksh_e_commerce/core/festival/festival_widgets.dart';
 import 'package:flutter/material.dart' as material;
 import 'package:taksh_e_commerce/core/network/api_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,6 +16,7 @@ import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dar
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/core/routing/app_router.dart';
 import 'package:taksh_e_commerce/core/theme/theme.dart';
+import 'package:taksh_e_commerce/core/theme/app_palette.dart';
 import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_bloc.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_event.dart';
@@ -192,7 +195,10 @@ class TakshECommerceApp extends material.StatelessWidget {
             // Server messages follow the language the customer picked.
             ApiLanguage.code = locale.languageCode;
 
-            return material.MaterialApp.router(
+            // Rebuilt when the admin's App Theme changes (AppThemeController).
+            return material.ListenableBuilder(
+              listenable: AppThemeController.instance,
+              builder: (context, _) => material.MaterialApp.router(
               title: 'TakshAllInOne',
               locale: locale,
               localizationsDelegates: const [
@@ -201,17 +207,20 @@ class TakshECommerceApp extends material.StatelessWidget {
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
               ],
-              supportedLocales: const [
-                material.Locale('en'),
-                material.Locale('hi'),
-              ],
+              // English, Hindi, Gujarati, Marathi (one app_<code>.arb each).
+              supportedLocales: AppLocalizations.supportedLocales,
               debugShowCheckedModeBanner: false,
               theme: AppTheme.lightTheme(),
               darkTheme: AppTheme.darkTheme(),
               themeMode: themeMode,
               routerConfig: router.router,
-              builder: (context, child) =>
-                  AppBackground(child: AppUpdateGate(child: child)),
+              builder: (context, child) => ThemeRebuildScope(
+                child: AppBackground(
+                  // Festival animation over every screen (ignores touches).
+                  child: FestivalLayer(child: AppUpdateGate(child: child)),
+                ),
+              ),
+              ),
             );
           },
         ),
@@ -289,7 +298,9 @@ Future<void> runApp(AppConfig config) async {
 
     // Push notifications (Firebase). Never blocks or fails start-up: without a matching
     // google-services.json it logs and the app runs as before.
-    await PushNotificationService.instance.initialize(
+    // Started now and awaited together with the cached theme below (they do not depend on
+    // each other), so start-up waits for the slowest one instead of all of them in a row.
+    final pushReady = PushNotificationService.instance.initialize(
       apiClient: getIt<ApiClient>(),
       router: getIt<AppRouter>(),
     );
@@ -305,6 +316,15 @@ Future<void> runApp(AppConfig config) async {
             material.WidgetsBinding.instance.runtimeType.toString(),
       },
     );
+
+    // App Theme: apply the last known theme now (no colour flash), then ask the
+    // server for the admin's current choice in the background.
+    await Future.wait<void>([
+      pushReady,
+      AppThemeController.instance.loadCached(),
+      FestivalController.instance.loadCached(),
+    ]);
+    AppThemeController.instance.refresh();
 
     // Run the app
     material.runApp(

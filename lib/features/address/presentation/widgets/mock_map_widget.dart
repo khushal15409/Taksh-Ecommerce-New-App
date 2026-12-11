@@ -235,8 +235,18 @@ class _MockMapWidgetState extends State<MockMapWidget> {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.7),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: const Color(0xFF0E7A32).withOpacity(0.2),
+                  ),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x14000000),
+                      blurRadius: 18,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
@@ -246,14 +256,14 @@ class _MockMapWidgetState extends State<MockMapWidget> {
                       height: 16,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF0E7A32)),
                       ),
                     ),
                     SizedBox(width: 8),
                     Text(
                       'Updating location...',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFF121212),
                         fontSize: 12,
                       ),
                     ),

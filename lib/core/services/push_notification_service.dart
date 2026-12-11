@@ -15,6 +15,7 @@ import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:taksh_e_commerce/features/notifications/domain/entities/app_notification.dart';
 import 'package:taksh_e_commerce/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Runs when a push arrives while the app is in the background or closed. The system
 /// already shows the notification itself (the server sends a `notification` payload), so
@@ -198,7 +199,8 @@ class PushNotificationService with WidgetsBindingObserver {
 
     final open = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      builder: (dialogContext) => AppAlertDialog(
+        iconData: Icons.notifications_active_rounded,
         title: Text(l10n.notificationPermissionTitle),
         content: Text(l10n.notificationPermissionMessage),
         actions: [

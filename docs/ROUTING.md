@@ -27,8 +27,8 @@ Navigation uses **go_router** with a **ShellRoute** for the bottom bar and a cen
 
 | Path | Page | Guest behavior |
 |------|------|----------------|
-| `/home` | `HomePage` | Allowed |
-| `/categories` | `CategoriesPage` | Allowed |
+| `/home` | `HomeModeGate` → `CommonHomePage` or `HomePage` | Allowed |
+| `/categories` | `HomeModeGate` → `CommonCategoriesPage` or `CategoriesPage` | Allowed |
 | `/cart` | `CartPage` | `GuestAuthWall` (in-page) |
 | `/orders` | `OrdersPage` | `GuestAuthWall` (in-page) |
 | `/profile` | `ProfilePage` | `GuestAuthWall` (in-page) |
@@ -37,6 +37,8 @@ Query helpers:
 
 - Home delivery mode: `AppRoutes.homeWithDelivery('standard'|'quick'|'services')` → `/home?delivery=...`
 - Categories: `AppRoutes.categoriesToCategory(id, subcategoryId:, deliveryType:)`
+
+`HomeModeGate` follows the remote `home_mode` switch (`HomeModeCubit`); legacy unless the server says `common`. In common mode `/home?delivery=services` opens ServicesPage, and other `delivery` values are ignored. See [features/COMMON_HOME.md](features/COMMON_HOME.md).
 
 `MainShell` hosts the bottom nav and provides shared cubits/blocs used by tabs.
 
@@ -91,7 +93,8 @@ Widget: `lib/core/widgets/guest_auth_wall.dart`
 
 | Constant | Path | Page |
 |----------|------|------|
-| `search` | `/search` | SearchPage |
+| `search` | `/search` | `HomeModeGate` → CommonSearchPage (`?q=`) or SearchPage |
+| `ServicesPage.route` | `/services` | ServicesPage (home services) |
 | product details | `/products/:id` (see `AppRoutes`) | ProductDetailsPage |
 | view-all / express products | helpers in `AppRoutes` | ViewAll / ExpressProductsPage |
 

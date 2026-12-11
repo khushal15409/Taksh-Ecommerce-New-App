@@ -7,6 +7,7 @@ import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_cubit.dar
 import 'package:taksh_e_commerce/features/cart/presentation/cubit/cart_state.dart';
 import 'package:taksh_e_commerce/features/cart/presentation/utils/guest_cart_guard.dart';
 import 'package:taksh_e_commerce/features/home/domain/entities/product_variant_info.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 
 /// Bottom sheet for selecting a product variant before adding to cart.
 /// Inspired by Blinkit's variant selection flow.
@@ -178,8 +179,21 @@ class _VariantTile extends StatelessWidget {
       ? CartCubit.deliveryTypeExpress
       : CartCubit.deliveryTypeStandard;
 
+  /// Variants whose "Add" tap is being checked (Go Live) before the cart call:
+  /// a spinner shows from the tap on and more taps are ignored.
+  static final ValueNotifier<Set<String>> _pending = ValueNotifier<Set<String>>(<String>{});
+
+  String get _pendingKey => '${variant.id}|$_deliveryType';
+
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: _pending,
+      builder: (context, pending, _) => _buildTile(context, pending.contains(_pendingKey)),
+    );
+  }
+
+  Widget _buildTile(BuildContext context, bool tapPending) {
     return BlocBuilder<CartCubit, CartState>(
       builder: (context, cartState) {
         final cart = _getCartFromState(cartState);
@@ -298,7 +312,7 @@ class _VariantTile extends StatelessWidget {
                 )
               else
                 isSellable
-                    ? _buildAddButton(context, isLoading: isLoading)
+                    ? _buildAddButton(context, isLoading: isLoading || tapPending)
                     : _buildOutOfStockButton(),
             ],
           ),
@@ -343,7 +357,7 @@ class _VariantTile extends StatelessWidget {
             border: Border.all(color: AppColors.secondaryGreen, width: 1.5),
           ),
           child: isLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 16,
                   height: 16,
                   child: CircularProgressIndicator(
@@ -353,7 +367,7 @@ class _VariantTile extends StatelessWidget {
                     ),
                   ),
                 )
-              : const Text(
+              : Text(
                   'ADD',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -378,8 +392,8 @@ class _VariantTile extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minWidth: 72),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF43A047), Color(0xFF2F7A4B)],
+        gradient: LinearGradient(
+          colors: [HomeDesign.ctaLight, AppColors.secondaryGreen],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -473,13 +487,22 @@ class _VariantTile extends StatelessWidget {
   }
 
   Future<void> _addToCart(BuildContext context) async {
+    final key = _pendingKey;
+    if (_pending.value.contains(key)) return;
     if (!ensureLoggedInForCart(context)) return;
 
-    // Go Live: the shop must deliver to the customer's pincode / address.
-    if (!await GoLiveGuard.ensureCanBuy(context, variantId: variant.id)) return;
-    if (!context.mounted) return;
-
+    // Taken before the check: the tile may be rebuilt while it runs.
     final cartCubit = context.read<CartCubit>();
+    _pending.value = {..._pending.value, key};
+    final bool canBuy;
+    try {
+      // Go Live: the shop must deliver to the customer's pincode / address.
+      canBuy = await GoLiveGuard.ensureCanBuy(context, variantId: variant.id);
+    } finally {
+      _pending.value = {..._pending.value}..remove(key);
+    }
+    if (!canBuy) return;
+
     final cart = _getCartFromState(cartCubit.state);
 
     // Check if this variant already exists in the cart

@@ -1,8 +1,9 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/cart_item.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/extra_charge.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_bloc.dart';
@@ -37,11 +38,18 @@ class SelectItemsPage extends StatelessWidget {
     });
 
     return Scaffold(
+      backgroundColor: AppBackground.scaffold(context, const Color(0xFFF4F7F4)),
       appBar: AppBar(
-        title: const Text('Select Items'),
+        title: Text(
+          'Select Items',
+          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
+        ),
         centerTitle: false,
-        backgroundColor: AppColors.primaryOrange,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        foregroundColor: HomeDesign.ink,
+        elevation: 0,
+        scrolledUnderElevation: 0,
         actions: [
           BlocBuilder<CheckoutBloc, CheckoutState>(
             builder: (context, state) {
@@ -60,9 +68,12 @@ class SelectItemsPage extends StatelessWidget {
                       );
                     }
                   },
+                  style: TextButton.styleFrom(
+                    foregroundColor: HomeDesign.brandGreen,
+                  ),
                   child: Text(
                     allSelected ? 'Deselect All' : 'Select All',
-                    style: const TextStyle(color: Colors.white),
+                    style: HomeDesign.viewAll,
                   ),
                 );
               }
@@ -72,21 +83,42 @@ class SelectItemsPage extends StatelessWidget {
         ],
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: IndiaGradients.subtleTricolor,
+        decoration: BoxDecoration(
+          color: AppBackground.scaffold(context, const Color(0xFFF4F7F4)),
         ),
         child: BlocBuilder<CheckoutBloc, CheckoutState>(
           builder: (context, state) {
             if (state is ItemsSelectionLoaded) {
               if (state.allItems.isEmpty) {
-                return const Center(child: Text('No items in cart'));
+                return Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 76,
+                        height: 76,
+                        decoration: BoxDecoration(
+                          color: HomeDesign.brandGreenSoft,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.shopping_bag_outlined,
+                          size: 34,
+                          color: HomeDesign.brandGreen,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Text('No items in cart', style: HomeDesign.headerStrong),
+                    ],
+                  ),
+                );
               }
 
               return Column(
                 children: [
                   Expanded(
                     child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
                       itemCount: state.allItems.length,
                       itemBuilder: (context, index) {
                         final item = state.allItems[index];
@@ -111,7 +143,9 @@ class SelectItemsPage extends StatelessWidget {
               );
             }
 
-            return const Center(child: CircularProgressIndicator());
+            return Center(
+              child: CircularProgressIndicator(color: HomeDesign.brandGreen),
+            );
           },
         ),
       ),
@@ -123,16 +157,17 @@ class SelectItemsPage extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 8,
-            offset: const Offset(0, -2),
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 18,
+            offset: const Offset(0, -4),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -146,17 +181,14 @@ class SelectItemsPage extends StatelessWidget {
                     children: [
                       Text(
                         '${state.selectedItems.items.length} items selected',
-                        style: Theme.of(context).textTheme.bodyMedium,
+                        style: HomeDesign.caption.copyWith(fontSize: 12.5),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 2),
                       Text(
                         '₹${state.selectedItems.subtotal.toStringAsFixed(2)}',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryOrange,
-                        ),
+                        style: HomeDesign.price.copyWith(fontSize: 20),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -174,11 +206,20 @@ class SelectItemsPage extends StatelessWidget {
                         }
                       : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryOrange,
+                    backgroundColor: HomeDesign.brandGreen,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 32,
-                      vertical: 16,
+                    disabledBackgroundColor:
+                        HomeDesign.brandGreen.withOpacity(0.45),
+                    disabledForegroundColor: Colors.white,
+                    elevation: 0,
+                    minimumSize: const Size(0, 50),
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
+                    textStyle: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                   child: const Text('Continue'),

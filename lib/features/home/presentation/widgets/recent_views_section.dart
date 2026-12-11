@@ -40,7 +40,7 @@ class RecentViewsSection extends StatelessWidget {
                     ),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.history_rounded,
                     size: 18,
                     color: AppColors.primaryOrange,
@@ -69,7 +69,12 @@ class RecentViewsSection extends StatelessWidget {
               separatorBuilder: (context, index) => const SizedBox(width: 10),
               itemBuilder: (context, index) {
                 final product = recentViews[index];
+                // 3 cards across the screen (padding 16 + 16, gap 10).
+                final cardWidth =
+                    ((MediaQuery.sizeOf(context).width - 32 - 10 * 2) / 3)
+                        .clamp(90.0, 400.0);
                 return _RecentViewCard(
+                  width: cardWidth,
                   product: product,
                   onTap: () => onProductTap(product.id),
                 );
@@ -86,8 +91,10 @@ class RecentViewsSection extends StatelessWidget {
 class _RecentViewCard extends StatelessWidget {
   final RecentView product;
   final VoidCallback onTap;
+  final double width;
 
   const _RecentViewCard({
+    this.width = 120,
     required this.product,
     required this.onTap,
   });
@@ -99,7 +106,7 @@ class _RecentViewCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Container(
-        width: 120,
+        width: width,
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(14),
@@ -156,7 +163,7 @@ class _RecentViewCard extends StatelessWidget {
                         ),
                         child: Text(
                           '${AppConstants.currencySymbol}${formatRupees(product.price)}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: AppColors.primaryOrange,
@@ -206,7 +213,7 @@ class _RecentViewCard extends StatelessWidget {
         placeholder: (context, url) => Container(
           height: 85,
           color: isDark ? Colors.grey.withOpacity(0.2) : AppColors.grey100,
-          child: const Center(
+          child: Center(
             child: CircularProgressIndicator(
               strokeWidth: 2,
               valueColor: AlwaysStoppedAnimation<Color>(

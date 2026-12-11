@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/money_format.dart';
 import 'package:taksh_e_commerce/features/cart/domain/entities/cart_item.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
@@ -58,8 +58,9 @@ class MultiOrderNotice extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(10, 10, 10, 4),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.primaryOrange.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(10),
+        color: const Color(0xFFFFF7F0),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: HomeDesign.orange.withOpacity(0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,18 +68,27 @@ class MultiOrderNotice extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
-                Icons.call_split_rounded,
-                size: 18,
-                color: AppColors.primaryOrange,
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: HomeDesign.orange.withOpacity(0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.call_split_rounded,
+                  size: 16,
+                  color: HomeDesign.orangeDark,
+                ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  l10n.checkoutSplitNotice(groups.length),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    l10n.checkoutSplitNotice(groups.length),
+                    style: HomeDesign.productName.copyWith(fontSize: 13),
+                  ),
                 ),
               ),
             ],
@@ -97,14 +107,18 @@ class MultiOrderNotice extends StatelessWidget {
                             groups[i].vendorName!.isNotEmpty)
                           groups[i].vendorName!,
                       ].join(' · '),
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: HomeDesign.caption.copyWith(
+                        color: HomeDesign.inkSoft,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     '${l10n.itemsCount(groups[i].itemsCount)} · ₹${formatRupees(groups[i].subtotal)}',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                    style: HomeDesign.caption.copyWith(
+                      color: HomeDesign.ink,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ],
               ),

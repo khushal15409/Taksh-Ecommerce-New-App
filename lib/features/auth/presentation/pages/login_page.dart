@@ -5,15 +5,15 @@ import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:taksh_e_commerce/core/constants/app_constants.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/animated_backdrop.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
-import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
 import 'package:taksh_e_commerce/core/utils/validators.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_event.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
+import 'package:taksh_e_commerce/features/referral/presentation/widgets/login_referral_field.dart';
 
 /// Login page with phone number input
 /// Uses global AuthBloc - no local BlocProvider needed
@@ -108,350 +108,465 @@ class _LoginPageState extends State<LoginPage> {
           }
         },
         builder: (context, state) {
-          return FestiveAuthBackground(
+          final isDark = theme.brightness == Brightness.dark;
+          final surface = isDark ? theme.cardColor : Colors.white;
+          final inkColor =
+              isDark ? theme.colorScheme.onSurface : HomeDesign.ink;
+          final inkSoftColor = isDark
+              ? theme.colorScheme.onSurface.withOpacity(0.75)
+              : HomeDesign.inkSoft;
+          final borderColor =
+              isDark ? Colors.white.withOpacity(0.12) : HomeDesign.line;
+
+          return Container(
+            width: double.infinity,
+            height: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: isDark
+                    ? [
+                        HomeDesign.brandGreenDark.withOpacity(0.45),
+                        theme.scaffoldBackgroundColor,
+                        theme.scaffoldBackgroundColor,
+                      ]
+                    : const [
+                        Color(0xFFD6F1DC),
+                        Color(0xFFF1FAF2),
+                        Color(0xFFF4F7F4),
+                      ],
+                stops: const [0.0, 0.38, 1.0],
+              ),
+            ),
             child: SafeArea(
               child: Stack(
                 children: [
                   SingleChildScrollView(
-                padding: const EdgeInsets.all(AppConstants.defaultPadding),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(height: size.height * 0.08),
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(height: size.height * 0.06),
 
-                      // App Logo — same as splash screen
-                      Center(
-                        child: FadeSlideIn(
-                          offset: -16,
-                          child: Container(
-                          padding: const EdgeInsets.all(18),
-                          decoration: BoxDecoration(
-                            color: theme.brightness == Brightness.light
-                                ? Colors.white.withOpacity(0.75)
-                                : Colors.black.withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(28),
-                            border: Border.all(
-                              color: theme.brightness == Brightness.light
-                                  ? Colors.white.withOpacity(0.6)
-                                  : Colors.white.withOpacity(0.2),
-                              width: 1.2,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color:
-                                    AppColors.primaryOrange.withOpacity(0.18),
-                                blurRadius: 28,
-                                spreadRadius: 2,
-                                offset: const Offset(0, 10),
-                              ),
-                              BoxShadow(
-                                color:
-                                    AppColors.secondaryGreen.withOpacity(0.12),
-                                blurRadius: 20,
-                                spreadRadius: 1,
-                                offset: const Offset(0, -6),
-                              ),
-                            ],
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(28),
-                            child: Image.asset(
-                              'assets/images/logo/taksh_logo.png',
-                              filterQuality: FilterQuality.high,
-                              width: 160,
-                              height: 120,
-                              fit: BoxFit.contain,
-                            ),
-                          ),
-                        ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-
-                      // "Made in India" tagline — same as splash screen
-                      Center(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.brightness == Brightness.light
-                                ? Colors.white.withOpacity(0.9)
-                                : theme.cardColor.withOpacity(0.8),
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
-                                blurRadius: 10,
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.primaryOrange,
-                                  shape: BoxShape.circle,
+                          // App logo on a white rounded card
+                          Center(
+                            child: FadeSlideIn(
+                              offset: -16,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 26,
+                                  vertical: 20,
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                AppLocalizations.of(context)!.madeInIndia,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: theme.textTheme.bodyMedium?.color,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.secondaryGreen,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: AppConstants.largePadding * 2),
-
-                      // Login Card
-                      FadeSlideIn(
-                        delay: const Duration(milliseconds: 250),
-                        child: Container(
-                        padding: const EdgeInsets.all(24),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(28),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.08),
-                              blurRadius: 20,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            // Title with tricolor underline
-                            Text(
-                              AppLocalizations.of(context)!.login,
-                              style: theme.textTheme.headlineSmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Container(
-                              height: 4,
-                              width: 60,
-                              decoration: BoxDecoration(
-                                gradient: IndiaGradients.cardAccentGradient,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
-                            ),
-                            const SizedBox(height: AppConstants.smallPadding),
-
-                            Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.enterPhoneDescription,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.textTheme.bodyMedium?.color,
-                              ),
-                            ),
-
-                            const SizedBox(
-                              height: AppConstants.defaultPadding * 1.5,
-                            ),
-
-                            // Phone number input with tricolor focus
-                            TextFormField(
-                              controller: _phoneController,
-                              keyboardType: TextInputType.phone,
-                              maxLength: AppConstants.phoneLength,
-                              enabled: !_isLoading,
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly,
-                                LengthLimitingTextInputFormatter(
-                                  AppConstants.phoneLength,
-                                ),
-                              ],
-                              decoration: InputDecoration(
-                                hintText: AppLocalizations.of(
-                                  context,
-                                )!.phoneNumber,
-                                filled: true,
-                                fillColor: AppColors.grey50,
-                                prefixIcon: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Container(
-                                      margin: const EdgeInsets.fromLTRB(
-                                        10,
-                                        10,
-                                        8,
-                                        10,
-                                      ),
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        gradient: festiveOrangeGradient,
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: const Icon(
-                                        Icons.phone_rounded,
-                                        color: Colors.white,
-                                        size: 18,
-                                      ),
+                                decoration: BoxDecoration(
+                                  color: surface,
+                                  borderRadius: BorderRadius.circular(24),
+                                  border: Border.all(color: borderColor),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x1F0E7A32),
+                                      blurRadius: 28,
+                                      offset: Offset(0, 10),
                                     ),
-                                    Text(
-                                      '+91',
-                                      style: theme.textTheme.bodyMedium
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w700,
-                                          ),
+                                    BoxShadow(
+                                      color: Color(0x0A000000),
+                                      blurRadius: 6,
+                                      offset: Offset(0, 2),
                                     ),
-                                    const SizedBox(width: 8),
                                   ],
                                 ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(16),
+                                child: Image.asset(
+                                  HomeDesign.logoAsset,
+                                  filterQuality: FilterQuality.high,
+                                  width: 196,
+                                  height: 66,
+                                  fit: BoxFit.contain,
                                 ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                  borderSide: BorderSide(
-                                    color: theme.dividerColor,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                  borderSide: const BorderSide(
-                                    color: AppColors.primaryOrange,
-                                    width: 2,
-                                  ),
-                                ),
-                                counterText: '',
                               ),
-                              validator: (value) => Validators.getPhoneError(
-                                context,
-                                value ?? '',
-                              ),
-                              textInputAction: TextInputAction.done,
-                              onFieldSubmitted: (_) => _handleSendOtp(context),
                             ),
+                          ),
+                          const SizedBox(height: 14),
 
-                            const SizedBox(
-                              height: AppConstants.defaultPadding * 1.5,
-                            ),
-
-                            // Send OTP button
-                            FestiveGradientButton(
-                              onPressed: _isLoading
-                                  ? null
-                                  : () => _handleSendOtp(context),
-                              child: _isLoading
-                                  ? const SizedBox(
-                                      height: 20,
-                                      width: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                              Colors.white,
-                                            ),
-                                      ),
-                                    )
-                                  : Text(
-                                      AppLocalizations.of(context)!.sendOtp,
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                            ),
-                          ],
-                        ),
-                        ),
-                      ),
-
-                      const SizedBox(height: AppConstants.defaultPadding),
-
-                      // ── Browse as Guest ──────────────────────────────────
-                      // Only show when login is not mandatory (i.e. user
-                      // navigated here voluntarily, not via a route guard).
-                      if (widget.redirectAfter == null) ...[
-                        Row(
-                          children: [
-                            const Expanded(child: Divider()),
-                            Padding(
+                          // "Made in India" tagline pill
+                          Center(
+                            child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
+                                horizontal: 16,
+                                vertical: 7,
                               ),
-                              child: Text(
-                                'or',
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: AppColors.grey500,
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? theme.cardColor.withOpacity(0.85)
+                                    : Colors.white.withOpacity(0.92),
+                                borderRadius: BorderRadius.circular(
+                                  HomeDesign.radiusPill,
+                                ),
+                                border: Border.all(
+                                  color: isDark
+                                      ? borderColor
+                                      : HomeDesign.searchBorder,
+                                ),
+                                boxShadow: HomeDesign.softShadow,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 7,
+                                    height: 7,
+                                    decoration: BoxDecoration(
+                                      color: HomeDesign.orange,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    AppLocalizations.of(context)!.madeInIndia,
+                                    style: HomeDesign.headerSmall.copyWith(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: inkSoftColor,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    width: 7,
+                                    height: 7,
+                                    decoration: BoxDecoration(
+                                      color: HomeDesign.brandGreen,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 28),
+
+                          // Login card
+                          FadeSlideIn(
+                            delay: const Duration(milliseconds: 250),
+                            child: Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                18,
+                                20,
+                                18,
+                                20,
+                              ),
+                              decoration: BoxDecoration(
+                                color: surface,
+                                borderRadius: HomeDesign.cardRadius,
+                                border: Border.all(color: borderColor),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Color(0x14000000),
+                                    blurRadius: 18,
+                                    offset: Offset(0, 6),
+                                  ),
+                                ],
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  // Title with a green icon badge
+                                  Row(
+                                    children: [
+                                      Container(
+                                        width: 34,
+                                        height: 34,
+                                        decoration: BoxDecoration(
+                                          color: HomeDesign.brandGreenSoft,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(
+                                          Icons.lock_outline_rounded,
+                                          size: 18,
+                                          color: HomeDesign.brandGreen,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Text(
+                                          AppLocalizations.of(context)!.login,
+                                          style:
+                                              HomeDesign.headerStrong.copyWith(
+                                            fontSize: 22,
+                                            color: inkColor,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+
+                                  Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.enterPhoneDescription,
+                                    style: HomeDesign.body.copyWith(
+                                      color: inkSoftColor,
+                                    ),
+                                  ),
+
+                                  const SizedBox(height: 20),
+
+                                  // Phone number input with +91 prefix chip
+                                  TextFormField(
+                                    controller: _phoneController,
+                                    keyboardType: TextInputType.phone,
+                                    maxLength: AppConstants.phoneLength,
+                                    enabled: !_isLoading,
+                                    inputFormatters: [
+                                      FilteringTextInputFormatter.digitsOnly,
+                                      LengthLimitingTextInputFormatter(
+                                        AppConstants.phoneLength,
+                                      ),
+                                    ],
+                                    style: HomeDesign.headerStrong.copyWith(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.8,
+                                      color: inkColor,
+                                    ),
+                                    decoration: InputDecoration(
+                                      hintText: AppLocalizations.of(
+                                        context,
+                                      )!.phoneNumber,
+                                      hintStyle: HomeDesign.searchHint,
+                                      filled: true,
+                                      fillColor: surface,
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                        vertical: 16,
+                                        horizontal: 12,
+                                      ),
+                                      prefixIcon: Padding(
+                                        padding: const EdgeInsets.fromLTRB(
+                                          8,
+                                          0,
+                                          10,
+                                          0,
+                                        ),
+                                        child: Container(
+                                          padding:
+                                              const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 9,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: HomeDesign.brandGreenSoft,
+                                            borderRadius:
+                                                BorderRadius.circular(10),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Icon(
+                                                Icons.phone_rounded,
+                                                color: HomeDesign.brandGreen,
+                                                size: 16,
+                                              ),
+                                              const SizedBox(width: 6),
+                                              Text(
+                                                '+91',
+                                                style: HomeDesign.headerStrong
+                                                    .copyWith(
+                                                  fontSize: 14.5,
+                                                  color: HomeDesign
+                                                      .brandGreenDark,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                        borderSide: BorderSide(
+                                          color: isDark
+                                              ? borderColor
+                                              : HomeDesign.searchBorder,
+                                        ),
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                        borderSide: BorderSide(
+                                          color: isDark
+                                              ? borderColor
+                                              : HomeDesign.searchBorder,
+                                        ),
+                                      ),
+                                      disabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                        borderSide: BorderSide(
+                                          color: borderColor,
+                                        ),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                        borderSide: BorderSide(
+                                          color: HomeDesign.brandGreen,
+                                          width: 1.6,
+                                        ),
+                                      ),
+                                      errorBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                        borderSide: const BorderSide(
+                                          color: HomeDesign.discountRed,
+                                        ),
+                                      ),
+                                      focusedErrorBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                        borderSide: const BorderSide(
+                                          color: HomeDesign.discountRed,
+                                          width: 1.6,
+                                        ),
+                                      ),
+                                      counterText: '',
+                                    ),
+                                    validator: (value) =>
+                                        Validators.getPhoneError(
+                                      context,
+                                      value ?? '',
+                                    ),
+                                    textInputAction: TextInputAction.done,
+                                    onFieldSubmitted: (_) =>
+                                        _handleSendOtp(context),
+                                  ),
+
+                                  // Refer & earn: a friend's code (only while it is on).
+                                  LoginReferralField(enabled: !_isLoading),
+
+                                  const SizedBox(height: 20),
+
+                                  // Send OTP button
+                                  SizedBox(
+                                    height: 52,
+                                    child: ElevatedButton(
+                                      onPressed: _isLoading
+                                          ? null
+                                          : () => _handleSendOtp(context),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: HomeDesign.brandGreen,
+                                        foregroundColor: Colors.white,
+                                        disabledBackgroundColor: HomeDesign
+                                            .brandGreen
+                                            .withOpacity(0.6),
+                                        disabledForegroundColor: Colors.white,
+                                        elevation: 0,
+                                        shadowColor: Colors.transparent,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                        ),
+                                      ),
+                                      child: _isLoading
+                                          ? const SizedBox(
+                                              height: 20,
+                                              width: 20,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                                valueColor:
+                                                    AlwaysStoppedAnimation<
+                                                        Color>(
+                                                  Colors.white,
+                                                ),
+                                              ),
+                                            )
+                                          : Text(
+                                              AppLocalizations.of(
+                                                context,
+                                              )!.sendOtp,
+                                              style: HomeDesign.headerStrong
+                                                  .copyWith(
+                                                fontSize: 15.5,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 18),
+
+                          // ── Browse as Guest ──────────────────────────────
+                          // Only show when login is not mandatory (i.e. user
+                          // navigated here voluntarily, not via a route guard).
+                          if (widget.redirectAfter == null) ...[
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Divider(color: borderColor),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
+                                  child: Text(
+                                    'or',
+                                    style: HomeDesign.caption,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Divider(color: borderColor),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              height: 52,
+                              child: OutlinedButton.icon(
+                                onPressed: () => _handleBrowseAsGuest(context),
+                                icon: const Icon(
+                                  Icons.explore_rounded,
+                                  size: 20,
+                                ),
+                                label: Text(
+                                  'Browse as Guest',
+                                  style: HomeDesign.headerStrong.copyWith(
+                                    fontSize: 15,
+                                    color: HomeDesign.brandGreen,
+                                  ),
+                                ),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: HomeDesign.brandGreen,
+                                  backgroundColor: surface,
+                                  side: BorderSide(
+                                    color: HomeDesign.brandGreen,
+                                    width: 1.2,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
                                 ),
                               ),
                             ),
-                            const Expanded(child: Divider()),
+                            const SizedBox(height: 16),
                           ],
-                        ),
-                        const SizedBox(height: AppConstants.smallPadding),
-                        OutlinedButton.icon(
-                          onPressed: () => _handleBrowseAsGuest(context),
-                          icon: const Icon(Icons.explore_rounded),
-                          label: const Text('Browse as Guest'),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.grey700,
-                            side: const BorderSide(color: AppColors.grey300),
-                            padding: const EdgeInsets.symmetric(
-                              vertical: AppConstants.defaultPadding,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
+
+                          // Terms and conditions
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Text(
+                              AppLocalizations.of(context)!.termsAndPrivacy,
+                              style: HomeDesign.caption.copyWith(
+                                height: 1.4,
+                              ),
+                              textAlign: TextAlign.center,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: AppConstants.smallPadding),
-                      ],
 
-                      // Terms and conditions
-                      Text(
-                        AppLocalizations.of(context)!.termsAndPrivacy,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.textTheme.bodyMedium?.color,
-                        ),
-                        textAlign: TextAlign.center,
+                          const SizedBox(height: 24),
+                        ],
                       ),
-
-                      const SizedBox(height: AppConstants.defaultPadding * 2),
-
-                      // Bottom tricolor stripe
-                      Center(
-                        child: Container(
-                          width: 100,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            gradient: IndiaGradients.tricolorHorizontal,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
                   // ── Cancel button (top-left, on top of scroll content) ──
                   // Shown when the user was redirected here from a
                   // GuestAuthWall or inline auth guard (redirectAfter != null).
@@ -470,9 +585,9 @@ class _LoginPageState extends State<LoginPage> {
                           Navigator.of(context).pop();
                         },
                         style: IconButton.styleFrom(
-                          backgroundColor: Theme.of(context)
-                              .cardColor
-                              .withOpacity(0.9),
+                          backgroundColor: surface,
+                          foregroundColor: inkColor,
+                          side: BorderSide(color: borderColor),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -481,8 +596,8 @@ class _LoginPageState extends State<LoginPage> {
                         tooltip: AppLocalizations.of(context)!.loginCancelButton,
                       ),
                     ),
-            ],
-          ),
+                ],
+              ),
             ),
           );
         },

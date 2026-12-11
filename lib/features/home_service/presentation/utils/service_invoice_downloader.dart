@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:taksh_e_commerce/features/home_service/domain/usecases/courier_usecases.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Downloads the invoice PDF of a paid booking and opens it.
 ///
@@ -25,31 +27,28 @@ Future<void> downloadServiceInvoice(
     useRootNavigator: true,
     builder: (_) => PopScope(
       canPop: false,
-      child: AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      child: AppAlertDialog(
+        iconData: Icons.receipt_long_rounded,
         title: const Text('Downloading invoice'),
         content: ValueListenableBuilder<double>(
           valueListenable: progress,
           builder: (_, value, __) => Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.receipt_long_rounded,
-                size: 48,
-                color: AppColors.primaryOrange,
-              ),
-              const SizedBox(height: 16),
               Text(
                 'Booking #$bookingNumber',
-                style: const TextStyle(fontWeight: FontWeight.w600),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 16),
-              LinearProgressIndicator(
-                value: value > 0 ? value : null,
-                minHeight: 6,
-                backgroundColor: Colors.grey.shade300,
-                valueColor: const AlwaysStoppedAnimation<Color>(
-                  AppColors.primaryOrange,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(
+                  value: value > 0 ? value : null,
+                  minHeight: 8,
+                  backgroundColor: HomeDesign.brandGreenSoft,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    HomeDesign.brandGreen,
+                  ),
                 ),
               ),
             ],

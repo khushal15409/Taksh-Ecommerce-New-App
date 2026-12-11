@@ -14,6 +14,7 @@ import 'package:taksh_e_commerce/features/cart/presentation/widgets/variant_sele
 import 'package:taksh_e_commerce/features/home/domain/entities/product_variant_info.dart';
 import 'package:taksh_e_commerce/features/product/domain/usecases/get_ecommerce_product_details.dart';
 import 'package:taksh_e_commerce/features/product/domain/usecases/get_products.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 
 enum ProductAddToCartButtonStyle { elevatedWhite, outlinedGreen }
 
@@ -95,6 +96,14 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
   /// Whether we're currently fetching product details
   bool _isFetchingVariant = false;
+
+  /// The running variant lookup, so a tap during it waits for it instead of
+  /// giving up (which needed a second tap).
+  Future<bool>? _variantFetch;
+
+  /// An "Add" tap is being handled (availability check, variant lookup...):
+  /// the button shows a spinner at once and further taps are ignored.
+  bool _addInProgress = false;
 
   /// Variants discovered via product-details API for homepage products
   /// where the dashboard API doesn't include a variants array.
@@ -276,6 +285,8 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
   @override
   void initState() {
     super.initState();
+    // The Go Live answer is asked with the other cards on screen, so the tap is instant.
+    GoLiveGuard.warm(widget.productId);
     _discoverVariantsIfNeeded();
   }
 
@@ -283,6 +294,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
   void didUpdateWidget(covariant ProductAddToCartButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.productId != widget.productId) {
+      GoLiveGuard.warm(widget.productId);
       _discoveredVariants = null;
       _discoverVariantsIfNeeded();
     }
@@ -311,10 +323,19 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
     await _fetchVariantsFromDetails(showErrors: false);
   }
 
-  Future<bool> _fetchVariantsFromDetails({required bool showErrors}) async {
-    if (_isFetchingVariant) {
-      return _discoveredVariants != null;
-    }
+  Future<bool> _fetchVariantsFromDetails({required bool showErrors}) {
+    // A lookup is already running (e.g. the background one started with the
+    // card): wait for its answer rather than reporting "not found".
+    final running = _variantFetch;
+    if (running != null) return running;
+    final future = _fetchVariantsFromDetailsNow(showErrors: showErrors);
+    _variantFetch = future;
+    return future.whenComplete(() {
+      if (identical(_variantFetch, future)) _variantFetch = null;
+    });
+  }
+
+  Future<bool> _fetchVariantsFromDetailsNow({required bool showErrors}) async {
 
     if (mounted) {
       setState(() => _isFetchingVariant = true);
@@ -465,6 +486,11 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
     }
 
     return BlocBuilder<CartCubit, CartState>(
+      // Only a change that concerns THIS product rebuilds it (one add emits several
+      // states and every card on screen listens). The card's own changes (variants
+      // found, a tap in progress) rebuild it through setState as before.
+      buildWhen: (previous, current) =>
+          _cartViewKey(previous) != _cartViewKey(current),
       builder: (context, cartState) {
         final cart = _getCartFromState(cartState);
 
@@ -497,7 +523,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
           // No items in cart yet – show "ADD / X options"
           return _buildAddButton(
             context,
-            isLoading: _isFetchingVariant,
+            isLoading: _isFetchingVariant || _addInProgress,
             showOptionsCount: true,
           );
         }
@@ -532,10 +558,42 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
         return _buildAddButton(
           context,
-          isLoading: isCartLoading || _isFetchingVariant,
+          isLoading: isCartLoading || _isFetchingVariant || _addInProgress,
         );
       },
     );
+  }
+
+  /// Everything [build] reads from a cart state for this product: whether there is a cart,
+  /// this product's lines (id, variant, quantity, delivery type) and whether one of them
+  /// is being added / updated / removed. Equal keys build the same button.
+  String _cartViewKey(CartState state) {
+    final cart = _getCartFromState(state);
+    if (cart == null) return 'none';
+
+    final variantIds = <int>{
+      ...?_effectiveVariants?.map((v) => v.id),
+      if (_effectiveVariantId != null) _effectiveVariantId!,
+    };
+    final lines = cart.items
+        .where((item) => variantIds.contains(item.productVariantId))
+        .toList();
+    final buffer = StringBuffer('cart');
+    for (final item in lines) {
+      buffer.write('|${item.id}:${item.productVariantId}:${item.qty}:${item.isExpress30}');
+    }
+
+    final busy = switch (state) {
+      AddingToCart(:final productVariantId, :final deliveryType) =>
+        variantIds.contains(productVariantId) ? 'add:$productVariantId:$deliveryType' : '',
+      UpdatingCartItem(:final cartItemId) =>
+        lines.any((item) => item.id == cartItemId) ? 'upd:$cartItemId' : '',
+      RemovingFromCart(:final cartItemId) =>
+        lines.any((item) => item.id == cartItemId) ? 'rm:$cartItemId' : '',
+      _ => '',
+    };
+    buffer.write('#$busy');
+    return buffer.toString();
   }
 
   /// Get cart from various state types (including loading states that preserve cart)
@@ -792,20 +850,20 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isOutlinedGreen
-              ? const [Color(0xFF43A047), Color(0xFF2F7A4B)]
+              ? [HomeDesign.ctaLight, AppColors.secondaryGreen]
               : [AppColors.primaryOrange, AppColors.primaryOrangeDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(isOutlinedGreen ? 17 : 12),
         border: isOutlinedGreen
-            ? Border.all(color: const Color(0xFF2F7A4B), width: 1.5)
+            ? Border.all(color: AppColors.secondaryGreen, width: 1.5)
             : null,
         boxShadow: [
           BoxShadow(
             color:
                 (isOutlinedGreen
-                        ? const Color(0xFF2F7A4B)
+                        ? AppColors.secondaryGreen
                         : AppColors.primaryOrange)
                     .withValues(alpha: 0.35),
             blurRadius: 6,
@@ -896,20 +954,20 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: isOutlinedGreen
-                ? const [Color(0xFF43A047), Color(0xFF2F7A4B)]
+                ? [HomeDesign.ctaLight, AppColors.secondaryGreen]
                 : [AppColors.primaryOrange, AppColors.primaryOrangeDark],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
           borderRadius: BorderRadius.circular(isOutlinedGreen ? 17 : 12),
           border: isOutlinedGreen
-              ? Border.all(color: const Color(0xFF2F7A4B), width: 1.5)
+              ? Border.all(color: AppColors.secondaryGreen, width: 1.5)
               : null,
           boxShadow: [
             BoxShadow(
               color:
                   (isOutlinedGreen
-                          ? const Color(0xFF2F7A4B)
+                          ? AppColors.secondaryGreen
                           : AppColors.primaryOrange)
                       .withValues(alpha: 0.35),
               blurRadius: 6,
@@ -984,11 +1042,31 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
   /// Add item to cart - fetches variant ID if not available
   Future<void> _addToCart() async {
+    if (_addInProgress) return;
     if (!ensureLoggedInForCart(context)) return;
 
+    // Taken now: the card may be rebuilt while the checks below run.
+    final cartCubit = context.read<CartCubit>();
+    setState(() => _addInProgress = true);
+    try {
+      await _addToCartChecked(cartCubit);
+    } finally {
+      if (mounted) setState(() => _addInProgress = false);
+    }
+  }
+
+  Future<void> _addToCartChecked(CartCubit cartCubit) async {
     // Go Live: the shop must deliver to the customer's pincode / address.
     if (!await GoLiveGuard.ensureCanBuy(context, productId: widget.productId)) return;
-    if (!mounted) return;
+    if (!mounted) {
+      // The list was rebuilt meanwhile (e.g. the pincode just entered reloaded
+      // the home): still add what the customer tapped when it is clear which one.
+      final variantId = _effectiveVariantId;
+      if (variantId != null && !_hasMultipleVariants && !_needsVariantEnrichment) {
+        _addToCartWithVariant(variantId, cubit: cartCubit);
+      }
+      return;
+    }
 
     if (_needsVariantEnrichment && _discoveredVariants == null) {
       final resolved = await _fetchVariantsFromDetails(showErrors: true);
@@ -1005,7 +1083,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
     // If we already have a variant ID and variants are resolved, add directly
     if (_effectiveVariantId != null) {
-      _addToCartWithVariant(_effectiveVariantId!);
+      _addToCartWithVariant(_effectiveVariantId!, cubit: cartCubit);
       return;
     }
 
@@ -1020,7 +1098,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
     }
 
     if (_effectiveVariantId != null) {
-      _addToCartWithVariant(_effectiveVariantId!);
+      _addToCartWithVariant(_effectiveVariantId!, cubit: cartCubit);
     } else if (_effectiveVariants != null && mounted) {
       _showOutOfStockMessage(_effectiveVariants!);
     }
@@ -1028,7 +1106,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
 
   /// Add to cart with known variant ID
   /// Checks if item already exists in cart and updates quantity instead of adding duplicate
-  void _addToCartWithVariant(int variantId) {
+  void _addToCartWithVariant(int variantId, {CartCubit? cubit}) {
     if (widget.isQuickDelivery) {
       debugPrint(
         'Quick add variant resolution: '
@@ -1039,7 +1117,7 @@ class _ProductAddToCartButtonState extends State<ProductAddToCartButton> {
       );
     }
 
-    final cartCubit = context.read<CartCubit>();
+    final cartCubit = cubit ?? context.read<CartCubit>();
     final cart = _getCartFromState(cartCubit.state);
 
     // Check if this variant already exists in the cart

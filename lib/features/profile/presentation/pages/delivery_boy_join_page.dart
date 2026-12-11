@@ -1,332 +1,270 @@
-import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:taksh_e_commerce/core/constants/app_constants.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
-import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/validators.dart';
-import 'package:taksh_e_commerce/l10n/app_localizations.dart';
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
+import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
 import 'package:taksh_e_commerce/features/profile/domain/entities/delivery_boy_join_request.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/bloc/delivery_boy_bloc.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/bloc/delivery_boy_event.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/bloc/delivery_boy_state.dart';
+import 'package:taksh_e_commerce/features/profile/presentation/widgets/join_form_widgets.dart';
+import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 
-/// Page for joining as a delivery boy
-class DeliveryBoyJoinPage extends StatefulWidget {
+/// "Join as Delivery Man" lead form (Profile -> Earnings).
+///
+/// Collects contact details only. The Taksh team calls the applicant and
+/// registers them as a delivery man in the admin panel.
+class DeliveryBoyJoinPage extends StatelessWidget {
   const DeliveryBoyJoinPage({super.key});
 
   @override
-  State<DeliveryBoyJoinPage> createState() => _DeliveryBoyJoinPageState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<DeliveryBoyBloc>(),
+      child: const _DeliveryBoyJoinView(),
+    );
+  }
 }
 
-class _DeliveryBoyJoinPageState extends State<DeliveryBoyJoinPage> {
+class _DeliveryBoyJoinView extends StatefulWidget {
+  const _DeliveryBoyJoinView();
+
+  @override
+  State<_DeliveryBoyJoinView> createState() => _DeliveryBoyJoinViewState();
+}
+
+class _DeliveryBoyJoinViewState extends State<_DeliveryBoyJoinView> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _mobileController = TextEditingController();
   final _emailController = TextEditingController();
-  final _addressController = TextEditingController();
+  final _cityController = TextEditingController();
   final _pincodeController = TextEditingController();
+  final _addressController = TextEditingController();
   final _descriptionController = TextEditingController();
 
-  bool _isSubmitting = false;
+  /// API values: motorcycle, scooter, bicycle, none.
+  String? _vehicleType;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      JoinForm.prefillFromAccount(
+        context,
+        name: _nameController,
+        mobile: _mobileController,
+        email: _emailController,
+      );
+    });
+  }
 
   @override
   void dispose() {
     _nameController.dispose();
     _mobileController.dispose();
     _emailController.dispose();
-    _addressController.dispose();
+    _cityController.dispose();
     _pincodeController.dispose();
+    _addressController.dispose();
     _descriptionController.dispose();
     super.dispose();
   }
 
-  void _submit(BuildContext context) {
+  void _submit() {
+    FocusScope.of(context).unfocus();
     if (_formKey.currentState?.validate() != true) return;
 
     final request = DeliveryBoyJoinRequest(
       name: _nameController.text.trim(),
       mobile: _mobileController.text.trim(),
-      email: _emailController.text.trim().isEmpty
-          ? null
-          : _emailController.text.trim(),
-      address: _addressController.text.trim().isEmpty
-          ? null
-          : _addressController.text.trim(),
-      pincode: _pincodeController.text.trim().isEmpty
-          ? null
-          : _pincodeController.text.trim(),
-      description: _descriptionController.text.trim().isEmpty
-          ? null
-          : _descriptionController.text.trim(),
+      email: JoinForm.trimOrNull(_emailController),
+      city: JoinForm.trimOrNull(_cityController),
+      pincode: JoinForm.trimOrNull(_pincodeController),
+      address: JoinForm.trimOrNull(_addressController),
+      vehicleType: _vehicleType,
+      description: JoinForm.trimOrNull(_descriptionController),
     );
 
-    context.read<DeliveryBoyBloc>().add(
-      DeliveryBoyJoinRequestSubmitted(request: request),
-    );
+    context
+        .read<DeliveryBoyBloc>()
+        .add(DeliveryBoyJoinRequestSubmitted(request: request));
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<DeliveryBoyBloc>(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            AppLocalizations.of(context)!.joinDeliveryManTitle,
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
-          backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
-          foregroundColor: Theme.of(context).appBarTheme.foregroundColor,
-          elevation: 0,
-        ),
-        body: BlocListener<DeliveryBoyBloc, DeliveryBoyState>(
-          listener: (context, state) {
-            if (state is DeliveryBoyLoading) {
-              setState(() => _isSubmitting = true);
-            } else if (state is DeliveryBoyJoinRequestSuccess) {
-              setState(() => _isSubmitting = false);
-              AppToastMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.message),
-                  backgroundColor: AppColors.secondaryGreen,
-                ),
-              );
-              Navigator.of(context).pop();
-            } else if (state is DeliveryBoyError) {
-              setState(() => _isSubmitting = false);
-              AppErrorToast.show(context);
-            }
-          },
-          child: Builder(
-            builder: (context) {
-              return SingleChildScrollView(
-                padding: const EdgeInsets.all(AppConstants.defaultPadding),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Info card
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryOrange.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: AppColors.primaryOrange.withOpacity(0.3),
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.info_outline_rounded,
-                              color: AppColors.primaryOrange,
-                              size: 24,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                AppLocalizations.of(
-                                  context,
-                                )!.fillDetailsDelivery,
-                                style: TextStyle(
-                                  color: Theme.of(
-                                    context,
-                                  ).textTheme.bodySmall?.color,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 24),
+    final l10n = AppLocalizations.of(context)!;
 
-                      // Name field (required)
-                      _buildTextField(
-                        label: '${AppLocalizations.of(context)!.nameLabel} *',
+    final vehicles = <String, String>{
+      'motorcycle': l10n.vehicleMotorcycle,
+      'scooter': l10n.vehicleScooter,
+      'bicycle': l10n.vehicleBicycle,
+      'none': l10n.vehicleNone,
+    };
+
+    return Scaffold(
+      backgroundColor: AppBackground.scaffold(context, JoinForm.pageBackground),
+      appBar: JoinForm.appBar(l10n.joinDeliveryManTitle),
+      body: BlocConsumer<DeliveryBoyBloc, DeliveryBoyState>(
+        listener: (context, state) {
+          if (state is DeliveryBoyJoinRequestSuccess) {
+            JoinForm.showThankYou(context, message: l10n.joinRequestThankYou);
+          } else if (state is DeliveryBoyError) {
+            AppErrorToast.show(context);
+          }
+        },
+        builder: (context, state) {
+          final loading = state is DeliveryBoyLoading;
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 28),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  JoinForm.infoCard(
+                    icon: Icons.delivery_dining_rounded,
+                    text: l10n.deliveryLeadInfo,
+                  ),
+                  const SizedBox(height: 12),
+                  JoinForm.fieldsCard(
+                    children: [
+                      JoinForm.textField(
+                        label: '${l10n.nameLabel} *',
                         controller: _nameController,
                         textInputAction: TextInputAction.next,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return AppLocalizations.of(context)!.nameRequired;
+                        textCapitalization: TextCapitalization.words,
+                        prefixIcon: Icons.person_outline_rounded,
+                        maxLength: 255,
+                        validator: (v) {
+                          if (v == null || v.trim().isEmpty) {
+                            return l10n.nameRequired;
                           }
-                          return Validators.getNameError(context, value);
+                          return Validators.getNameError(context, v);
                         },
                       ),
-                      const SizedBox(height: 16),
-
-                      // Mobile field (required)
-                      _buildTextField(
-                        label: '${AppLocalizations.of(context)!.mobileLabel} *',
+                      const SizedBox(height: 14),
+                      JoinForm.textField(
+                        label: '${l10n.mobileLabel} *',
                         controller: _mobileController,
                         keyboardType: TextInputType.phone,
                         textInputAction: TextInputAction.next,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return AppLocalizations.of(context)!.mobileRequired;
+                        prefixIcon: Icons.phone_outlined,
+                        inputFormatters: JoinForm.mobileFormatters,
+                        validator: (v) {
+                          if (v == null || v.trim().isEmpty) {
+                            return l10n.mobileRequired;
                           }
-                          return Validators.getPhoneError(context, value);
+                          return Validators.getPhoneError(context, v);
                         },
                       ),
-                      const SizedBox(height: 16),
-
-                      // Email field (optional)
-                      _buildTextField(
-                        label: AppLocalizations.of(context)!.emailLabel,
+                      const SizedBox(height: 14),
+                      JoinForm.textField(
+                        label: l10n.emailLabel,
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
-                        validator: (value) {
-                          if (value != null && value.trim().isNotEmpty) {
-                            return Validators.getEmailError(context, value);
+                        prefixIcon: Icons.email_outlined,
+                        maxLength: 255,
+                        validator: (v) {
+                          if (v != null && v.trim().isNotEmpty) {
+                            return Validators.getEmailError(context, v.trim());
                           }
                           return null;
                         },
                       ),
-                      const SizedBox(height: 16),
-
-                      // Address field (optional)
-                      _buildTextField(
-                        label: AppLocalizations.of(context)!.addressLabel,
-                        controller: _addressController,
+                      const SizedBox(height: 14),
+                      JoinForm.textField(
+                        label: '${l10n.city} *',
+                        controller: _cityController,
                         textInputAction: TextInputAction.next,
-                        maxLines: 3,
+                        textCapitalization: TextCapitalization.words,
+                        prefixIcon: Icons.location_city_rounded,
+                        maxLength: 100,
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? l10n.cityRequired
+                            : null,
                       ),
-                      const SizedBox(height: 16),
-
-                      // Pincode field (optional)
-                      _buildTextField(
-                        label: AppLocalizations.of(context)!.pincodeLabel,
+                      const SizedBox(height: 14),
+                      JoinForm.textField(
+                        label: l10n.pincodeLabel,
                         controller: _pincodeController,
                         keyboardType: TextInputType.number,
                         textInputAction: TextInputAction.next,
-                        validator: (value) {
-                          if (value != null && value.trim().isNotEmpty) {
-                            if (value.length != 6) {
-                              return AppLocalizations.of(
-                                context,
-                              )!.pincodeInvalidLength;
+                        prefixIcon: Icons.pin_drop_outlined,
+                        inputFormatters: JoinForm.pincodeFormatters,
+                        validator: (v) {
+                          if (v != null && v.trim().isNotEmpty) {
+                            if (v.trim().length != 6) {
+                              return l10n.pincodeInvalidLength;
                             }
-                            if (!RegExp(r'^\d+$').hasMatch(value)) {
-                              return AppLocalizations.of(
-                                context,
-                              )!.pincodeInvalidFormat;
+                            if (!Validators.isValidPincode(v)) {
+                              return l10n.pincodeInvalidFormat;
                             }
                           }
                           return null;
                         },
                       ),
-                      const SizedBox(height: 16),
-
-                      // Description field (optional)
-                      _buildTextField(
-                        label: AppLocalizations.of(context)!.descriptionLabel,
+                      const SizedBox(height: 14),
+                      DropdownButtonFormField<String>(
+                        initialValue: _vehicleType,
+                        isExpanded: true,
+                        decoration: JoinForm.decoration(
+                          label: l10n.vehicleTypeLabel,
+                          prefixIcon: Icons.two_wheeler_rounded,
+                        ),
+                        style: HomeDesign.productName.copyWith(fontSize: 14.5),
+                        items: vehicles.entries
+                            .map(
+                              (e) => DropdownMenuItem<String>(
+                                value: e.key,
+                                child: Text(e.value),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: loading
+                            ? null
+                            : (v) => setState(() => _vehicleType = v),
+                      ),
+                      const SizedBox(height: 14),
+                      JoinForm.textField(
+                        label: l10n.addressLabel,
+                        controller: _addressController,
+                        textInputAction: TextInputAction.next,
+                        maxLines: 3,
+                        maxLength: 500,
+                      ),
+                      const SizedBox(height: 14),
+                      JoinForm.textField(
+                        label: l10n.descriptionLabel,
                         controller: _descriptionController,
                         textInputAction: TextInputAction.done,
                         maxLines: 4,
+                        maxLength: 2000,
                       ),
-                      const SizedBox(height: 8),
-
-                      // Required fields note
+                      const SizedBox(height: 10),
                       Text(
-                        AppLocalizations.of(context)!.requiredFieldsNote,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Theme.of(context).textTheme.bodySmall?.color,
+                        l10n.requiredFieldsNote,
+                        style: HomeDesign.caption.copyWith(
                           fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-
-                      // Submit button
-                      SizedBox(
-                        height: 48,
-                        child: ElevatedButton(
-                          onPressed: _isSubmitting
-                              ? null
-                              : () => _submit(context),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryOrange,
-                            foregroundColor: Colors.white,
-                            disabledBackgroundColor: AppColors.primaryOrange
-                                .withOpacity(0.6),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: _isSubmitting
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor:
-                                        const AlwaysStoppedAnimation<Color>(
-                                          Colors.white,
-                                        ),
-                                  ),
-                                )
-                              : Text(
-                                  AppLocalizations.of(context)!.submitRequest,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
                         ),
                       ),
                     ],
                   ),
-                ),
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTextField({
-    required String label,
-    required TextEditingController controller,
-    TextInputType? keyboardType,
-    TextInputAction? textInputAction,
-    String? Function(String?)? validator,
-    int maxLines = 1,
-  }) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      textInputAction: textInputAction,
-      validator: validator,
-      maxLines: maxLines,
-      decoration: InputDecoration(
-        labelText: label,
-        filled: true,
-        fillColor: Theme.of(context).cardColor,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Theme.of(context).dividerColor),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(
-            color: AppColors.primaryOrange,
-            width: 1.5,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
-        ),
+                  const SizedBox(height: 20),
+                  JoinForm.submitButton(
+                    label: l10n.submitRequest,
+                    loading: loading,
+                    onPressed: _submit,
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

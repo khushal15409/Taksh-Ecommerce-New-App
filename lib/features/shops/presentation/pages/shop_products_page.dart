@@ -1,6 +1,10 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/core/voice/voice_search.dart';
+import 'package:taksh_e_commerce/core/image_search/image_search.dart';
 import 'package:taksh_e_commerce/features/categories/presentation/widgets/category_product_card.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
@@ -130,10 +134,22 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
     }
   }
 
+  /// What the customer said: open the search box with it and search.
+  void _onVoice(String text) {
+    _debounce?.cancel();
+    _searchCtrl.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    setState(() => _searching = true);
+    _search = text.trim();
+    _load(reset: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8F1),
+      backgroundColor: AppBackground.scaffold(context, kShopsPageBg),
       body: SafeArea(
         child: Column(
           children: [
@@ -146,8 +162,12 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
     );
   }
 
-  Widget _header() => Padding(
+  Widget _header() => Container(
         padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(bottom: BorderSide(color: HomeDesign.line)),
+        ),
         child: Row(
           children: [
             const ShopBackButton(),
@@ -157,9 +177,34 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
                       controller: _searchCtrl,
                       autofocus: true,
                       textInputAction: TextInputAction.search,
-                      decoration: const InputDecoration(
+                      style: HomeDesign.productName.copyWith(fontSize: 14),
+                      cursorColor: HomeDesign.brandGreen,
+                      decoration: InputDecoration(
                         hintText: 'Search in this shop',
-                        border: InputBorder.none,
+                        hintStyle: HomeDesign.searchHint,
+                        isDense: true,
+                        filled: true,
+                        fillColor: Colors.white,
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 11),
+                        border: OutlineInputBorder(
+                          borderRadius:
+                              BorderRadius.circular(HomeDesign.radiusPill),
+                          borderSide:
+                              BorderSide(color: HomeDesign.searchBorder),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius:
+                              BorderRadius.circular(HomeDesign.radiusPill),
+                          borderSide:
+                              BorderSide(color: HomeDesign.searchBorder),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius:
+                              BorderRadius.circular(HomeDesign.radiusPill),
+                          borderSide: BorderSide(
+                              color: HomeDesign.brandGreen, width: 1.6),
+                        ),
                       ),
                       onChanged: (v) {
                         _debounce?.cancel();
@@ -174,10 +219,11 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          fontSize: 19, fontWeight: FontWeight.w900),
+                      style: HomeDesign.headerStrong.copyWith(fontSize: 17),
                     ),
             ),
+            VoiceSearchButton(onResult: _onVoice, color: Colors.black87),
+            const ImageSearchButton(color: Colors.black87),
             IconButton(
               onPressed: () {
                 setState(() => _searching = !_searching);
@@ -189,17 +235,22 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
               },
               icon: Icon(
                   _searching ? Icons.close_rounded : Icons.search_rounded,
-                  size: 25),
+                  size: 25,
+                  color: HomeDesign.ink),
             ),
           ],
         ),
       );
 
-  Widget _chips() => SizedBox(
-        height: 52,
+  Widget _chips() => Container(
+        height: 56,
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(bottom: BorderSide(color: HomeDesign.line)),
+        ),
         child: ListView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          padding: const EdgeInsets.fromLTRB(12, 9, 12, 8),
           children: [
             ShopChip(
               label: 'All',
@@ -228,17 +279,36 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
 
   Widget _content() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: kShopAccent));
+      return Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
     }
     if (_error != null) {
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(_error!),
-            const SizedBox(height: 12),
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: HomeDesign.brandGreenSoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.wifi_off_rounded,
+                  size: 32, color: HomeDesign.brandGreen),
+            ),
+            const SizedBox(height: 14),
+            Text(_error!, textAlign: TextAlign.center, style: HomeDesign.body),
+            const SizedBox(height: 14),
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: kShopAccent),
+              style: FilledButton.styleFrom(
+                backgroundColor: HomeDesign.brandGreen,
+                elevation: 0,
+                minimumSize: const Size(140, 48),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+                textStyle:
+                    const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+              ),
               onPressed: () => _load(reset: true),
               child: const Text('Retry'),
             ),
@@ -247,27 +317,48 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
       );
     }
     if (_products.isEmpty) {
-      return const Center(child: Text('No products found'));
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                color: HomeDesign.brandGreenSoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.inventory_2_outlined,
+                  size: 36, color: HomeDesign.brandGreen),
+            ),
+            const SizedBox(height: 14),
+            Text('No products found', style: HomeDesign.headerStrong),
+          ],
+        ),
+      );
     }
     return LayoutBuilder(builder: (context, c) {
-      final cols = c.maxWidth >= 760 ? 3 : 2;
+      const cols = HomeDesign.productsPerRow;
+      final cellWidth = (c.maxWidth - 14 * 2 - 12 * (cols - 1)) / cols;
       return GridView.builder(
         controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(12, 4, 12, 20),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: cols,
-          mainAxisExtent: 214,
+          mainAxisExtent:
+              CategoryProductCard.gridExtent(cellWidth, showDeliveryTime: false),
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
         ),
         itemCount: _products.length + (_loadingMore ? 1 : 0),
         itemBuilder: (_, i) {
           if (i >= _products.length) {
-            return const Center(
+            return Center(
               child: SizedBox(
                 width: 24,
                 height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2.5),
+                child: CircularProgressIndicator(
+                    strokeWidth: 2.5, color: HomeDesign.brandGreen),
               ),
             );
           }

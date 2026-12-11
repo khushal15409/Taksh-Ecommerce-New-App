@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/utils/quick_location.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_bloc.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_event.dart';
@@ -213,7 +214,7 @@ class _ExpressProductsContentState extends State<_ExpressProductsContent> {
     return BlocBuilder<ExpressProductsCubit, ExpressProductsState>(
       builder: (context, state) {
         if (state.status == ExpressProductsStatus.loading) {
-          return const Center(
+          return Center(
             child: CircularProgressIndicator(
               color: AppColors.primaryOrange,
             ),
@@ -295,12 +296,20 @@ class _ExpressProductsContentState extends State<_ExpressProductsContent> {
           );
         }
 
+        // 3 products in every row; the cell height follows the cell width.
+        const perRow = HomeDesign.productsPerRow;
+        final cellWidth =
+            (MediaQuery.sizeOf(context).width - 12 * 2 - 10 * (perRow - 1)) /
+            perRow;
         return GridView.builder(
           controller: _scrollController,
           padding: const EdgeInsets.all(12),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            childAspectRatio: 0.52,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: perRow,
+            mainAxisExtent: CategoryProductCard.gridExtent(
+              cellWidth,
+              showDeliveryTime: true,
+            ),
             crossAxisSpacing: 10,
             mainAxisSpacing: 10,
           ),
@@ -325,7 +334,7 @@ class _ExpressProductsContentState extends State<_ExpressProductsContent> {
                   ),
                 );
               }
-              return const Center(
+              return Center(
                 child: Padding(
                   padding: EdgeInsets.all(16),
                   child: CircularProgressIndicator(

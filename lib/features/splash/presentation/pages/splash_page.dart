@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/animated_backdrop.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
@@ -92,75 +91,195 @@ class _SplashPageState extends State<SplashPage> {
           },
         ),
       ],
-      // Branding (reference design): light mint-white page, the Taksh logo with its
-      // tagline, a shopping illustration and a green loading bar. Navigation logic
-      // above is unchanged.
+      // Branding in the dashboard theme: soft green-white page, the logo on a
+      // glowing white card, the tagline, what the app offers and a loading bar.
+      // Navigation logic above is unchanged.
       child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: SafeArea(
-          child: Column(
+        backgroundColor: Colors.white,
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFF1FAEC), Colors.white, Color(0xFFFFF4E6)],
+              stops: [0, 0.55, 1],
+            ),
+          ),
+          child: Stack(
             children: [
-              const Spacer(flex: 3),
-              FadeSlideIn(
-                offset: -16,
-                duration: const Duration(milliseconds: 700),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 56),
-                  child: Image.asset(
-                    'assets/images/logo/taksh_logo_mark.png',
-                    filterQuality: FilterQuality.high,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 6),
-              const FadeSlideIn(
-                delay: Duration(milliseconds: 250),
-                child: Text(
-                  'All in One Ecommerce, Logistics & Services',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF3D4A5C),
-                  ),
-                ),
-              ),
-              const Spacer(flex: 2),
-              Flexible(
-                flex: 6,
-                child: FadeSlideIn(
-                  delay: const Duration(milliseconds: 400),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 48),
-                    child: FittedBox(
-                      fit: BoxFit.contain,
-                      child: SvgPicture.asset(
-                        'assets/images/illustrations/onboarding_shop.svg',
-                        width: 360,
-                        height: 300,
+              // Soft brand-colour glows in the corners.
+              const Positioned(top: -90, right: -70, child: _Glow(size: 260, color: Color(0x330E7A32))),
+              const Positioned(bottom: -110, left: -80, child: _Glow(size: 300, color: Color(0x33FB7208))),
+              SafeArea(
+                child: Column(
+                  children: [
+                    const Spacer(flex: 3),
+                    FadeSlideIn(
+                      offset: -16,
+                      duration: const Duration(milliseconds: 700),
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 40),
+                        padding: const EdgeInsets.fromLTRB(26, 26, 26, 22),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(28),
+                          border: Border.all(color: HomeDesign.line),
+                          boxShadow: const [
+                            BoxShadow(color: Color(0x1F0E7A32), blurRadius: 40, offset: Offset(0, 16)),
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Image.asset(
+                              'assets/images/logo/taksh_logo_mark.png',
+                              filterQuality: FilterQuality.high,
+                              fit: BoxFit.contain,
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              'All in One Ecommerce, Logistics & Services',
+                              textAlign: TextAlign.center,
+                              style: HomeDesign.headerSmall.copyWith(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color: HomeDesign.inkSoft,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 28),
+                    FadeSlideIn(
+                      delay: Duration(milliseconds: 300),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          _Offer(icon: Icons.storefront_rounded, label: 'Shops', color: HomeDesign.orange),
+                          _Offer(icon: Icons.home_repair_service_rounded, label: 'Services', color: HomeDesign.brandGreen),
+                          _Offer(icon: Icons.local_shipping_rounded, label: 'Delivery', color: HomeDesign.brandGreenDark),
+                        ],
+                      ),
+                    ),
+                    const Spacer(flex: 2),
+                    // Branded shopping-cart artwork.
+                    Flexible(
+                      flex: 6,
+                      child: FadeSlideIn(
+                        delay: const Duration(milliseconds: 420),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 28),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(22),
+                            child: Image.asset(
+                              'assets/images/redesign/splash_art.png',
+                              fit: BoxFit.contain,
+                              filterQuality: FilterQuality.medium,
+                              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Spacer(flex: 2),
+                    const FadeSlideIn(
+                      delay: Duration(milliseconds: 500),
+                      child: _LoadingBar(),
+                    ),
+                    const SizedBox(height: 40),
+                  ],
                 ),
               ),
-              const Spacer(flex: 2),
-              SizedBox(
-                width: 140,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: const LinearProgressIndicator(
-                    minHeight: 5,
-                    color: AppColors.secondaryGreen,
-                    backgroundColor: Color(0xFFDDEFE3),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 36),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+
+/// A blurred round glow of a brand colour.
+class _Glow extends StatelessWidget {
+  final double size;
+  final Color color;
+
+  const _Glow({required this.size, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: RadialGradient(colors: [color, color.withAlpha(0)]),
+      ),
+    );
+  }
+}
+
+/// "Shops", "Services", "Delivery" pill under the logo.
+class _Offer extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
+
+  const _Offer({required this.icon, required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: HomeDesign.softShadow,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 26,
+            height: 26,
+            decoration: BoxDecoration(color: color.withAlpha(28), shape: BoxShape.circle),
+            child: Icon(icon, size: 15, color: color),
+          ),
+          const SizedBox(width: 7),
+          Text(label, style: HomeDesign.tileLabel.copyWith(fontSize: 12.5, fontWeight: FontWeight.w800)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Rounded green progress bar with a small caption.
+class _LoadingBar extends StatelessWidget {
+  const _LoadingBar();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          width: 150,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              minHeight: 6,
+              color: HomeDesign.brandGreen,
+              backgroundColor: HomeDesign.brandGreenSoft,
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text('Getting things ready…', style: HomeDesign.caption.copyWith(fontSize: 12)),
+      ],
     );
   }
 }

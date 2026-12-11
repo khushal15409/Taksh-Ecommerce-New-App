@@ -1,9 +1,11 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/services/razorpay_service.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_bloc.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_event.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/bloc/checkout_state.dart';
@@ -25,6 +27,19 @@ class PayNowPage extends StatefulWidget {
   @override
   State<PayNowPage> createState() => _PayNowPageState();
 }
+
+/// Light page background behind the card.
+const Color _kPayBg = Color(0xFFF4F7F4);
+
+/// White rounded shadow card used for the status card.
+final BoxDecoration _kPayCard = BoxDecoration(
+  color: Colors.white,
+  borderRadius: HomeDesign.cardRadius,
+  border: Border.all(color: HomeDesign.line),
+  boxShadow: const [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+  ],
+);
 
 enum _Phase { starting, paying, confirming, failed, unconfirmed }
 
@@ -121,17 +136,29 @@ class _PayNowPageState extends State<PayNowPage> {
         _phase == _Phase.confirming;
 
     return Scaffold(
+      backgroundColor: AppBackground.scaffold(context, _kPayBg),
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        foregroundColor: HomeDesign.ink,
+        elevation: 0,
+        scrolledUnderElevation: 0,
         title: Text(
           widget.orderNumber != null ? 'Pay for #${widget.orderNumber}' : 'Pay now',
+          style: HomeDesign.headerStrong.copyWith(fontSize: 17),
         ),
       ),
       body: BlocListener<CheckoutBloc, CheckoutState>(
         listener: _onState,
         child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: busy ? _buildBusy() : _buildResult(context),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(18, 24, 18, 18),
+              decoration: _kPayCard,
+              child: busy ? _buildBusy() : _buildResult(context),
+            ),
           ),
         ),
       ),
@@ -147,9 +174,29 @@ class _PayNowPageState extends State<PayNowPage> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const CircularProgressIndicator(),
+        Container(
+          width: 72,
+          height: 72,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: HomeDesign.brandGreenSoft,
+            shape: BoxShape.circle,
+          ),
+          child: CircularProgressIndicator(
+            strokeWidth: 3,
+            color: HomeDesign.brandGreen,
+          ),
+        ),
         const SizedBox(height: 16),
-        Text(text, textAlign: TextAlign.center),
+        Text(
+          text,
+          textAlign: TextAlign.center,
+          style: HomeDesign.body.copyWith(
+            fontSize: 14.5,
+            color: HomeDesign.ink,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
       ],
     );
   }
@@ -159,10 +206,19 @@ class _PayNowPageState extends State<PayNowPage> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          unconfirmed ? Icons.hourglass_bottom_rounded : Icons.error_outline_rounded,
-          size: 56,
-          color: unconfirmed ? Colors.orange : Colors.red,
+        Container(
+          width: 84,
+          height: 84,
+          decoration: BoxDecoration(
+            color: (unconfirmed ? HomeDesign.orange : HomeDesign.discountRed)
+                .withOpacity(0.1),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            unconfirmed ? Icons.hourglass_bottom_rounded : Icons.error_outline_rounded,
+            size: 44,
+            color: unconfirmed ? HomeDesign.orange : HomeDesign.discountRed,
+          ),
         ),
         const SizedBox(height: 16),
         Text(
@@ -171,25 +227,51 @@ class _PayNowPageState extends State<PayNowPage> {
                   'confirmed automatically; check My Orders for the latest status.'
               : (_message ?? 'The payment could not be started.'),
           textAlign: TextAlign.center,
+          style: HomeDesign.body.copyWith(fontSize: 14),
         ),
         const SizedBox(height: 24),
         // After an unconfirmed payment paying again could charge twice, so only My Orders is offered.
         if (!unconfirmed)
           SizedBox(
             width: double.infinity,
+            height: 50,
             child: ElevatedButton.icon(
               onPressed: _start,
               icon: const Icon(Icons.refresh_rounded),
               label: const Text('Try again'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: HomeDesign.brandGreen,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                textStyle: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
             ),
           ),
         const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
+          height: 50,
           child: OutlinedButton.icon(
             onPressed: () => context.go(AppRoutes.orders),
             icon: const Icon(Icons.receipt_long_rounded),
             label: const Text('My Orders'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: HomeDesign.brandGreen,
+              side: BorderSide(color: HomeDesign.brandGreen, width: 1.4),
+              textStyle: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
           ),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/features/common_home/di/common_home_di.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -192,6 +193,7 @@ Future<void> initializeDependencies({
   registerWalletDependencies(getIt);
   registerWebSocketDependencies(getIt);
   registerHomeServiceDependencies(getIt);
+  registerCommonHomeDependencies(getIt);
   // _registerRestaurantDependencies();
   // _registerProfileDependencies();
 
@@ -276,7 +278,7 @@ void _registerAppUpdateDependencies({required String baseUrl}) {
 /// Register splash feature dependencies
 void _registerSplashDependencies() {
   // SplashCubit - singleton (stays active for entire app lifecycle)
-  getIt.registerLazySingleton<SplashCubit>(() => SplashCubit());
+  getIt.registerLazySingleton<SplashCubit>(() => SplashCubit(prefs: getIt<SharedPreferences>()));
 }
 
 /// Register authentication feature dependencies

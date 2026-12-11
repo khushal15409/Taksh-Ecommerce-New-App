@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/constants/app_constants.dart';
 import 'package:taksh_e_commerce/core/utils/logger/logger.dart';
@@ -221,6 +222,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             'duration_ms': DateTime.now().difference(startTime).inMilliseconds,
           },
         );
+        // Meta: a just-created account counts as a registration (once per account).
+        final created = user.createdAt;
+        if (created != null &&
+            DateTime.now().toUtc().difference(created.toUtc()).abs() <
+                const Duration(minutes: 15)) {
+          MetaEvents.instance.completedRegistration(user.id);
+        }
         if (!emit.isDone) emit(Authenticated(user));
       },
     );

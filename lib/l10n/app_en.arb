@@ -56,6 +56,8 @@
   "language": "Language",
   "english": "English",
   "hindi": "Hindi",
+  "gujarati": "Gujarati",
+  "marathi": "Marathi",
   "languageChanged": "Language changed to {language}",
   "@languageChanged": {
     "placeholders": {
@@ -250,8 +252,8 @@
   "orders": "Orders",
   "wishlist": "Wishlist",
   "reviews": "Reviews",
-  "whatsappError": "Could not launch WhatsApp",
-  "lastUpdated": "Last Update: {date}",
+  "whatsappError": "Could not open WhatsApp. Please make sure WhatsApp is installed.",
+  "lastUpdated": "Last Updated: {date}",
   "@lastUpdated": {
     "placeholders": {
       "date": {
@@ -529,7 +531,6 @@
   "addFirstAddress": "Add your first address to get started",
   "deleteAddress": "Delete Address",
   "deleteAddressConfirm": "Are you sure you want to delete this address? This action cannot be undone.",
-  "cancel": "Cancel",
   "setDefault": "Set Default",
   "addNewAddress": "Add New Address",
   "editAddress": "Edit Address",
@@ -550,7 +551,7 @@
   "state": "State",
   "enterState": "Enter state",
   "pincode": "Pincode",
-  "enterPincode": "Enter pincode",
+  "enterPincode": "Enter Pincode",
   "pincodeLengthError": "Pincode must be 6 digits",
   "setAsDefaultAddress": "Set as default address",
   "setAsDefaultSubtitle": "This address will be used by default for deliveries",
@@ -560,7 +561,6 @@
   "pleaseEnterHouseNo": "Please enter house/flat number",
   "required": "Required",
   "pleaseSelectLocation": "Please select a location on the map",
-  "aboutUs": "About Us",
   "ourStory": "Our Story",
   "ourMission": "Our Mission",
   "ourVision": "Our Vision",
@@ -584,18 +584,6 @@
   "cities": "Cities",
   "rating": "Rating",
   "getInTouch": "Get in Touch",
-  "orders": "Orders",
-  "wishlist": "Wishlist",
-  "reviews": "Reviews",
-  "whatsappError": "Could not open WhatsApp. Please make sure WhatsApp is installed.",
-  "lastUpdated": "Last Updated: {date}",
-  "@lastUpdated": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "redirectingToCart": "Redirecting to cart in {seconds} seconds",
   "@redirectingToCart": {
     "placeholders": {
@@ -641,7 +629,6 @@
   "findNearbyStores": "Find Nearby Stores",
   "loadingNearbyStores": "Loading nearby stores...",
   "skipForNow": "Skip for now",
-  "deliveryAddress": "Delivery Address",
   "useCurrentLocation": "Use Current Location",
   "autoDetectLocation": "Auto-detect your delivery address",
   "yourAppContent": "Your App Content",
@@ -672,7 +659,6 @@
   "searchCategories": "Search categories...",
   "searchRestaurantsDishes": "Search for products, brands and services...",
   "searchAreaStreetName": "Search for area, street name...",
-
   "joinAsVendorTitle": "Join as Vendor",
   "vendorFillDetails": "Fill in your vendor shop details. Required fields are marked with *",
   "vendorShopDetails": "Shop Details",
@@ -805,7 +791,6 @@
   "noVariantsAvailable": "This product is currently unavailable.",
   "cartUnexpectedError": "Something went wrong. Please try again.",
   "checkDeliveryAvailability": "Check Delivery Availability",
-  "enterPincode": "Enter Pincode",
   "invalidPincode": "Please enter a valid 6-digit pincode",
   "check": "Check",
   "fulfilledBy": "Fulfilled by {shopName}",
@@ -817,7 +802,6 @@
     }
   },
   "couldNotCheckDelivery": "Could not check delivery availability. Please try again.",
-
   "homeServices": "Home Services",
   "homeServicesSubtitle": "Book professional services at your doorstep",
   "couldNotLoadServices": "Could not load services",
@@ -831,7 +815,6 @@
   "enterPickupAddress": "Enter full pickup address",
   "pickupPincode": "Pickup Pincode",
   "deliveryDetails": "Delivery Details",
-  "deliveryAddress": "Delivery Address",
   "enterDeliveryAddress": "Enter full delivery address",
   "deliveryPincode": "Delivery Pincode",
   "parcelDetails": "Parcel Details",
@@ -848,20 +831,17 @@
   "priceCheckComplete": "Price Check Complete",
   "bookingSubmitted": "Booking Submitted",
   "tokenAmount": "Token Amount",
-  "proceedToPay": "Proceed to Pay",
   "serviceHistory": "Service History",
   "history": "History",
   "noPreviousOrders": "No previous orders",
   "serviceHistoryEmpty": "Your service booking history will appear here",
   "couldNotLoadHistory": "Could not load history",
   "inquiryId": "Inquiry ID",
-  "paymentStatus": "Payment Status",
   "yourAddress": "Your Address",
   "fullAddress": "Full Address",
   "enterCompleteAddress": "Enter your complete address",
   "serviceDescription": "Service Description",
   "describeServiceNeeded": "Describe the service you need",
-  "required": "Required",
   "sixDigitPincode": "6-digit pincode",
   "enterValidPincode": "Enter a valid 6-digit pincode",
   "guestWallTitle": "Login to view {contentLabel}",
@@ -883,7 +863,6 @@
   "guestWallLoginButton": "Login to Continue",
   "guestWallContinueBrowsing": "Continue browsing as guest",
   "loginCancelButton": "Cancel",
-
   "orderReview": "Review Order",
   "reviewYourOrder": "Review your order before confirming",
   "reviewOrderDescription": "Please verify the details below and tap \"Confirm Order\" to place your order.",
@@ -912,6 +891,8 @@
   "onboardingSubtitle2": "Ecommerce, groceries, electronics and more, all in one app.",
   "onboardingTitle3": "Trusted Home Services",
   "onboardingSubtitle3": "Electrician, Plumber, Salon, Cleaning and more at your doorstep.",
+  "onboardingTitle4": "Safe & Easy Payments",
+  "onboardingSubtitle4": "Pay your way with UPI, cards, wallets or cash on delivery.",
   "exitAppSavedNote": "Your shopping cart and progress will be saved.",
   "cartEmptyDescription": "Looks like you haven't added anything yet.\nStart exploring our wide range of products.",
   "splashPreparing": "Getting things ready...",
@@ -971,5 +952,456 @@
     }
   },
   "notificationPermissionTitle": "Turn on notifications",
-  "notificationPermissionMessage": "Allow notifications to get order updates, payment confirmations and offers from Taksh. You can turn them on in your device settings."
+  "notificationPermissionMessage": "Allow notifications to get order updates, payment confirmations and offers from Taksh. You can turn them on in your device settings.",
+  "homeDeliverTo": "Deliver to",
+  "homeSelectLocation": "Select location",
+  "homeSearchHintCommon": "Search for products, services and more...",
+  "homeServicesTitle": "Services",
+  "homeServicesBody": "Book trusted professionals at your home",
+  "homeShopTitle": "Shops",
+  "homeShopBody": "Groceries, daily essentials & more at great prices",
+  "homeViewAll": "View All",
+  "homeShopByCategory": "Shop by Category",
+  "homePopularServices": "Popular Services",
+  "homeRecommendedShops": "Recommended Shops",
+  "homeShopDistance": "{km} km away",
+  "@homeShopDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuickAvailable": "Quick delivery available at your location",
+  "homeQuickUnavailable": "Quick delivery isn't available here yet. Showing standard delivery products.",
+  "homeSetLocationTitle": "Set your delivery location",
+  "homeSetLocationBody": "Choose an address to see products available near you.",
+  "homeSetLocationAction": "Set location",
+  "homeEmptyTitle": "Nothing to show here yet",
+  "homeEmptyBody": "Products for your location will appear here soon. Try another address.",
+  "homeErrorTitle": "Couldn't load the home",
+  "homeOfflineBody": "You're offline. Check your connection and try again.",
+  "homeDiscountOff": "{percent}% OFF",
+  "@homeDiscountOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchPrompt": "Search for products and brands",
+  "homeAllInCategory": "All",
+  "homeAllProducts": "All products",
+  "productShare": "Share",
+  "productShareText": "Check out {name} on Taksh All In One:\n{url}",
+  "@productShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSearch": "Search by photo",
+  "imageSearchTakePhoto": "Take photo",
+  "imageSearchFromGallery": "Choose from gallery",
+  "imageSearchLooking": "Finding products in your photo…",
+  "imageSearchResultsFor": "Results for \"{keyword}\"",
+  "@imageSearchResultsFor": {
+    "placeholders": {
+      "keyword": {
+        "type": "String"
+      }
+    }
+  },
+  "imageSearchNoProduct": "We could not find a product in this photo. Try a clearer photo of the product.",
+  "imageSearchPickFailed": "Could not open the camera or gallery.",
+  "homeProductNotHere": "This product isn't available at your location.",
+  "homeServicesPageTitle": "Services",
+  "homePromoTitleLine1": "Daily Essentials",
+  "homePromoTitleLine2": "at Best Prices!",
+  "homePromoOffers": "Great Offers",
+  "homePromoDelivery": "Reliable Delivery",
+  "homePromoQuality": "Quality Products",
+  "joinVendorTitle": "Join as Vendor",
+  "vendorLeadInfo": "Share your business details. The Taksh team will call you and help you register on the vendor panel.",
+  "deliveryLeadInfo": "Share your details. The Taksh team will call you and help you register as a delivery partner.",
+  "businessNameLabel": "Shop / Business Name",
+  "businessNameRequired": "Shop / business name is required",
+  "businessCategoryLabel": "What do you sell?",
+  "businessCategoryHint": "e.g. Grocery, Fashion, Electronics",
+  "cityRequired": "City is required",
+  "vehicleTypeLabel": "Vehicle",
+  "vehicleMotorcycle": "Motorcycle",
+  "vehicleScooter": "Scooter",
+  "vehicleBicycle": "Bicycle",
+  "vehicleNone": "No vehicle",
+  "joinRequestThankYou": "Thank you! Your request has been received. The Taksh team will contact you soon.",
+  "rateReviewTaksh": "Rate & Review Taksh",
+  "appReviewHeading": "How do you like Taksh?",
+  "appReviewSubheading": "Your rating helps us make Taksh better for everyone.",
+  "appReviewHint": "Tell us what you liked or what we can improve (optional)",
+  "appReviewOnceNote": "You can rate Taksh only once.",
+  "appReviewSubmit": "Submit Review",
+  "appReviewSelectRating": "Please select a star rating",
+  "appReviewTapToRate": "Tap a star to rate",
+  "appReviewRating1": "Poor",
+  "appReviewRating2": "Fair",
+  "appReviewRating3": "Good",
+  "appReviewRating4": "Very Good",
+  "appReviewRating5": "Excellent",
+  "appReviewThanksTitle": "Thank you for your review!",
+  "appReviewThanksBody": "You have already rated Taksh. Here is what you shared with us.",
+  "myWalletBannerTitle": "My Wallet",
+  "myWalletBannerSubtitle": "Gift cards, cashback & wallet balance",
+  "myWalletBannerCta": "Open Wallet",
+  "shopShareText": "Check out the shop {name} on Taksh All In One:\n{url}",
+  "@shopShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryBadgeQuick": "30 min",
+  "deliveryBadgeStandard": "1-2 days",
+  "@deliveryBadgeQuick": {
+    "description": "Quick delivery time shown on product card badge (no word \"delivery\")"
+  },
+  "@deliveryBadgeStandard": {
+    "description": "Standard delivery time shown on product card badge"
+  },
+  "serviceUnavailable": "Currently unavailable",
+  "@serviceUnavailable": {
+    "description": "Badge on a service the admin switched off (greyed out, not tappable)"
+  },
+  "myCouponsTitle": "My Coupons",
+  "@myCouponsTitle": {
+    "description": "My Coupons screen title"
+  },
+  "myCouponsSubtitle": "Your discount codes, all in one place",
+  "@myCouponsSubtitle": {
+    "description": "My Coupons subtitle"
+  },
+  "myCouponsActiveCount": "{count} ready to use",
+  "@myCouponsActiveCount": {
+    "description": "Number of active coupons",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "couponSectionActive": "Ready to use",
+  "@couponSectionActive": {
+    "description": "Section: active coupons"
+  },
+  "couponSectionUpcoming": "Coming soon",
+  "@couponSectionUpcoming": {
+    "description": "Section: coupons not started yet"
+  },
+  "couponSectionPast": "Used & expired",
+  "@couponSectionPast": {
+    "description": "Section: used and expired coupons"
+  },
+  "couponCopy": "Copy",
+  "@couponCopy": {
+    "description": "Copy coupon code button"
+  },
+  "couponCopied": "Code copied",
+  "@couponCopied": {
+    "description": "Toast title after copying a code"
+  },
+  "couponCopiedHint": "Apply it in your cart to get the discount.",
+  "@couponCopiedHint": {
+    "description": "Toast message after copying a code"
+  },
+  "couponOff": "OFF",
+  "@couponOff": {
+    "description": "Word under the discount amount on a coupon"
+  },
+  "couponMinOrder": "On orders above ₹{amount}",
+  "@couponMinOrder": {
+    "description": "Minimum order of a coupon",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "couponNoMinOrder": "On any order",
+  "@couponNoMinOrder": {
+    "description": "Coupon without minimum order"
+  },
+  "couponUpTo": "Up to ₹{amount} off",
+  "@couponUpTo": {
+    "description": "Maximum discount of a percentage coupon",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "couponDefaultTitle": "{discount} on your order",
+  "@couponDefaultTitle": {
+    "description": "Coupon title when the admin wrote none",
+    "placeholders": {
+      "discount": {
+        "type": "String"
+      }
+    }
+  },
+  "couponValidTill": "Valid till {date}",
+  "@couponValidTill": {
+    "description": "Coupon end date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couponExpiresToday": "Expires today",
+  "@couponExpiresToday": {
+    "description": "Coupon ending today"
+  },
+  "couponExpiresInDays": "Expires in {days} days",
+  "@couponExpiresInDays": {
+    "description": "Coupon ending soon",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "couponNoExpiry": "No expiry",
+  "@couponNoExpiry": {
+    "description": "Coupon without end date"
+  },
+  "couponStartsOn": "Starts {date}",
+  "@couponStartsOn": {
+    "description": "Coupon start date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couponExpiredOn": "Expired on {date}",
+  "@couponExpiredOn": {
+    "description": "Coupon past end date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couponUsedStamp": "USED",
+  "@couponUsedStamp": {
+    "description": "Stamp on a used coupon"
+  },
+  "couponExpiredStamp": "EXPIRED",
+  "@couponExpiredStamp": {
+    "description": "Stamp on an expired coupon"
+  },
+  "couponForYou": "Just for you",
+  "@couponForYou": {
+    "description": "Badge on a personal coupon"
+  },
+  "couponsEmptyTitle": "No coupons yet",
+  "@couponsEmptyTitle": {
+    "description": "My Coupons empty title"
+  },
+  "couponsEmptyBody": "Coupons you get from Taksh will show up here.",
+  "@couponsEmptyBody": {
+    "description": "My Coupons empty message"
+  },
+  "couponsLoadError": "Couldn't load your coupons.",
+  "@couponsLoadError": {
+    "description": "My Coupons load error"
+  },
+  "couponsEntrySubtitle": "Save more on every order",
+  "@couponsEntrySubtitle": {
+    "description": "Profile coupons card subtitle"
+  },
+  "referEarnTitle": "Refer & Earn",
+  "@referEarnTitle": {
+    "description": "Refer & Earn screen title"
+  },
+  "referEntrySubtitle": "Invite friends, earn rewards",
+  "@referEntrySubtitle": {
+    "description": "Profile Refer & Earn card subtitle"
+  },
+  "referHeroTitle": "Invite a friend, get a {reward}",
+  "@referHeroTitle": {
+    "description": "Refer & Earn headline with the reward",
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    }
+  },
+  "referHeroGeneric": "Invite friends and earn rewards",
+  "@referHeroGeneric": {
+    "description": "Refer & Earn headline without a reward"
+  },
+  "referFriendGets": "Your friend gets a {reward} too",
+  "@referFriendGets": {
+    "description": "What the invited friend gets",
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    }
+  },
+  "referYourCode": "Your referral code",
+  "@referYourCode": {
+    "description": "Label above the own referral code"
+  },
+  "referShare": "Share with friends",
+  "@referShare": {
+    "description": "Share referral code button"
+  },
+  "referCodeCopied": "Referral code copied",
+  "@referCodeCopied": {
+    "description": "Toast after copying own code"
+  },
+  "referHowTitle": "How it works",
+  "@referHowTitle": {
+    "description": "How it works heading"
+  },
+  "referStep1": "Share your code with friends",
+  "@referStep1": {
+    "description": "Step 1"
+  },
+  "referStep2": "Your friend logs in to Taksh for the first time with your code",
+  "@referStep2": {
+    "description": "Step 2"
+  },
+  "referStep3": "You get a {reward}",
+  "@referStep3": {
+    "description": "Step 3 with the reward",
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    }
+  },
+  "referStep3Generic": "You get your reward",
+  "@referStep3Generic": {
+    "description": "Step 3 without a reward text"
+  },
+  "referStatInvited": "Invited",
+  "@referStatInvited": {
+    "description": "Stat: friends invited"
+  },
+  "referStatRewarded": "Rewarded",
+  "@referStatRewarded": {
+    "description": "Stat: rewarded referrals"
+  },
+  "referStatReview": "Checking",
+  "@referStatReview": {
+    "description": "Stat: referrals being checked"
+  },
+  "referMyReferrals": "Your referrals",
+  "@referMyReferrals": {
+    "description": "List heading"
+  },
+  "referNoReferrals": "No referrals yet. Share your code to start earning!",
+  "@referNoReferrals": {
+    "description": "Empty referrals list"
+  },
+  "referStatusRewarded": "Rewarded",
+  "@referStatusRewarded": {
+    "description": "Referral status rewarded"
+  },
+  "referStatusReview": "Checking",
+  "@referStatusReview": {
+    "description": "Referral status in review"
+  },
+  "referStatusRejected": "Not accepted",
+  "@referStatusRejected": {
+    "description": "Referral status rejected"
+  },
+  "referHaveCode": "Have a referral code?",
+  "@referHaveCode": {
+    "description": "Link to enter a friend's code"
+  },
+  "referEnterCode": "Enter referral code",
+  "@referEnterCode": {
+    "description": "Referral code field hint"
+  },
+  "referApply": "Apply",
+  "@referApply": {
+    "description": "Apply referral code button"
+  },
+  "referApplyHint": "Got a code from a friend? Enter it before your first order.",
+  "@referApplyHint": {
+    "description": "Explains the apply box"
+  },
+  "referNotActive": "Refer & Earn is not active right now.",
+  "@referNotActive": {
+    "description": "Programme switched off"
+  },
+  "referLoadError": "Couldn't load Refer & Earn.",
+  "@referLoadError": {
+    "description": "Load error"
+  },
+  "referFairUse": "Rewards are only for real new customers. Fake or repeat accounts are not rewarded.",
+  "@referFairUse": {
+    "description": "Fair use note"
+  },
+  "referLoginCodeHint": "Referral code (optional)",
+  "@referLoginCodeHint": {
+    "description": "Login screen referral field hint"
+  },
+  "referViewCoupons": "See my coupons",
+  "@referViewCoupons": {
+    "description": "Button to My Coupons"
+  },
+  "offerCodeCopied": "Code copied",
+  "@offerCodeCopied": {
+    "description": "Toast after copying the code shown in an offer popup"
+  },
+  "offerTapToCopy": "Tap to copy",
+  "@offerTapToCopy": {
+    "description": "Hint under the code in an offer popup"
+  },
+  "offerClose": "Close",
+  "@offerClose": {
+    "description": "Accessibility label of the offer popup close button"
+  },
+  "profileTileWalletSub": "Balance & gift cards",
+  "@profileTileWalletSub": {
+    "description": "Small line under My Wallet on the profile tiles"
+  },
+  "profileTileCouponsSub": "Your coupon codes",
+  "@profileTileCouponsSub": {
+    "description": "Small line under My Coupons on the profile tiles"
+  },
+  "profileTileCouponsReady": "{count} ready to use",
+  "@profileTileCouponsReady": {
+    "description": "Small line under My Coupons when the customer has coupons to use",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTileReferSub": "Invite & earn",
+  "@profileTileReferSub": {
+    "description": "Small line under Refer & Earn on the profile tiles"
+  },
+  "profileNudgeTitle": "Complete your profile",
+  "@profileNudgeTitle": {
+    "description": "Title of the once-a-day tip pointing at the Profile tab"
+  },
+  "profileNudgeBody": "Add your email, birthday and other details",
+  "@profileNudgeBody": {
+    "description": "Text of the once-a-day tip pointing at the Profile tab"
+  }
 }

@@ -350,6 +350,10 @@ class ProductModel extends ProductEntity {
     this.outOfStockMessage,
     this.variants,
     this.availability,
+    super.isExpress30,
+    super.deliveryType,
+    super.deliveryLabel,
+    super.productGroupId,
   }) : salePrice = salePrice ?? price,
        super(
          originalPrice: originalPrice,
@@ -500,6 +504,14 @@ class ProductModel extends ProductEntity {
       availability: QuickProductAvailability.fromJson(
         normalizedJson['availability'],
       ),
+      // Sent by the common screens on every card; absent on older dashboards.
+      isExpress30: normalizedJson.containsKey('is_express_30') &&
+              normalizedJson['is_express_30'] != null
+          ? _normalizedBool(normalizedJson['is_express_30'], fallback: false)
+          : null,
+      deliveryType: _normalizedString(normalizedJson['delivery_type']),
+      deliveryLabel: _normalizedString(normalizedJson['delivery_label']),
+      productGroupId: _normalizedInt(normalizedJson['product_group_id']),
     );
   }
 
@@ -524,6 +536,10 @@ class ProductModel extends ProductEntity {
       inStock: entity.inStock,
       outOfStockMessage: entity.outOfStockMessage,
       variants: entity.variants,
+      isExpress30: entity.isExpress30,
+      deliveryType: entity.deliveryType,
+      deliveryLabel: entity.deliveryLabel,
+      productGroupId: entity.productGroupId,
     );
   }
 }

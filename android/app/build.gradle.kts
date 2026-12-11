@@ -41,6 +41,32 @@ if (mapsApiKey.isEmpty()) {
     logger.warn("WARNING: MAPS_API_KEY is not set - maps will be blank. Put MAPS_API_KEY=... in android/local.properties (git-ignored) or export it before building.")
 }
 
+// Meta (Facebook) SDK App ID and Client Token: env, then a Gradle property (-PMETA_APP_ID=...), then
+// android/local.properties, then the app's .env. Without them the build uses "0": the app still runs, and the SDK never wakes
+// (the app only wakes it when admin > Meta SDK holds this same App ID). Neither value is a secret.
+// The app's own .env (the flutter_dotenv file at the project root) is read last, so META_APP_ID /
+// META_CLIENT_TOKEN can simply be written there too.
+val appDotEnv = Properties().also { p ->
+    rootProject.file("../.env").takeIf { it.isFile }?.let { f ->
+        f.readLines().forEach { line ->
+            val t = line.trim()
+            if (t.startsWith("META_") && t.contains("=")) {
+                p.setProperty(t.substringBefore("=").trim(), t.substringAfter("=").trim().trim('"', '\''))
+            }
+        }
+    }
+}
+fun metaValue(name: String): String = (System.getenv(name)?.takeIf { it.isNotBlank() }
+    ?: (project.findProperty(name) as String?)?.takeIf { it.isNotBlank() }
+    ?: localProperties.getProperty(name)?.takeIf { it.isNotBlank() }
+    ?: appDotEnv.getProperty(name)
+    ?: "").trim()
+val metaAppId: String = metaValue("META_APP_ID").takeIf { Regex("^\\d{5,20}$").matches(it) } ?: "0"
+val metaClientToken: String = metaValue("META_CLIENT_TOKEN").takeIf { Regex("^[A-Za-z0-9]+$").matches(it) } ?: "0"
+if (metaAppId == "0") {
+    logger.warn("Meta SDK: META_APP_ID is not set - Meta app events stay off in this build (see docs/meta-sdk.md).")
+}
+
 /** Why release signing can't be used, or null when key.properties and the keystore are complete. */
 fun releaseSigningProblem(): String? {
     if (!keystorePropertiesFile.exists()) return "key.properties was not found (android/key.properties, \$TAKSH_KEY_PROPERTIES or ~/.taksh/key.properties)"
@@ -78,6 +104,10 @@ android {
             versionCode = 3 // flutter.versionCode (1 and 2 were already uploaded to Play)
             versionName = "1.0.1" // flutter.versionName
             manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+            // Meta SDK values as string resources (the SDK rejects a bare number in the manifest).
+            resValue("string", "facebook_app_id", metaAppId)
+            resValue("string", "facebook_client_token", metaClientToken)
+            resValue("string", "fb_login_protocol_scheme", "fb$metaAppId")
         }
 
     signingConfigs {

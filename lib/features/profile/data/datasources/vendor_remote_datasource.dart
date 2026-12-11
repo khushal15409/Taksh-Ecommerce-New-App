@@ -5,7 +5,7 @@ import 'package:taksh_e_commerce/features/profile/data/models/vendor_join_respon
 
 /// Remote data source for vendor operations
 abstract class VendorRemoteDataSource {
-  /// Submit a vendor join request to the server
+  /// Submit a vendor join lead to the server
   Future<VendorJoinResponseModel> submitJoinRequest(
     VendorJoinRequestModel request,
   );
@@ -21,14 +21,16 @@ class VendorRemoteDataSourceImpl implements VendorRemoteDataSource {
   Future<VendorJoinResponseModel> submitJoinRequest(
     VendorJoinRequestModel request,
   ) async {
-    final formData = await request.toFormData();
-
     final response = await apiClient.post(
-      ApiConstants.vendorRegister,
-      data: formData,
+      ApiConstants.vendorJoinRequest,
+      data: request.toFormData(),
     );
 
-    final data = response.data['data'] as Map<String, dynamic>;
-    return VendorJoinResponseModel.fromJson(data);
+    final body = response.data as Map<String, dynamic>;
+    final data = (body['data'] as Map?)?.cast<String, dynamic>() ?? const {};
+    return VendorJoinResponseModel.fromJson(
+      data,
+      message: body['message']?.toString(),
+    );
   }
 }

@@ -16,13 +16,36 @@ class BannerModel extends BannerEntity {
     required super.redirectType,
     super.redirectId,
     super.afterSectionName,
+    super.mediaType,
+    super.videoUrl,
   });
 
   // Older API responses have no `type`; default it so parsing never fails.
-  factory BannerModel.fromJson(DataMap json) =>
-      _$BannerModelFromJson({...json, 'type': json['type'] ?? 'standard'});
+  // media_type / video_url are read here (not by the generated code), and are
+  // optional: older servers send neither, which means a picture.
+  factory BannerModel.fromJson(DataMap json) {
+    final base = _$BannerModelFromJson({...json, 'type': json['type'] ?? 'standard'});
+    final media = json['media_type']?.toString().trim().toLowerCase();
+    final video = json['video_url']?.toString().trim();
+    return BannerModel(
+      id: base.id,
+      title: base.title,
+      imageUrl: base.imageUrl,
+      position: base.position,
+      type: base.type,
+      redirectType: base.redirectType,
+      redirectId: base.redirectId,
+      afterSectionName: base.afterSectionName,
+      mediaType: (media == 'gif' || media == 'video') ? media! : 'image',
+      videoUrl: (video == null || video.isEmpty || video == 'null') ? null : video,
+    );
+  }
 
-  DataMap toJson() => _$BannerModelToJson(this);
+  DataMap toJson() => {
+        ..._$BannerModelToJson(this),
+        'media_type': mediaType,
+        'video_url': videoUrl,
+      };
 
   /// Create from entity (for testing/mapping purposes)
   factory BannerModel.fromEntity(BannerEntity entity) {
@@ -35,6 +58,8 @@ class BannerModel extends BannerEntity {
       redirectType: entity.redirectType,
       redirectId: entity.redirectId,
       afterSectionName: entity.afterSectionName,
+      mediaType: entity.mediaType,
+      videoUrl: entity.videoUrl,
     );
   }
 }

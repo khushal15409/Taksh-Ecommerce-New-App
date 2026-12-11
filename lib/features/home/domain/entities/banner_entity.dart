@@ -16,6 +16,12 @@ class BannerEntity extends Equatable {
   /// shown below (null = default place).
   final String? afterSectionName;
 
+  /// image | gif | video. For a video, [imageUrl] is its cover picture.
+  final String mediaType;
+
+  /// The video file of a video banner (null otherwise).
+  final String? videoUrl;
+
   const BannerEntity({
     required this.id,
     required this.title,
@@ -25,8 +31,13 @@ class BannerEntity extends Equatable {
     required this.redirectType,
     this.redirectId,
     this.afterSectionName,
+    this.mediaType = 'image',
+    this.videoUrl,
   });
 
+  /// A video banner that has a video to play.
+  bool get isVideo => mediaType == 'video' && (videoUrl?.isNotEmpty ?? false);
+
   @override
-  List<Object?> get props => [id, title, imageUrl, position, type, redirectType, redirectId, afterSectionName];
+  List<Object?> get props => [id, title, imageUrl, position, type, redirectType, redirectId, afterSectionName, mediaType, videoUrl];
 }

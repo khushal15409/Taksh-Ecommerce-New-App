@@ -40,6 +40,19 @@ class ApiConstants {
   static const String ecommerceBanners = '/ecommerce/banners';
   static const String expressDashboard = '/express-30/dashboard';
 
+  /// Common Quick + Standard screens (home_mode = common)
+  static const String homeConfig = '/app/home-config';
+
+  /// Colour theme the admin picked for the customer app (Settings > App Theme).
+  static const String appTheme = '/app/theme';
+  static const String commonDashboard = '/common/dashboard';
+  static const String commonCategories = '/common/categories';
+  static const String commonProducts = '/common/products';
+  static const String commonSearch = '/common/search';
+  /// POST, multipart `image`: products that look like the photo.
+  static const String commonImageSearch = '/common/image-search';
+  static String commonResolveProduct(int id) => '/common/products/$id/resolve';
+
   /// User endpoints
   static const String currentUser = '/user/me';
   static const String profile = '/auth/profile';
@@ -96,6 +109,18 @@ class ApiConstants {
     }
     return trimmed;
   }
+
+  /// Public page of a product, for sharing (WhatsApp etc.): `<server>/p/<id>`.
+  /// Opens in any browser with the picture, name, price and "Get the app"
+  /// (served by the admin server, ProductSharePageController).
+  static String productShareUrl(int productId, {String? baseUrl}) =>
+      '${serverOriginFromBaseUrl(baseUrl ?? activeBaseUrl)}/p/$productId';
+
+  /// Public page of a shop, for sharing: `<server>/s/<id>`. Opens in any
+  /// browser with the shop's picture, name, rating, a few products and
+  /// "Get the app" (served by the admin server, ShopSharePageController).
+  static String shopShareUrl(int shopId, {String? baseUrl}) =>
+      '${serverOriginFromBaseUrl(baseUrl ?? activeBaseUrl)}/s/$shopId';
 
   /// Absolute URL for the invoice PDF download.
   ///
@@ -191,6 +216,27 @@ class ApiConstants {
 
   /// Vendor endpoints
   static const String vendorRegister = '/vendor/register';
+
+  /// Vendor join lead (customer app). The Taksh team calls back and
+  /// registers the vendor on the panel.
+  static const String vendorJoinRequest = '/vendor/join-request';
+
+  /// Rate & review the Taksh app (one per user)
+  static const String appReview = '/app-review';
+
+  /// The customer's coupons for Profile > My Coupons (active first).
+  static const String myCoupons = '/coupons/mine';
+
+  /// Refer & Earn: my code and referrals / apply a friend's code / is it on (no login).
+  static const String referral = '/referral';
+  static const String referralApply = '/referral/apply';
+  static const String referralStatus = '/referral/status';
+
+  /// Offer popups set by admin (Offers & Popups). Works without login too.
+  static const String offerPopups = '/offers/popups';
+
+  /// Meta (Facebook) SDK settings from admin (public).
+  static const String metaConfig = '/meta/config';
 
   /// Development endpoints
   static const String developmentRequest = '/development-request';

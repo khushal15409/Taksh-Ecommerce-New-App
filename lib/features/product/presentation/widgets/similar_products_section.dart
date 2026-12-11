@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 import 'package:taksh_e_commerce/features/product/presentation/cubit/similar_products_cubit.dart';
 import 'package:taksh_e_commerce/features/product/presentation/cubit/similar_products_state.dart';
@@ -22,6 +23,14 @@ class SimilarProductsSection extends StatelessWidget {
     this.cardWidth = 140,
     this.cardHeight = 200,
   });
+
+  /// Card width so exactly 3 cards fit across the screen
+  /// (list padding 16 + 16, gap 10 between cards).
+  static double _threeUpWidth(BuildContext context) {
+    const perRow = HomeDesign.productsPerRow;
+    final screen = MediaQuery.sizeOf(context).width;
+    return ((screen - 32 - 10 * (perRow - 1)) / perRow).clamp(90.0, 400.0);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,10 +68,7 @@ class SimilarProductsSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Text(
             title,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: HomeDesign.sectionTitle,
           ),
         ),
         SizedBox(
@@ -76,7 +82,7 @@ class SimilarProductsSection extends StatelessWidget {
                 padding: EdgeInsets.only(
                   right: index < 3 ? 12 : 0,
                 ),
-                child: _buildShimmerCard(),
+                child: _buildShimmerCard(_threeUpWidth(context)),
               );
             },
           ),
@@ -85,9 +91,9 @@ class SimilarProductsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildShimmerCard() {
+  Widget _buildShimmerCard(double width) {
     return Container(
-      width: cardWidth,
+      width: width,
       height: cardHeight,
       decoration: BoxDecoration(
         color: Colors.grey[200],
@@ -153,16 +159,13 @@ class SimilarProductsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.fromLTRB(16, 4, 8, 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: HomeDesign.sectionTitle,
               ),
               if (products.length > 4)
                 TextButton(
@@ -183,29 +186,27 @@ class SimilarProductsSection extends StatelessWidget {
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: const Text(
-                    'View All',
-                    style: TextStyle(fontSize: 13),
-                  ),
+                  child: Text('View All', style: HomeDesign.viewAll),
                 ),
             ],
           ),
         ),
         SizedBox(
-          height: cardHeight,
+          // Extra room so the card shadow is not clipped by the list.
+          height: cardHeight + 12,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.fromLTRB(16, 2, 16, 10),
             itemCount: products.length,
             itemBuilder: (context, index) {
               final product = products[index];
               return Padding(
                 padding: EdgeInsets.only(
-                  right: index < products.length - 1 ? 12 : 0,
+                  right: index < products.length - 1 ? 10 : 0,
                 ),
                 child: SimilarProductCard(
                   product: product,
-                  width: cardWidth,
+                  width: _threeUpWidth(context),
                   height: cardHeight,
                   onTap: () => _onProductTap(context, product),
                 ),

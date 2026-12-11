@@ -45,11 +45,22 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>We use the camera so you can search for a product by taking its photo</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We use your photos so you can search for a product with a picture</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need your location to show nearby stores and provide accurate delivery services</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>We need your location to provide seamless delivery tracking and show nearby offers</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>We need your location to provide delivery services and show nearby stores</string>
+	<!-- Meta (Facebook) SDK: kept asleep on iOS (the app only uses it on Android for now). -->
+	<key>FacebookAutoInitEnabled</key>
+	<false/>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
 </dict>
 </plist>

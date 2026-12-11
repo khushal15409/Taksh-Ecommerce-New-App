@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
-import 'package:taksh_e_commerce/core/theme/app_colors.dart';
-import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:taksh_e_commerce/features/address/domain/entities/address.dart';
 import 'package:taksh_e_commerce/features/address/presentation/bloc/address_bloc.dart';
@@ -46,44 +45,60 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
           selectedAddress = checkoutState.selectedAddress;
         }
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CheckoutSectionTitle(
-              icon: Icons.location_on_rounded,
-              title: AppLocalizations.of(context)!.deliveryAddress,
-              trailing: selectedAddress != null
-                  ? GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _showAddressSelector(context),
-                      child: const Row(
-                        children: [
-                          Icon(
-                            Icons.edit_rounded,
-                            size: 10,
-                            color: AppColors.primaryOrange,
+        return Container(
+          width: double.infinity,
+          decoration: checkoutCardDecoration(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CheckoutSectionTitle(
+                icon: Icons.location_on_rounded,
+                title: AppLocalizations.of(context)!.deliveryAddress,
+                trailing: selectedAddress != null
+                    ? GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => _showAddressSelector(context),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
                           ),
-                          SizedBox(width: 6),
-                          Text(
-                            'Edit',
-                            style: TextStyle(
-                              color: AppColors.primaryOrange,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 11.5,
+                          decoration: BoxDecoration(
+                            color: HomeDesign.brandGreenSoft,
+                            borderRadius: BorderRadius.circular(
+                              HomeDesign.radiusPill,
                             ),
                           ),
-                        ],
-                      ),
-                    )
-                  : null,
-            ),
-            Container(
-              decoration: checkoutCardDecoration(),
-              child: selectedAddress == null
-                  ? _buildNoAddressCard(context)
-                  : _buildAddressCard(context, selectedAddress),
-            ),
-          ],
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.edit_rounded,
+                                size: 12,
+                                color: HomeDesign.brandGreen,
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                'Edit',
+                                style: HomeDesign.viewAll.copyWith(
+                                  fontSize: 12.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : null,
+              ),
+              const Divider(height: 1, color: HomeDesign.line),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: selectedAddress == null
+                    ? _buildNoAddressCard(context)
+                    : _buildAddressCard(context, selectedAddress),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -94,24 +109,39 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
       onTap: () => _showAddressSelector(context),
       borderRadius: BorderRadius.circular(14),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF3E6),
+          color: const Color(0xFFF1FAF3),
           borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: HomeDesign.searchBorder),
         ),
         child: Row(
           children: [
-            const Icon(Icons.location_on_rounded, color: AppColors.primaryOrange),
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: HomeDesign.brandGreenSoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.add_location_alt_rounded,
+                color: HomeDesign.brandGreen,
+                size: 19,
+              ),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 'Select delivery address',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                style: HomeDesign.productName.copyWith(fontSize: 14),
               ),
             ),
-            const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 22,
+              color: HomeDesign.inkMuted,
+            ),
           ],
         ),
       ),
@@ -131,16 +161,17 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
         address.addressLine2!,
     ].join(', ');
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(5, 3, 5, 3),
+    return Material(
+      color: Colors.transparent,
       child: InkWell(
         onTap: () => _showAddressSelector(context),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(14),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+          padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
           decoration: BoxDecoration(
-            color: const Color(0xFFFCF1E5),
-            borderRadius: BorderRadius.circular(10),
+            color: const Color(0xFFF7FBF8),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: HomeDesign.line),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -148,14 +179,14 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
               Container(
                 width: 38,
                 height: 38,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFFCE3CB),
+                decoration: BoxDecoration(
+                  color: HomeDesign.brandGreenSoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.home_rounded,
-                  color: Color(0xFF8A4B14),
-                  size: 18,
+                  color: HomeDesign.brandGreen,
+                  size: 19,
                 ),
               ),
               const SizedBox(width: 11),
@@ -166,56 +197,54 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 9,
-                        vertical: 1.5,
+                        vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFDDCB8),
-                        borderRadius: BorderRadius.circular(5),
+                        color: HomeDesign.quickTagBg,
+                        borderRadius: BorderRadius.circular(
+                          HomeDesign.radiusPill,
+                        ),
                       ),
                       child: Text(
                         address.displayLabel,
-                        style: const TextStyle(
-                          color: Color(0xFFE07B12),
-                          fontWeight: FontWeight.w500,
-                          fontSize: 10.5,
-                        ),
+                        style: HomeDesign.tag,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 5),
                     Text(
                       street,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.grey900,
-                        height: 1.2,
+                      style: HomeDesign.productName.copyWith(
+                        fontSize: 13,
+                        height: 1.3,
                       ),
                     ),
                     if (address.landmark != null &&
-                        address.landmark!.isNotEmpty)
+                        address.landmark!.isNotEmpty) ...[
+                      const SizedBox(height: 2),
                       Text(
                         'Landmark: ${address.landmark}',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: AppColors.grey600,
-                          height: 1.2,
-                        ),
+                        style: HomeDesign.caption.copyWith(height: 1.3),
                       ),
+                    ],
+                    const SizedBox(height: 2),
                     Text(
                       cityPostal,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        color: AppColors.grey600,
-                        height: 1.25,
+                      style: HomeDesign.caption.copyWith(
+                        color: HomeDesign.inkSoft,
+                        height: 1.3,
                       ),
                     ),
                     if (address.instructions != null &&
                         address.instructions!.isNotEmpty) ...[
                       const SizedBox(height: 6),
                       Container(
-                        padding: const EdgeInsets.all(6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
-                          color: Colors.blue.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(6),
+                          color: const Color(0xFFEFF4FF),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
                           children: [
@@ -241,10 +270,11 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                   ],
                 ),
               ),
+              const SizedBox(width: 4),
               const Icon(
                 Icons.chevron_right_rounded,
-                color: AppColors.primaryOrange,
-                size: 18,
+                color: HomeDesign.inkMuted,
+                size: 22,
               ),
             ],
           ),
@@ -257,6 +287,7 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -275,12 +306,10 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
               child: Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+                    decoration: const BoxDecoration(
                       border: Border(
-                        bottom: BorderSide(
-                          color: Theme.of(context).dividerColor,
-                        ),
+                        bottom: BorderSide(color: HomeDesign.line),
                       ),
                     ),
                     child: Row(
@@ -288,13 +317,15 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                       children: [
                         Text(
                           'Select Address',
-                          style: Theme.of(bottomSheetContext)
-                              .textTheme
-                              .titleLarge
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                          style: HomeDesign.headerStrong.copyWith(
+                            fontSize: 17,
+                          ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.close_rounded),
+                          icon: const Icon(
+                            Icons.close_rounded,
+                            color: HomeDesign.ink,
+                          ),
                           onPressed: () => Navigator.pop(bottomSheetContext),
                         ),
                       ],
@@ -311,13 +342,24 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(
-                                    Icons.location_off_rounded,
-                                    size: 64,
-                                    color: Theme.of(context).disabledColor,
+                                  Container(
+                                    width: 76,
+                                    height: 76,
+                                    decoration: BoxDecoration(
+                                      color: HomeDesign.brandGreenSoft,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      Icons.location_off_rounded,
+                                      size: 36,
+                                      color: HomeDesign.brandGreen,
+                                    ),
                                   ),
                                   const SizedBox(height: 16),
-                                  const Text('No addresses found'),
+                                  Text(
+                                    'No addresses found',
+                                    style: HomeDesign.headerStrong,
+                                  ),
                                   const SizedBox(height: 16),
                                   ElevatedButton.icon(
                                     onPressed: () {
@@ -326,6 +368,22 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                                     },
                                     icon: const Icon(Icons.add_rounded),
                                     label: const Text('Add Address'),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: HomeDesign.brandGreen,
+                                      foregroundColor: Colors.white,
+                                      elevation: 0,
+                                      minimumSize: const Size(0, 48),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 22,
+                                      ),
+                                      textStyle: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -347,6 +405,21 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                                     },
                                     icon: const Icon(Icons.add_rounded),
                                     label: const Text('Add New Address'),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: HomeDesign.brandGreen,
+                                      side: BorderSide(
+                                        color: HomeDesign.brandGreen,
+                                        width: 1.4,
+                                      ),
+                                      minimumSize: const Size(0, 48),
+                                      textStyle: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
                                   ),
                                 );
                               }
@@ -365,7 +438,11 @@ class _AddressSelectorWidgetState extends State<AddressSelectorWidget> {
                           );
                         }
 
-                        return const Center(child: CircularProgressIndicator());
+                        return Center(
+                          child: CircularProgressIndicator(
+                            color: HomeDesign.brandGreen,
+                          ),
+                        );
                       },
                     ),
                   ),
@@ -387,24 +464,34 @@ class _AddressListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return festiveCard(
+    return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      child: InkWell(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: HomeDesign.tileRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: HomeDesign.softShadow,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
         onTap: onSelect,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: HomeDesign.tileRadius,
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryOrange.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  color: HomeDesign.brandGreenSoft,
+                  shape: BoxShape.circle,
                 ),
                 child: Text(
                   address.type.icon,
-                  style: const TextStyle(fontSize: 24),
+                  style: const TextStyle(fontSize: 21),
                 ),
               ),
               const SizedBox(width: 12),
@@ -414,29 +501,33 @@ class _AddressListItem extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          address.displayLabel,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                        Flexible(
+                          child: Text(
+                            address.displayLabel,
+                            style: HomeDesign.productName.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w800,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                         if (address.isDefault) ...[
                           const SizedBox(width: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
+                              horizontal: 8,
+                              vertical: 2.5,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.secondaryGreen,
-                              borderRadius: BorderRadius.circular(4),
+                              color: HomeDesign.quickTagBg,
+                              borderRadius: BorderRadius.circular(
+                                HomeDesign.radiusPill,
+                              ),
                             ),
                             child: Text(
                               'DEFAULT',
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                              style: HomeDesign.tag,
                             ),
                           ),
                         ],
@@ -445,8 +536,10 @@ class _AddressListItem extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       address.shortAddress,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).textTheme.bodyMedium?.color,
+                      style: HomeDesign.caption.copyWith(
+                        color: HomeDesign.inkSoft,
+                        fontSize: 12.5,
+                        height: 1.3,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -454,10 +547,15 @@ class _AddressListItem extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+              const Icon(
+                Icons.chevron_right_rounded,
+                size: 22,
+                color: HomeDesign.inkMuted,
+              ),
             ],
           ),
         ),
+      ),
       ),
     );
   }

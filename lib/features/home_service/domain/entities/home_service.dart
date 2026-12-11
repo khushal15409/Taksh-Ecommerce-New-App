@@ -25,6 +25,9 @@ class HomeService extends Equatable {
   final List<String> images;
   final HomeServiceCategory category;
 
+  /// False when the admin switched the service off: shown greyed out, not tappable.
+  final bool isActive;
+
   const HomeService({
     required this.id,
     required this.name,
@@ -37,6 +40,7 @@ class HomeService extends Equatable {
     this.image,
     this.images = const [],
     required this.category,
+    this.isActive = true,
   });
 
   bool get isCourier => slug == 'courier-booking';
@@ -78,6 +82,7 @@ class HomeService extends Equatable {
     duration,
     image,
     images,
+    isActive,
     category,
   ];
 }

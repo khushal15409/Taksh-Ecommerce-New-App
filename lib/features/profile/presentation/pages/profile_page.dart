@@ -1,11 +1,14 @@
+import 'package:taksh_e_commerce/core/widgets/app_background.dart';
+import 'package:taksh_e_commerce/features/coupons/presentation/my_coupons_page.dart';
+import 'package:taksh_e_commerce/features/referral/presentation/refer_earn_page.dart';
 import 'package:taksh_e_commerce/core/constants/support_contacts.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/app_colors.dart';
+import 'package:taksh_e_commerce/core/theme/home_design.dart';
 import 'package:taksh_e_commerce/core/widgets/app_error_toast.dart';
-import 'package:taksh_e_commerce/core/widgets/festive_auth_background.dart';
 import 'package:taksh_e_commerce/core/widgets/guest_auth_wall.dart';
 import 'package:taksh_e_commerce/core/widgets/user_initials_avatar.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
@@ -17,10 +20,12 @@ import 'package:taksh_e_commerce/features/profile/presentation/pages/about_us_pa
 import 'package:taksh_e_commerce/features/profile/presentation/pages/privacy_policy_page.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/pages/refund_policy_page.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/pages/update_profile_details_page.dart';
-// import 'package:taksh_e_commerce/features/profile/presentation/pages/delivery_boy_join_page.dart';  // hidden menu items
-// import 'package:taksh_e_commerce/features/profile/presentation/pages/vendor_join_page.dart';  // hidden menu items
+import 'package:taksh_e_commerce/features/profile/presentation/pages/delivery_boy_join_page.dart';
+import 'package:taksh_e_commerce/features/profile/presentation/pages/vendor_join_page.dart';
 import 'package:taksh_e_commerce/features/profile/presentation/pages/development_request_page.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/pages/wallet_page.dart';
+import 'package:taksh_e_commerce/features/app_review/presentation/app_review_page.dart';
+import 'package:taksh_e_commerce/features/profile/presentation/widgets/profile_quick_tiles.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/pages/wishlist_page.dart';
@@ -37,6 +42,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:taksh_e_commerce/features/splash/presentation/cubit/splash_state.dart';
+import 'package:taksh_e_commerce/core/widgets/app_dialog.dart';
 
 /// Profile page - displays user profile and settings
 class ProfilePage extends StatefulWidget {
@@ -56,9 +62,23 @@ class _ProfilePageState extends State<ProfilePage> {
     context.read<AuthBloc>().add(const AuthFetchProfileRequested());
   }
 
+  static const Color _pageBackground = Color(0xFFF4F7F4);
+  static const List<BoxShadow> _cardShadow = [
+    BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+  ];
+
+  /// White rounded shadow card shared by every block of this page.
+  BoxDecoration get _cardDecoration => BoxDecoration(
+        color: Colors.white,
+        borderRadius: HomeDesign.cardRadius,
+        border: Border.all(color: HomeDesign.line),
+        boxShadow: _cardShadow,
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppBackground.scaffold(context, _pageBackground),
       body: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
           if (state is Authenticated) {
@@ -71,9 +91,9 @@ class _ProfilePageState extends State<ProfilePage> {
               icon: Icons.person_outline_rounded,
             );
           }
-          return const Center(
+          return Center(
             child: CircularProgressIndicator(
-              color: AppColors.primaryOrange,
+              color: HomeDesign.brandGreen,
             ),
           );
         },
@@ -84,85 +104,13 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget _buildProfileContent(BuildContext context, Authenticated state) {
     return CustomScrollView(
       slivers: [
-        // App Bar with gradient background
-        SliverAppBar(
-          expandedHeight: 220,
-          pinned: true,
-          backgroundColor: Colors.transparent,
-          surfaceTintColor: Colors.transparent,
-          foregroundColor: AppColors.grey900,
-          elevation: 0,
-          flexibleSpace: FlexibleSpaceBar(
-            background: Container(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  SafeArea(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 10),
-                    // Profile Avatar with initials
-                    Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white,
-                        border: Border.all(color: Colors.white, width: 2),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: UserInitialsAvatar(
-                        name: state.user.name,
-                        imageUrl: state.user.profileImage,
-                        size: AvatarSize.xl,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    // User Name replaced with "Your account"
-                    Column(
-                      children: [
-                        Text(
-                          state.user.name?.isNotEmpty == true
-                              ? state.user.name!
-                              : 'Your account',
-                          style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.grey900,
-                          ),
-                        ),
-                        Text(
-                          state.user.email?.isNotEmpty == true
-                              ? state.user.email!
-                              : 'Your account',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.grey600,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Container(
-                          width: 100,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryOrange,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-                ],
-              ),
+        // Profile header card
+        SliverToBoxAdapter(
+          child: SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: _buildProfileHeader(context, state),
             ),
           ),
         ),
@@ -173,17 +121,16 @@ class _ProfilePageState extends State<ProfilePage> {
             color: Colors.transparent,
             child: Column(
               children: [
-                const SizedBox(height: 24),
+                const SizedBox(height: 12),
 
                 // _buildStatsSection(context), // Removed as per design
                 _buildQuickActions(context, state),
 
-                const SizedBox(height: 16),
+                const SizedBox(height: 20),
 
                 _buildLanguageSection(context),
 
-                const SizedBox(height: 16),
-
+                const SizedBox(height: 20),
                 _buildSectionCard(
                   context,
                   title: AppLocalizations.of(context)!.general,
@@ -200,15 +147,31 @@ class _ProfilePageState extends State<ProfilePage> {
                         );
                       },
                     ),
-                    // Coupons feature not available yet — hidden from UI.
-                    // _MenuItemData(
-                    //   icon: Icons.card_giftcard_rounded,
-                    //   title: AppLocalizations.of(context)!.coupons,
-                    //   iconColor: AppColors.black,
-                    //   onTap: () {
-                    //     // Coupons logic
-                    //   },
-                    // ),
+                    _MenuItemData(
+                      icon: Icons.group_add_rounded,
+                      title: AppLocalizations.of(context)!.referEarnTitle,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const ReferEarnPage(),
+                          ),
+                        );
+                      },
+                    ),
+                    // My Coupons: the customer's coupon codes (active first).
+                    _MenuItemData(
+                      icon: Icons.card_giftcard_rounded,
+                      title: AppLocalizations.of(context)!.myCouponsTitle,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const MyCouponsPage(),
+                          ),
+                        );
+                      },
+                    ),
                     _MenuItemData(
                       icon: Icons.favorite_outline_rounded,
                       title: AppLocalizations.of(context)!.wishlist,
@@ -227,41 +190,41 @@ class _ProfilePageState extends State<ProfilePage> {
                   ],
                 ),
 
-                const SizedBox(height: 16),
+                const SizedBox(height: 20),
 
                 // Preferences Section
                 _buildSectionCard(
                   context,
                   title: AppLocalizations.of(context)!.earnings,
                   items: [
-                    // TEMPORARILY HIDDEN: "Join as delivery man" and "Open vendor" menu items (commented out, not removed).
-//                    _MenuItemData(
-//                      icon: Icons.delivery_dining_rounded,
-//                      title: AppLocalizations.of(context)!.joinAsDeliveryMan,
-//                      iconColor: AppColors.black,
-//                      onTap: () {
-//                        // Navigate to delivery boy join form
-//                        Navigator.push(
-//                          context,
-//                          MaterialPageRoute(
-//                            builder: (context) => const DeliveryBoyJoinPage(),
-//                          ),
-//                        );
-//                      },
-//                    ),
-//                    _MenuItemData(
-//                      icon: Icons.store_rounded,
-//                      title: AppLocalizations.of(context)!.openVendor,
-//                      iconColor: AppColors.black,
-//                      onTap: () {
-//                        Navigator.push(
-//                          context,
-//                          MaterialPageRoute(
-//                            builder: (context) => const VendorJoinPage(),
-//                          ),
-//                        );
-//                      },
-//                    ),
+                    // Join leads: the Taksh team calls back and registers them in the panel.
+                    _MenuItemData(
+                      icon: Icons.delivery_dining_rounded,
+                      title: AppLocalizations.of(context)!.joinAsDeliveryMan,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        // Navigate to delivery boy join form
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const DeliveryBoyJoinPage(),
+                          ),
+                        );
+                      },
+                    ),
+                    _MenuItemData(
+                      icon: Icons.store_rounded,
+                      title: AppLocalizations.of(context)!.openVendor,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const VendorJoinPage(),
+                          ),
+                        );
+                      },
+                    ),
                     _MenuItemData(
                       icon: Icons.phone_android_rounded,
                       title: AppLocalizations.of(context)!.createApplication,
@@ -299,13 +262,26 @@ class _ProfilePageState extends State<ProfilePage> {
                   ],
                 ),
 
-                const SizedBox(height: 16),
+                const SizedBox(height: 20),
 
                 // Support Section
                 _buildSectionCard(
                   context,
                   title: AppLocalizations.of(context)!.helpSupport,
                   items: [
+                    _MenuItemData(
+                      icon: Icons.star_rate_rounded,
+                      title: AppLocalizations.of(context)!.rateReviewTaksh,
+                      iconColor: AppColors.black,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const AppReviewPage(),
+                          ),
+                        );
+                      },
+                    ),
                     _MenuItemData(
                       icon: Icons.help_outline_rounded,
                       title: AppLocalizations.of(context)!.helpAndSupport,
@@ -315,32 +291,33 @@ class _ProfilePageState extends State<ProfilePage> {
                         _showSupportOptionsDialog(context);
                       },
                     ),
-                    _MenuItemData(
-                      icon: Icons.chat_rounded,
-                      title: AppLocalizations.of(context)!.liveChat,
-                      iconColor: AppColors.black,
-                      onTap: () async {
-                        // Live-chat number comes from the admin panel.
-                        final whatsappUrl = SupportContacts.whatsappUri();
+                    // TEMPORARILY HIDDEN: Live Chat (WhatsApp). Uncomment to re-enable.
+                    // _MenuItemData(
+                    //   icon: Icons.chat_rounded,
+                    //   title: AppLocalizations.of(context)!.liveChat,
+                    //   iconColor: AppColors.black,
+                    //   onTap: () async {
+                    //     // Live-chat number comes from the admin panel.
+                    //     final whatsappUrl = SupportContacts.whatsappUri();
 
-                        if (await canLaunchUrl(whatsappUrl)) {
-                          await launchUrl(
-                            whatsappUrl,
-                            mode: LaunchMode.externalApplication,
-                          );
-                        } else {
-                          if (context.mounted) {
-                            AppToastMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  AppLocalizations.of(context)!.whatsappError,
-                                ),
-                              ),
-                            );
-                          }
-                        }
-                      },
-                    ),
+                    //     if (await canLaunchUrl(whatsappUrl)) {
+                    //       await launchUrl(
+                    //         whatsappUrl,
+                    //         mode: LaunchMode.externalApplication,
+                    //       );
+                    //     } else {
+                    //       if (context.mounted) {
+                    //         AppToastMessenger.of(context).showSnackBar(
+                    //           SnackBar(
+                    //             content: Text(
+                    //               AppLocalizations.of(context)!.whatsappError,
+                    //             ),
+                    //           ),
+                    //         );
+                    //       }
+                    //     }
+                    //   },
+                    // ),
                     _MenuItemData(
                       icon: Icons.business_rounded,
                       title: AppLocalizations.of(context)!.aboutUs,
@@ -403,26 +380,28 @@ class _ProfilePageState extends State<ProfilePage> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: SizedBox(
                     width: double.infinity,
-                    child: ElevatedButton.icon(
+                    height: 50,
+                    child: OutlinedButton.icon(
                       onPressed: () {
                         _showLogoutDialog(context);
                       },
-                      icon: const Icon(Icons.logout_rounded),
+                      icon: const Icon(Icons.logout_rounded, size: 20),
                       label: Text(
                         AppLocalizations.of(context)!.logout,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                        style: HomeDesign.headerStrong.copyWith(
+                          fontSize: 15,
+                          color: HomeDesign.discountRed,
                         ),
                       ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red.shade50,
-                        foregroundColor: Colors.red,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: HomeDesign.discountRed,
+                        backgroundColor: Colors.white,
+                        side: const BorderSide(
+                          color: HomeDesign.discountRed,
+                          width: 1.4,
+                        ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(color: Colors.red.shade200),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                       ),
                     ),
@@ -438,25 +417,25 @@ class _ProfilePageState extends State<ProfilePage> {
                     width: double.infinity,
                     child: TextButton(
                       onPressed: () => _showDeleteAccountDialog(context),
-                      child: const Text(
+                      style: TextButton.styleFrom(
+                        foregroundColor: HomeDesign.discountRed,
+                      ),
+                      child: Text(
                         'Delete account',
-                        style: TextStyle(
-                          color: Colors.red,
-                          fontWeight: FontWeight.w600,
+                        style: HomeDesign.body.copyWith(
+                          color: HomeDesign.discountRed,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
 
                 Text(
                   AppLocalizations.of(context)!.version('1.0.0'),
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.grey500,
-                  ),
+                  style: HomeDesign.caption,
                 ),
 
                 const SizedBox(height: 32),
@@ -465,6 +444,156 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ),
       ],
+    );
+  }
+
+  /// Header shadow card: avatar in a green ring, name, phone / email and an
+  /// edit action.
+  Widget _buildProfileHeader(BuildContext context, Authenticated state) {
+    final mobile = state.user.mobile;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: _cardDecoration,
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white,
+              border: Border.all(color: HomeDesign.brandGreen, width: 2.5),
+            ),
+            child: UserInitialsAvatar(
+              name: state.user.name,
+              imageUrl: state.user.profileImage,
+              size: AvatarSize.lg,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  state.user.name?.isNotEmpty == true
+                      ? state.user.name!
+                      : 'Your account',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: HomeDesign.headerStrong.copyWith(fontSize: 18),
+                ),
+                const SizedBox(height: 2),
+                if (mobile.isNotEmpty)
+                  _buildContactLine(Icons.phone_rounded, mobile),
+                _buildContactLine(
+                  Icons.email_outlined,
+                  state.user.email?.isNotEmpty == true
+                      ? state.user.email!
+                      : 'Your account',
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Material(
+            color: HomeDesign.brandGreenSoft,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const UpdateProfileDetailsPage(),
+                  ),
+                );
+              },
+              child: Padding(
+                padding: EdgeInsets.all(10),
+                child: Icon(
+                  Icons.edit_rounded,
+                  color: HomeDesign.brandGreen,
+                  size: 20,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContactLine(IconData icon, String text) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 3),
+      child: Row(
+        children: [
+          Icon(icon, size: 14, color: HomeDesign.inkMuted),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: HomeDesign.caption.copyWith(
+                fontSize: 12.5,
+                color: HomeDesign.inkSoft,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Bold title shown above a group card.
+  Widget _buildGroupTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4),
+      child: Text(
+        title,
+        style: HomeDesign.headerStrong.copyWith(fontSize: 15),
+      ),
+    );
+  }
+
+  /// One list row of a group card: tinted circle icon, bold title, trailing.
+  Widget _buildRow({
+    required IconData icon,
+    required String title,
+    required Widget trailing,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: HomeDesign.brandGreenSoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, color: HomeDesign.brandGreen, size: 20),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                title,
+                style: HomeDesign.productName.copyWith(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            trailing,
+          ],
+        ),
+      ),
     );
   }
 
@@ -481,99 +610,76 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            AppLocalizations.of(context)!.preferences,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).textTheme.bodyLarge?.color,
-            ),
-          ),
-          const SizedBox(height: 12),
+          _buildGroupTitle(AppLocalizations.of(context)!.preferences),
+          const SizedBox(height: 10),
           Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                // Language Header
-                ListTile(
-                  onTap: () {
-                    setState(() {
-                      _isLanguageExpanded = !_isLanguageExpanded;
-                    });
-                  },
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 4,
-                  ),
-                  leading: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.black.withOpacity(0.07),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(
-                      Icons.language_rounded,
-                      color: AppColors.black,
+            clipBehavior: Clip.antiAlias,
+            decoration: _cardDecoration,
+            child: Material(
+              color: Colors.transparent,
+              child: Column(
+                children: [
+                  // Language Header
+                  _buildRow(
+                    icon: Icons.language_rounded,
+                    title: AppLocalizations.of(context)!.language,
+                    trailing: Icon(
+                      _isLanguageExpanded
+                          ? Icons.expand_less_rounded
+                          : Icons.expand_more_rounded,
+                      color: HomeDesign.inkMuted,
                       size: 24,
                     ),
+                    onTap: () {
+                      setState(() {
+                        _isLanguageExpanded = !_isLanguageExpanded;
+                      });
+                    },
                   ),
-                  title: Text(
-                    AppLocalizations.of(context)!.language,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                  // Dropdown Options
+                  if (_isLanguageExpanded)
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                      child: Column(
+                        children: [
+                          const Divider(
+                            height: 1,
+                            thickness: 1,
+                            color: HomeDesign.line,
+                          ),
+                          const SizedBox(height: 12),
+                          _buildLanguageOption(
+                            context,
+                            AppLocalizations.of(context)!.english,
+                            'en',
+                            currentLangCode == 'en',
+                          ),
+                          const SizedBox(height: 8),
+                          _buildLanguageOption(
+                            context,
+                            AppLocalizations.of(context)!.hindi,
+                            'hi',
+                            currentLangCode == 'hi',
+                          ),
+                          const SizedBox(height: 8),
+                          _buildLanguageOption(
+                            context,
+                            AppLocalizations.of(context)!.gujarati,
+                            'gu',
+                            currentLangCode == 'gu',
+                          ),
+                          const SizedBox(height: 8),
+                          _buildLanguageOption(
+                            context,
+                            AppLocalizations.of(context)!.marathi,
+                            'mr',
+                            currentLangCode == 'mr',
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  trailing: Icon(
-                    _isLanguageExpanded ? Icons.expand_less_rounded : Icons.expand_more_rounded,
-                    color: AppColors.grey400,
-                    size: 24,
-                  ),
-                ),
-                // Dropdown Options
-                if (_isLanguageExpanded)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    child: Column(
-                      children: [
-                        const Divider(
-                          height: 1,
-                          color: AppColors.grey200,
-                        ),
-                        const SizedBox(height: 8),
-                        _buildLanguageOption(
-                          context,
-                          AppLocalizations.of(context)!.english,
-                          'en',
-                          currentLangCode == 'en',
-                        ),
-                        const SizedBox(height: 4),
-                        _buildLanguageOption(
-                          context,
-                          AppLocalizations.of(context)!.hindi,
-                          'hi',
-                          currentLangCode == 'hi',
-                        ),
-                        const SizedBox(height: 8),
-                      ],
-                    ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
@@ -606,42 +712,38 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         );
       },
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.secondaryGreen.withOpacity(0.1)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
+          color: isSelected ? HomeDesign.brandGreenSoft : Colors.white,
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppColors.secondaryGreen : AppColors.grey200,
-            width: isSelected ? 2 : 1,
+            color: isSelected ? HomeDesign.brandGreen : HomeDesign.line,
+            width: isSelected ? 1.6 : 1,
           ),
         ),
         child: Row(
           children: [
             Icon(
               flagIcon,
-              color: isSelected ? AppColors.secondaryGreen : AppColors.grey600,
+              color: isSelected ? HomeDesign.brandGreen : HomeDesign.inkMuted,
               size: 20,
             ),
             const SizedBox(width: 12),
             Text(
               label,
-              style: TextStyle(
+              style: HomeDesign.productName.copyWith(
                 fontSize: 14,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                color: isSelected
-                    ? AppColors.secondaryGreen
-                    : Theme.of(context).textTheme.bodyMedium?.color,
+                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                color: isSelected ? HomeDesign.brandGreen : HomeDesign.inkSoft,
               ),
             ),
             const Spacer(),
             if (isSelected)
-              const Icon(
+              Icon(
                 Icons.check_circle_rounded,
-                color: AppColors.secondaryGreen,
+                color: HomeDesign.brandGreen,
                 size: 20,
               ),
           ],
@@ -658,141 +760,151 @@ class _ProfilePageState extends State<ProfilePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Birthday Banner
-          InkWell(
+          Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: HomeDesign.shopTile,
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: HomeDesign.cardRadius,
+              border: Border.all(color: HomeDesign.line),
+              boxShadow: _cardShadow,
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const UpdateProfileDetailsPage(),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              hasBirthday ? 'Your birthday' : 'Add your birthday',
+                              style: HomeDesign.headerStrong,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              hasBirthday
+                                  ? state.user.birthday!
+                                  : 'Enter details >',
+                              style: HomeDesign.viewAll.copyWith(fontSize: 13.5),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        width: 52,
+                        height: 52,
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: HomeDesign.softShadow,
+                        ),
+                        child: Icon(
+                          Icons.card_giftcard_rounded,
+                          size: 28,
+                          color: HomeDesign.orange,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          // My Wallet, My Coupons and Refer & Earn side by side.
+          ProfileQuickTiles(
+            onWalletTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BlocProvider(
+                    create: (context) => getIt<WalletCubit>()..loadWallet(),
+                    child: const WalletPage(),
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          // Your Accounts
+          _buildWideActionCard(
+            context,
+            icon: Icons.shopping_basket_rounded,
+            title: 'Your Accounts',
             onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const UpdateProfileDetailsPage(),
+                  builder: (context) => const YourAccountsPage(),
                 ),
               );
             },
-            borderRadius: BorderRadius.circular(16),
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFF9E6), // Light yellow background
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          hasBirthday ? 'Your birthday' : 'Add your birthday',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.black,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          hasBirthday
-                              ? state.user.birthday!
-                              : 'Enter details >',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.secondaryGreen,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(
-                    Icons.card_giftcard_rounded,
-                    size: 44,
-                    color: Color(0xFFFFA340), // Orange cake icon
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          // Orders and Wallet
-          Row(
-            children: [
-              Expanded(
-                child: _buildQuickActionCard(
-                  context,
-                  icon: Icons.shopping_basket_rounded,
-                  title: 'Your Accounts',
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const YourAccountsPage(),
-                      ),
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _buildQuickActionCard(
-                  context,
-                  icon: Icons.account_balance_wallet_rounded,
-                  title: 'Gift Cards',
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => BlocProvider(
-                          create: (context) =>
-                              getIt<WalletCubit>()..loadWallet(),
-                          child: const WalletPage(),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
           ),
         ],
       ),
     );
   }
 
-  Widget _buildQuickActionCard(
+  /// Full-width quick action row: tinted icon, title, chevron.
+  Widget _buildWideActionCard(
     BuildContext context, {
     required IconData icon,
     required String title,
     required VoidCallback onTap,
   }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        height: 100,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 2),
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: _cardDecoration,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: HomeDesign.brandGreenSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: HomeDesign.brandGreen, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: HomeDesign.tileLabel.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: HomeDesign.ink,
+                  size: 22,
+                ),
+              ],
             ),
-          ],
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: AppColors.black, size: 28),
-            const SizedBox(height: 8),
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: AppColors.black,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -808,41 +920,29 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).textTheme.bodyLarge?.color,
-            ),
-          ),
-          const SizedBox(height: 12),
+          _buildGroupTitle(title),
+          const SizedBox(height: 10),
           Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Column(
-              children: List.generate(
-                items.length,
-                (index) => Column(
-                  children: [
-                    _buildMenuItem(context, item: items[index]),
-                    if (index < items.length - 1)
-                      Divider(
-                        height: 1,
-                        indent: 68,
-                        endIndent: 16,
-                        color: Theme.of(context).dividerColor.withOpacity(0.1),
-                      ),
-                  ],
+            clipBehavior: Clip.antiAlias,
+            decoration: _cardDecoration,
+            child: Material(
+              color: Colors.transparent,
+              child: Column(
+                children: List.generate(
+                  items.length,
+                  (index) => Column(
+                    children: [
+                      _buildMenuItem(context, item: items[index]),
+                      if (index < items.length - 1)
+                        const Divider(
+                          height: 1,
+                          thickness: 1,
+                          indent: 66,
+                          endIndent: 14,
+                          color: HomeDesign.line,
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -853,29 +953,13 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Widget _buildMenuItem(BuildContext context, {required _MenuItemData item}) {
-    return ListTile(
+    return _buildRow(
+      icon: item.icon,
+      title: item.title,
       onTap: item.onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      leading: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: item.iconColor.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Icon(item.icon, color: item.iconColor, size: 24),
-      ),
-      title: Text(
-        item.title,
-        style: TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          color: Theme.of(context).textTheme.bodyLarge?.color,
-        ),
-      ),
-      trailing: Icon(
+      trailing: const Icon(
         Icons.chevron_right_rounded,
-        color: Theme.of(context).disabledColor,
+        color: HomeDesign.inkMuted,
         size: 24,
       ),
     );
@@ -890,13 +974,10 @@ class _ProfilePageState extends State<ProfilePage> {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext dialogContext) => StatefulBuilder(
-        builder: (BuildContext ctx, StateSetter setDialogState) => AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: const Text(
-            'Delete account?',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
+        builder: (BuildContext ctx, StateSetter setDialogState) => AppAlertDialog(
+          tone: AppDialogTone.danger,
+          iconData: Icons.person_remove_rounded,
+          title: const Text('Delete account?'),
           content: const Text(
             'This permanently deletes your Taksh account: your profile, saved '
             'addresses and sign-ins are removed and you will be logged out. '
@@ -935,13 +1016,6 @@ class _ProfilePageState extends State<ProfilePage> {
                         }
                       }
                     },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
               child: busy
                   ? const SizedBox(
                       width: 18,
@@ -962,43 +1036,21 @@ class _ProfilePageState extends State<ProfilePage> {
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          'Logout',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).textTheme.bodyLarge?.color,
-          ),
-        ),
-        content: Text(
-          'Are you sure you want to logout?',
-          style: TextStyle(
-            color: Theme.of(context).textTheme.bodyMedium?.color,
-          ),
-        ),
+      builder: (BuildContext dialogContext) => AppAlertDialog(
+        tone: AppDialogTone.danger,
+        iconData: Icons.logout_rounded,
+        title: const Text('Logout'),
+        content: const Text('Are you sure you want to logout?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(
-              'Cancel',
-              style: TextStyle(
-                color: Theme.of(context).textTheme.bodyMedium?.color,
-              ),
-            ),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.of(dialogContext).pop();
               context.read<AuthBloc>().add(const AuthLogoutRequested());
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
             child: const Text('Logout'),
           ),
         ],
@@ -1054,7 +1106,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: AppColors.secondaryGreen.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.phone_callback_rounded,
                     color: AppColors.secondaryGreen,
                   ),
@@ -1088,7 +1140,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: AppColors.primaryOrange.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.email_rounded,
                     color: AppColors.primaryOrange,
                   ),
@@ -1159,43 +1211,18 @@ class _ProfilePageState extends State<ProfilePage> {
           builder: (context, state) {
             final isLoading = state is CallbackLoading;
 
-            return AlertDialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              title: Row(
-                children: [
-                  const Icon(
-                    Icons.phone_callback_rounded,
-                    color: AppColors.secondaryGreen,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    'Request Callback',
-                    style: TextStyle(
-                      color: Theme.of(context).textTheme.bodyLarge?.color,
-                    ),
-                  ),
-                ],
-              ),
-              content: Text(
+            return AppAlertDialog(
+              iconData: Icons.phone_callback_rounded,
+              title: const Text('Request Callback'),
+              content: const Text(
                 'Do you need a callback from our support team? We will get in touch with you shortly.',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Theme.of(context).textTheme.bodyMedium?.color,
-                ),
               ),
               actions: [
                 TextButton(
                   onPressed: isLoading
                       ? null
                       : () => Navigator.of(dialogContext).pop(),
-                  child: Text(
-                    'Cancel',
-                    style: TextStyle(
-                      color: Theme.of(context).textTheme.bodyMedium?.color,
-                    ),
-                  ),
+                  child: const Text('Cancel'),
                 ),
                 ElevatedButton(
                   onPressed: isLoading
@@ -1205,13 +1232,6 @@ class _ProfilePageState extends State<ProfilePage> {
                             const CallbackRequested(),
                           );
                         },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.secondaryGreen,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
                   child: isLoading
                       ? const SizedBox(
                           height: 20,

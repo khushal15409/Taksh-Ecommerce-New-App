@@ -85,6 +85,7 @@ class ExpressDashboardContent extends StatelessWidget {
             extra: ViewAllProductsArgs(
               title: section.key,
               products: section.products,
+              isQuickDelivery: true,
             ),
           );
         }
