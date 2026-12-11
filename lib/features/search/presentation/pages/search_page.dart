@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -174,7 +175,10 @@ class _SearchPageState extends State<SearchPage> {
         focusNode: _focusNode,
         textInputAction: TextInputAction.search,
         onChanged: _onQueryChanged,
-        onSubmitted: (value) => context.read<SearchCubit>().search(value),
+        onSubmitted: (value) {
+          context.read<SearchCubit>().search(value);
+          MetaEvents.instance.search(value);
+        },
         decoration: InputDecoration(
             hintText: AppLocalizations.of(context)!.searchForProducts,
           hintStyle: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color, fontSize: 14),

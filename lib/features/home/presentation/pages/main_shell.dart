@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +23,7 @@ import 'package:taksh_e_commerce/features/home/presentation/widgets/bottom_nav_b
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:taksh_e_commerce/features/auth/presentation/bloc/auth_state.dart';
 import 'package:taksh_e_commerce/features/reviews/presentation/review_prompt.dart';
+import 'package:taksh_e_commerce/features/profile/presentation/widgets/profile_completion_nudge.dart';
 
 /// Main shell widget with bottom navigation bar
 /// Provides a consistent navigation structure across the main app screens
@@ -87,6 +89,10 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     ),
   ];
 
+  /// Position of the Profile tab in [_navItems].
+  static final int _profileTabIndex =
+      _navItems.indexWhere((item) => item.route == AppRoutes.profile);
+
   @override
   void initState() {
     super.initState();
@@ -100,6 +106,8 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     Future<void>.delayed(const Duration(milliseconds: 900), () {
       if (mounted) OfferPopups.maybeShow(context);
     });
+    // Meta app events: wakes only if admin > Meta SDK is on for this build's App ID.
+    MetaEvents.instance.start();
     _cartCubit = getIt<CartCubit>();
     _wishlistCubit = getIt<WishlistCubit>();
     _cartCubit.fetchAllCarts();
@@ -116,7 +124,10 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _scheduleRatingPrompt();
+    if (state == AppLifecycleState.resumed) {
+      _scheduleRatingPrompt();
+      MetaEvents.instance.start(); // a no-op once started
+    }
   }
 
   /// A product that was just delivered: ask for its rating from any tab.
@@ -225,7 +236,19 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
             }
           },
           child: Scaffold(
-          body: widget.child,
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              widget.child,
+              // Once a day: "Complete your profile" tip pointing at the Profile tab.
+              ProfileCompletionNudge(
+                onProfileTab: _currentIndex == _profileTabIndex,
+                tabCount: _navItems.length,
+                profileTabIndex: _profileTabIndex,
+                onOpen: () => _onItemTapped(_profileTabIndex),
+              ),
+            ],
+          ),
           bottomNavigationBar: BlocBuilder<CartCubit, CartState>(
             buildWhen: (previous, current) =>
                 _extractCartItemCount(previous) !=

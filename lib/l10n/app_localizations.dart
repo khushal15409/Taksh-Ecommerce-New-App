@@ -5429,6 +5429,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get offerClose;
+
+  /// Small line under My Wallet on the profile tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Balance & gift cards'**
+  String get profileTileWalletSub;
+
+  /// Small line under My Coupons on the profile tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Your coupon codes'**
+  String get profileTileCouponsSub;
+
+  /// Small line under My Coupons when the customer has coupons to use
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ready to use'**
+  String profileTileCouponsReady(String count);
+
+  /// Small line under Refer & Earn on the profile tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Invite & earn'**
+  String get profileTileReferSub;
+
+  /// Title of the once-a-day tip pointing at the Profile tab
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get profileNudgeTitle;
+
+  /// Text of the once-a-day tip pointing at the Profile tab
+  ///
+  /// In en, this message translates to:
+  /// **'Add your email, birthday and other details'**
+  String get profileNudgeBody;
 }
 
 class _AppLocalizationsDelegate

@@ -55,5 +55,12 @@
 	<string>We need your location to provide seamless delivery tracking and show nearby offers</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>We need your location to provide delivery services and show nearby stores</string>
+	<!-- Meta (Facebook) SDK: kept asleep on iOS (the app only uses it on Android for now). -->
+	<key>FacebookAutoInitEnabled</key>
+	<false/>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
 </dict>
 </plist>

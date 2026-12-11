@@ -1374,5 +1374,34 @@
   "offerClose": "Close",
   "@offerClose": {
     "description": "Accessibility label of the offer popup close button"
+  },
+  "profileTileWalletSub": "Balance & gift cards",
+  "@profileTileWalletSub": {
+    "description": "Small line under My Wallet on the profile tiles"
+  },
+  "profileTileCouponsSub": "Your coupon codes",
+  "@profileTileCouponsSub": {
+    "description": "Small line under My Coupons on the profile tiles"
+  },
+  "profileTileCouponsReady": "{count} ready to use",
+  "@profileTileCouponsReady": {
+    "description": "Small line under My Coupons when the customer has coupons to use",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTileReferSub": "Invite & earn",
+  "@profileTileReferSub": {
+    "description": "Small line under Refer & Earn on the profile tiles"
+  },
+  "profileNudgeTitle": "Complete your profile",
+  "@profileNudgeTitle": {
+    "description": "Title of the once-a-day tip pointing at the Profile tab"
+  },
+  "profileNudgeBody": "Add your email, birthday and other details",
+  "@profileNudgeBody": {
+    "description": "Text of the once-a-day tip pointing at the Profile tab"
   }
 }

@@ -235,6 +235,9 @@ class ApiConstants {
   /// Offer popups set by admin (Offers & Popups). Works without login too.
   static const String offerPopups = '/offers/popups';
 
+  /// Meta (Facebook) SDK settings from admin (public).
+  static const String metaConfig = '/meta/config';
+
   /// Development endpoints
   static const String developmentRequest = '/development-request';
 

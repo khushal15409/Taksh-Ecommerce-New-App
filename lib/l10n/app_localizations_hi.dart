@@ -2927,4 +2927,24 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get offerClose => 'बंद करें';
+
+  @override
+  String get profileTileWalletSub => 'बैलेंस और गिफ्ट कार्ड';
+
+  @override
+  String get profileTileCouponsSub => 'आपके कूपन कोड';
+
+  @override
+  String profileTileCouponsReady(String count) {
+    return '$count इस्तेमाल के लिए तैयार';
+  }
+
+  @override
+  String get profileTileReferSub => 'बुलाएं और कमाएं';
+
+  @override
+  String get profileNudgeTitle => 'अपनी प्रोफ़ाइल पूरी करें';
+
+  @override
+  String get profileNudgeBody => 'अपना ईमेल, जन्मदिन और दूसरी जानकारी जोड़ें';
 }

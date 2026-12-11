@@ -887,5 +887,11 @@
   "referViewCoupons": "મારા કૂપન જુઓ",
   "offerCodeCopied": "કોડ કૉપિ થયો",
   "offerTapToCopy": "કૉપિ કરવા ટૅપ કરો",
-  "offerClose": "બંધ કરો"
+  "offerClose": "બંધ કરો",
+  "profileTileWalletSub": "બેલેન્સ અને ગિફ્ટ કાર્ડ",
+  "profileTileCouponsSub": "તમારા કૂપન કોડ",
+  "profileTileCouponsReady": "{count} વાપરવા તૈયાર",
+  "profileTileReferSub": "આમંત્રિત કરો અને કમાઓ",
+  "profileNudgeTitle": "તમારી પ્રોફાઇલ પૂર્ણ કરો",
+  "profileNudgeBody": "તમારો ઈમેલ, જન્મદિવસ અને બીજી વિગતો ઉમેરો"
 }

@@ -2921,4 +2921,24 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get offerClose => 'बंद करा';
+
+  @override
+  String get profileTileWalletSub => 'बॅलन्स आणि गिफ्ट कार्ड';
+
+  @override
+  String get profileTileCouponsSub => 'तुमचे कूपन कोड';
+
+  @override
+  String profileTileCouponsReady(String count) {
+    return '$count वापरण्यास तयार';
+  }
+
+  @override
+  String get profileTileReferSub => 'आमंत्रित करा आणि कमवा';
+
+  @override
+  String get profileNudgeTitle => 'तुमची प्रोफाइल पूर्ण करा';
+
+  @override
+  String get profileNudgeBody => 'तुमचा ईमेल, वाढदिवस आणि इतर माहिती जोडा';
 }

@@ -92,6 +92,25 @@
                     android:host="open" />
             </intent-filter>
         </activity>
+        <!-- Meta (Facebook) SDK. App ID and Client Token come from the build (META_APP_ID /
+             META_CLIENT_TOKEN, see docs/meta-sdk.md); "0" when not given. The SDK stays asleep:
+             no auto init, no automatic events, no advertising ID, until the app wakes it because
+             admin > Meta SDK is on with the same App ID (lib/core/analytics/meta_events.dart). -->
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="@string/facebook_client_token" />
+        <meta-data
+            android:name="com.facebook.sdk.AutoInitEnabled"
+            android:value="false" />
+        <meta-data
+            android:name="com.facebook.sdk.AutoLogAppEventsEnabled"
+            android:value="false" />
+        <meta-data
+            android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled"
+            android:value="false" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

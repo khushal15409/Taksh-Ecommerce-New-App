@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taksh_e_commerce/features/wishlist/domain/entities/wishlist_item.dart';
 import 'package:taksh_e_commerce/features/wishlist/domain/usecases/add_to_wishlist.dart';
@@ -88,6 +89,7 @@ class WishlistCubit extends Cubit<WishlistState> {
         }
       },
       (_) {
+        MetaEvents.instance.addToWishlist(productId: productId);
         // Refresh the full list to get complete data
         _refreshAfterOperation('Added to wishlist');
       },

@@ -1,8 +1,6 @@
 import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/features/coupons/presentation/my_coupons_page.dart';
-import 'package:taksh_e_commerce/features/coupons/presentation/widgets/my_coupons_entry_card.dart';
 import 'package:taksh_e_commerce/features/referral/presentation/refer_earn_page.dart';
-import 'package:taksh_e_commerce/features/referral/presentation/widgets/refer_earn_entry_card.dart';
 import 'package:taksh_e_commerce/core/constants/support_contacts.dart';
 import 'package:taksh_e_commerce/core/widgets/app_toast.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +25,7 @@ import 'package:taksh_e_commerce/features/profile/presentation/pages/vendor_join
 import 'package:taksh_e_commerce/features/profile/presentation/pages/development_request_page.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/pages/wallet_page.dart';
 import 'package:taksh_e_commerce/features/app_review/presentation/app_review_page.dart';
-import 'package:taksh_e_commerce/features/profile/presentation/widgets/wallet_note_banner.dart';
+import 'package:taksh_e_commerce/features/profile/presentation/widgets/profile_quick_tiles.dart';
 import 'package:taksh_e_commerce/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:taksh_e_commerce/features/wishlist/presentation/pages/wishlist_page.dart';
@@ -761,45 +759,6 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // My Wallet banner (₹100 notes) — opens the wallet / gift cards page.
-          WalletNoteBanner(
-            title: AppLocalizations.of(context)!.myWalletBannerTitle,
-            subtitle: AppLocalizations.of(context)!.myWalletBannerSubtitle,
-            cta: AppLocalizations.of(context)!.myWalletBannerCta,
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => BlocProvider(
-                    create: (context) => getIt<WalletCubit>()..loadWallet(),
-                    child: const WalletPage(),
-                  ),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          // My Coupons (ticket card with the number ready to use).
-          const MyCouponsEntryCard(),
-          const SizedBox(height: 12),
-          // Refer & Earn (code to share, reward for each friend who joins).
-          const ReferEarnEntryCard(),
-          const SizedBox(height: 12),
-          // Your Accounts
-          _buildWideActionCard(
-            context,
-            icon: Icons.shopping_basket_rounded,
-            title: 'Your Accounts',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const YourAccountsPage(),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
           // Birthday Banner
           Container(
             clipBehavior: Clip.antiAlias,
@@ -865,6 +824,36 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
               ),
             ),
+          ),
+          const SizedBox(height: 12),
+          // My Wallet, My Coupons and Refer & Earn side by side.
+          ProfileQuickTiles(
+            onWalletTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BlocProvider(
+                    create: (context) => getIt<WalletCubit>()..loadWallet(),
+                    child: const WalletPage(),
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          // Your Accounts
+          _buildWideActionCard(
+            context,
+            icon: Icons.shopping_basket_rounded,
+            title: 'Your Accounts',
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const YourAccountsPage(),
+                ),
+              );
+            },
           ),
         ],
       ),

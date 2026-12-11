@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/features/go_live/presentation/go_live_guard.dart';
 import 'package:taksh_e_commerce/core/delivery/delivery_context.dart';
@@ -295,6 +296,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             listener: (context, state) {
               // Fetch similar products when product details are loaded
               if (state is ProductDetailsLoaded) {
+                MetaEvents.instance.viewContent(
+                  productId: state.product.id,
+                  name: state.product.name,
+                  price: state.product.salePrice ?? state.product.originalPrice,
+                );
                 _similarProductsCubit.fetchSimilarProducts(
                   categoryId: state.product.categoryId,
                   currentProductId: state.product.id,

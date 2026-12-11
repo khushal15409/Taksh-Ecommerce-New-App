@@ -121,6 +121,9 @@ jobs:
       - name: Build release AAB
         env:
           MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_ANDROID_API_KEY }}
+          # Meta (Facebook) SDK; optional repository variables (empty = Meta events stay off).
+          META_APP_ID: ${{ vars.META_APP_ID }}
+          META_CLIENT_TOKEN: ${{ vars.META_CLIENT_TOKEN }}
           STAGING_API_BASE_URL: ${{ vars.STAGING_API_BASE_URL }}
         run: |
           # main -> production (lib/main.dart). stage -> staging API (lib/main_staging.dart).

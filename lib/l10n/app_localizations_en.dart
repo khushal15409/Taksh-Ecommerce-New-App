@@ -2931,4 +2931,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offerClose => 'Close';
+
+  @override
+  String get profileTileWalletSub => 'Balance & gift cards';
+
+  @override
+  String get profileTileCouponsSub => 'Your coupon codes';
+
+  @override
+  String profileTileCouponsReady(String count) {
+    return '$count ready to use';
+  }
+
+  @override
+  String get profileTileReferSub => 'Invite & earn';
+
+  @override
+  String get profileNudgeTitle => 'Complete your profile';
+
+  @override
+  String get profileNudgeBody => 'Add your email, birthday and other details';
 }

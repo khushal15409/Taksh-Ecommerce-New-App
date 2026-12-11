@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -574,9 +575,28 @@ class CartCubit extends Cubit<CartState> {
       }
 
       final mergedCart = _lastKnownCart ?? Cart.empty();
+      _logMetaAddToCart(mergedCart, productVariantId, qty);
       emit(CartOperationSuccess(mergedCart, 'Item added to cart'));
       emit(CartLoaded(mergedCart));
     });
+  }
+
+  /// Meta "added to cart" (does nothing unless admin > Meta SDK is on; never throws).
+  void _logMetaAddToCart(Cart cart, int productVariantId, int qty) {
+    try {
+      CartItem? line;
+      for (final item in cart.items) {
+        if (item.productVariantId == productVariantId) {
+          line = item;
+          break;
+        }
+      }
+      MetaEvents.instance.addToCart(
+        id: '${line?.productId ?? productVariantId}',
+        price: double.tryParse(line?.price ?? '') ?? 0,
+        qty: qty,
+      );
+    } catch (_) {}
   }
 
   /// Forgets everything kept for the previous session: the in-memory carts, the merged

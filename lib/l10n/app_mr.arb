@@ -887,5 +887,11 @@
   "referViewCoupons": "माझे कूपन पहा",
   "offerCodeCopied": "कोड कॉपी झाला",
   "offerTapToCopy": "कॉपी करण्यासाठी टॅप करा",
-  "offerClose": "बंद करा"
+  "offerClose": "बंद करा",
+  "profileTileWalletSub": "बॅलन्स आणि गिफ्ट कार्ड",
+  "profileTileCouponsSub": "तुमचे कूपन कोड",
+  "profileTileCouponsReady": "{count} वापरण्यास तयार",
+  "profileTileReferSub": "आमंत्रित करा आणि कमवा",
+  "profileNudgeTitle": "तुमची प्रोफाइल पूर्ण करा",
+  "profileNudgeBody": "तुमचा ईमेल, वाढदिवस आणि इतर माहिती जोडा"
 }

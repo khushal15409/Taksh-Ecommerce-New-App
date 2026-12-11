@@ -2916,4 +2916,24 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get offerClose => 'બંધ કરો';
+
+  @override
+  String get profileTileWalletSub => 'બેલેન્સ અને ગિફ્ટ કાર્ડ';
+
+  @override
+  String get profileTileCouponsSub => 'તમારા કૂપન કોડ';
+
+  @override
+  String profileTileCouponsReady(String count) {
+    return '$count વાપરવા તૈયાર';
+  }
+
+  @override
+  String get profileTileReferSub => 'આમંત્રિત કરો અને કમાઓ';
+
+  @override
+  String get profileNudgeTitle => 'તમારી પ્રોફાઇલ પૂર્ણ કરો';
+
+  @override
+  String get profileNudgeBody => 'તમારો ઈમેલ, જન્મદિવસ અને બીજી વિગતો ઉમેરો';
 }

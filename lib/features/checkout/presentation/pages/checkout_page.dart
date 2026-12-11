@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'package:taksh_e_commerce/core/utils/delivery_charge_line.dart';
 import 'package:taksh_e_commerce/features/checkout/presentation/widgets/delivery_charge_by_shop.dart';
@@ -47,6 +48,35 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
   /// True once the order has been placed (or its payment is being verified).
   bool _orderAlreadyPlaced = false;
+
+  /// Meta "checkout started" is sent once per visit, with the first bill.
+  bool _metaCheckoutLogged = false;
+
+  /// Bill shown last, for the Meta purchase value when the server sends no per-shop totals.
+  double? _lastGrandTotal;
+  int? _lastItemCount;
+
+  /// Meta purchase for an order that is placed (cash) or paid (online). Never throws.
+  void _logMetaPurchase(int? orderId, List<PlacedOrderSummary> placedOrders) {
+    try {
+      var amount = 0.0;
+      var items = 0;
+      for (final o in placedOrders) {
+        amount += double.tryParse(o.grandTotal ?? '') ?? 0;
+        items += o.itemsCount;
+      }
+      if (amount <= 0) amount = _lastGrandTotal ?? 0;
+      final ids = placedOrders.isNotEmpty
+          ? placedOrders.map((o) => o.id).join('_')
+          : '${orderId ?? ''}';
+      if (ids.isEmpty) return;
+      MetaEvents.instance.purchase(
+        orderKey: 'order_$ids',
+        amount: amount,
+        numItems: items > 0 ? items : _lastItemCount,
+      );
+    } catch (_) {}
+  }
 
   @override
   void initState() {
@@ -329,6 +359,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 _orderAlreadyPlaced = true;
               }
 
+              // Meta: checkout started (once), and the bill kept for the purchase value.
+              if (state is CheckoutCalculated) {
+                _lastGrandTotal = state.summary.priceBreakdown.grandTotal;
+                _lastItemCount = state.summary.items.fold<int>(0, (n, i) => n + i.qty);
+                if (!_metaCheckoutLogged) {
+                  _metaCheckoutLogged = true;
+                  MetaEvents.instance.initiateCheckout(
+                    total: _lastGrandTotal,
+                    numItems: _lastItemCount,
+                  );
+                }
+              }
+
               // 409 total_changed: the order was NOT placed. Show the reloaded bill and the
               // server's message; the customer confirms again with the Place order button.
               if (state is CheckoutCalculated && state.totalChangedMessage != null) {
@@ -407,6 +450,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 final paymentMethod =
                     context.read<CheckoutBloc>().selectedPaymentMethod;
                 if (paymentMethod.type == PaymentMethodType.cod) {
+                  _logMetaPurchase(state.orderId, state.placedOrders);
                   // COD: order is complete, show the success page
                   _navigateToOrderPlaced(
                     orderId: state.orderId,
@@ -443,6 +487,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 setState(() {
                   _isProcessingPayment = false;
                 });
+                _logMetaPurchase(state.orderId, state.placedOrders);
 
                 final orderId = state.orderId;
                 // Several shops' orders are listed together on the order-placed page,

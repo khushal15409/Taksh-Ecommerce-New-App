@@ -1,3 +1,4 @@
+import 'package:taksh_e_commerce/core/analytics/meta_events.dart';
 import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'dart:async';
 
@@ -143,6 +144,7 @@ class _CommonSearchViewState extends State<_CommonSearchView> {
             onSubmitted: (v) {
               _debounce?.cancel();
               _run(v);
+              MetaEvents.instance.search(v);
             },
             style: HomeDesign.body.copyWith(color: HomeDesign.ink, fontSize: 15),
             decoration: InputDecoration(
