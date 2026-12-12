@@ -57,19 +57,22 @@ class CommonListingCubit extends Cubit<CommonListingState> {
   CatalogLocation _location = CatalogLocation.none;
   int? _categoryId;
   int? _vendorId;
+  String? _search;
   int _request = 0;
 
   CommonListingCubit({required GetCommonProducts getCommonProducts})
       : _getProducts = getCommonProducts,
         super(const CommonListingState());
 
-  Future<void> load(CatalogLocation location, {int? categoryId, int? vendorId}) async {
+  Future<void> load(CatalogLocation location, {int? categoryId, int? vendorId, String? search}) async {
     _location = location;
     _categoryId = categoryId;
     _vendorId = vendorId;
+    _search = search;
     final request = ++_request;
     emit(const CommonListingState(loading: true));
-    final result = await _getProducts(location, categoryId: categoryId, vendorId: vendorId, limit: pageSize);
+    final result = await _getProducts(location,
+        categoryId: categoryId, vendorId: vendorId, search: search, limit: pageSize);
     if (isClosed || request != _request) return;
     result.fold(
       (f) => emit(CommonListingState(error: f.message, offline: f is NetworkFailure)),
@@ -82,7 +85,7 @@ class CommonListingCubit extends Cubit<CommonListingState> {
     final request = _request;
     emit(state.copyWith(loadingMore: true));
     final result = await _getProducts(_location,
-        categoryId: _categoryId, vendorId: _vendorId, page: state.page + 1, limit: pageSize);
+        categoryId: _categoryId, vendorId: _vendorId, search: _search, page: state.page + 1, limit: pageSize);
     if (isClosed || request != _request) return;
     result.fold(
       (f) => emit(state.copyWith(loadingMore: false)),

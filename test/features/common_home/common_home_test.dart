@@ -58,7 +58,7 @@ class _FakeRepo implements CommonCatalogRepository {
 
   @override
   ResultFuture<CommonProductPage> getProducts(CatalogLocation location,
-          {int? categoryId, int? vendorId, int page = 1, int limit = 20}) async =>
+          {int? categoryId, int? vendorId, String? search, int page = 1, int limit = 20}) async =>
       pages.removeAt(0);
 
   @override

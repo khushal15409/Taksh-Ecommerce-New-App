@@ -16,6 +16,7 @@ abstract class CommonCatalogRepository {
     CatalogLocation location, {
     int? categoryId,
     int? vendorId,
+    String? search,
     int page = 1,
     int limit = 20,
   });

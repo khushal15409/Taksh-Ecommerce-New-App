@@ -58,11 +58,12 @@ class CommonCatalogRepositoryImpl implements CommonCatalogRepository {
     CatalogLocation location, {
     int? categoryId,
     int? vendorId,
+    String? search,
     int page = 1,
     int limit = 20,
   }) =>
       _guard(() => _remote.getProducts(location,
-          categoryId: categoryId, vendorId: vendorId, page: page, limit: limit));
+          categoryId: categoryId, vendorId: vendorId, search: search, page: page, limit: limit));
 
   @override
   ResultFuture<List<ProductModel>> search(CatalogLocation location, String keyword, {int limit = 30}) =>
