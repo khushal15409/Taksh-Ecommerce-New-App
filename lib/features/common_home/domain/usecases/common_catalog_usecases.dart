@@ -35,11 +35,12 @@ class GetCommonProducts {
     CatalogLocation location, {
     int? categoryId,
     int? vendorId,
+    String? search,
     int page = 1,
     int limit = 20,
   }) =>
       _repository.getProducts(location,
-          categoryId: categoryId, vendorId: vendorId, page: page, limit: limit);
+          categoryId: categoryId, vendorId: vendorId, search: search, page: page, limit: limit);
 }
 
 class SearchCommonProducts {

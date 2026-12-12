@@ -2,11 +2,16 @@ import 'package:taksh_e_commerce/core/widgets/app_background.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/cubit/common_listing_cubit.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/home_navigation.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/common_product_card.dart';
+import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart';
 import 'package:taksh_e_commerce/core/voice/voice_search.dart';
 import 'package:taksh_e_commerce/core/image_search/image_search.dart';
-import 'package:taksh_e_commerce/features/categories/presentation/widgets/category_product_card.dart';
-import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
 import 'package:taksh_e_commerce/features/shops/presentation/widgets/shop_widgets.dart';
 
@@ -48,18 +53,16 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
   final _searchCtrl = TextEditingController();
   Timer? _debounce;
 
-  final List<Product> _products = [];
+  /// The shop's products, page by page (Standard and 30 minute ones, each in
+  /// the version the customer can get here; the next page loads on scroll).
+  final CommonListingCubit _listing = getIt<CommonListingCubit>();
+  CatalogLocation _location = CatalogLocation.none;
+  bool _started = false;
   List<ShopCategory> _categories = const [];
   String? _name;
   int? _categoryId;
   String _search = '';
   bool _searching = false;
-  int _page = 1;
-  bool _hasMore = false;
-  bool _loading = true;
-  bool _loadingMore = false;
-  String? _error;
-  int _requestId = 0;
 
   @override
   void initState() {
@@ -69,10 +72,25 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
     _categoryId = widget.initialCategoryId;
     _scroll.addListener(() {
       if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 300) {
-        _load();
+        _listing.loadMore();
       }
     });
     if (_name == null || _categories.isEmpty) _loadShop();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      try {
+        _location = readCatalogLocation(context).location;
+      } catch (_) {
+        _location = CatalogLocation.none; // location blocs not reachable here
+      }
+      _load(reset: true);
+    });
+  }
+
+  /// Another address / place was chosen: list what this shop offers there.
+  void _onLocation(CatalogLocation location) {
+    if (location.key == _location.key) return;
+    _location = location;
     _load(reset: true);
   }
 
@@ -81,6 +99,7 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
     _debounce?.cancel();
     _scroll.dispose();
     _searchCtrl.dispose();
+    _listing.close();
     super.dispose();
   }
 
@@ -96,42 +115,10 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
     } catch (_) {}
   }
 
-  Future<void> _load({bool reset = false}) async {
-    if (!reset && (_loading || _loadingMore || !_hasMore)) return;
-    final id = ++_requestId;
-    setState(() {
-      if (reset) {
-        _loading = true;
-        _error = null;
-      } else {
-        _loadingMore = true;
-      }
-    });
-    try {
-      final next = reset ? 1 : _page + 1;
-      final res = await _api.getShopProducts(
-        widget.shopId,
-        categoryId: _categoryId,
-        search: _search,
-        page: next,
-      );
-      if (!mounted || id != _requestId) return;
-      setState(() {
-        if (reset) _products.clear();
-        _products.addAll(res.products);
-        _page = res.currentPage;
-        _hasMore = res.hasNextPage;
-        _loading = false;
-        _loadingMore = false;
-      });
-    } catch (_) {
-      if (!mounted || id != _requestId) return;
-      setState(() {
-        _error = 'Could not load products. Please try again.';
-        _loading = false;
-        _loadingMore = false;
-      });
-    }
+  void _load({bool reset = false}) {
+    _started = true;
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    _listing.load(_location, categoryId: _categoryId, vendorId: widget.shopId, search: _search);
   }
 
   /// What the customer said: open the search box with it and search.
@@ -148,15 +135,18 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppBackground.scaffold(context, kShopsPageBg),
-      body: SafeArea(
-        child: Column(
-          children: [
-            _header(),
-            if (_categories.isNotEmpty) _chips(),
-            Expanded(child: _content()),
-          ],
+    return CatalogLocationListener(
+      onChanged: _onLocation,
+      child: Scaffold(
+        backgroundColor: AppBackground.scaffold(context, kShopsPageBg),
+        body: SafeArea(
+          child: Column(
+            children: [
+              _header(),
+              if (_categories.isNotEmpty) _chips(),
+              Expanded(child: _content()),
+            ],
+          ),
         ),
       ),
     );
@@ -278,11 +268,24 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
       );
 
   Widget _content() {
-    if (_loading) {
-      return Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
-    }
-    if (_error != null) {
-      return Center(
+    return BlocBuilder<CommonListingCubit, CommonListingState>(
+      bloc: _listing,
+      builder: (context, state) {
+        if (state.loading || !_started) {
+          return Center(child: CircularProgressIndicator(color: HomeDesign.brandGreen));
+        }
+        if (state.error != null) return _errorView(state.error!);
+        if (state.products.isEmpty) return _emptyView();
+        return RefreshIndicator(
+          color: HomeDesign.brandGreen,
+          onRefresh: () async => _load(reset: true),
+          child: _grid(state),
+        );
+      },
+    );
+  }
+
+  Widget _errorView(String message) => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -297,7 +300,8 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
                   size: 32, color: HomeDesign.brandGreen),
             ),
             const SizedBox(height: 14),
-            Text(_error!, textAlign: TextAlign.center, style: HomeDesign.body),
+            Text('Could not load products. Please try again.',
+                textAlign: TextAlign.center, style: HomeDesign.body),
             const SizedBox(height: 14),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -315,9 +319,8 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
           ],
         ),
       );
-    }
-    if (_products.isEmpty) {
-      return Center(
+
+  Widget _emptyView() => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -336,37 +339,46 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
           ],
         ),
       );
-    }
+
+  Widget _grid(CommonListingState state) {
     return LayoutBuilder(builder: (context, c) {
-      const cols = HomeDesign.productsPerRow;
-      final cellWidth = (c.maxWidth - 14 * 2 - 12 * (cols - 1)) / cols;
-      return GridView.builder(
+      const perRow = HomeDesign.productsPerRow;
+      const gap = 8.0;
+      const pad = HomeDesign.pagePadding - 4;
+      final cardWidth = (c.maxWidth - pad * 2 - gap * (perRow - 1)) / perRow;
+      return CustomScrollView(
         controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: cols,
-          mainAxisExtent:
-              CategoryProductCard.gridExtent(cellWidth, showDeliveryTime: false),
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 12,
-        ),
-        itemCount: _products.length + (_loadingMore ? 1 : 0),
-        itemBuilder: (_, i) {
-          if (i >= _products.length) {
-            return Center(
-              child: SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(
-                    strokeWidth: 2.5, color: HomeDesign.brandGreen),
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(pad, 12, pad, 16),
+            sliver: SliverGrid(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: perRow,
+                crossAxisSpacing: gap,
+                mainAxisSpacing: gap + 2,
+                mainAxisExtent: CompactProductCard.heightFor(cardWidth),
               ),
-            );
-          }
-          return CategoryProductCard(
-            product: _products[i],
-            showDeliveryTime: false,
-          );
-        },
+              delegate: SliverChildBuilderDelegate(
+                (context, i) => CompactProductCard(
+                  product: state.products[i],
+                  onTap: () => openCommonProduct(context, state.products[i]),
+                ),
+                childCount: state.products.length,
+              ),
+            ),
+          ),
+          if (state.loadingMore)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Center(
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2.4, color: HomeDesign.brandGreen),
+                ),
+              ),
+            ),
+        ],
       );
     });
   }

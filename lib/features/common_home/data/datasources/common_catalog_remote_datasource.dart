@@ -20,6 +20,7 @@ abstract class CommonCatalogRemoteDataSource {
     CatalogLocation location, {
     int? categoryId,
     int? vendorId,
+    String? search,
     int page,
     int limit,
   });
@@ -93,6 +94,7 @@ class CommonCatalogRemoteDataSourceImpl implements CommonCatalogRemoteDataSource
     CatalogLocation location, {
     int? categoryId,
     int? vendorId,
+    String? search,
     int page = 1,
     int limit = 20,
   }) async {
@@ -100,6 +102,7 @@ class CommonCatalogRemoteDataSourceImpl implements CommonCatalogRemoteDataSource
       ...location.toQuery(),
       if (categoryId != null) 'category_id': categoryId,
       if (vendorId != null) 'vendor_id': vendorId,
+      if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
       'page': page,
       'limit': limit,
     });
