@@ -159,6 +159,36 @@ class RatingChip extends StatelessWidget {
   }
 }
 
+/// The small "Closed" pill a closed shop's card shows (the server's [label],
+/// else "Closed").
+class ShopClosedTag extends StatelessWidget {
+  final String? label;
+
+  const ShopClosedTag({super.key, this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFDECEA),
+        borderRadius: BorderRadius.circular(HomeDesign.radiusPill),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.storefront_outlined, size: 13, color: Color(0xFFC62828)),
+          const SizedBox(width: 3),
+          Text(
+            (label == null || label!.isEmpty) ? 'Closed' : label!,
+            style: HomeDesign.tag.copyWith(fontSize: 11, color: const Color(0xFFC62828)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// A shop in the "Shops" list: cover photo with the logo on it, name, tagline,
 /// rating / place, and a strip of product pictures with the product count.
 class ShopListCard extends StatelessWidget {
@@ -263,6 +293,7 @@ class ShopListCard extends StatelessWidget {
                         runSpacing: 6,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
+                          if (!shop.isOpen) ShopClosedTag(label: shop.tag),
                           RatingChip(
                               rating: shop.rating,
                               reviews: shop.reviewsCount,

@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
 import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
-import 'package:taksh_e_commerce/features/home/presentation/pages/view_all_products_page.dart';
 
 /// Opens a product card's own version (its id is the Quick or Standard one).
 void openCommonProduct(BuildContext context, ProductModel product) {
@@ -16,12 +15,12 @@ void openCommonProduct(BuildContext context, ProductModel product) {
   );
 }
 
-/// "View All" of a product section: each card keeps its own cart bucket.
+/// "View All" of a product section: opens the full product listing (every
+/// product, nearest seller first, each in the version the customer can get here),
+/// not just the few the section showed. The listing loads page by page as the
+/// customer scrolls. [title] and [products] are kept so every caller still works.
 void openCommonViewAll(BuildContext context, String title, List<ProductModel> products) {
-  context.push(
-    AppRoutes.viewAllProducts,
-    extra: ViewAllProductsArgs(title: title, products: products),
-  );
+  context.push(AppRoutes.allProducts);
 }
 
 /// Every banner opens the full product listing (all products, nearest seller
