@@ -116,8 +116,11 @@ class _PopularShopsSectionState extends State<PopularShopsSection> {
                                   .copyWith(fontSize: 12.5, fontWeight: FontWeight.w900)),
                         ),
                         const SizedBox(height: 2),
-                        RatingChip(
-                            rating: s.rating, reviews: s.reviewsCount, size: 11),
+                        if (s.isOpen)
+                          RatingChip(
+                              rating: s.rating, reviews: s.reviewsCount, size: 11)
+                        else
+                          ShopClosedTag(label: s.tag),
                       ],
                     ),
                   ),

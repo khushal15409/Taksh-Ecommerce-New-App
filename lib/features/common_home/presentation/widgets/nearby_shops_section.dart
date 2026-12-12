@@ -136,6 +136,10 @@ class ShopCardCompact extends StatelessWidget {
                     if (shop.tagline.isNotEmpty)
                       Text(shop.tagline, maxLines: 1, overflow: TextOverflow.ellipsis, style: HomeDesign.caption),
                     const SizedBox(height: 3),
+                    if (!shop.isOpen) ...[
+                      ShopClosedTag(label: shop.tag),
+                      const SizedBox(height: 3),
+                    ],
                     Row(
                       children: [
                         const Icon(Icons.star_rounded, size: 15, color: HomeDesign.starYellow),

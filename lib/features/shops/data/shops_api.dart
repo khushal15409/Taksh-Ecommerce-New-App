@@ -25,6 +25,12 @@ class Shop {
   /// The shop is inside the Quick delivery radius of the customer.
   final bool quickAvailable;
 
+  /// The shop is open. A closed shop stays listed and its card shows [tag].
+  final bool isOpen;
+
+  /// "Closed" for a closed shop, else null (the server's wording).
+  final String? tag;
+
   /// The "About" details (shop details screen only; null on list cards).
   final ShopAbout? about;
 
@@ -42,6 +48,8 @@ class Shop {
     this.previewImages = const [],
     this.distanceKm,
     this.quickAvailable = false,
+    this.isOpen = true,
+    this.tag,
     this.about,
   });
 
@@ -74,6 +82,9 @@ class Shop {
           .toList(growable: false),
       distanceKm: (json['distance_km'] as num?)?.toDouble(),
       quickAvailable: json['quick_available'] == true,
+      // Older servers do not send these: the shop is then simply open.
+      isOpen: json['is_open'] != false,
+      tag: str(json['tag']),
       about: json['about'] is Map ? ShopAbout.fromJson(Map<String, dynamic>.from(json['about'] as Map)) : null,
       categoryList: ((json['categories_list'] as List?) ?? const [])
           .whereType<Map>()
@@ -171,15 +182,19 @@ class ShopsPage {
   final int lastPage;
   final int total;
 
+  /// The server's own "is there another page" answer (null on older servers).
+  final bool? serverHasMore;
+
   const ShopsPage({
     required this.shops,
     required this.categories,
     required this.currentPage,
     required this.lastPage,
     required this.total,
+    this.serverHasMore,
   });
 
-  bool get hasMore => currentPage < lastPage;
+  bool get hasMore => serverHasMore ?? currentPage < lastPage;
 }
 
 /// Talks to GET /ecommerce/shops, /ecommerce/shops/{id} and
@@ -234,6 +249,7 @@ class ShopsApi {
       currentPage: (pg['current_page'] as num?)?.toInt() ?? page,
       lastPage: (pg['last_page'] as num?)?.toInt() ?? 1,
       total: (pg['total'] as num?)?.toInt() ?? 0,
+      serverHasMore: pg['has_more'] is bool ? pg['has_more'] as bool : null,
     );
   }
 
