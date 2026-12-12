@@ -48,6 +48,9 @@ class _ShopsPageState extends State<ShopsPage> {
   bool _loadingMore = false;
   String? _error;
   int _requestId = 0;
+  bool _loadedOnce = false;
+
+  bool get _hasLocation => _location.hasCoordinates || (_location.pincode?.isNotEmpty ?? false);
 
   /// The customer's location: shops get their distance, and "Nearest" (the
   /// default when it is known) orders by it. Never invented.
@@ -59,13 +62,18 @@ class _ShopsPageState extends State<ShopsPage> {
     _scroll.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      var pending = false;
       try {
-        _location = readCatalogLocation(context).location;
+        final snapshot = readCatalogLocation(context);
+        _location = snapshot.location;
+        pending = snapshot.pending;
       } catch (_) {
         _location = CatalogLocation.none; // location blocs not reachable here
       }
       if (_location.hasCoordinates) _sort = 'nearest';
-      _load(reset: true);
+      // The addresses are still loading: the location listener loads the list
+      // once the place is known (never a list for "no location").
+      if (!pending) _load(reset: true);
     });
   }
 
@@ -85,6 +93,7 @@ class _ShopsPageState extends State<ShopsPage> {
 
   Future<void> _load({bool reset = false}) async {
     if (!reset && (_loading || _loadingMore || !_hasMore)) return;
+    _loadedOnce = true;
     final id = ++_requestId;
     setState(() {
       if (reset) {
@@ -204,7 +213,7 @@ class _ShopsPageState extends State<ShopsPage> {
 
   /// Another address / place was chosen: list the shops that deliver there.
   void _onLocation(CatalogLocation location) {
-    if (location.key == _location.key) return;
+    if (_loadedOnce && location.key == _location.key) return;
     _location = location;
     if (!_location.hasCoordinates && _sort == 'nearest') {
       _sort = 'popular'; // "Nearest" needs coordinates
@@ -482,7 +491,19 @@ class _ShopsPageState extends State<ShopsPage> {
                       size: 38, color: HomeDesign.brandGreen),
                 ),
                 const SizedBox(height: 14),
-                Text('No shops found', style: HomeDesign.headerStrong),
+                Text(
+                  _hasLocation ? 'No shops within 10 km of you' : 'Select your delivery location',
+                  textAlign: TextAlign.center,
+                  style: HomeDesign.headerStrong,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _hasLocation
+                      ? 'We list the shops that are within 10 km of your location.'
+                      : 'Choose an address to see the shops within 10 km of you.',
+                  textAlign: TextAlign.center,
+                  style: HomeDesign.body,
+                ),
               ],
             ),
           ),
