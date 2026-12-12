@@ -11,8 +11,13 @@ import 'package:taksh_e_commerce/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taksh_e_commerce/core/routing/app_routes.dart';
 import 'package:taksh_e_commerce/core/theme/home_design.dart';
-import 'package:taksh_e_commerce/features/categories/presentation/widgets/category_product_card.dart';
-import 'package:taksh_e_commerce/features/product/domain/entities/product.dart';
+import 'package:taksh_e_commerce/core/di/injector.dart';
+import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart';
+import 'package:taksh_e_commerce/features/common_home/domain/usecases/common_catalog_usecases.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/catalog_location.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/home_navigation.dart';
+import 'package:taksh_e_commerce/features/common_home/presentation/widgets/common_product_card.dart';
+import 'package:taksh_e_commerce/features/home/data/models/product_model.dart';
 import 'package:taksh_e_commerce/features/shops/data/shops_api.dart';
 import 'package:taksh_e_commerce/features/shops/presentation/pages/shop_products_page.dart';
 import 'package:taksh_e_commerce/features/shops/presentation/widgets/shop_widgets.dart';
@@ -30,7 +35,7 @@ class ShopDetailsPage extends StatefulWidget {
 class _ShopDetailsPageState extends State<ShopDetailsPage> {
   final _api = ShopsApi();
   Shop? _shop;
-  List<Product> _products = const [];
+  List<ProductModel> _products = const [];
   bool _loading = true;
   String? _error;
   int _tab = 0; // 0 products, 1 categories, 2 about
@@ -137,10 +142,17 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
       _error = null;
     });
     try {
-      final shop = await _api.getShop(widget.shopId);
-      List<Product> products = const [];
+      // The customer's place: the count, categories and products below are what
+      // can be ordered there, the same as the shop's full product list.
+      var location = CatalogLocation.none;
       try {
-        products = (await _api.getShopProducts(widget.shopId, limit: 6)).products;
+        location = readCatalogLocation(context).location;
+      } catch (_) {} // location blocs not reachable here
+      final shop = await _api.getShop(widget.shopId, location: location);
+      List<ProductModel> products = const [];
+      try {
+        final page = await getIt<GetCommonProducts>()(location, vendorId: widget.shopId, limit: 6);
+        products = page.fold((_) => const <ProductModel>[], (p) => p.products);
       } catch (_) {}
       if (!mounted) return;
       setState(() {
@@ -753,24 +765,21 @@ class _ShopDetailsPageState extends State<ShopDetailsPage> {
             builder: (context, c) {
               // 3 products in every row; the cell height follows its width.
               const cols = HomeDesign.productsPerRow;
-              final cellWidth = (c.maxWidth - 14 * 2 - 12 * (cols - 1)) / cols;
+              final cellWidth = (c.maxWidth - 14 * 2 - 8 * (cols - 1)) / cols;
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: cols,
-                  mainAxisExtent: CategoryProductCard.gridExtent(
-                    cellWidth,
-                    showDeliveryTime: false,
-                  ),
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
+                  mainAxisExtent: CompactProductCard.heightFor(cellWidth),
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 10,
                 ),
                 itemCount: _products.length,
-                itemBuilder: (_, i) => CategoryProductCard(
+                itemBuilder: (_, i) => CompactProductCard(
                   product: _products[i],
-                  showDeliveryTime: false,
+                  onTap: () => openCommonProduct(context, _products[i]),
                 ),
               );
             },

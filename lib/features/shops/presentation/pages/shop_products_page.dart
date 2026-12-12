@@ -106,7 +106,7 @@ class _ShopProductsPageState extends State<ShopProductsPage> {
   // Opened from a link with only the id: fetch the name and categories.
   Future<void> _loadShop() async {
     try {
-      final shop = await _api.getShop(widget.shopId);
+      final shop = await _api.getShop(widget.shopId, location: _location);
       if (!mounted) return;
       setState(() {
         _name = shop.name;

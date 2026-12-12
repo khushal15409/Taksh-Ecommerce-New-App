@@ -1,6 +1,7 @@
 import 'package:taksh_e_commerce/core/constants/api_constants.dart';
 import 'package:taksh_e_commerce/core/di/injector.dart';
 import 'package:taksh_e_commerce/core/network/api_client.dart';
+import 'package:taksh_e_commerce/features/common_home/domain/entities/common_catalog.dart' show CatalogLocation;
 import 'package:taksh_e_commerce/features/home/data/models/banner_model.dart';
 import 'package:taksh_e_commerce/features/product/data/models/paginated_products_model.dart';
 import 'package:taksh_e_commerce/features/product/domain/entities/paginated_products.dart';
@@ -274,8 +275,13 @@ class ShopsApi {
     }
   }
 
-  Future<Shop> getShop(int id) async {
-    final response = await _client.get(ApiConstants.ecommerceShop(id));
+  /// With a [location] the shop's product count and categories are counted for
+  /// what the customer can order there (as the shop's product list shows them).
+  Future<Shop> getShop(int id, {CatalogLocation? location}) async {
+    final response = await _client.get(
+      ApiConstants.ecommerceShop(id),
+      queryParameters: location?.toQuery(),
+    );
     return Shop.fromJson(_data(response.data));
   }
 
