@@ -238,6 +238,10 @@ class ApiConstants {
   /// Meta (Facebook) SDK settings from admin (public).
   static const String metaConfig = '/meta/config';
 
+  /// Address search (Google Places behind Laravel; the Google key never reaches the app).
+  static const String placesAutocomplete = '/places/autocomplete';
+  static const String placesDetails = '/places/details';
+
   /// Development endpoints
   static const String developmentRequest = '/development-request';
 
