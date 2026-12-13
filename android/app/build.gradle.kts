@@ -101,8 +101,10 @@ android {
             // For more information, see: https://flutter.dev/to/review-gradle-config.
             minSdk = 24 // flutter.minSdkVersion
             targetSdk = 36 // Google Play target API level (was flutter.targetSdkVersion)
-            versionCode = 3 // flutter.versionCode (1 and 2 were already uploaded to Play)
-            versionName = "1.0.1" // flutter.versionName
+            // From pubspec.yaml `version: <name>+<code>` (or flutter build --build-number): bump the
+            // number after the + for every Play upload (1, 2 and 3 are already used on Play).
+            versionCode = flutter.versionCode
+            versionName = flutter.versionName
             manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
             // Meta SDK values as string resources (the SDK rejects a bare number in the manifest).
             resValue("string", "facebook_app_id", metaAppId)
